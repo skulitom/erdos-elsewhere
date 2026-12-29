@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2320 630" font-family="Georgia,serif" fill="#123f33">
+<title>Branches. Four questions in the geometry of trees</title>
+<rect width="2320" height="630" fill="#fffcf4" rx="18"/>
+<g transform="translate(10 24)"><path d="M252 147 L252 186" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="252" cy="186" r="6" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="283" y="194" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#007969">A</text>
+<text x="252" y="239" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">16 residents</text>
+<path d="M252 147 L103.919 97.927" stroke="#335bb0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="103.919" cy="97.927" r="17" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="103.919" y="105.927" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:white">B</text>
+<text x="103.919" y="63.927" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">4 residents</text>
+<path d="M252 147 L470.999 64.567" stroke="#c14e29" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="470.999" cy="64.567" r="17" fill="#c14e29" stroke="none" stroke-width="2">
+</circle>
+<text x="470.999" y="72.567" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:white">C</text>
+<text x="470.999" y="30.567" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">1 resident</text>
+<text x="221" y="177" font-family="Georgia,serif" text-anchor="middle" font-size="24" style="fill:#007969">1</text>
+<text x="172" y="151" font-family="Georgia,serif" text-anchor="middle" font-size="24" style="fill:#335bb0">4</text>
+<text x="366" y="138" font-family="Georgia,serif" text-anchor="middle" font-size="24" style="fill:#c14e29">6</text>
+<circle cx="252" cy="147" r="6" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<text x="252" y="117" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">Hub</text>
+<circle cx="252" cy="167.364" r="9" fill="#e5a62a" stroke="#123f33" stroke-width="2.5">
+</circle>
+<text x="282" y="292" font-family="Georgia,serif" text-anchor="middle" font-size="24" style="fill:#123f33">Distance from the hub</text>
+<path d="M57 459 L525 459" stroke="#b6cbc0" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<text x="36" y="466" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">0</text>
+<path d="M57 392 L525 392" stroke="#b6cbc0" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<text x="36" y="399" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">0.5</text>
+<path d="M57 325 L525 325" stroke="#b6cbc0" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<text x="36" y="332" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">1</text>
+<text x="57" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">1.1</text>
+<text x="104.25" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">2</text>
+<text x="156.75" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">3</text>
+<text x="209.25" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">4</text>
+<text x="261.75" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">5</text>
+<text x="314.25" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">6</text>
+<text x="366.75" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">7</text>
+<text x="419.25" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">8</text>
+<text x="471.75" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">9</text>
+<text x="524.25" y="490" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:#49635a">10</text>
+<path d="M57 325.006L58.050 325.044L59.1 325.176L60.150 325.499L61.2 326.119L62.250 327.133L63.300 328.612L64.350 330.598L65.4 333.100L66.45 336.104L67.5 339.578L68.55 343.476L69.6 347.744L70.65 352.329L71.7 357.173L72.75 362.224L73.800 367.433L74.850 372.755L75.9 378.151L76.949 383.585L78 389.028L79.05 394.455L80.1 399.843L81.15 405.176L82.2 410.439L83.25 415.619L84.3 420.708L85.35 425.699L86.4 430.586L87.45 435.365L88.5 440.034L89.550 444.592L90.600 449.038L91.65 453.373L92.700 457.596L93.75 459" stroke="#007969" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M93.75 459L94.8 459L95.85 459L96.9 459L97.95 459L99 459L100.050 459L101.1 459L102.149 459L103.199 459L104.25 459L105.3 459L106.35 459L107.4 459L108.449 459L109.5 459L110.550 459L111.6 459L112.65 459L113.7 459L114.75 459L115.800 459L116.850 459L117.9 459L118.949 459L120 459L121.049 459L122.100 459L123.149 459L124.200 459L125.249 459L126.300 459" stroke="#123f33" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M126.3 459L127.35 458.101L128.400 456.897L129.45 455.736L130.5 454.618L131.55 453.541L132.6 452.505L133.649 451.509L134.7 450.552L135.75 449.634L136.8 448.754L137.850 447.911L138.9 447.104L139.95 446.333L141 445.597L142.05 444.896L143.100 444.228L144.15 443.594L145.2 442.993L146.25 442.424L147.299 441.886L148.350 441.380L149.399 440.904L150.450 440.458L151.5 440.041L152.55 439.654L153.6 439.295L154.650 438.964L155.7 438.660L156.75 438.384L157.8 438.134L158.85 437.911L159.899 437.713L160.95 437.541L162 437.393L163.05 437.270L164.100 437.171L165.15 437.096L166.2 437.043L167.25 437.014L168.3 437.007L169.350 437.021L170.4 437.058L171.45 437.115L172.5 437.193L173.55 437.292L174.600 437.410L175.65 437.548L176.7 437.705L177.75 437.881L178.8 438.075L179.85 438.286L180.899 438.516L181.95 438.762L183 439.025L184.05 439.305L185.1 439.600L186.15 439.910L187.2 440.236L188.25 440.576L189.3 440.930L190.35 441.298L191.4 441.679L192.450 442.073L193.5 442.480L194.55 442.899L195.6 443.329L196.65 443.771L197.700 444.223L198.75 444.686L199.8 445.158L200.850 445.641L201.9 446.132L202.95 446.632L204 447.141L205.049 447.657L206.1 448.181L207.15 448.712L208.2 449.249L209.25 449.793L210.299 450.343L211.349 450.899L212.399 451.460L213.45 452.025L214.499 452.595L215.549 453.170L216.599 453.748L217.65 454.329L218.7 454.914L219.749 455.501L220.799 456.091L221.85 456.683L222.899 457.277L223.949 457.872L225 458.469L226.05 459" stroke="#335bb0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M226.05 459L227.1 459L228.149 459L229.199 459L230.249 459L231.299 459L232.349 459L233.399 459L234.449 459" stroke="#123f33" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M234.450 459L235.5 458.820L236.549 458.045L237.599 457.279L238.649 456.521L239.7 455.772L240.749 455.030L241.799 454.297L242.849 453.572L243.9 452.854L244.95 452.144L245.999 451.442L247.049 450.747L248.1 450.060L249.149 449.380L250.199 448.707L251.25 448.041L252.3 447.382L253.35 446.730L254.399 446.084L255.449 445.446L256.5 444.814L257.549 444.188L258.599 443.569L259.65 442.956L260.699 442.349L261.75 441.749L262.799 441.154L263.849 440.566L264.9 439.983L265.95 439.406L267 438.835L268.049 438.269L269.099 437.709L270.150 437.155L271.200 436.606L272.25 436.062L273.299 435.524L274.35 434.990L275.4 434.462L276.45 433.939L277.5 433.421L278.550 432.907L279.6 432.399L280.65 431.895L281.699 431.396L282.75 430.902L283.8 430.412L284.85 429.927L285.9 429.447L286.950 428.970L288 428.498L289.049 428.031L290.099 427.567L291.150 427.108L292.200 426.653L293.25 426.202L294.299 425.755L295.349 425.312L296.400 424.873L297.450 424.438L298.5 424.006L299.549 423.579L300.6 423.155L301.65 422.735L302.7 422.318L303.75 421.905L304.800 421.496L305.85 421.090L306.9 420.687L307.949 420.288L309 419.892L310.05 419.500L311.1 419.111L312.15 418.725L313.200 418.342L314.25 417.962L315.3 417.586L316.349 417.213L317.400 416.842L318.450 416.475L319.5 416.111L320.549 415.749L321.599 415.391L322.650 415.035L323.7 414.683L324.75 414.333L325.799 413.986L326.85 413.641L327.900 413.299L328.95 412.960L329.999 412.624L331.05 412.290L332.1 411.959L333.15 411.630L334.2 411.304L335.250 410.980L336.3 410.659L337.349 410.341L338.4 410.024L339.450 409.710L340.5 409.399L341.55 409.089L342.599 408.782L343.650 408.478L344.700 408.175L345.75 407.875L346.799 407.577L347.849 407.281L348.900 406.987L349.95 406.696L351 406.406L352.049 406.119L353.1 405.834L354.150 405.550L355.2 405.269L356.249 404.990L357.3 404.713L358.35 404.437L359.4 404.164L360.45 403.892L361.500 403.623L362.55 403.355L363.599 403.089L364.65 402.825L365.700 402.563L366.75 402.302L367.8 402.044L368.849 401.787L369.900 401.532L370.950 401.278L372 401.026L373.049 400.776L374.099 400.528L375.150 400.281L376.2 400.036L377.25 399.793L378.299 399.551L379.35 399.310L380.400 399.072L381.45 398.835L382.499 398.599L383.55 398.365L384.6 398.132L385.65 397.901L386.7 397.671L387.750 397.443L388.8 397.217L389.849 396.991L390.9 396.767L391.950 396.545L393 396.324L394.05 396.104L395.099 395.886L396.150 395.669L397.200 395.454L398.25 395.239L399.299 395.026L400.349 394.815L401.400 394.604L402.45 394.395L403.5 394.188L404.549 393.981L405.6 393.776L406.650 393.572L407.7 393.369L408.749 393.167L409.8 392.967L410.85 392.768L411.9 392.570L412.95 392.373L414.000 392.177L415.05 391.983L416.099 391.789L417.15 391.597L418.200 391.406L419.25 391.216L420.3 391.027L421.349 390.839L422.400 390.652L423.450 390.466L424.5 390.282L425.549 390.098L426.599 389.916L427.650 389.734L428.7 389.554L429.75 389.374L430.799 389.196L431.85 389.018L432.900 388.842L433.95 388.666L434.999 388.492L436.05 388.318L437.1 388.145L438.15 387.974L439.2 387.803L440.250 387.633L441.3 387.464L442.349 387.296L443.4 387.129L444.450 386.963L445.5 386.798L446.55 386.634L447.599 386.470L448.650 386.308L449.700 386.146L450.75 385.985L451.799 385.825L452.849 385.666L453.900 385.507L454.95 385.350L456 385.193L457.049 385.037L458.1 384.882L459.150 384.728L460.2 384.575L461.249 384.422L462.3 384.270L463.35 384.119L464.4 383.969L465.45 383.819L466.500 383.670L467.55 383.522L468.599 383.375L469.65 383.229L470.700 383.083L471.75 382.938L472.8 382.793L473.849 382.650L474.900 382.507L475.950 382.365L477 382.223L478.049 382.082L479.099 381.942L480.149 381.803L481.2 381.664L482.25 381.526L483.299 381.389L484.349 381.252L485.400 381.116L486.45 380.981L487.499 380.846L488.549 380.712L489.6 380.579L490.65 380.446L491.7 380.314L492.749 380.182L493.8 380.052L494.849 379.921L495.9 379.792L496.949 379.663L498 379.534L499.05 379.407L500.099 379.279L501.15 379.153L502.200 379.027L503.25 378.901L504.299 378.776L505.349 378.652L506.399 378.529L507.45 378.405L508.5 378.283L509.549 378.161L510.599 378.040L511.650 377.919L512.7 377.798L513.75 377.679L514.8 377.559L515.85 377.441L516.9 377.323L517.95 377.205L519 377.088L520.05 376.971L521.099 376.855L522.15 376.740L523.199 376.625L524.25 376.510" stroke="#c14e29" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M78 314 L78 459" stroke="#123f33" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="78" cy="389.028" r="8" fill="#e5a62a" stroke="#123f33" stroke-width="2">
+</circle></g>
+<text font-size="36" x="290" y="585" text-anchor="middle">The moving station</text>
+<g transform="translate(590 24)"><path d="M202 186 L358 186" stroke="#b6cbc0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M202 186 L156.433 59.371" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M202 186 L65.949 131.767" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M202 186 L65.949 240.232" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M202 186 L156.433 312.628" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M358 186 L403.566 59.371" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M358 186 L494.050 131.767" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M358 186 L494.050 240.232" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M358 186 L403.566 312.628" stroke="#b6cbc0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M156.433 59.371 L202 186" stroke="#c14e29" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M202 186 L202 186" stroke="#c14e29" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M202 186 L65.949 131.767" stroke="#c14e29" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="202" cy="186" r="8" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="358" cy="186" r="8" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<text x="280" y="171" font-family="Georgia,serif" text-anchor="middle" font-size="26" style="fill:#123f33">8</text>
+<text x="280" y="215" font-family="Georgia,serif" text-anchor="middle" font-size="21" style="fill:#49635a">Bridge</text>
+<text x="90" y="26" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#007969">Spokes of 10</text>
+<text x="470" y="26" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#335bb0">Spokes of 1</text>
+<circle cx="156.433" cy="59.371" r="26" fill="#fffcf4" stroke="#c14e29" stroke-width="3">
+</circle>
+<circle cx="156.433" cy="59.371" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="156.433" y="66.371" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">L1</text>
+<circle cx="65.949" cy="131.767" r="26" fill="#fffcf4" stroke="#c14e29" stroke-width="3">
+</circle>
+<circle cx="65.949" cy="131.767" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="65.949" y="138.767" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">L2</text>
+<circle cx="65.949" cy="240.232" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="65.949" y="247.232" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">L3</text>
+<circle cx="156.433" cy="312.628" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="156.433" y="319.628" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">L4</text>
+<circle cx="403.566" cy="59.371" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="403.566" y="66.371" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">R1</text>
+<circle cx="494.050" cy="131.767" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="494.050" y="138.767" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">R2</text>
+<circle cx="494.050" cy="240.232" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="494.050" y="247.232" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">R3</text>
+<circle cx="403.566" cy="312.628" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="403.566" y="319.628" font-family="Georgia,serif" text-anchor="middle" font-size="20" style="fill:white">R4</text>
+<text x="280" y="384" font-family="Georgia,serif" text-anchor="middle" font-size="26" style="fill:#123f33">L1 → L2     ·     20 units</text>
+<path d="M30 434 L530 434" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M530 434Q550 434 550 455Q550 480 525 480H35Q10 480 10 455Q10 434 30 434" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M289 472L275 480L289 488" stroke="#123f33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="61.25" cy="434" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="61.25" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">L1</text>
+<path d="M40.25 463 L82.25 463" stroke="#c14e29" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="123.75" cy="434" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="123.75" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">L2</text>
+<path d="M102.75 463 L144.75 463" stroke="#c14e29" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="186.25" cy="434" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="186.25" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">L3</text>
+<circle cx="248.75" cy="434" r="21" fill="#007969" stroke="none" stroke-width="2">
+</circle>
+<text x="248.75" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">L4</text>
+<circle cx="311.25" cy="434" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="311.25" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">R1</text>
+<circle cx="373.75" cy="434" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="373.75" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">R2</text>
+<circle cx="436.25" cy="434" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="436.25" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">R3</text>
+<circle cx="498.75" cy="434" r="21" fill="#335bb0" stroke="none" stroke-width="2">
+</circle>
+<text x="498.75" y="440" font-family="Georgia,serif" text-anchor="middle" font-size="18" style="fill:white">R4</text></g>
+<text font-size="36" x="870" y="585" text-anchor="middle">The longest leg</text>
+<g transform="translate(1170 24)"><path d="M280 29 L153 91" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M280 29 L407 91" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M153 91 L89.5 153" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M153 91 L216.5 153" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M407 91 L343.5 153" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M407 91 L470.5 153" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M89.5 153 L57.75 215" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M89.5 153 L121.25 215" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M216.5 153 L184.75 215" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M216.5 153 L248.25 215" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M343.5 153 L311.75 215" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M343.5 153 L375.25 215" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M470.5 153 L438.75 215" stroke="#b6cbc0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M470.5 153 L502.25 215" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="280" cy="29" r="7" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="153" cy="91" r="7" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="407" cy="91" r="7" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="89.5" cy="153" r="7" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="216.5" cy="153" r="7" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="343.5" cy="153" r="7" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="470.5" cy="153" r="7" fill="#123f33" stroke="none" stroke-width="2">
+</circle>
+<circle cx="57.75" cy="215" r="21" fill="#007969" stroke="#007969" stroke-width="2">
+</circle>
+<text x="57.75" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:white">8</text>
+<circle cx="121.25" cy="215" r="21" fill="#fffcf4" stroke="#49635a" stroke-width="2">
+</circle>
+<text x="121.25" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">9</text>
+<circle cx="184.75" cy="215" r="21" fill="#fffcf4" stroke="#49635a" stroke-width="2">
+</circle>
+<text x="184.75" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">10</text>
+<circle cx="248.25" cy="215" r="21" fill="#fffcf4" stroke="#49635a" stroke-width="2">
+</circle>
+<text x="248.25" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">11</text>
+<circle cx="311.75" cy="215" r="21" fill="#fffcf4" stroke="#49635a" stroke-width="2">
+</circle>
+<text x="311.75" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">12</text>
+<circle cx="375.25" cy="215" r="21" fill="#fffcf4" stroke="#49635a" stroke-width="2">
+</circle>
+<text x="375.25" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">13</text>
+<circle cx="438.75" cy="215" r="21" fill="#fffcf4" stroke="#49635a" stroke-width="2">
+</circle>
+<text x="438.75" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">14</text>
+<circle cx="502.25" cy="215" r="21" fill="#335bb0" stroke="#335bb0" stroke-width="2">
+</circle>
+<text x="502.25" y="222" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:white">15</text>
+<text x="73" y="279" font-family="Georgia,serif" text-anchor="middle" font-size="21" style="fill:#49635a">Ruler</text>
+<text x="193" y="279" font-family="Georgia,serif" text-anchor="middle" font-size="21" style="fill:#007969">Leaf 8</text>
+<text x="312" y="279" font-family="Georgia,serif" text-anchor="middle" font-size="21" style="fill:#335bb0">Leaf 15</text>
+<text x="455" y="279" font-family="Georgia,serif" text-anchor="middle" font-size="21" style="fill:#49635a">Difference</text>
+<rect x="17" y="294" width="526" height="36" rx="5" fill="#f9e4cd" stroke="none" stroke-width="2">
+</rect>
+<text x="73" y="319" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#49635a">1</text>
+<text x="193" y="319" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#49635a">-3</text>
+<text x="312" y="319" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#49635a">3</text>
+<text x="455" y="319" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#49635a">6</text>
+<path d="M33 312 L527 312" stroke="#c14e29" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<rect x="17" y="336" width="526" height="36" rx="5" fill="#f8ebc4" stroke="none" stroke-width="2">
+</rect>
+<text x="73" y="361" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">2</text>
+<text x="193" y="361" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#007969">-3</text>
+<text x="312" y="361" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#335bb0">3</text>
+<text x="455" y="361" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#123f33">6</text>
+<circle cx="515" cy="354" r="8" fill="#e5a62a" stroke="#123f33" stroke-width="1.5">
+</circle>
+<rect x="17" y="378" width="526" height="36" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="73" y="403" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">3</text>
+<text x="193" y="403" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#007969">-3</text>
+<text x="312" y="403" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#335bb0">1</text>
+<text x="455" y="403" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#123f33">4</text>
+<rect x="17" y="420" width="526" height="36" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="73" y="445" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">4</text>
+<text x="193" y="445" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#007969">-1</text>
+<text x="312" y="445" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#335bb0">3</text>
+<text x="455" y="445" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#123f33">4</text>
+<rect x="17" y="462" width="526" height="36" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="73" y="487" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">5</text>
+<text x="193" y="487" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#007969">1</text>
+<text x="312" y="487" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#335bb0">-1</text>
+<text x="455" y="487" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#123f33">2</text></g>
+<text font-size="36" x="1450" y="585" text-anchor="middle">One missing ruler</text>
+<g transform="translate(1750 24)"><path d="M138 135 L138 48" stroke="#b6cbc0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M138 135 L225 135" stroke="#b6cbc0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M138 135 L138 222" stroke="#b6cbc0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M138 135 L51 135" stroke="#b6cbc0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="138" cy="135" r="19" fill="#fffcf4" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="138" y="142" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">O</text>
+<circle cx="138" cy="48" r="19" fill="#e5a62a" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="138" y="55" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">1</text>
+<circle cx="225" cy="135" r="19" fill="#fffcf4" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="225" y="142" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">2</text>
+<circle cx="138" cy="222" r="19" fill="#fffcf4" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="138" y="229" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">3</text>
+<circle cx="51" cy="135" r="19" fill="#fffcf4" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="51" y="142" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">4</text>
+<text x="138" y="268" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#123f33">First map</text>
+<path d="M422 135 L422 48" stroke="#007969" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M422 135 L509 135" stroke="#335bb0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M422 135 L422 222" stroke="#b6cbc0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M422 135 L335 135" stroke="#b6cbc0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<circle cx="422" cy="135" r="19" fill="#fffcf4" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="422" y="142" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">O</text>
+<circle cx="422" cy="48" r="19" fill="#007969" stroke="#007969" stroke-width="2">
+</circle>
+<text x="422" y="55" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:white">1</text>
+<circle cx="509" cy="135" r="19" fill="#335bb0" stroke="#335bb0" stroke-width="2">
+</circle>
+<text x="509" y="142" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:white">2</text>
+<circle cx="422" cy="222" r="19" fill="#fffcf4" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="422" y="229" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">3</text>
+<circle cx="335" cy="135" r="19" fill="#fffcf4" stroke="#123f33" stroke-width="2">
+</circle>
+<text x="335" y="142" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">4</text>
+<text x="422" y="268" font-family="Georgia,serif" text-anchor="middle" font-size="23" style="fill:#123f33">Second map</text>
+<rect x="81" y="300.5" width="62" height="46" rx="5" fill="#007969" stroke="none" stroke-width="2">
+</rect>
+<text x="112" y="330.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:white">11</text>
+<rect x="151" y="300.5" width="62" height="46" rx="5" fill="#335bb0" stroke="none" stroke-width="2">
+</rect>
+<text x="182" y="330.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:white">12</text>
+<rect x="221" y="300.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="252" y="330.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">13</text>
+<rect x="291" y="300.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="322" y="330.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">14</text>
+<rect x="81" y="351.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="112" y="381.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">21</text>
+<rect x="151" y="351.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="182" y="381.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">22</text>
+<rect x="221" y="351.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="252" y="381.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">23</text>
+<rect x="291" y="351.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="322" y="381.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">24</text>
+<rect x="81" y="402.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="112" y="432.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">31</text>
+<rect x="151" y="402.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="182" y="432.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">32</text>
+<rect x="221" y="402.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="252" y="432.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">33</text>
+<rect x="291" y="402.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="322" y="432.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">34</text>
+<rect x="81" y="453.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="112" y="483.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">41</text>
+<rect x="151" y="453.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="182" y="483.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">42</text>
+<rect x="221" y="453.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="252" y="483.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">43</text>
+<rect x="291" y="453.5" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="322" y="483.5" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">44</text>
+<text x="463" y="358" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#49635a">17 labels</text>
+<rect x="432" y="377" width="62" height="46" rx="5" fill="#e2eee5" stroke="none" stroke-width="2">
+</rect>
+<text x="463" y="407" font-family="Georgia,serif" text-anchor="middle" font-size="22" style="fill:#123f33">O</text>
+<text x="463" y="454" font-family="Georgia,serif" text-anchor="middle" font-size="19" style="fill:#49635a">Both hubs</text></g>
+<text font-size="36" x="2030" y="585" text-anchor="middle">Two maps, one pair</text>
+</svg>

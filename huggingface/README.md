@@ -19,6 +19,8 @@ tags:
   - cellular-automata
   - social-choice
   - voting-theory
+  - metric-geometry
+  - trees
 configs:
   - config_name: default
     data_files:
@@ -28,17 +30,18 @@ configs:
           - data/cuts.jsonl
           - data/dynamics.jsonl
           - data/ballots.jsonl
+          - data/branches.jsonl
 ---
 
 # Erdős Elsewhere
 
-Fifteen AI-assisted research questions in four volumes. **One Lap** explores a loop of length one. **Cuts** asks what happens when you divide a stick, a sheet, a ribbon or a square. **Repeat** explores discrete dynamics through a voting grid, five cups of water, a card game and a ring of lights. **Ballots** asks how much a majority can hide about individual rankings, who gets represented and what a single voter can change.
+Nineteen AI-assisted research questions in five volumes. **One Lap** explores a loop of length one. **Cuts** asks what happens when you divide a stick, a sheet, a ribbon or a square. **Repeat** explores discrete dynamics through a voting grid, five cups of water, a card game and a ring of lights. **Ballots** asks how much a majority can hide about individual rankings, who gets represented and what a single voter can change. **Branches** explores the geometry of trees through a moving station, a courier’s route, a missing ruler and a pair of maps.
 
 Each entry pairs a short mathematical question with independently compilable Lean 4 definitions, notes on how the idea evolved, preliminary bounds and links to related work.
 
 **These are candidate questions.** They are inspired by Paul Erdős’s problem-posing style. They were not posed by him. Novelty, difficulty and open status remain unverified.
 
-[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download One Lap](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html) · [Download Cuts](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/cuts.html) · [Download Repeat](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dynamics.html) · [Download Ballots](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/ballots.html)
+[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download One Lap](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html) · [Download Cuts](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/cuts.html) · [Download Repeat](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dynamics.html) · [Download Ballots](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/ballots.html) · [Download Branches](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/branches.html)
 
 | ID | Question | Field |
 | --- | --- | --- |
@@ -57,6 +60,10 @@ Each entry pairs a short mathematical question with independently compilable Lea
 | [EE-013](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/list.md) | Can one list guarantee at least (1+√5)/4 of the best coverage at every committee size? | Approval voting |
 | [EE-014](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/runoff.md) | How few voters suffice to let one last ballot choose among n−2 runoff winners? | Social choice |
 | [EE-015](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ranks.md) | If at most three judges reverse any pair, how many can get every single position wrong? | Rank aggregation |
+| [EE-016](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/station.md) | Can the optimal station travel more than half the diameter as the distance exponent increases? | Metric geometry |
+| [EE-017](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leg.md) | Can a courier minimize the longest leg and still travel at most four times the tree’s length? | Tree metrics |
+| [EE-018](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ruler.md) | How many rulers recover every leaf distance even if one ruler disappears? | Metric geometry |
+| [EE-019](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/twins.md) | Can two trees of length k hold more than k²+1 labels with all combined distances at least two? | Metric geometry |
 
 ## Load a question
 
@@ -68,7 +75,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains all fifteen records. The first eleven records are unchanged. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains all nineteen records. The first fifteen records are unchanged. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -76,12 +83,12 @@ The single public split contains all fifteen records. The first eleven records a
 - `first_attempt` and `refinement` explain how a broad idea became a specific target.
 - `bounds`, `notes_url` and `references` give preliminary mathematical results, a worked note and related reading. Hide these columns for an unaided attempt.
 - `lean_toolchain`, `lean_statement` and `lean_targets` give the version, complete Lean source for the problem and names of the target propositions. Some targets take a proposed numerical answer as an argument.
-- `supporting_lemmas` lists separate declarations proved in [One Lap](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap), [Cuts](https://github.com/skulitom/erdos-elsewhere/tree/main/Cuts), [Repeat](https://github.com/skulitom/erdos-elsewhere/tree/main/Dynamics) or [Ballots](https://github.com/skulitom/erdos-elsewhere/tree/main/Ballots).
+- `supporting_lemmas` lists separate declarations proved in [One Lap](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap), [Cuts](https://github.com/skulitom/erdos-elsewhere/tree/main/Cuts), [Repeat](https://github.com/skulitom/erdos-elsewhere/tree/main/Dynamics), [Ballots](https://github.com/skulitom/erdos-elsewhere/tree/main/Ballots) or [Branches](https://github.com/skulitom/erdos-elsewhere/tree/main/Branches).
 
 ## Construction and limits
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All fifteen statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 92 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All nineteen statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 126 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

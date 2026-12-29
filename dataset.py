@@ -4,7 +4,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-VOLUMES = ("one-lap", "cuts", "dynamics", "ballots")
+VOLUMES = ("one-lap", "cuts", "dynamics", "ballots", "branches")
+MODULE_RANGES = ((7, "Cuts"), (11, "Dynamics"), (15, "Ballots"), (19, "Branches"))
 BASE = "https://github.com/skulitom/erdos-elsewhere/blob/main/"
 QUESTIONS = (ROOT / "OneLap/Questions.lean").read_text(encoding="utf-8")
 HEADER = QUESTIONS.split("namespace OneLap.", 1)[0]
@@ -26,7 +27,7 @@ def row(number, area, page, question, first_attempt, refinement, bounds,
         end = QUESTIONS.index("end " + namespace, start) + len("end " + namespace)
         snippet = HEADER + QUESTIONS[start:end] + "\n\nend\n"
     else:
-        library = "Cuts" if number <= 7 else "Dynamics" if number <= 11 else "Ballots"
+        library = next(name for last, name in MODULE_RANGES if number <= last)
         prefix = library + "."
         namespace = prefix + module
         source = (ROOT / library / f"{module}.lean").read_text(encoding="utf-8")
@@ -293,8 +294,82 @@ def ballots():
         ["https://arxiv.org/abs/1110.5880"])
 
 
+def branches():
+    yield row(
+        16, "Metric geometry", "station",
+        "Put a finite nonempty list of towns t_i with positive populations w_i on "
+        "a finite tree with positive edge lengths. Write d for path distance and D "
+        "for the greatest distance between two towns. For real p > 1 let x_p minimize "
+        "the sum of w_i d(x,t_i)^p over all points x of the tree, including edge "
+        "interiors. For every 1 < p₀ < … < pₘ, must the sum of the distances between "
+        "successive minimizers be at most D/2?",
+        "As the cost of long trips rises, how far does the best station location travel?",
+        "A station can double back and enter another branch. Count all movements, "
+        "including the return trips, as the exponent increases.",
+        "Lean proves the bound for a single move between optimal locations. The note establishes the total "
+        "bound on stars with one town per tip. Two towns alone force the factor 1/2.",
+        "Station", ["halfTrip"],
+        ["small_power", "large_power", "outside", "opposing_slopes", "one_trip",
+         "peak_bound", "tripod_balance"],
+        ["https://arxiv.org/abs/2310.17435",
+         "https://sites.science.oregonstate.edu/~kovchegy/web/papers/skewness.pdf",
+         "https://mathworld.wolfram.com/Four-PointCondition.html"])
+    yield row(
+        17, "Tree metrics", "leg",
+        "A finite tree with positive edge lengths has n ≥ 2 leaves and total length W. "
+        "Visit each leaf once in a cyclic order, using the unique path between each "
+        "successive pair, including the return to the start. Minimize the longest leg. "
+        "Among orders attaining that minimum, let L be the least total distance. "
+        "Is L ≤ 4W? For n = 2m with m ≥ 2, is L ≤ 4mW/(m+1)?",
+        "How much extra distance does a courier pay to make the longest leg as short as possible?",
+        "Two hubs can force the courier to cross a bridge on every leg. The limiting "
+        "cost suggests a sharp bound that depends on the number of deliveries.",
+        "2W ≤ L ≤ 4W⌈log_{3/2} n⌉. The note proves the sharper proposed bound for "
+        "two hubs and gives examples approaching it.",
+        "Leg", ["four", "finiteBound"],
+        ["toll_triangle", "path_bound", "crosses_twice", "lower", "uncross",
+         "separate", "long_spoke", "bridge_bound", "example_gap"],
+        ["https://hochbaum.ieor.berkeley.edu/html/pub/H-Shmoys-BottleneckProblemsJACM1986.pdf"])
+    yield row(
+        18, "Metric geometry", "ruler",
+        "Draw a complete binary tree of height h ≥ 1 on several number lines. On each "
+        "line put the root at zero and each child one unit left or right of its parent. "
+        "Marks may coincide and drawings may repeat. Let m(h) be the fewest lines "
+        "such that for every pair of distinct leaves their separation equals their "
+        "tree distance on at least two lines. Does m(h)/h tend to 3/2? Is "
+        "2m(h)−3h bounded above by an absolute constant?",
+        "How many rulers do you need to measure every leaf distance after one ruler goes missing?",
+        "Requiring two exact witnesses per pair permits one loss. Repeat a drawing "
+        "for five levels at a time and compare its cost to a count over all forks.",
+        "The limit exists. (3h+1)/2 ≤ m(h) ≤ 8⌊h/5⌋ + 2(h mod 5). In particular "
+        "m(3) = 5 and m(5) = 8.",
+        "Ruler", ["slope", "boundedExcess"],
+        ["survives", "excess_implies_slope", "five_rulers", "above_square", "below_square",
+         "halve", "same_direction", "opposite_directions", "fork_charge", "root_reserve",
+         "total_bound"],
+        ["https://arxiv.org/abs/2608.16288"])
+    yield row(
+        19, "Metric geometry", "twins",
+        "For an integer k ≥ 2, take two finite trees each with positive edge lengths "
+        "totaling at most k. Put the same labels on both trees, one point per label "
+        "on each tree. Points may be inside edges and may coincide. For any distinct "
+        "labels the sum of their two path distances must be at least 2. Let N(k) "
+        "be the maximum number of labels, optimizing both trees and placements. "
+        "Is N(k) = k²+1? Does N(k)/k² tend to 1?",
+        "Can a pair of labels that are neighbors on one map always be kept far apart on the other?",
+        "Two stars hold a full grid of pairs of tips plus one label at both hubs. "
+        "Unit edges give a matching upper bound. Allow arbitrary positive lengths.",
+        "k²+1 ≤ N(k) ≤ 2k². The note proves the lower value is optimal for two "
+        "unit-edge trees, even when labels can be placed between vertices.",
+        "Twins", ["sharp", "leading"],
+        ["star_length", "star_dist", "grid_size", "grid_separated", "unit_bound",
+         "box_bound", "tour_bound"],
+        ["https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2017.40"])
+
+
 if __name__ == "__main__":
-    for volume, rows in zip(VOLUMES, (one_lap(), cuts(), dynamics(), ballots()), strict=True):
+    collections = (one_lap(), cuts(), dynamics(), ballots(), branches())
+    for volume, rows in zip(VOLUMES, collections, strict=True):
         out = ROOT / "data" / f"{volume}.jsonl"
         data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
         if sys.argv[1:] == ["--check"]:

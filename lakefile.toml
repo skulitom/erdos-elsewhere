@@ -1,6 +1,6 @@
 name = "one_lap"
-version = "0.4.0"
-defaultTargets = ["OneLap", "Cuts", "Dynamics", "Ballots"]
+version = "0.5.0"
+defaultTargets = ["OneLap", "Cuts", "Dynamics", "Ballots", "Branches"]
 
 [[lean_lib]]
 name = "OneLap"
@@ -13,6 +13,9 @@ name = "Dynamics"
 
 [[lean_lib]]
 name = "Ballots"
+
+[[lean_lib]]
+name = "Branches"
 
 [[require]]
 name = "mathlib"

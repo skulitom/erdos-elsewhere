@@ -31,7 +31,7 @@ def main():
             file.write_text(row["lean_statement"] + tests, encoding="utf-8")
             print(row["id"], run("lake", "env", "lean", str(file)).strip(), flush=True)
         names = [name for r in rows for name in r["supporting_lemmas"]]
-        file.write_text("import OneLap\nimport Cuts\nimport Dynamics\nimport Ballots\n" +
+        file.write_text("import OneLap\nimport Cuts\nimport Dynamics\nimport Ballots\nimport Branches\n" +
                         "".join(f"#print axioms {name}\n" for name in names),
                         encoding="utf-8")
         audit = run("lake", "env", "lean", str(file))

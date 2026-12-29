@@ -1,8 +1,34 @@
 # Erdős Elsewhere
 
-Fifteen short mathematical questions in four volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
+Nineteen short mathematical questions in five volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
 
-[Browse all fifteen on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+[Browse all nineteen on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+
+## Volume 5 · Branches
+
+A courier visits eight houses at the ends of a tree of roads. The shortest round trip costs 104. **Cut the longest leg from 20 to 19. How much farther must the courier travel?** An extra 48, because every delivery now requires crossing the bridge.
+
+![A station moving between three towns, a courier crossing a bridge, five rulers measuring a tree and two maps sharing seventeen labels](branches.svg)
+
+[Download the Branches demo](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/branches.html) · [Four JSONL records](data/branches.jsonl) · [Lean sources](Branches)
+
+Open the downloaded file in a browser. All four experiments work offline. Move the station, change the courier’s route, take away a ruler or compare a pair of labels on both maps.
+
+### [EE-016 · The moving station](notes/station.md)
+
+Put a station where it minimizes the sum of the residents’ travel distances raised to a power $p>1$. As $p$ increases, the station can go out along one road, double back and head down another. Can its entire journey ever exceed half the distance between the two farthest towns?
+
+### [EE-017 · The longest leg](notes/leg.md)
+
+Visit every leaf of a tree and return to the start. First minimize the longest leg. Can you still keep the total trip within four times the length of all the roads? Even a tree with just two junctions can force you arbitrarily close to four.
+
+### [EE-018 · One missing ruler](notes/ruler.md)
+
+Draw a binary tree on several number lines, stepping one unit left or right along each edge. Even after losing a line, you must be able to read the true distance between any two leaves on some remaining line. Five lines suffice for eight leaves and eight for 32. In the long run, do you need just three lines for every two levels?
+
+### [EE-019 · Two maps, one pair](notes/twins.md)
+
+Put the same labels on two trees, each with $k$ units of road. For every pair of labels, the distances on the two maps must add up to at least two. Two stars fit $k^2+1$ labels. Can unequal road lengths do better?
 
 ## Volume 4 · Ballots
 
@@ -108,10 +134,14 @@ Estimate the mean height of a circular trail by taking 1, 2, 4, 8, … evenly sp
 
 **Candidate** means the question has a precise formulation and some preliminary analysis. Novelty, open status and difficulty have not been established. The notes link to related literature and give arguments that still need independent review.
 
-Each research target is defined as a proposition. No target is assumed as an axiom. [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
+Each research target is defined as a proposition. No target is assumed as an axiom. [Branches](Branches), [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
 
 | Topic | Lean 4 checks | Further arguments in the note |
 | --- | --- | --- |
+| [Station](Branches/Station.lean) | Half-diameter bound for a single move, peak estimate and balance in the three-town example | Total travel on stars with one town per tip |
+| [Tour](Branches/Leg.lean) | Lower bound, shortcut inequalities and two-hub arithmetic | Sharp bound for two hubs and a logarithmic bound for all trees |
+| [Rulers](Branches/Ruler.lean) | Five drawings for eight leaves, survival after one loss and local counting inequalities | Lower bound, eight drawings for 32 leaves and existence of a limiting ratio |
+| [Maps](Branches/Twins.lean) | Two-star construction and counting bounds given unit pieces or tour coordinates | How to partition the edges and obtain the coordinates for arbitrary lengths |
 | [Dissent](Ballots/Dissent.lean) | Three voters for every odd circle, and a bound on disagreements in a directed triangle | Two exact reading orders and logarithmic growth of the stability constant |
 | [List](Ballots/Seats.lean) | The universal upper bound and two steps in the greedy argument | Greedy guarantee of three quarters via a comparison of paths |
 | [Runoff](Ballots/Runoff.lean) | Vote conservation, rising minimum, electorate lower bound and the condition for two possible eliminations | Exact maximum number of winners and a construction with a large electorate |
@@ -143,9 +173,12 @@ python cuts_checks.py
 python settings_check.py
 python dynamics_checks.py
 python ballots_checks.py
+python branches_checks.py
 ```
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 92 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 126 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+
+`branches_checks.py` tests station travel on 8,564 weighted trees, tries all cyclic delivery orders on 8,768 small examples, checks both ruler constructions and searches 1,266 pairs of tree shapes on four grids.
 
 `ballots_checks.py` enumerates circular orders through nine names, checks 5,454 small approval profiles, tries every final ballot in four runoff examples and finds the exact three-dissenter maxima for four, six and eight contestants.
 
@@ -157,13 +190,13 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The four UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The five UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
 from pathlib import Path
 
-rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots") for line in
+rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots", "branches") for line in
         Path(f"data/{name}.jsonl").read_text(encoding="utf-8").splitlines()]
 print(rows[1]["question"])
 Path("Track.lean").write_text(rows[1]["lean_statement"], encoding="utf-8")

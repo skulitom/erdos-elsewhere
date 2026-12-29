@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branches · Erdős Elsewhere</title>
+<style>
+:root {
+  --paper:#fffcf4; --ink:#123f33; --green:#007969; --orange:#c14e29;
+  --blue:#335bb0; --muted:#49635a; --rule:#d2ded6; --serif:Georgia,serif;
+  color:var(--ink); background:var(--paper); font:17px/1.5 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {width:min(1140px,92%); margin:auto}
+a {color:var(--green); text-underline-offset:4px}
+a:hover {color:var(--ink)}
+button,input,select {font:inherit; cursor:pointer; color:inherit; accent-color:var(--green)}
+button {border:none; background:transparent; padding:0}
+:focus-visible {outline:3px solid var(--orange); outline-offset:4px}
+header,nav,footer,.control,dl div,figcaption,.actions {display:flex; align-items:center}
+header,footer,.control,dl div,.actions {justify-content:space-between; gap:12px}
+header {padding:clamp(18px,4vh,42px) 0 15px}
+.wordmark {display:flex; align-items:center; gap:12px; font:38px var(--serif); letter-spacing:-1.7px}
+header a,footer {color:var(--muted); font-size:.88rem}
+nav {gap:clamp(24px,5vw,68px); border-bottom:1px solid var(--rule)}
+[role=tab] {color:var(--muted); padding:13px 0; font-weight:600; border-bottom:3px solid transparent}
+[role=tab]:hover {color:var(--green)}
+[aria-selected=true] {color:var(--green); border-color:currentColor}
+section {display:grid; grid-template-columns:1.43fr 1fr; gap:5%; align-items:center;
+  padding:clamp(28px,4vw,58px) 2% clamp(38px,5vw,72px);
+  grid-template-areas:"figure question" "figure panel"; row-gap:0}
+[hidden] {display:none}
+.question {grid-area:question; align-self:end}
+h1 {font:normal clamp(35px,4.15vw,54px)/1.06 var(--serif); margin:0; letter-spacing:-1.6px; text-wrap:balance}
+p {margin:16px 0 22px; text-wrap:pretty}
+figure {grid-area:figure; margin:0; min-width:0}
+figure svg {display:block; width:100%; overflow:visible}
+svg text {fill:var(--ink); font-family:var(--serif)}
+figcaption {justify-content:center; flex-wrap:wrap; gap:6px 20px; font-size:.86rem; color:var(--muted)}
+figcaption span {display:inline-flex; gap:8px; align-items:center}
+figcaption i {width:18px; height:4px; border-radius:3px; background:var(--orange)}
+figcaption .dot {width:10px; height:10px; border-radius:50%; background:var(--green)}
+figcaption .square {width:10px; height:10px; background:var(--blue); border-radius:0}
+.panel {grid-area:panel; align-self:start}
+.control {font-weight:600; font-size:.94rem}
+output {color:var(--green)}
+input[type=range] {display:block; width:100%; height:28px; margin:6px 0 14px}
+dl {margin:14px 0 20px}
+dl div {padding:8px 0; border-bottom:1px solid var(--rule)}
+dt {font-size:.94rem}
+dd {margin:0; font:23px var(--serif); font-variant-numeric:lining-nums tabular-nums}
+.explain {font-size:.91rem; color:var(--muted); margin:14px 0 22px}
+.primary {border-radius:7px; color:white; background:var(--green); font-size:.95rem;
+  padding:11px 18px; display:inline-flex; align-items:center; gap:10px; font-weight:600}
+.primary:hover {background:var(--ink)}
+.actions a {font-size:.92rem}
+.shapes {display:flex; margin:0 0 18px; border:1px solid #b6cbc0; border-radius:8px}
+.shapes button {flex:1; padding:10px 4px; font-size:.89rem; font-weight:600; border-radius:7px}
+.shapes button:hover {background:#e2eee5}
+.shapes button[aria-pressed=true] {background:var(--ink); color:white}
+.secondary {padding:10px 12px; color:var(--green); border-radius:7px; font-weight:600; font-size:.93rem}
+.secondary:hover {background:#e2eee5}
+.actions {flex-wrap:wrap; gap:6px}
+.actions a {margin-left:auto}
+dt {min-width:0} dd {flex-shrink:0}
+button:disabled {opacity:.48; cursor:default}
+button:disabled:hover {background:inherit}
+.primary:disabled:hover {background:var(--green)}
+dl {margin:12px 0}
+dd {overflow-wrap:anywhere; text-align:right}
+figcaption .reject {width:13px; height:13px; border-radius:2px; background:#f9e4cd; border:1px solid var(--orange)}
+figcaption .frame {width:15px; height:15px; background:none; border:2px solid var(--green)}
+figcaption .line {height:13px; width:3px; background:var(--ink)}
+select {background:var(--paper); border:1px solid #b6cbc0; padding:8px 12px; border-radius:7px; font-size:1rem; font-weight:600}
+.control {flex-wrap:wrap; margin-bottom:10px}
+figcaption .gold {width:13px; height:13px; border-radius:50%; background:#e5a62a; border:1.5px solid var(--ink)}
+.selects {display:flex; gap:14px; margin-bottom:14px}
+.selects label {flex:1; font-size:.94rem; font-weight:600}
+.selects select {width:100%; display:block; margin-top:5px}
+.shapes {margin-bottom:12px}
+@media(max-width:960px) {
+ section {grid-template-columns:1.2fr 1fr}
+}
+footer {border-top:1px solid var(--rule); padding:20px 0 30px}
+@media(max-width:800px) {
+  body {width:min(90%,540px)}
+  section {grid-template-columns:1fr; grid-template-areas:"question" "figure" "panel"; gap:16px; padding:28px 0 36px}
+  .question p {margin:12px 0 0}
+  figure {width:min(100%,420px); justify-self:center}
+  figcaption {gap:5px 14px; font-size:.8rem}
+  .wordmark {font-size:31px; gap:6px}
+  header a,footer {font-size:.8rem}
+  nav {justify-content:space-between; gap:6px; font-size:.93rem}
+  .panel {padding-top:6px}
+}
+@media(max-width:390px) {
+  :root {font-size:16px}
+  .wordmark {font-size:28px}
+  .primary {padding:11px}
+  nav {font-size:.84rem}
+  .actions {gap:8px}
+  dd {font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M18 35V17L6 8M18 17L32 6M18 27L34 20" fill="none" stroke="#123f33" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="6" cy="8" r="5" fill="#007969"/>
+      <circle cx="32" cy="6" r="5" fill="#e5a62a"/>
+      <circle cx="34" cy="20" r="5" fill="#c14e29"/>
+    </svg>
+    Branches
+  </div>
+  <a href="https://github.com/skulitom/erdos-elsewhere">Erdős Elsewhere</a>
+</header>
+<nav role="tablist" aria-label="Questions">
+  <button role="tab" id="tabStation" aria-controls="station" aria-selected="true">Station</button>
+  <button role="tab" id="tabLeg" aria-controls="leg" aria-selected="false" tabindex="-1">Tour</button>
+  <button role="tab" id="tabRuler" aria-controls="ruler" aria-selected="false" tabindex="-1">Rulers</button>
+  <button role="tab" id="tabTwins" aria-controls="twins" aria-selected="false" tabindex="-1">Maps</button>
+</nav>
+<main>
+<section id="station" role="tabpanel" aria-labelledby="tabStation">
+  <div class="question">
+    <h1>The moving station</h1>
+    <p>Place a station to minimize the sum of every resident’s travel distance raised to the power <i>p</i>. As <i>p</i> increases, can the station travel more than half the distance between the two farthest towns?</p>
+  </div>
+  <figure>
+    <svg id="tripod" viewBox="0 0 560 510" role="img" aria-label="Three towns and the station"></svg>
+    <figcaption><span><i class="gold"></i>Station</span><span><i class="dot"></i>Arm A</span><span><i class="square"></i>Arm B</span><span><i></i>Arm C</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="power">Exponent <output id="powerValue" for="power"></output></label>
+    <input type="range" id="power" min="1.1" max="10" step="0.1" value="1.5">
+    <div class="shapes" role="group" aria-label="Sample exponents">
+      <button data-exp="1.5">1.5</button><button data-exp="2">2</button>
+      <button data-exp="3">3</button><button data-exp="5">5</button>
+    </div>
+    <dl aria-live="polite">
+      <div><dt>Location</dt><dd id="arm"></dd></div>
+      <div><dt>Distance from hub</dt><dd id="offset"></dd></div>
+      <div><dt>Half the diameter</dt><dd>5</dd></div>
+    </dl>
+    <p class="explain">Follow the station from A to the junction, then out along B and back before it heads to C. The numbers along the roads give their lengths.</p>
+    <div class="actions"><a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/station.md">Read the note</a></div>
+  </div>
+</section>
+<section id="leg" role="tabpanel" aria-labelledby="tabLeg" hidden>
+  <div class="question">
+    <h1>The longest leg</h1>
+    <p>Visit every leaf once and return to the start. Among tours with the shortest possible longest leg, can we always find one costing at most four times the tree’s total length?</p>
+  </div>
+  <figure>
+    <svg id="tour" viewBox="0 0 560 510" role="img" aria-label="Two hubs and a leaf tour"></svg>
+    <figcaption><span><i class="dot"></i>Left leaf</span><span><i class="square"></i>Right leaf</span><span><i></i>Selected leg</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="kLeaves">Leaves per side <output id="leafCount" for="kLeaves"></output></label>
+    <input type="range" id="kLeaves" min="2" max="6" value="4">
+    <label class="control" for="runs">Runs per side <output id="runCount" for="runs"></output></label>
+    <input type="range" id="runs" min="1" max="4" value="1">
+    <dl aria-live="polite">
+      <div><dt>Total tour length</dt><dd id="tourLength"></dd></div>
+      <div><dt>Longest leg</dt><dd id="longest"></dd></div>
+      <div><dt>Bridge crossings</dt><dd id="crossings"></dd></div>
+    </dl>
+    <p class="explain">One run visits all left leaves together. Move the second slider all the way right to alternate. The diagram shows connections, with distances given by the labels.</p>
+    <div class="actions">
+      <button id="nextLeg" class="primary">Next leg</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leg.md">Read the note</a>
+    </div>
+  </div>
+</section>
+<section id="ruler" role="tabpanel" aria-labelledby="tabRuler" hidden>
+  <div class="question">
+    <h1>One missing ruler</h1>
+    <p>Each ruler starts at zero and adds or subtracts one along each edge. How many rulers let you recover every distance between leaves, even after losing any one ruler?</p>
+  </div>
+  <figure>
+    <svg id="measures" viewBox="0 0 560 510" role="img" aria-label="Unit tree and five rulers"></svg>
+    <figcaption><span><i class="dot"></i>First leaf</span><span><i class="square"></i>Second leaf</span><span><i class="gold"></i>Exact survivor</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="leafPair">Leaf pair <select id="leafPair"></select></label>
+    <label class="control" for="lost">Lost ruler <select id="lost"></select></label>
+    <dl aria-live="polite">
+      <div><dt>Tree distance</dt><dd id="treeDistance"></dd></div>
+      <div><dt>Exact surviving rulers</dt><dd id="witnesses"></dd></div>
+    </dl>
+    <p class="explain">The tree has three levels below its root. Each row compares the two readings on one ruler. Take the largest absolute difference among the remaining rows.</p>
+    <div class="actions">
+      <button id="nextLeaves" class="primary">Next pair</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ruler.md">Read the note</a>
+    </div>
+  </div>
+</section>
+<section id="twins" role="tabpanel" aria-labelledby="tabTwins" hidden>
+  <div class="question">
+    <h1>Two maps, one pair</h1>
+    <p>Place the same labels on two trees, each of total length <i>k</i>. Can <i>k</i>² + 2 labels have every pair at least two units apart when you add the two distances?</p>
+  </div>
+  <figure>
+    <svg id="maps" viewBox="0 0 560 510" role="img" aria-label="Two stars and a grid of labels"></svg>
+    <figcaption><span><i class="dot"></i>First label</span><span><i class="square"></i>Second label</span><span><i class="gold"></i>Shared location</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="kArms">Arms per star <output id="armCount" for="kArms"></output></label>
+    <input type="range" id="kArms" min="3" max="5" value="4">
+    <div class="selects">
+      <label for="firstMark">First label<select id="firstMark"></select></label>
+      <label for="secondMark">Second label<select id="secondMark"></select></label>
+    </div>
+    <div class="shapes" role="group" aria-label="Example pairs">
+      <button id="sameRow">Same row</button><button id="opposite">Two rows<br>two columns</button><button id="withHub">Hub &amp; tip</button>
+    </div>
+    <dl aria-live="polite">
+      <div><dt>First map</dt><dd id="d1"></dd></div>
+      <div><dt>Second map</dt><dd id="d2"></dd></div>
+      <div><dt>Sum of distances</dt><dd id="combined"></dd></div>
+    </dl>
+    <p class="explain">Each arm has length one. A label’s first digit picks its tip on the first map and the second digit picks its tip on the second map. O sits at both hubs.</p>
+    <div class="actions"><a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/twins.md">Read the note</a></div>
+  </div>
+</section>
+</main>
+<footer>AI-assisted questions. Novelty and open status remain unverified.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const green="#007969", ink="#123f33", blue="#335bb0", clay="#c14e29", gold="#e5a62a";
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function selectTab(chosen) {
+  for(const tab of tabs) {
+    const active=chosen===tab;
+    tab.setAttribute("aria-selected",active);
+    tab.tabIndex=active ? 0 : -1;
+    $(tab.getAttribute("aria-controls")).hidden=!active;
+  }
+}
+function go(tab) {
+  selectTab(tab);
+  history.replaceState(null,"","#"+tab.getAttribute("aria-controls"));
+}
+function fromHash() {
+  selectTab(tabs.find(t=>"#"+t.getAttribute("aria-controls")===location.hash)||tabs[0]);
+}
+window.addEventListener("hashchange",fromHash);
+fromHash();
+tabs.forEach((tab,i)=>{
+  tab.onclick=()=>go(tab);
+  tab.onkeydown=e=>{
+    const target={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];
+    if(target===undefined) return;
+    e.preventDefault();
+    go(tabs[target]);tabs[target].focus();
+  };
+});
+const paper="#fffcf4", pale="#e2eee5", gray="#49635a", line="#b6cbc0", peach="#f9e4cd";
+const label=(x,y,content,size=23,color=ink,anchor="middle")=>
+  `<text x="${x}" y="${y}" font-family="Georgia,serif" text-anchor="${anchor}" font-size="${size}" style="fill:${color}">${content}</text>`;
+const box=(x,y,w,h,color,r=5,border="none",stroke=2)=>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}" stroke="${border}" stroke-width="${stroke}"/>`;
+const disk=(x,y,r,color,border="none",stroke=2)=>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="${border}" stroke-width="${stroke}"/>`;
+const path=(d,color,w=2,fill="none")=>
+  `<path d="${d}" stroke="${color}" stroke-width="${w}" fill="${fill}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rule=(x,y,u,v,c,w=2)=>path(`M${x} ${y} L${u} ${v}`,c,w);
+const range=n=>Array.from({length:n},(_,i)=>i);
+function fill(id,options,render=s=>s) {
+  for(const s of options) $(id).add(new Option(render(s),s));
+}
+function figure(id,svg,description){
+  $(id).innerHTML=svg;
+  $(id).setAttribute("aria-label",description);
+}
+
+
+const at=(origin,r,a)=>[origin[0]+r*Math.cos(a),origin[1]+r*Math.sin(a)];
+const numer=x=>x.toFixed(4).replace(/\.?0+$/,"")||"0";
+
+// EE-016. Along a winning arm the signed sum is strictly decreasing.
+const lengths=[1,4,6], weights=[16,4,1], colors=[green,blue,clay];
+function locate(p){
+  const q=p-1;
+  const balance=(i,t)=>weights.reduce((sum,w,j)=>
+    sum+(i===j?w*(lengths[i]-t)**q:-w*(lengths[j]+t)**q),0);
+  const i=lengths.findIndex((_,j)=>balance(j,0)>0);
+  if(i<0)return [-1,0];
+  let lo=0,hi=lengths[i];
+  for(let j=0;j<52;j++){
+    const t=(lo+hi)/2;
+    if(balance(i,t)>0)lo=t;else hi=t;
+  }
+  return [i,(lo+hi)/2];
+}
+const hub=[252,147], angles=[Math.PI/2,Math.PI+.32,-.36];
+const tips=lengths.map((v,i)=>at(hub,39*v,angles[i]));
+const sx=p=>57+(p-1.1)*52.5, sy=d=>459-134*d;
+let chart=label(282,292,"Distance from the hub",24);
+for(let d of [0,.5,1]){
+  chart+=rule(57,sy(d),525,sy(d),line,1.5)+label(36,sy(d)+7,d,20,gray);
+}
+for(let p of [1.1,2,3,4,5,6,7,8,9,10])chart+=label(sx(p),490,p,20,gray);
+let lastColor="", run="";
+for(let k=0;k<445;k++){
+  const p=1.1+k/50,[i,d]=locate(p),[j,e]=locate(p+.02), color=colors[i]||colors[j]||ink;
+  if(lastColor!==color){
+    if(run)chart+=path(run,lastColor,4);
+    run="M"+sx(p)+" "+sy(d);lastColor=color;
+  }
+  run+="L"+sx(p+.02)+" "+sy(e);
+}
+chart+=path(run,lastColor,4);
+function drawStation(){
+  const p=+$("power").value,[arm,away]=locate(p),name="ABC"[arm]||"Hub";
+  let svg="";
+  for(const [i,tip] of tips.entries()){
+    svg+=rule(...hub,...tip,colors[i],5);
+    if(i===0)svg+=disk(...tip,6,green)+label(tip[0]+31,tip[1]+8,"A",23,green);
+    else svg+=disk(...tip,17,colors[i])+label(tip[0],tip[1]+8,"ABC"[i],23,"white");
+    svg+=label(tip[0],tip[1]+(i===0?53:-34),weights[i]+(i===2?" resident":" residents"),22);
+  }
+  svg+=label(221,177,"1",24,green)+label(172,151,"4",24,blue)+label(366,138,"6",24,clay);
+  svg+=disk(...hub,6,ink)+label(252,117,"Hub",22);
+  if(arm<0){
+    svg+=disk(...hub,9,gold,ink,2);
+  }else{
+    const x=at(hub,away*39,angles[arm]);
+    if((lengths[arm]-away)*39<15)svg+=disk(...x,12,"none",gold,4);
+    else svg+=disk(...x,9,gold,ink,2.5);
+  }
+  svg+=chart+rule(sx(p),314,sx(p),459,ink,1.6)+disk(sx(p),sy(away),8,gold,ink,2);
+  figure("tripod",svg,"Town populations A 16, B 4, C 1. Road lengths 1, 4 and 6. Exponent "+p+", station "+name+", distance from hub "+numer(away)+".");
+  $("powerValue").textContent=p;$("arm").textContent=name;$("offset").textContent=numer(away);
+  document.querySelectorAll("[data-exp]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.exp===p));
+}
+$("power").oninput=drawStation;
+document.querySelectorAll("[data-exp]").forEach(b=>b.onclick=()=>{$("power").value=b.dataset.exp;drawStation();});
+drawStation();
+
+// EE-017. Infer costs and crossings from an actual circular order.
+let legIndex=0;
+function drawTour(){
+  const k=+$("kLeaves").value;
+  $("runs").max=k;
+  const runs=+$("runs").value, grouped=k-runs+1;
+  const left=range(k).map(i=>"L"+(i+1)), right=range(k).map(i=>"R"+(i+1));
+  const order=left.slice(0,grouped).concat(right.slice(0,grouped));
+  for(let i=grouped;i<k;i++)order.push(left[i],right[i]);
+  const legs=order.map((a,i)=>a[0]!==order[(i+1)%order.length][0]?19:(a[0]==="L"?20:2));
+  const hubs={L:[202,186],R:[358,186]}, points={};
+  const a=order[legIndex], b=order[(legIndex+1)%order.length];
+  let svg=rule(...hubs.L,...hubs.R,line,6);
+  for(const side of ["L","R"]){
+    const h=hubs[side], sign=side==="L"?-1:1;
+    for(let j=0;j<k;j++){
+      const angle=(j/(k-1)-.5)*2.52;
+      const pt=points[side+(j+1)]=[h[0]+sign*149*Math.cos(angle),h[1]+133*Math.sin(angle)];
+      svg+=rule(...h,...pt,line,4);
+    }
+  }
+  const route=[points[a],hubs[a[0]],hubs[b[0]],points[b]];
+  for(let j=0;j<3;j++)svg+=rule(...route[j],...route[j+1],clay,6);
+  for(const h of Object.values(hubs))svg+=disk(...h,8,ink);
+  svg+=label(280,171,8,26)+label(280,215,"Bridge",21,gray);
+  svg+=label(90,26,"Spokes of 10",23,green)+label(470,26,"Spokes of 1",23,blue);
+  for(const [v,pt] of Object.entries(points)){
+    const pick=v===a||v===b;
+    if(pick)svg+=disk(...pt,26,paper,clay,3);
+    svg+=disk(...pt,21,v[0]==="L"?green:blue)+label(pt[0],pt[1]+7,v,20,"white");
+  }
+  svg+=label(280,384,a+" → "+b+"     ·     "+legs[legIndex]+" units",26);
+  const w=500/order.length, radius=Math.min(21,w/2-2);
+  svg+=rule(30,434,530,434,line,3)+path("M530 434Q550 434 550 455Q550 480 525 480H35Q10 480 10 455Q10 434 30 434",line,3);
+  svg+=path("M289 472L275 480L289 488",ink,3);
+  order.forEach((v,i)=>{
+    const x=30+w*(i+.5), y=434;
+    svg+=disk(x,y,radius,v[0]==="L"?green:blue)+label(x,y+6,v,18,"white");
+    if(v===a||v===b)svg+=rule(x-radius,y+radius+8,x+radius,y+radius+8,clay,4);
+  });
+  figure("tour",svg,"Left spokes 10, right spokes 1, bridge 8. Order "+order.join(", ")+", then repeat the start. Selected leg "+a+" to "+b+", distance "+legs[legIndex]+".");
+  $("leafCount").textContent=k;$("runCount").textContent=runs;
+  $("tourLength").textContent=legs.reduce((a,b)=>a+b,0);
+  $("longest").textContent=Math.max(...legs);
+  $("crossings").textContent=legs.filter(x=>x===19).length;
+}
+$("kLeaves").oninput=$("runs").oninput=()=>{legIndex=0;drawTour();};
+$("nextLeg").onclick=()=>{legIndex=(legIndex+1)%(2*+$("kLeaves").value);drawTour();};
+drawTour();
+
+// EE-018. Read one sign for the edge into each node in heap order.
+const rulers=["01001100001111","01010100011011","01011000101101","01100101000111","01101010001110"].map(bits=>{
+  const value=[0,0];
+  for(let i=2;i<=15;i++)value[i]=value[Math.floor(i/2)]+(bits[i-2]==="1"?1:-1);
+  return value;
+});
+const leaves=range(8).map(i=>i+8);
+fill("leafPair",leaves.flatMap(a=>leaves.filter(b=>b>a).map(b=>a+"-"+b)),w=>w.replace("-"," and "));
+fill("lost",range(5).map(i=>String(i+1)),i=>"Ruler "+i);
+function drawRulers(){
+  const [a,b]=$("leafPair").value.split("-").map(Number),lost=+$("lost").value;
+  const edges=new Set();
+  for(let x=a,y=b;x!==y;x=Math.floor(x/2),y=Math.floor(y/2)){
+    edges.add(x);edges.add(y);
+  }
+  const delta=rulers.map(r=>Math.abs(r[a]-r[b]));
+  const count=delta.filter((v,j)=>v===edges.size&&j+1!==lost).length;
+  const nodes=[];
+  let svg="";
+  for(let i=1;i<=15;i++){
+    const depth=Math.floor(Math.log2(i)),cols=2**depth;
+    const point=nodes[i]=[26+508*(i-cols+.5)/cols,29+62*depth];
+    if(i>1)svg+=rule(...nodes[Math.floor(i/2)],...point,edges.has(i)?green:line,edges.has(i)?5:3);
+  }
+  for(let i=1;i<=15;i++){
+    const [x,y]=nodes[i],color=i===a?green:i===b?blue:"";
+    if(i<8)svg+=disk(x,y,7,ink);
+    else svg+=disk(x,y,21,color||paper,color||gray,2)+label(x,y+7,i,22,color?"white":ink);
+  }
+  svg+=label(73,279,"Ruler",21,gray)+label(193,279,"Leaf "+a,21,green)+label(312,279,"Leaf "+b,21,blue)+label(455,279,"Difference",21,gray);
+  rulers.forEach((r,i)=>{
+    const y=312+i*42, removed=(i+1===lost), exact=!removed&&delta[i]===edges.size;
+    const fg=removed?gray:ink;
+    svg+=box(17,y-18,526,36,removed?peach:exact?"#f8ebc4":pale);
+    svg+=label(73,y+7,i+1,22,fg)+label(193,y+7,r[a],22,removed?gray:green)
+      +label(312,y+7,r[b],22,removed?gray:blue)+label(455,y+7,delta[i],23,fg);
+    if(removed)svg+=rule(33,y,527,y,clay,2.5);
+    if(exact)svg+=disk(515,y,8,gold,ink,1.5);
+  });
+  figure("measures",svg,"Leaves "+a+" and "+b+" are "+edges.size+" edges apart. Differences "+delta.join(", ")+". Ruler "+lost+" is lost. "+count+" exact survivors.");
+  $("treeDistance").textContent=edges.size;$("witnesses").textContent=count;
+}
+$("leafPair").value="8-15";
+$("leafPair").onchange=$("lost").onchange=drawRulers;
+$("nextLeaves").onclick=()=>{
+  $("leafPair").selectedIndex=($("leafPair").selectedIndex+1)%$("leafPair").options.length;
+  drawRulers();
+};
+drawRulers();
+
+// EE-019. A shared tip in one map forces two different tips on the other.
+const axis=(mark,i)=>mark==="O"?0:+mark[i];
+function drawMaps(){
+  const k=+$("kArms").value, u=$("firstMark").value,v=$("secondMark").value;
+  const names=range(k).map(i=>String(i+1));
+  let svg="";
+  const dist=[0,1].map(i=>{
+    const cx=138+i*284, cy=135;
+    const a=axis(u,i), b=axis(v,i);
+    const pts=[[cx,cy],...range(k).map(j=>at([cx,cy],87,-Math.PI/2+2*Math.PI*j/k))];
+    for(let j=1;j<=k;j++){
+      svg+=rule(cx,cy,...pts[j],a===b?line:j===a?green:j===b?blue:line,5);
+    }
+    pts.forEach(([x,y],j)=>{
+      const color=j===a&&j===b?gold:j===a?green:j===b?blue:paper;
+      svg+=disk(x,y,19,color,color===paper||color===gold?ink:color,2);
+      svg+=label(x,y+7,j||"O",22,color===paper||color===gold?ink:"white");
+    });
+    svg+=label(cx,268,i?"Second map":"First map",23);
+    return a===b?0:(!a||!b)?1:2;
+  });
+  const pitch=Math.min(51,205/k);
+  const cell=(x,y,w)=>{
+    const color=w===u?green:w===v?blue:pale;
+    return box(x-31,y-(pitch-5)/2,62,pitch-5,color,5)+label(x,y+7,w,22,color===pale?ink:"white");
+  };
+  for(let i=0;i<k;i++){
+    for(let j=0;j<k;j++)svg+=cell(217+(j-(k-1)/2)*70,400+(i-(k-1)/2)*pitch,names[i]+names[j]);
+  }
+  svg+=label(463,358,k*k+1+" labels",22,gray)+cell(463,400,"O")+label(463,454,"Both hubs",19,gray);
+  figure("maps",svg,k+" arms on both maps. "+u+" and "+v+" have distances "+dist[0]+" and "+dist[1]+".");
+  $("armCount").textContent=k;
+  $("d1").textContent=dist[0];$("d2").textContent=dist[1];$("combined").textContent=dist[0]+dist[1];
+  $("sameRow").setAttribute("aria-pressed",u==="11"&&v==="12");
+  $("opposite").setAttribute("aria-pressed",u==="11"&&v==="22");
+  $("withHub").setAttribute("aria-pressed",u==="O"&&v==="11");
+}
+function markPair(a,b){
+  $("firstMark").value=a;$("secondMark").value=b;
+  drawMaps();
+}
+function setArms(){
+  const k=+$("kArms").value, names=range(k).map(i=>String(i+1));
+  const labels=["O",...names.flatMap(i=>names.map(j=>i+j))];
+  for(const id of ["firstMark","secondMark"]){
+    $(id).replaceChildren();
+    fill(id,labels);
+  }
+  markPair("11","12");
+}
+$("kArms").oninput=setArms;
+for(const key of ["firstMark","secondMark"]){
+  $(key).onchange=()=>{
+    const other=$(key==="firstMark"?"secondMark":"firstMark");
+    if($(key).value===other.value)other.value=other.value==="O"?"11":"O";
+    drawMaps();
+  };
+}
+$("sameRow").onclick=()=>markPair("11","12");
+$("opposite").onclick=()=>markPair("11","22");
+$("withHub").onclick=()=>markPair("O","11");
+setArms();
+</script>
+</body>
+</html>
