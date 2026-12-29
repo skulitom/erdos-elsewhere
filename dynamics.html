@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repeat · Erdős Elsewhere</title>
+<style>
+:root {
+  --paper:#f8fbff; --ink:#082e53; --blue:#2456d4; --orange:#e75b2d;
+  --teal:#098679; --muted:#435f78; --rule:#ceddea; --serif:Georgia,serif;
+  color:var(--ink); background:var(--paper); font:17px/1.5 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {width:min(1140px,92%); margin:auto}
+a {color:var(--blue); text-underline-offset:4px}
+a:hover {color:var(--ink)}
+button,input {font:inherit; cursor:pointer; color:inherit; accent-color:var(--blue)}
+button {border:none; background:transparent; padding:0}
+:focus-visible {outline:3px solid var(--orange); outline-offset:4px}
+header,nav,footer,.control,dl div,figcaption,.actions {display:flex; align-items:center}
+header,footer,.control,dl div,.actions {justify-content:space-between; gap:12px}
+header {padding:clamp(18px,4vh,42px) 0 15px}
+.wordmark {display:flex; align-items:center; gap:12px; font:38px var(--serif); letter-spacing:-1.7px}
+header a,footer {color:var(--muted); font-size:.88rem}
+nav {gap:clamp(24px,5vw,68px); border-bottom:1px solid var(--rule)}
+[role=tab] {color:var(--muted); padding:13px 0; font-weight:600; border-bottom:3px solid transparent}
+[role=tab]:hover {color:var(--blue)}
+[aria-selected=true] {color:var(--blue); border-color:currentColor}
+section {display:grid; grid-template-columns:1.43fr 1fr; gap:5%; align-items:center;
+  padding:clamp(28px,4vw,58px) 2% clamp(38px,5vw,72px);
+  grid-template-areas:"figure question" "figure panel"; row-gap:0}
+[hidden] {display:none}
+.question {grid-area:question; align-self:end}
+h1 {font:normal clamp(35px,4.15vw,54px)/1.06 var(--serif); margin:0; letter-spacing:-1.6px; text-wrap:balance}
+p {margin:16px 0 22px; text-wrap:pretty}
+figure {grid-area:figure; margin:0; min-width:0}
+figure svg {display:block; width:100%; overflow:visible}
+svg text {fill:var(--ink); font-family:var(--serif)}
+figcaption {justify-content:center; flex-wrap:wrap; gap:6px 20px; font-size:.86rem; color:var(--muted)}
+figcaption span {display:inline-flex; gap:8px; align-items:center}
+figcaption i {width:18px; height:4px; border-radius:3px; background:var(--orange)}
+figcaption .dot {width:10px; height:10px; border-radius:50%; background:var(--blue)}
+figcaption .square {width:10px; height:10px; background:var(--teal); border-radius:0}
+.panel {grid-area:panel; align-self:start}
+.control {font-weight:600; font-size:.94rem}
+output {color:var(--blue)}
+input[type=range] {display:block; width:100%; height:28px; margin:6px 0 14px}
+dl {margin:14px 0 20px}
+dl div {padding:8px 0; border-bottom:1px solid var(--rule)}
+dt {font-size:.94rem}
+dd {margin:0; font:23px var(--serif); font-variant-numeric:lining-nums tabular-nums}
+.explain {font-size:.91rem; color:var(--muted); margin:14px 0 22px}
+.primary {border-radius:7px; color:white; background:var(--blue); font-size:.95rem;
+  padding:11px 18px; display:inline-flex; align-items:center; gap:10px; font-weight:600}
+.primary:hover {background:var(--ink)}
+.actions a {font-size:.92rem}
+.shapes {display:flex; margin:0 0 18px; border:1px solid #b5cce1; border-radius:8px}
+.shapes button {flex:1; padding:10px 4px; font-size:.89rem; font-weight:600; border-radius:7px}
+.shapes button:hover {background:#e5edff}
+.shapes button[aria-pressed=true] {background:var(--ink); color:white}
+
+
+.secondary {padding:10px 12px; color:var(--blue); border-radius:7px; font-weight:600; font-size:.93rem}
+.secondary:hover {background:#e5edff}
+.actions {flex-wrap:wrap; gap:6px}
+.actions a {margin-left:auto}
+dt {flex-shrink:0}
+#cups dd {min-width:0}
+button:disabled {opacity:.48; cursor:default}
+button:disabled:hover {background:inherit}
+.primary:disabled:hover {background:var(--blue)}
+dl {margin:12px 0}
+dd {overflow-wrap:anywhere; text-align:right}
+.hot {cursor:pointer; outline:none}
+.hot:hover .hit, .hot:focus-visible .hit {stroke:var(--orange); stroke-width:3px; fill-opacity:.12; fill:var(--orange)}
+figcaption .lit {width:13px; height:13px; border-radius:2px; background:var(--blue)}
+figcaption .off {width:13px; height:13px; border-radius:2px; background:#dce7f2}
+figcaption .origin {width:14px; height:14px; border-radius:4px; background:none; border:3px solid var(--orange)}
+figure .explain {text-align:center; margin:8px 0 0}
+#cupHint {min-height:3em; margin:10px 0 12px}
+#cupValues {font-size:.87rem; overflow-wrap:anywhere}
+.shapes {margin-bottom:12px}
+@media(max-width:960px) {
+ section {grid-template-columns:1.2fr 1fr}
+}
+footer {border-top:1px solid var(--rule); padding:20px 0 30px}
+@media(max-width:800px) {
+  body {width:min(90%,540px)}
+  section {grid-template-columns:1fr; grid-template-areas:"question" "figure" "panel"; gap:16px; padding:28px 0 36px}
+  .question p {margin:12px 0 0}
+  figure {width:min(100%,420px); justify-self:center}
+  figcaption {gap:5px 14px; font-size:.8rem}
+  .wordmark {font-size:31px; gap:6px}
+  header a,footer {font-size:.8rem}
+  nav {justify-content:space-between; gap:6px; font-size:.93rem}
+  .panel {padding-top:6px}
+}
+@media(max-width:390px) {
+  :root {font-size:16px}
+  .wordmark {font-size:28px}
+  .primary {padding:11px}
+  nav {font-size:.84rem}
+  .actions {gap:8px}
+  dd {font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <path fill="#2456d4" d="M2 22A18 18 0 0 1 32 7L37 2V16H23L28 11A12 12 0 0 0 8 22Z"/>
+      <path fill="#098679" d="M38 18A18 18 0 0 1 8 33L3 38V24H17L12 29A12 12 0 0 0 32 18Z"/>
+      <circle cx="20" cy="20" r="4" fill="#e75b2d"/>
+    </svg>
+    Repeat
+  </div>
+  <a href="https://github.com/skulitom/erdos-elsewhere">Erdős Elsewhere</a>
+</header>
+<nav role="tablist" aria-label="Questions">
+  <button role="tab" id="tabPixel" aria-controls="pixel" aria-selected="true">Pixel</button>
+  <button role="tab" id="tabCups" aria-controls="cups" aria-selected="false" tabindex="-1">Cups</button>
+  <button role="tab" id="tabPiles" aria-controls="piles" aria-selected="false" tabindex="-1">Piles</button>
+  <button role="tab" id="tabLights" aria-controls="lights" aria-selected="false" tabindex="-1">Lights</button>
+</nav>
+<main>
+<section id="pixel" role="tabpanel" aria-labelledby="tabPixel">
+  <div class="question">
+    <h1>The restless pixel</h1>
+    <p>Each square takes the majority color of itself and its four edge neighbors. All update at once. Watch the center every two ticks. Can it change color seven times?</p>
+  </div>
+  <figure>
+    <svg id="tile" viewBox="0 0 560 518" role="group" aria-label="Editable square tile. Use arrow keys to move, Enter or Space to flip a square."></svg>
+    <figcaption><span><i class="origin"></i>Center</span><span><i class="lit"></i>Blue</span><span><i class="off"></i>Pale</span></figcaption>
+  </figure>
+  <div class="panel">
+    <dl aria-live="polite">
+      <div><dt>Tick</dt><dd id="tick"></dd></div>
+      <div><dt>Center</dt><dd id="center"></dd></div>
+      <div><dt>Changes at even ticks</dt><dd id="changes"></dd></div>
+    </dl>
+    <p class="explain">This 11 × 11 tile repeats in every direction. The example changes six times in twelve ticks. Select any square to start a new count from the edited tile.</p>
+    <div class="actions">
+      <button id="advance" class="primary">Step 2 ticks</button>
+      <button id="restart" class="secondary">Restart</button>
+      <button id="example" class="secondary">Restore example</button>
+    </div>
+    <p class="explain"><a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/pixel.md">Read the proof note</a></p>
+  </div>
+</section>
+<section id="cups" role="tabpanel" aria-labelledby="tabCups" hidden>
+  <div class="question">
+    <h1>Five cups</h1>
+    <p>Start with one liter in cup 0. Choose any two cups and split their contents equally. For every even number of moves <i>t</i>, can you get one cup within 1/(5 × 2<sup><i>t</i></sup>) of one fifth?</p>
+  </div>
+  <figure>
+    <svg id="glasses" viewBox="0 0 560 380" role="group" aria-label="Five selectable cups. Use arrow keys to move, Enter or Space to select."></svg>
+    <figcaption><span><i></i>One fifth</span><span><i class="square"></i>Closest</span></figcaption>
+    <p class="explain" id="cupValues"></p>
+  </figure>
+  <div class="panel">
+    <dl aria-live="polite">
+      <div><dt>Moves</dt><dd id="moves"></dd></div>
+      <div><dt>Closest amount</dt><dd id="closest"></dd></div>
+      <div><dt>Distance from 1/5</dt><dd id="distance"></dd></div>
+      <div><dt>Largest − smallest</dt><dd id="spread"></dd></div>
+    </dl>
+    <p class="explain" id="cupHint" aria-live="polite"></p>
+    <div class="actions">
+      <button id="undo" class="primary">Undo</button>
+      <button id="resetCups" class="secondary">Reset</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cups.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+<section id="piles" role="tabpanel" aria-labelledby="tabPiles" hidden>
+  <div class="question">
+    <h1>One of each height</h1>
+    <p>For each distinct height, take a card from just one pile of that height. Put all those cards in a new pile. Is a single pile the unique slowest start to settle?</p>
+  </div>
+  <figure>
+    <svg id="deck" viewBox="0 0 560 420" role="img" aria-label="Card piles"></svg>
+    <figcaption><span><i></i>Moves next</span><span><i class="square"></i>New pile</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="cards">Cards <output id="nCards" for="cards"></output></label>
+    <input type="range" id="cards" min="1" max="40" value="15">
+    <label class="control" for="at">Move <output id="nMove" for="at"></output></label>
+    <input type="range" id="at" min="0" max="10" value="0">
+    <dl aria-live="polite">
+      <div><dt>Distinct heights</dt><dd id="heights"></dd></div>
+      <div><dt>Moves until fixed</dt><dd id="remaining"></dd></div>
+    </dl>
+    <p class="explain" id="pileStatus"></p>
+    <div class="actions">
+      <button id="stepPile" class="primary">Next move</button>
+      <button id="resetPile" class="secondary">Restart</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/piles.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+<section id="lights" role="tabpanel" aria-labelledby="tabLights" hidden>
+  <div class="question">
+    <h1>Before the lights go out</h1>
+    <p>Each light on a ring turns on exactly when its state differs from its clockwise neighbor’s. Count every lit bulb at every tick. Exclude the 101 preset and its rotations. Can any other start beat its complement?</p>
+  </div>
+  <figure>
+    <svg id="mosaic" viewBox="0 0 560 488" role="group" aria-label="Edit the first row with arrow keys and Enter or Space. Each row shows the next tick."></svg>
+    <figcaption><span><i class="lit"></i>On</span><span><i class="off"></i>Off</span><span><i></i>Editable row</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="power">Lights <output id="nLights" for="power"></output></label>
+    <input type="range" id="power" min="2" max="5" value="4">
+    <div class="shapes" role="group" aria-label="Initial pattern">
+      <button id="bright" aria-pressed="true">Repeat 101</button>
+      <button id="inverse" aria-pressed="false">Complement</button>
+    </div>
+    <dl aria-live="polite">
+      <div><dt>Total lit across all rows</dt><dd id="score"></dd></div>
+      <div><dt>Complement score</dt><dd id="benchmark"></dd></div>
+    </dl>
+    <p class="explain">Select a light in the top row. Each column tracks one light, with time running down. The preset repeats 101 and stops at the ring length.</p>
+    <p id="lightStatus" aria-live="polite"></p>
+    <div class="actions">
+      <button id="rotate" class="primary">Rotate one</button>
+      <button id="flip" class="secondary">Invert</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/lights.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>These AI-assisted questions have unverified novelty and open status.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const blue="#2456d4", ink="#082e53", teal="#098679", orange="#e75b2d";
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function selectTab(chosen) {
+  for(const tab of tabs) {
+    const active=chosen===tab;
+    tab.setAttribute("aria-selected",active);
+    tab.tabIndex=active ? 0 : -1;
+    $(tab.getAttribute("aria-controls")).hidden=!active;
+  }
+}
+function go(tab) {
+  selectTab(tab);
+  history.replaceState(null,"","#"+tab.getAttribute("aria-controls"));
+}
+function fromHash() {
+  selectTab(tabs.find(t=>"#"+t.getAttribute("aria-controls")===location.hash)||tabs[0]);
+}
+window.addEventListener("hashchange",fromHash);
+fromHash();
+tabs.forEach((tab,i)=>{
+  tab.onclick=()=>go(tab);
+  tab.onkeydown=e=>{
+    const target={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];
+    if(target===undefined) return;
+    e.preventDefault();
+    go(tabs[target]);tabs[target].focus();
+  };
+});
+
+const text=(x,y,content,size=22,color=ink)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" style="fill:${color}">${content}</text>`;
+const line=(a,b,color,w=2,extra="")=>`<path d="M${a}L${b}" stroke="${color}" stroke-width="${w}" ${extra}/>`;
+const box=(x,y,w,h,c,extra="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${extra}/>`;
+const off="#dce7f2", gray="#57718b";
+// Roving focus keeps each editable diagram to one Tab stop.
+function hot(i,label,state,inside,x,y,w,h) {
+  return `<g data-index="${i}" role="button" class="hot" tabindex="${i?-1:0}" aria-pressed="${!!state}" aria-label="${label}">`
+    +inside+box(x,y,w,h,"transparent",'class="hit" rx="3"')+"</g>";
+}
+function bind(id,columns,choose) {
+  const svg=$(id);
+  function point(i) {
+    const item=svg.querySelector(`[data-index="${i}"]`);
+    svg.querySelector('[tabindex="0"]').setAttribute("tabindex","-1");
+    item.setAttribute("tabindex","0");
+    item.focus({preventScroll:true});
+  }
+  svg.onclick=e=>{
+    const node=e.target.closest(".hot");
+    if(node) {
+      const i=+node.dataset.index;
+      choose(i);
+      point(i);
+    }
+  };
+  svg.onkeydown=e=>{
+    const node=e.target.closest(".hot");
+    if(!node)return;
+    const i=+node.dataset.index, n=svg.querySelectorAll(".hot").length;
+    const w=columns||n;
+    const next={ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, ArrowUp:(i+n-w)%n,
+      ArrowDown:(i+w)%n, Home:0, End:n-1}[e.key];
+    if(next!==undefined) {
+      e.preventDefault();
+      point(next);
+    } else if(e.key===" "||e.key==="Enter") {
+      e.preventDefault();
+      choose(i);
+      point(i);
+    }
+  };
+}
+
+// EE-008. Index new cells only into the previous board.
+const exampleRows=[
+  "###...#....","#.#####...#","...#...#..#","#.#.#.#.#.#",".#..#.###.#",
+  "..###..#..#",".#...##.#.#","..##.#.#..#","...#.##.###","##..#..#.#.",".##.#.###.#"
+];
+const sample=Array.from(exampleRows.join(""),c=>+(c==="#"));
+let start,board,turn,changes,recent;
+function vote(b) {
+  return b.map((c,i)=>{
+    const left=i%11===0?i+10:i-1, right=i%11===10?i-10:i+1;
+    return +(c+b[left]+b[right]+b[(i+11)%121]+b[(i+110)%121]>=3);
+  });
+}
+function renderTile() {
+  let svg="";
+  board.forEach((v,i)=>{
+    const r=Math.floor(i/11), c=i%11, x=82+36*c, y=8+36*r;
+    let square=box(x+1.2,y+1.2,33.6,33.6,v?blue:off,'rx="3"');
+    if(i===60) square+=box(x+3,y+3,30,30,"none",`stroke="${orange}" stroke-width="4" rx="3"`);
+    svg+=hot(i,`Row ${r+1}, column ${c+1}${i===60?", center":""}, ${v?"blue":"pale"}`,v,square,x+1,y+1,34,34);
+  });
+  svg+=line([100,448],[460,448],"#b9cde0",2);
+  for(let j=0;j<7;j++) {
+    const x=100+60*j, v=recent[j], current=j===recent.length-1;
+    const stroke=current?orange:"#acc2da";
+    svg+=`<circle cx="${x}" cy="448" r="14" fill="${v===undefined?"#f8fbff":v?blue:off}" stroke="${stroke}" stroke-width="${current?4:1.5}"/>`;
+    svg+=text(x,493,Math.max(0,turn-12)+2*j,21,current?ink:gray);
+  }
+  $("tile").innerHTML=svg;
+  $("tick").textContent=turn;
+  $("changes").textContent=changes;
+  $("center").textContent=board[60]?"Blue":"Pale";
+}
+function newTile(seed) {
+  board=start=seed;
+  recent=[seed[60]];
+  turn=changes=0;
+  renderTile();
+}
+$("advance").onclick=()=>{
+  const next=vote(vote(board));
+  if(next[60]!==board[60])changes++;
+  turn+=2;
+  board=next;
+  recent=recent.concat(board[60]).slice(-7);
+  renderTile();
+};
+bind("tile",11,i=>newTile(board.map((x,j)=>i===j?1-x:x)));
+$("restart").onclick=()=>newTile(start);
+$("example").onclick=()=>newTile(sample);
+newTile(sample);
+
+// EE-009. After t moves, all amounts share the denominator 2^t.
+// Keep exact integers for the scores even when the graphic needs rounding.
+const initial=[1n,0n,0n,0n,0n];
+let states=[initial],selected=-1;
+const abs=x=>x<0n?-x:x;
+const min=(x,y)=>x<y?x:y, max=(x,y)=>x>y?x:y;
+const approx=(x,d)=>Number(x*10000000n/d)/10000000;
+function fraction(x,d) {
+  if(!x)return "0";
+  while(x%2n===0n&&d%2n===0n){x/=2n;d/=2n;}
+  return d===1n?String(x):`${x}/${d}`;
+}
+function showCups() {
+  const t=states.length-1, d=1n<<BigInt(t), row=states[t];
+  const errors=row.map(x=>abs(5n*x-d)), best=errors.reduce(min);
+  let svg="",rounded=false;
+  row.forEach((value,i)=>{
+    const x=20+108*i, h=216*approx(value,d);
+    const chosen=i===selected, color=errors[i]===best?teal:blue;
+    const label=fraction(value,d), name=String(i);
+    const visible=label.length<=7?label:approx(value,d).toFixed(4);
+    if(label.length>7)rounded=true;
+    let glass=box(x,53,88,216,"#e4edf6",'rx="4"')+box(x,269-h,88,h,color)
+      +`<path d="M${x-1} 47V270H${x+89}V47" fill="none" stroke="${chosen?orange:ink}" stroke-width="${chosen?5:3}" stroke-linejoin="round"/>`;
+    glass+=text(x+44,308,"Cup "+name,23,chosen?orange:ink)+text(x+44,348,visible,visible.length>5?19:25,color);
+    if(chosen)glass+=`<path d="M${x+34} 16h20l-10 15Z" fill="${orange}"/>`;
+    svg+=hot(i,`Cup ${name}, amount ${label}${errors[i]===best?", closest":""}`,chosen,glass,x-6,8,100,354);
+  });
+  svg+=line([5,225.8],[555,225.8],orange,3,'stroke-dasharray="8 6" pointer-events="none"');
+  $("glasses").innerHTML=svg;
+  $("moves").textContent=t;
+  $("closest").textContent=fraction(row[errors.indexOf(best)],d);
+  $("distance").textContent=fraction(best,5n*d);
+  $("spread").textContent=fraction(row.reduce(max)-row.reduce(min),d);
+  const target=t%2?2n:1n;
+  $("cupValues").textContent=`Nearest possible grid distance at move ${t} is ${fraction(target,5n*d)}.${rounded?" Cup labels are rounded.":""}`;
+  $("undo").disabled=t===0 && selected<0;
+  const prompt=selected<0?"Select two cups to mix.":`Cup ${selected} selected. Choose its partner.`;
+  const hint=t===0?"Try for 51/256 in eight moves.":best===target?"A cup hits the nearest grid mark.":t%2?"Try for a hit on the next move.":"The closest cup is still outside the target.";
+  $("cupHint").textContent=prompt+" "+hint;
+}
+bind("glasses",5,i=>{
+  if(selected<0)selected=i;
+  else if(selected===i)selected=-1;
+  else {
+    const before=states[states.length-1], sum=before[selected]+before[i];
+    states.push(before.map((x,j)=>j===selected||j===i?sum:2n*x));
+    selected=-1;
+  }
+  showCups();
+});
+$("undo").onclick=()=>{
+  if(selected<0&&states.length>1)states.pop();
+  selected=-1;
+  showCups();
+};
+$("resetCups").onclick=()=>{states=[initial];selected=-1;showCups();};
+showCups();
+
+
+// EE-010. Heights are sorted, so only the first of a run loses a card.
+const picked=(p,i)=>p[i]!==p[i-1];
+function transfer(p) {
+  const next=p.map((h,i)=>h-Number(picked(p,i))).filter(Boolean);
+  next.push(new Set(p).size);
+  return next.sort((a,b)=>b-a);
+}
+let run;
+function newRun() {
+  run=[[+$("cards").value]];
+  for(;;) {
+    const current=run[run.length-1], next=transfer(current);
+    if(String(current)===String(next))break;
+    run.push(next);
+  }
+  $("at").max=run.length-1;
+  $("at").value=0;
+  showPiles();
+}
+function showPiles() {
+  const t=+$("at").value, p=run[t], next=transfer(p);
+  const h=new Set(p).size, left=run.length-t-1;
+  $("nCards").textContent=$("cards").value;
+  $("nMove").textContent=t;
+  $("heights").textContent=h;
+  $("remaining").textContent=left;
+  $("pileStatus").textContent=left?`Starting from one pile, the heights settle after ${run.length-1} moves.`:
+    "Fixed. Moving the cards again produces the same list of heights.";
+  $("stepPile").disabled=!left;
+  const cardHeight=Math.min(34,283/Math.max(p[0],next[0]));
+  let svg=text(130,43,`Move ${t}`,27)+text(430,43,`Move ${t+1}`,27)
+    +`<path d="M258 216h44m-14-14 14 14-14 14" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+  [p,next].forEach((piles,side)=>{
+    const center=130+300*side, width=Math.min(84,238/piles.length);
+    svg+=line([center-119,355],[center+119,355],"#aec4da",2);
+    piles.forEach((height,i)=>{
+      const x=center+(i-piles.length/2)*width;
+      for(let j=0;j<height;j++) {
+        const mark=side?i===next.indexOf(h):picked(p,i)&&j===height-1;
+        const color=mark?(side?teal:orange):blue;
+        svg+=box(x+2,354-cardHeight*(j+1),width-4,cardHeight-1.5,color,'rx="2"');
+      }
+      svg+=text(x+width/2,385,height,22);
+    });
+  });
+  $("deck").innerHTML=svg;
+  $("deck").setAttribute("aria-label",`Pile heights ${p.join(", ")}. Next heights ${next.join(", ")}. New pile height ${h}.`);
+}
+$("cards").oninput=newRun;
+$("at").oninput=showPiles;
+$("stepPile").onclick=()=>{$("at").stepUp();showPiles();};
+$("resetPile").onclick=()=>{$("at").value=0;showPiles();};
+newRun();
+
+
+// EE-011. A ring of n lights gives exactly n rows, including the input.
+let first;
+const preset=()=>Array.from({length:2**+$("power").value},(_,i)=>+(i%3!==1));
+const invert=row=>row.map(v=>1-v);
+const word=row=>row.join("");
+const rotated=(row,base)=>word(base.concat(base)).includes(word(row));
+function frames(row) {
+  return Array.from({length:row.length},()=>{
+    const prev=row;
+    row=prev.map((v,i)=>v^prev[(i+1)%prev.length]);
+    return prev;
+  });
+}
+const count=rows=>rows.reduce((s,row)=>s+row.reduce((a,b)=>a+b,0),0);
+function showLights() {
+  const base=preset(), inverse=invert(base), grid=frames(first);
+  const score=count(grid), benchmark=count(frames(inverse));
+  const n=first.length, size=448/n, gap=Math.min(2,size/10);
+  let svg="";
+  grid.forEach((row,r)=>{
+    const y=17+size*r;
+    row.forEach((v,c)=>{
+      const x=56+size*c;
+      const lamp=box(x+gap/2,y+gap/2,size-gap,size-gap,v?blue:off,`rx="${gap}"`);
+      svg+=r?lamp:hot(c,`Light ${c+1}, ${v?"on":"off"}`,v,lamp,x,y,size,size);
+    });
+    if(r===0||r===n-1||r%Math.max(1,n/8)===0)svg+=text(29,y+size/2+6,r,18,gray);
+  });
+  svg+=box(53,14,454,size+6,"none",`stroke="${orange}" stroke-width="3" rx="4" pointer-events="none"`);
+  $("mosaic").innerHTML=svg;
+  $("nLights").textContent=n;
+  $("power").setAttribute("aria-valuetext",`${n} lights`);
+  $("score").textContent=score;
+  $("benchmark").textContent=benchmark;
+  $("bright").setAttribute("aria-pressed",word(first)===word(base));
+  $("inverse").setAttribute("aria-pressed",word(first)===word(inverse));
+  $("lightStatus").textContent=rotated(first,base)?"This start belongs to the excluded rotations.":
+    rotated(first,inverse)?"This start is the complement or a rotation of it.":
+    score===benchmark?"This start ties the complement.":score>benchmark?"This start beats the complement.":
+    `This start scores ${benchmark-score} below the complement.`;
+}
+function resetLights(complement=false) {
+  first=complement?invert(preset()):preset();
+  showLights();
+}
+bind("mosaic",0,i=>{first[i]=1-first[i];showLights();});
+$("power").oninput=()=>resetLights($("inverse").getAttribute("aria-pressed")==="true");
+$("bright").onclick=()=>resetLights();
+$("inverse").onclick=()=>resetLights(true);
+$("rotate").onclick=()=>{first.unshift(first.pop());showLights();};
+$("flip").onclick=()=>{first=invert(first);showLights();};
+resetLights();
+
+</script>
+</body>
+</html>

@@ -1,8 +1,34 @@
 # Erdős Elsewhere
 
-Seven short mathematical questions in two volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
+Eleven short mathematical questions in three volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
 
-[Browse all seven on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+[Browse all eleven on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+
+## Volume 3 · Repeat
+
+Every square takes a vote with its four neighbors. The majority decides its next color. On a checkerboard every square flips forever. **What if you look only every other tick?**
+
+![An eleven by eleven voting grid, five cups of water, two stages of a card game and a ring of lights unfolded over time](dynamics.svg)
+
+[Download the Repeat demo](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dynamics.html) · [Four JSONL records](data/dynamics.jsonl) · [Lean sources](Dynamics)
+
+Open the downloaded HTML file in a browser. All four experiments run offline. Edit the voting grid, mix two cups at a time, follow the cards or change the first row of lights.
+
+### [EE-008 · The restless pixel](notes/pixel.md)
+
+Watch a single square of the infinite grid every two ticks. One repeating tile makes it switch color at each of the first six observations after the start. **Can it switch a seventh time**, even if we let it pause between changes?
+
+### [EE-009 · Five cups](notes/cups.md)
+
+One cup holds a liter. Four are empty. Each move splits the contents of any two cups equally. Try to get a single cup as close to a fifth as the arithmetic allows. Can you do it for every even deadline? Four more moves would give a sharp way to balance all five.
+
+### [EE-010 · One of each height](notes/piles.md)
+
+Take one card from one pile of each distinct height and use those cards to start a new pile. A single pile of six cards settles in three moves. A seventh card doubles that time. Does the single pile always take strictly longer than every other start?
+
+### [EE-011 · Before the lights go out](notes/lights.md)
+
+Put a power of two lights on a ring. A bulb lights up next tick exactly when it differs from its clockwise neighbor. Score all the light emitted before the ring goes dark. The note gives a winning pattern. Ban every rotation of it. Is the best remaining pattern the one with every bit flipped?
 
 ## Volume 2 · Cuts
 
@@ -56,10 +82,14 @@ Estimate the mean height of a circular trail by taking 1, 2, 4, 8, … evenly sp
 
 **Candidate** means the question has a precise formulation and some preliminary analysis. Novelty, open status and difficulty have not been established. The notes link to related literature and give arguments that still need independent review.
 
-Each research target is defined as a proposition. No target is assumed as an axiom. The [Cuts files](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
+Each research target is defined as a proposition. No target is assumed as an axiom. [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
 
 | Topic | Lean 4 checks | Further arguments in the note |
 | --- | --- | --- |
+| [Pixel](Dynamics/Pixel.lean) | Six changes on the infinite grid, local voting inequality | Summing disagreements over the grid to bound the count by 37 |
+| [Cups](Dynamics/Cups.lean) | Conservation, parity and the implication from one cup to all five | Spread lower bound from seven moves onward |
+| [Piles](Dynamics/Piles.lean) | Conservation, characterization of fixed positions and settling in at most the tallest height minus one move | Exact time for a single pile and reduction of the search for rivals |
+| [Lights](Dynamics/Lights.lean) | Extinction, inversion and splitting the score into four smaller rings | Unrestricted maximum and a recursive search for the runner-up |
 | [Stick](Cuts/Stick.lean) | Conservation of length, first-cut recursion, charge and savings inequalities | Existence and bounds for the limit |
 | [Sheet](Cuts/Sheet.lean) | Original sheet containment, triangle coordinates, area arithmetic and scalar slope bounds | Integration over slices and centroid argument |
 | [Ribbon](Cuts/Ribbon.lean) | Full discrepancy upper bound for every share size, including the discrete crossing step | Sharp odd examples and lower bounds for even sizes |
@@ -81,9 +111,12 @@ python verify.py
 python checks.py
 python cuts_checks.py
 python settings_check.py
+python dynamics_checks.py
 ```
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 34 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 59 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+
+`dynamics_checks.py` replays the voting tile, enumerates cup schedules, checks all 215,307 starting partitions through 40 cards and searches for high-scoring rings of up to 1,024 bulbs. The larger ring searches use the upper bound in the lights note.
 
 `cuts_checks.py` verifies a decision in the stick game, samples cuts of 128 polygons and checks ribbon constructions with exact arithmetic. `settings_check.py` uses rational enclosures to verify the opening sequence and all 105 events in the repeating construction.
 
@@ -91,19 +124,19 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-Both UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The three UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
 from pathlib import Path
 
-rows = [json.loads(line) for name in ("one-lap", "cuts") for line in
+rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics") for line in
         Path(f"data/{name}.jsonl").read_text(encoding="utf-8").splitlines()]
 print(rows[1]["question"])
 Path("Track.lean").write_text(rows[1]["lean_statement"], encoding="utf-8")
 ```
 
-Run `lake env lean Track.lean` in this project to check the extracted statement. The names in `lean_targets` identify exactly what to investigate. A target with a real argument asks for the value that makes the proposition true.
+Run `lake env lean Track.lean` in this project to check the extracted statement. The names in `lean_targets` identify exactly what to investigate. A target with a numerical argument asks for the value that makes the proposition true.
 
 | Fields | Contents |
 | --- | --- |

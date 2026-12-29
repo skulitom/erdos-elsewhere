@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-VOLUMES = ("one-lap", "cuts")
+VOLUMES = ("one-lap", "cuts", "dynamics")
 BASE = "https://github.com/skulitom/erdos-elsewhere/blob/main/"
 QUESTIONS = (ROOT / "OneLap/Questions.lean").read_text(encoding="utf-8")
 HEADER = QUESTIONS.split("namespace OneLap.", 1)[0]
@@ -26,9 +26,10 @@ def row(number, area, page, question, first_attempt, refinement, bounds,
         end = QUESTIONS.index("end " + namespace, start) + len("end " + namespace)
         snippet = HEADER + QUESTIONS[start:end] + "\n\nend\n"
     else:
-        prefix = "Cuts."
+        library = "Cuts" if number <= 7 else "Dynamics"
+        prefix = library + "."
         namespace = prefix + module
-        source = (ROOT / f"Cuts/{module}.lean").read_text(encoding="utf-8")
+        source = (ROOT / library / f"{module}.lean").read_text(encoding="utf-8")
         definitions, proofs = source.split("-- Supporting lemmas")
         assert all(f"theorem {name} " in proofs for name in lemmas)
         snippet = definitions.rstrip() + f"\n\nend {namespace}\n"
@@ -153,8 +154,79 @@ def cuts():
         ["https://rendiconti.dmi.units.it/volumi/39/07.pdf", "https://arxiv.org/abs/2108.05956"])
 
 
+def dynamics():
+    yield row(
+        8, "Discrete dynamics", "pixel",
+        "Color the infinite square grid black and white. At each tick, every site "
+        "simultaneously adopts the majority color among itself and its four edge "
+        "neighbors. Observe the origin at times 0, 2, 4, … and count changes between "
+        "successive observations. Can some initial coloring give at least seven "
+        "changes, allowing arbitrary pauses? What is the largest possible count M?",
+        "How many times can one pixel change its mind?",
+        "A checkerboard flips forever. Sampling every other tick removes that "
+        "oscillation. A periodic example still manages six successive changes.",
+        "6 ≤ M ≤ 37. Lean verifies the six changes on the infinite grid. The note "
+        "bounds M using a weighted sum of local disagreements.",
+        "Pixel", ["seventhChange", "maximumIs"],
+        ["vote_bound", "six_changes", "lower_bound"],
+        ["https://www.tamuz.caltech.edu/papers/retention.pdf"])
+    yield row(
+        9, "Pairwise averaging", "cups",
+        "One cup holds a liter of water and four are empty. A move replaces the "
+        "amounts in two distinct cups by their mean. For every even integer t ≥ 0, "
+        "can one cup end exactly 1/(5·2^t) liters from 1/5 after t moves? For every "
+        "integer t ≥ 0, can the largest and smallest amounts differ by at most "
+        "4/2^t liters after t moves? The schedule may depend on t.",
+        "How evenly can five cups share a liter if you only ever balance two at a time?",
+        "Exact equality is impossible. Aim for the closest grid point in just one "
+        "cup, then equalize the other four in four moves.",
+        "The first claim implies the second in Lean. The note gives a spread lower "
+        "bound of 4/2^t for t ≥ 7. Examples attain it through t = 19.",
+        "Cups", ["oneCup", "allCups"],
+        ["conserved", "odd_step", "two_step_obstruction", "balance_four",
+         "hit_to_close", "one_implies_all"],
+        ["https://arxiv.org/abs/1206.0992"])
+    yield row(
+        10, "Discrete dynamics", "piles",
+        "Divide n ≥ 1 cards into unlabeled piles. For each distinct height take one "
+        "card from just one pile of that height, simultaneously. Use the collected "
+        "cards to make one new pile and discard empty piles. Is the single pile "
+        "the unique start maximizing the number of moves to first reach a fixed "
+        "position? Is the maximum the largest triangular number k(k+1)/2 strictly "
+        "below n, allowing k = 0?",
+        "If equal piles contribute just one card between them, how long can the game last?",
+        "A missing height below a taller pile propagates backward. This forces "
+        "stabilization and narrows the search for slow starts to nearly full piles.",
+        "Tallest pile H gives at most H−1 moves. The note derives the single pile's "
+        "exact time. All 215,307 starts with 1 ≤ n ≤ 40 fit both claims.",
+        "Piles", ["sharpSchedule"],
+        ["mass_pile", "mass_add", "peel", "mass_step", "gap_back", "peel_range",
+         "fixed_of_no_gap", "gap_iterate", "fixed_iff_no_gap", "height_bound"],
+        ["https://people.math.sc.edu/griggs/cycling.pdf",
+         "https://combinatorialpress.com/article/ojac/vol15/192.pdf"])
+    yield row(
+        11, "Discrete dynamics", "lights",
+        "On a ring of n = 2^k lights with k ≥ 2, each light is on at the next tick "
+        "exactly when it and its clockwise neighbor currently differ. All update "
+        "simultaneously. Score one point per lit bulb at each time 0 through n−1. "
+        "Let p be the first n bits of 101101101… wrapped around the ring. Exclude p "
+        "and all its rotations. Does the bitwise complement of p maximize the score "
+        "among the remaining starts? For k ≥ 5, must every tie with its score be a "
+        "rotation of that complement?",
+        "How much light can a ring emit before it goes dark?",
+        "Splitting the picture by parities of time and position gives a proof for "
+        "the unrestricted winner. Ban its rotations and ask who comes second.",
+        "The note gives the unrestricted maximum (9n²+5n+(−1)^k)/15. Inverting p "
+        "costs (n+2(−1)^k)/3 points. The proposed runner-up and tie rule pass "
+        "finite checks through 1,024 lights, using the note's bounds for large rings.",
+        "Lights", ["runnerUp", "rigid"],
+        ["jump", "dark", "same_tail", "inverse_score", "even_times", "split_score"],
+        ["https://www.fq.math.ca/Scanned/33-4/glaser.pdf",
+         "https://math.colgate.edu/~integers/s100/s100.pdf"])
+
+
 if __name__ == "__main__":
-    for volume, rows in zip(VOLUMES, (one_lap(), cuts()), strict=True):
+    for volume, rows in zip(VOLUMES, (one_lap(), cuts(), dynamics()), strict=True):
         out = ROOT / "data" / f"{volume}.jsonl"
         data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
         if sys.argv[1:] == ["--check"]:
