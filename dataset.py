@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-VOLUMES = ("one-lap", "cuts", "dynamics")
+VOLUMES = ("one-lap", "cuts", "dynamics", "ballots")
 BASE = "https://github.com/skulitom/erdos-elsewhere/blob/main/"
 QUESTIONS = (ROOT / "OneLap/Questions.lean").read_text(encoding="utf-8")
 HEADER = QUESTIONS.split("namespace OneLap.", 1)[0]
@@ -26,7 +26,7 @@ def row(number, area, page, question, first_attempt, refinement, bounds,
         end = QUESTIONS.index("end " + namespace, start) + len("end " + namespace)
         snippet = HEADER + QUESTIONS[start:end] + "\n\nend\n"
     else:
-        library = "Cuts" if number <= 7 else "Dynamics"
+        library = "Cuts" if number <= 7 else "Dynamics" if number <= 11 else "Ballots"
         prefix = library + "."
         namespace = prefix + module
         source = (ROOT / library / f"{module}.lean").read_text(encoding="utf-8")
@@ -225,8 +225,76 @@ def dynamics():
          "https://math.colgate.edu/~integers/s100/s100.pdf"])
 
 
+def ballots():
+    yield row(
+        12, "Social choice", "dissent",
+        "Seat n = 2d+1 candidates on a circle, d ≥ 2. In a finite nonempty electorate "
+        "of complete strict rankings, let ε be 2/3 minus the minimum fraction ranking "
+        "i ahead of j over all i and the next d candidates j clockwise. On each ballot "
+        "count the fewest adjacent swaps needed to obtain a clockwise reading with "
+        "step 1 or d, starting anywhere. Let D be the average count and C_n the "
+        "supremum of D/(n²ε) over electorates with ε > 0. Does C_n/⌊log₂ n⌋ converge "
+        "as n grows through odd integers? If so, what is the limit?",
+        "Can every candidate beat the next half of the circle by a two-thirds majority?",
+        "Three voters suffice. At the threshold every ballot follows one of two routes. "
+        "Ask how far the voters can stray when the required majority slips.",
+        "The note gives 1/2 ≤ liminf C_n/⌊log₂ n⌋ ≤ limsup C_n/⌊log₂ n⌋ ≤ 360, "
+        "using small circular orders and a family of block swaps.",
+        "Dissent", ["converges", "limitIs"],
+        ["demo_valid", "demo_votes", "triangle_vote", "triangle_sum", "triangle_bound"],
+        ["https://www.accessecon.com/pubs/SCW2008/GeneralPDFSCW2008/SCW2008-08-00084S.pdf"])
+    yield row(
+        13, "Approval voting", "list",
+        "Candidates stand in a line. Each voter approves exactly two neighbors and "
+        "is represented when at least one of the two is seated. For each k let M_k "
+        "be the maximum number of voters represented by any k candidates. For every "
+        "finite profile, can one order all the candidates so the first k names "
+        "represent at least ((1+√5)/4) M_k voters simultaneously for every k?",
+        "What list would you publish before learning the size of a committee?",
+        "Five candidates already force a tradeoff between the first seat and the first "
+        "two seats. Approaching a particular ratio of ballot counts gives the ceiling.",
+        "The note gives a greedy guarantee of 3/4. Lean proves that no universal "
+        "guarantee exceeds (1+√5)/4. The proposed factor passes 5,454 small profiles.",
+        "Seats", ["oneList"],
+        ["trap_score", "first_seat", "second_seat", "tradeoff", "ratio_identity",
+         "upper_bound", "middle_block", "drop_lightest"],
+        ["https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2026.134",
+         "https://arxiv.org/abs/1705.06631"])
+    yield row(
+        14, "Social choice", "runoff",
+        "Each voter strictly ranks all n ≥ 5 candidates. Give each ballot to its highest "
+        "remaining candidate and eliminate the candidate with fewest votes. Repeat to "
+        "one survivor. A tied minimum invalidates a run. Let N(n) be the smallest total "
+        "number of voters, including the last voter, for which fixing everyone else's "
+        "ballots and varying the last ranking permits at least n−2 distinct winners "
+        "in valid runs. Is N(n) = O(n²)? Does 4N(n)/n² tend to 1?",
+        "How many different winners can one last ballot produce?",
+        "The note gives a construction attaining the maximum of n−2 winners using a "
+        "large electorate. Ask how few voters suffice to realize that many outcomes.",
+        "N(n) ≥ ⌊(n+1)²/4⌋−1. Examples for n = 5, 6, 7, 8 use 15, 19, 25, 29 voters.",
+        "Runoff", ["quadratic", "asymptotic"],
+        ["first_spec", "first_stays", "votes_mono", "total", "minimum_rises",
+         "stage_bound", "electorate_bound", "branch"],
+        ["https://www2.isye.gatech.edu/~jjb/papers/stv.pdf", "https://arxiv.org/abs/2207.08958"])
+    yield row(
+        15, "Rank aggregation", "ranks",
+        "Fix a reference order on an even number n ≥ 4 of contestants. Each judge "
+        "submits a complete strict ranking with no contestant in the reference position. "
+        "Different judges may submit identical rankings. At most three judges reverse "
+        "each pair relative to the reference order. Let F₃(n) be the maximum number "
+        "of judges. Is F₃(n)−n = O(log n)? More sharply, is F₃(n) = n+⌊log₂ n⌋?",
+        "How far can every judge put every contestant from the majority ranking?",
+        "Allowing one dissent per pair gives a logarithmic maximum, and allowing two "
+        "gives n. Stack those panels and ask whether three dissenters permit more.",
+        "n+⌊log₂ n⌋ ≤ F₃(n) ≤ 3n/2. The lower bound is exact at n = 4, 6, 8.",
+        "Ranks", ["logarithmic", "sharp"],
+        ["combine", "must_reverse", "charge", "upper_bound", "ends_miss", "pairs_miss",
+         "ends_votes", "two_dissenters", "double_miss", "double_panel", "binary", "power_lower"],
+        ["https://arxiv.org/abs/1110.5880"])
+
+
 if __name__ == "__main__":
-    for volume, rows in zip(VOLUMES, (one_lap(), cuts(), dynamics()), strict=True):
+    for volume, rows in zip(VOLUMES, (one_lap(), cuts(), dynamics(), ballots()), strict=True):
         out = ROOT / "data" / f"{volume}.jsonl"
         data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
         if sys.argv[1:] == ["--check"]:

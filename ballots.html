@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ballots · Erdős Elsewhere</title>
+<style>
+:root {
+  --paper:#fffcf6; --ink:#311f52; --violet:#673eb8; --orange:#cd4822;
+  --teal:#007662; --muted:#655875; --rule:#e2d9df; --serif:Georgia,serif;
+  color:var(--ink); background:var(--paper); font:17px/1.5 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {width:min(1140px,92%); margin:auto}
+a {color:var(--violet); text-underline-offset:4px}
+a:hover {color:var(--ink)}
+button,input,select {font:inherit; cursor:pointer; color:inherit; accent-color:var(--violet)}
+button {border:none; background:transparent; padding:0}
+:focus-visible {outline:3px solid var(--orange); outline-offset:4px}
+header,nav,footer,.control,dl div,figcaption,.actions {display:flex; align-items:center}
+header,footer,.control,dl div,.actions {justify-content:space-between; gap:12px}
+header {padding:clamp(18px,4vh,42px) 0 15px}
+.wordmark {display:flex; align-items:center; gap:12px; font:38px var(--serif); letter-spacing:-1.7px}
+header a,footer {color:var(--muted); font-size:.88rem}
+nav {gap:clamp(24px,5vw,68px); border-bottom:1px solid var(--rule)}
+[role=tab] {color:var(--muted); padding:13px 0; font-weight:600; border-bottom:3px solid transparent}
+[role=tab]:hover {color:var(--violet)}
+[aria-selected=true] {color:var(--violet); border-color:currentColor}
+section {display:grid; grid-template-columns:1.43fr 1fr; gap:5%; align-items:center;
+  padding:clamp(28px,4vw,58px) 2% clamp(38px,5vw,72px);
+  grid-template-areas:"figure question" "figure panel"; row-gap:0}
+[hidden] {display:none}
+.question {grid-area:question; align-self:end}
+h1 {font:normal clamp(35px,4.15vw,54px)/1.06 var(--serif); margin:0; letter-spacing:-1.6px; text-wrap:balance}
+p {margin:16px 0 22px; text-wrap:pretty}
+figure {grid-area:figure; margin:0; min-width:0}
+figure svg {display:block; width:100%; overflow:visible}
+svg text {fill:var(--ink); font-family:var(--serif)}
+figcaption {justify-content:center; flex-wrap:wrap; gap:6px 20px; font-size:.86rem; color:var(--muted)}
+figcaption span {display:inline-flex; gap:8px; align-items:center}
+figcaption i {width:18px; height:4px; border-radius:3px; background:var(--orange)}
+figcaption .dot {width:10px; height:10px; border-radius:50%; background:var(--violet)}
+figcaption .square {width:10px; height:10px; background:var(--teal); border-radius:0}
+.panel {grid-area:panel; align-self:start}
+.control {font-weight:600; font-size:.94rem}
+output {color:var(--violet)}
+input[type=range] {display:block; width:100%; height:28px; margin:6px 0 14px}
+dl {margin:14px 0 20px}
+dl div {padding:8px 0; border-bottom:1px solid var(--rule)}
+dt {font-size:.94rem}
+dd {margin:0; font:23px var(--serif); font-variant-numeric:lining-nums tabular-nums}
+.explain {font-size:.91rem; color:var(--muted); margin:14px 0 22px}
+.primary {border-radius:7px; color:white; background:var(--violet); font-size:.95rem;
+  padding:11px 18px; display:inline-flex; align-items:center; gap:10px; font-weight:600}
+.primary:hover {background:var(--ink)}
+.actions a {font-size:.92rem}
+.shapes {display:flex; margin:0 0 18px; border:1px solid #cdbed7; border-radius:8px}
+.shapes button {flex:1; padding:10px 4px; font-size:.89rem; font-weight:600; border-radius:7px}
+.shapes button:hover {background:#efe7fa}
+.shapes button[aria-pressed=true] {background:var(--ink); color:white}
+.secondary {padding:10px 12px; color:var(--violet); border-radius:7px; font-weight:600; font-size:.93rem}
+.secondary:hover {background:#efe7fa}
+.actions {flex-wrap:wrap; gap:6px}
+.actions a {margin-left:auto}
+dt {flex-shrink:0}
+button:disabled {opacity:.48; cursor:default}
+button:disabled:hover {background:inherit}
+.primary:disabled:hover {background:var(--violet)}
+dl {margin:12px 0}
+dd {overflow-wrap:anywhere; text-align:right}
+figcaption .reject {width:13px; height:13px; border-radius:2px; background:#f7dacb; border:1px solid var(--orange)}
+figcaption .frame {width:15px; height:15px; background:none; border:2px solid var(--violet)}
+figcaption .line {height:13px; width:3px; background:var(--ink)}
+select {background:var(--paper); border:1px solid #cdbed7; padding:8px 12px; border-radius:7px; font-size:1rem; font-weight:600}
+.control {flex-wrap:wrap; margin-bottom:10px}
+select.order {font:21px var(--serif); letter-spacing:3px}
+details {margin:10px 0 20px; font-size:.91rem; color:var(--muted)}
+summary {cursor:pointer; color:var(--violet); font-weight:600}
+#profile {padding-top:6px; display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font:18px/1.4 var(--serif)}
+#swapVote[aria-pressed=true] {background:var(--ink)}
+#rankTable {max-height:545px}
+.shapes {margin-bottom:12px}
+@media(max-width:960px) {
+ section {grid-template-columns:1.2fr 1fr}
+}
+footer {border-top:1px solid var(--rule); padding:20px 0 30px}
+@media(max-width:800px) {
+  body {width:min(90%,540px)}
+  section {grid-template-columns:1fr; grid-template-areas:"question" "figure" "panel"; gap:16px; padding:28px 0 36px}
+  .question p {margin:12px 0 0}
+  figure {width:min(100%,420px); justify-self:center}
+  figcaption {gap:5px 14px; font-size:.8rem}
+  .wordmark {font-size:31px; gap:6px}
+  header a,footer {font-size:.8rem}
+  nav {justify-content:space-between; gap:6px; font-size:.93rem}
+  .panel {padding-top:6px}
+}
+@media(max-width:390px) {
+  :root {font-size:16px}
+  .wordmark {font-size:28px}
+  .primary {padding:11px}
+  nav {font-size:.84rem}
+  .actions {gap:8px}
+  dd {font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">
+
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M3 17H37V37H3Z" fill="#673eb8"/>
+      <path d="M10 22H30" stroke="#fffcf6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M10 3H30V21H10Z" fill="#fffcf6" stroke="#311f52" stroke-width="2.5"/>
+      <path d="m14 11 4 4 8-8" stroke="#007662" stroke-width="3" fill="none"/>
+    </svg>
+    Ballots
+  </div>
+  <a href="https://github.com/skulitom/erdos-elsewhere">Erdős Elsewhere</a>
+</header>
+<nav role="tablist" aria-label="Questions">
+  <button role="tab" id="tabDissent" aria-controls="dissent" aria-selected="true">Dissent</button>
+  <button role="tab" id="tabList" aria-controls="list" aria-selected="false" tabindex="-1">List</button>
+  <button role="tab" id="tabRunoff" aria-controls="runoff" aria-selected="false" tabindex="-1">Runoff</button>
+  <button role="tab" id="tabRanks" aria-controls="ranks" aria-selected="false" tabindex="-1">Ranks</button>
+</nav>
+<main>
+<section id="dissent" role="tabpanel" aria-labelledby="tabDissent">
+  <div class="question">
+    <h1>The dissenting ballot</h1>
+    <p>Each name should beat the next three clockwise with two thirds of the votes. If those margins slip a little, how far can the rankings stray from reading around the circle in steps of one or three?</p>
+  </div>
+  <figure>
+    <svg id="ring" viewBox="0 0 560 510" role="img" aria-label="Circular contest and rankings"></svg>
+    <figcaption><span><i class="dot"></i>First name</span><span><i class="square"></i>Second name</span><span><i class="reject"></i>Opposite order</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="contest">Compare <select id="contest"></select></label>
+    <dl aria-live="polite">
+      <div><dt>Votes in this order</dt><dd id="votesFor"></dd></div>
+      <div><dt>Least support in 21 pairs</dt><dd id="minVotes"></dd></div>
+      <div><dt>Mean swaps to a standard ranking</dt><dd id="drift"></dd></div>
+    </dl>
+    <p class="explain">Read each ballot from left to right. Try swapping 0 and 1 on one of the 99 ballots. We count adjacent swaps to the closest standard ranking, allowing any starting name.</p>
+    <div class="actions">
+      <button class="primary" id="swapVote" aria-pressed="false">Swap 0 and 1</button>
+      <button class="secondary" id="nextContest">Next pair</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/dissent.md">Read the note</a>
+    </div>
+  </div>
+</section>
+<section id="list" role="tabpanel" aria-labelledby="tabList" hidden>
+  <div class="question">
+    <h1>A list for any size</h1>
+    <p>Each voter approves two neighbors. One seat for either name represents that voter. Can a single list always reach at least (1 + √5) / 4 of the best possible coverage at every committee size?</p>
+  </div>
+  <figure>
+    <svg id="line" viewBox="0 0 560 510" role="img" aria-label="Ballots, list order and coverage"></svg>
+    <figcaption><span><i class="dot"></i>Seated</span><span><i class="square"></i>Represented</span><span><i class="line"></i>Best for size</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="order">Candidate list <select class="order" id="order"></select></label>
+    <div class="shapes">
+      <button id="centerFirst" aria-pressed="true">Start with C</button>
+      <button id="sidesFirst" aria-pressed="false">Start with B, D</button>
+    </div>
+    <label class="control" for="size">Seats <output id="seatCount" for="size"></output></label>
+    <input type="range" id="size" min="1" max="5" value="2">
+    <dl aria-live="polite">
+      <div><dt>Represented voters</dt><dd id="represented"></dd></div>
+      <div><dt>Best at this size</dt><dd id="optimal"></dd></div>
+      <div><dt>Worst fraction across sizes</dt><dd id="worst"></dd></div>
+    </dl>
+    <p class="explain">The numbers between neighbors count their voters. Change the list, then slide the seat count to see who gets represented.</p>
+    <div class="actions">
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/list.md">Read the note</a>
+    </div>
+  </div>
+</section>
+<section id="runoff" role="tabpanel" aria-labelledby="tabRunoff" hidden>
+  <div class="question">
+    <h1>The last ballot</h1>
+    <p>Drop the name with the fewest first choices and transfer each ballot to its highest surviving name. With <i>n</i> candidates, how few voters can give the last voter a choice of <i>n</i> − 2 winners?</p>
+  </div>
+  <figure>
+    <svg id="rounds" viewBox="0 0 560 510" role="img" aria-label="Votes by name in successive rounds"></svg>
+    <figcaption><span><i class="frame"></i>Last vote</span><span><i class="reject"></i>Fewest votes</span><span><i class="square"></i>Winner</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="lastVote">Last ballot <select class="order" id="lastVote"></select></label>
+    <div class="shapes">
+      <button data-word="BDAEC" aria-pressed="true">BDAEC</button>
+      <button data-word="ACEBD" aria-pressed="false">ACEBD</button>
+      <button data-word="BEACD" aria-pressed="false">BEACD</button>
+    </div>
+    <dl aria-live="polite">
+      <div><dt>Winner</dt><dd id="winner"></dd></div>
+      <div><dt>Eliminated in order</dt><dd id="drops"></dd></div>
+    </dl>
+    <p class="explain" id="runSummary"></p>
+    <details>
+      <summary>See the 14 fixed ballots</summary>
+      <div id="profile"></div>
+    </details>
+    <div class="actions">
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/runoff.md">Read the note</a>
+    </div>
+  </div>
+</section>
+<section id="ranks" role="tabpanel" aria-labelledby="tabRanks" hidden>
+  <div class="question">
+    <h1>Nobody got a place right</h1>
+    <p>For an even number of contestants, at most three judges may reverse any pair in the consensus order. How many judges can get every single rank wrong?</p>
+  </div>
+  <figure>
+    <svg id="rankTable" viewBox="0 0 560 510" role="img" aria-label="Consensus ranking and all judges"></svg>
+    <figcaption><span><i class="dot"></i>Earlier name</span><span><i class="square"></i>Later name</span><span><i class="reject"></i>Reversal</span></figcaption>
+  </figure>
+  <div class="panel">
+    <div class="shapes" role="group" aria-label="Allowed reversals per pair">
+      <button data-limit="1" aria-pressed="false">At most 1</button>
+      <button data-limit="2" aria-pressed="false">At most 2</button>
+      <button data-limit="3" aria-pressed="true">At most 3</button>
+    </div>
+    <label class="control" for="pair">Inspect pair <select id="pair"></select></label>
+    <dl aria-live="polite">
+      <div><dt>Judges</dt><dd id="judges"></dd></div>
+      <div><dt>Correct ranks across all judges</dt><dd id="fixed"></dd></div>
+      <div><dt>Reversals of this pair</dt><dd id="reversed"></dd></div>
+      <div><dt>Most reversals of any pair</dt><dd id="maximum"></dd></div>
+    </dl>
+    <p class="explain">The top row gives the consensus. Compare any column with the names below it, then look across the rows for judges who reverse the selected pair.</p>
+    <div class="actions">
+      <button id="nextPair" class="primary">Next pair</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ranks.md">Read the note</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>AI-assisted questions. Novelty and open status remain unverified.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const violet="#673eb8", ink="#311f52", teal="#007662", red="#cd4822";
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function selectTab(chosen) {
+  for(const tab of tabs) {
+    const active=chosen===tab;
+    tab.setAttribute("aria-selected",active);
+    tab.tabIndex=active ? 0 : -1;
+    $(tab.getAttribute("aria-controls")).hidden=!active;
+  }
+}
+function go(tab) {
+  selectTab(tab);
+  history.replaceState(null,"","#"+tab.getAttribute("aria-controls"));
+}
+function fromHash() {
+  selectTab(tabs.find(t=>"#"+t.getAttribute("aria-controls")===location.hash)||tabs[0]);
+}
+window.addEventListener("hashchange",fromHash);
+fromHash();
+tabs.forEach((tab,i)=>{
+  tab.onclick=()=>go(tab);
+  tab.onkeydown=e=>{
+    const target={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];
+    if(target===undefined) return;
+    e.preventDefault();
+    go(tabs[target]);tabs[target].focus();
+  };
+});
+const paper="#fffcf6", pale="#efe7fa", gray="#655875", line="#d5c9dd", peach="#f7dacb";
+const label=(x,y,content,size=23,color=ink,anchor="middle")=>
+  `<text x="${x}" y="${y}" font-family="Georgia,serif" text-anchor="${anchor}" font-size="${size}" style="fill:${color}">${content}</text>`;
+const box=(x,y,w,h,color,r=5,border="none",stroke=2)=>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}" stroke="${border}" stroke-width="${stroke}"/>`;
+const disk=(x,y,r,color,border="none",stroke=2)=>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="${border}" stroke-width="${stroke}"/>`;
+const path=(d,color,w=2,fill="none")=>
+  `<path d="${d}" stroke="${color}" stroke-width="${w}" fill="${fill}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rule=(x,y,u,v,c,w=2)=>path(`M${x} ${y} L${u} ${v}`,c,w);
+const range=n=>Array.from({length:n},(_,i)=>i);
+const permutations=s=>s.length?[...s].flatMap(ch=>permutations(s.replace(ch,"")).map(rest=>ch+rest)):[""];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function fraction(n,d){
+  const g=gcd(n,d);
+  return g===d?String(n/d):`${n/g}/${d/g}`;
+}
+function choose(id,value){
+  $(id).value=value;
+  $(id).onchange();
+}
+function next(id){
+  const field=$(id);
+  field.selectedIndex=(field.selectedIndex+1)%field.options.length;
+  field.onchange();
+}
+function fill(id,options,render=s=>s) {
+  for(const s of options) $(id).add(new Option(render(s),s));
+}
+function figure(id,svg,description){
+  $(id).innerHTML=svg;
+  $(id).setAttribute("aria-label",description);
+}
+
+// EE-012. Every allowed pair on the seven-cycle, with one orientation per pair.
+const contests=range(7).flatMap(i=>[1,2,3].map(d=>String(i)+((i+d)%7)));
+const standards=range(7).flatMap(i=>[1,3].map(d=>range(7).map(j=>(i+d*j)%7).join("")));
+const agrees=(word,[a,b])=>word.indexOf(a)<word.indexOf(b);
+function distance(word){
+  return Math.min(...standards.map(ref=>contests.filter(pair=>agrees(ref,pair)!==agrees(word,pair)).length));
+}
+const points=range(7).map(i=>{
+  const theta=i*2*Math.PI/7;
+  return [280+122*Math.sin(theta),151-122*Math.cos(theta)];
+});
+let changed=false;
+function drawRing(){
+  const pair=$("contest").value, [a,b]=pair;
+  const rows=changed?[[32,"0123456"],[1,"1023456"]]:[[33,"0123456"]];
+  rows.push([33,"3456012"],[33,"6251403"]);
+  const votes=p=>rows.reduce((sum,[n,w])=>sum+(agrees(w,p)?n:0),0);
+  const lowest=Math.min(...contests.map(votes));
+  const drift=rows.reduce((sum,[n,w])=>sum+n*distance(w),0);
+  let svg="";
+  for(const [i,j] of contests)svg+=rule(...points[i],...points[j],line,1.8);
+  const [x,y]=points[a],[u,v]=points[b], len=Math.hypot(u-x,v-y);
+  const dx=(u-x)/len,dy=(v-y)/len;
+  const point=(along,side=0)=>[x+along*dx-side*dy,y+along*dy+side*dx];
+  svg+=rule(x,y,...point(len-32),violet,5);
+  svg+=path(`M${point(len-44,-8)} L${point(len-26)} L${point(len-44,8)}Z`,violet,2,violet);
+  points.forEach(([cx,cy],i)=>{
+    const color=String(i)===a?violet:String(i)===b?teal:null;
+    svg+=disk(cx,cy,23,color||paper,color||ink,2.5)+label(cx,cy+8,i,26,color?"white":ink);
+  });
+  const step=changed?48:56, top=changed?338:352;
+  rows.forEach(([n,w],i)=>{
+    const cy=top+i*step, ok=agrees(w,pair);
+    svg+=box(17,cy-21,526,42,ok?"#f2ecf7":peach);
+    svg+=label(62,cy+7,n+" ×",21,gray);
+    for(let j=0;j<w.length;j++){
+      const cx=128+58*j, color=w[j]===a?violet:w[j]===b?teal:null;
+      if(color) svg+=disk(cx,cy,17,color);
+      svg+=label(cx,cy+8,w[j],23,color?"white":ink);
+    }
+    if(ok)svg+=path(`M505 ${cy}l6 6 12-14`,teal,3);
+    else svg+=path(`M507 ${cy-7}l14 14m-14 0 14-14`,red,3);
+  });
+  figure("ring",svg,`${a} before ${b}. ${rows.map(([n,w])=>n+" copies of "+w.split("").join(" ")).join(". ")}.`);
+  $("votesFor").textContent=votes(pair)+" / 99";
+  $("minVotes").textContent=lowest+" / 99";
+  $("drift").textContent=fraction(drift,99);
+  $("swapVote").textContent=changed?"Undo swap":"Swap 0 and 1";
+  $("swapVote").setAttribute("aria-pressed",changed);
+}
+fill("contest",contests,([a,b])=>a+" before "+b);
+$("contest").onchange=drawRing;
+$("nextContest").onclick=()=>next("contest");
+$("swapVote").onclick=()=>{changed=!changed;choose("contest","01");};
+choose("contest","03");
+
+// EE-013. Compute the best coverage separately for every possible seat count.
+const names="ABCDE", orders=permutations(names), gaps=[5,8,8,5];
+const seats=range(5).map(i=>i+1);
+const represented=(list,i)=>list.includes(names[i])||list.includes(names[i+1]);
+const coverage=(word,k)=>gaps.reduce((sum,w,i)=>sum+(represented(word.slice(0,k),i)?w:0),0);
+const best=seats.map(k=>Math.max(...orders.map(w=>coverage(w,k))));
+function drawList(){
+  const order=$("order").value, k=+$("size").value, list=order.slice(0,k);
+  const counts=seats.map(n=>coverage(order,n));
+  let low=0;
+  for(let i=1;i<5;i++)if(counts[i]*best[low]<counts[low]*best[i])low=i;
+  let svg="";
+  gaps.forEach((w,i)=>{
+    const x=52+114*i, covered=represented(list,i), color=covered?teal:line;
+    svg+=rule(x,77,x+114,77,color,6)+label(x+57,51,w,28,covered?teal:gray);
+  });
+  [...names].forEach((ch,i)=>{
+    const x=52+114*i, seated=list.includes(ch);
+    svg+=disk(x,77,28,seated?violet:paper,seated?violet:ink,3)+label(x,86,ch,28,seated?"white":ink);
+  });
+  svg+=label(54,172,"List",23,gray);
+  [...order].forEach((ch,i)=>{
+    const x=143+i*86;
+    svg+=box(x-31,141,62,46,i<k?violet:pale)+label(x,173,ch,26,i<k?"white":ink);
+  });
+  svg+=label(54,242,"Seats",21,gray)+label(285,242,"Voters represented",21,gray);
+  seats.forEach((s,i)=>{
+    const y=276+i*51;
+    if(s===k)svg+=box(12,y-24,536,48,pale,8);
+    svg+=label(54,y+8,s,23,s===k?violet:gray);
+    svg+=box(110,y-11,338,22,"#e7dfe6",3);
+    if(counts[i])svg+=box(110,y-11,counts[i]*13,22,teal,3);
+    const end=110+best[i]*13;
+    svg+=rule(end,y-16,end,y+16,ink,3);
+    svg+=label(503,y+8,counts[i]+"/"+best[i],21);
+  });
+  figure("line",svg,"Voters between adjacent names number 5, 8, 8, 5. Current order "+order.split("").join(", ")+". Coverage by size "+counts.join(", ")+".");
+  $("seatCount").textContent=k;
+  $("represented").textContent=counts[k-1]+" / 26";
+  $("optimal").textContent=best[k-1];
+  $("worst").textContent=fraction(counts[low],best[low]);
+  $("centerFirst").setAttribute("aria-pressed",order==="CBDAE");
+  $("sidesFirst").setAttribute("aria-pressed",order==="BDCAE");
+}
+fill("order",orders);
+$("order").onchange=drawList;
+$("centerFirst").onclick=()=>choose("order","CBDAE");
+$("sidesFirst").onclick=()=>choose("order","BDCAE");
+$("size").oninput=drawList;
+choose("order","CBDAE");
+
+// EE-014. The last ballot follows the highest surviving name in each round.
+const fixed=[["ABDCE",1],["ADEBC",1],["BACDE",1],["BCEAD",1],["CDEAB",1],
+             ["CEDAB",2],["DCEAB",1],["DECAB",2],["EABCD",4]];
+$("profile").innerHTML=fixed.map(([w,n])=>`<span>${n} × ${w}</span>`).join("");
+function tally(word){
+  const rounds=[], dropped=[];
+  let alive=[...names];
+  while(alive.length>1){
+    const votes=Object.fromEntries(alive.map(ch=>[ch,0]));
+    const choice=w=>[...w].find(ch=>alive.includes(ch));
+    for(const [w,n] of fixed)votes[choice(w)]+=n;
+    const cast=choice(word);
+    votes[cast]++;
+    const low=Math.min(...Object.values(votes));
+    const bottom=alive.filter(ch=>votes[ch]===low);
+    rounds.push({votes,cast,bottom});
+    if(bottom.length>1)return {rounds,dropped,winner:"Tie"};
+    dropped.push(bottom[0]);
+    alive=alive.filter(ch=>ch!==bottom[0]);
+  }
+  return {rounds,dropped,winner:alive[0]};
+}
+const outcomes=orders.map(w=>tally(w).winner);
+const tieCount=outcomes.filter(w=>w==="Tie").length;
+const winners=[...new Set(outcomes.filter(w=>w!=="Tie"))].sort();
+function drawRunoff(){
+  const word=$("lastVote").value;
+  const {rounds,dropped,winner}=tally(word);
+  let svg=label(280,35,"First choices in each round",25);
+  for(let i=0;i<4;i++)svg+=label(139+111*i,83,"Round "+(i+1),20,gray);
+  [...names].forEach((ch,i)=>{
+    const y=129+i*70;
+    svg+=label(45,y+10,ch,29,ch===winner?teal:ink);
+    for(let j=0;j<4;j++){
+      const x=139+j*111, round=rounds[j];
+      if(!round||!(ch in round.votes)){
+        svg+=label(x,y+7,"–",23,line);
+        continue;
+      }
+      const value=round.votes[ch], loses=round.bottom.includes(ch);
+      const wins=ch===winner&&j===3;
+      svg+=box(x-47,y-29,94,58,wins?teal:loses?peach:"#f0eaf4",6,round.cast===ch?violet:"none",3.5);
+      svg+=label(x,y+3,value,25,wins?"white":loses?"#a03214":ink);
+      svg+=box(x-36,y+13,72,5,wins?"#5ca89f":"#d8cadd",2);
+      if(value)svg+=box(x-36,y+13,value*9,5,wins?"white":loses?red:violet,2);
+    }
+  });
+  svg+=label(280,487,"Last vote     "+rounds.map(r=>r.cast).join("   →   "),25,violet);
+  figure("rounds",svg,rounds.map(({votes,cast},i)=>"Round "+(i+1)+". "+Object.entries(votes).map(([ch,n])=>ch+" "+n).join(", ")+". Last ballot counts for "+cast+".").join(" "));
+  $("winner").textContent=winner;
+  $("drops").textContent=dropped.join(" → ")||"None";
+  const summary=winner==="Tie"?"A tie for last stops this count. ":"";
+  $("runSummary").textContent=summary+`Of the ${orders.length} last ballots, ${tieCount} cause a tie for last. The others let ${winners.join(", ").replace(/, ([A-Z])$/," or $1")} win.`;
+  document.querySelectorAll("[data-word]").forEach(b=>b.setAttribute("aria-pressed",word===b.dataset.word));
+}
+fill("lastVote",orders);
+$("lastVote").onchange=drawRunoff;
+document.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>choose("lastVote",b.dataset.word));
+choose("lastVote","BDAEC");
+
+// EE-015. The judges are counted with multiplicity.
+const base="ABCDEFGH", indices=range(8);
+const pairs=indices.flatMap(i=>indices.slice(i+1).map(j=>base[i]+base[j]));
+const one=[1,2,4].map(d=>indices.map(i=>base[i^d]).join(""));
+const two=range(7).map(k=>base[k+1]+base.slice(0,k)+base.slice(k+2)+base[k]);
+two.push(one[0]);
+const panels=[one,two,one.concat(two)];
+let limit=3;
+function drawRanks(){
+  const pair=$("pair").value, [a,b]=pair, rows=panels[limit-1];
+  const reverse=p=>rows.filter(w=>!agrees(w,p)).length;
+  const correct=rows.reduce((total,w)=>total+indices.filter(i=>w[i]===base[i]).length,0);
+  let svg="";
+  const pitch=Math.min(62,445/rows.length);
+  const top=28+(445-rows.length*pitch)/2;
+  [base,...rows].forEach((word,i)=>{
+    const y=i?top+33+(i-.5)*pitch:top;
+    const ok=agrees(word,pair);
+    const bg=i?(ok?"#f2ecf7":peach):ink;
+    svg+=box(8,y-17,544,35,bg);
+    svg+=label(58,y+7,i?"J"+i:"Order",20,i?(ok?gray:ink):"white");
+    [...word].forEach((ch,j)=>{
+      const x=130+54*j;
+      const color=ch===a?violet:ch===b?teal:null;
+      if(color)svg+=box(x-18,y-15,36,30,color,4);
+      svg+=label(x,y+8,ch,22,!i||color?"white":ink);
+    });
+  });
+  figure("rankTable",svg,"Consensus "+base.split("").join(" ")+". "+rows.map((w,i)=>"Judge "+(i+1)+". "+w.split("").join(" ")).join(". "));
+  $("judges").textContent=rows.length;
+  $("fixed").textContent=correct;
+  $("reversed").textContent=reverse(pair);
+  $("maximum").textContent=Math.max(...pairs.map(reverse));
+  document.querySelectorAll("[data-limit]").forEach(b=>b.setAttribute("aria-pressed",limit===+b.dataset.limit));
+}
+fill("pair",pairs,([a,b])=>a+" before "+b);
+$("pair").onchange=drawRanks;
+$("nextPair").onclick=()=>next("pair");
+document.querySelectorAll("[data-limit]").forEach(b=>b.onclick=()=>{limit=+b.dataset.limit;drawRanks();});
+drawRanks();
+</script>
+</body>
+</html>

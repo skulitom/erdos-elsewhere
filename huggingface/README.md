@@ -17,6 +17,8 @@ tags:
   - optimization
   - discrete-dynamics
   - cellular-automata
+  - social-choice
+  - voting-theory
 configs:
   - config_name: default
     data_files:
@@ -25,17 +27,18 @@ configs:
           - data/one-lap.jsonl
           - data/cuts.jsonl
           - data/dynamics.jsonl
+          - data/ballots.jsonl
 ---
 
 # Erdős Elsewhere
 
-Eleven AI-assisted research questions in three volumes. **One Lap** explores a loop of length one. **Cuts** asks what happens when you divide a stick, a sheet, a ribbon or a square. **Repeat** explores discrete dynamics through a voting grid, five cups of water, a card game and a ring of lights.
+Fifteen AI-assisted research questions in four volumes. **One Lap** explores a loop of length one. **Cuts** asks what happens when you divide a stick, a sheet, a ribbon or a square. **Repeat** explores discrete dynamics through a voting grid, five cups of water, a card game and a ring of lights. **Ballots** asks how much a majority can hide about individual rankings, who gets represented and what a single voter can change.
 
 Each entry pairs a short mathematical question with independently compilable Lean 4 definitions, notes on how the idea evolved, preliminary bounds and links to related work.
 
 **These are candidate questions.** They are inspired by Paul Erdős’s problem-posing style. They were not posed by him. Novelty, difficulty and open status remain unverified.
 
-[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download One Lap](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html) · [Download Cuts](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/cuts.html) · [Download Repeat](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dynamics.html)
+[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download One Lap](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html) · [Download Cuts](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/cuts.html) · [Download Repeat](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dynamics.html) · [Download Ballots](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/ballots.html)
 
 | ID | Question | Field |
 | --- | --- | --- |
@@ -50,6 +53,10 @@ Each entry pairs a short mathematical question with independently compilable Lea
 | [EE-009](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cups.md) | Can one of five cups hit the nearest grid point to one fifth at every even deadline? | Pairwise averaging |
 | [EE-010](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/piles.md) | If each distinct pile height contributes one card, is the single pile uniquely slowest to settle? | Discrete dynamics |
 | [EE-011](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/lights.md) | On a ring of lights, is the runner-up obtained by inverting the winning pattern? | Discrete dynamics |
+| [EE-012](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/dissent.md) | How much freedom do voters have near a two-thirds majority around a circle? | Social choice |
+| [EE-013](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/list.md) | Can one list guarantee at least (1+√5)/4 of the best coverage at every committee size? | Approval voting |
+| [EE-014](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/runoff.md) | How few voters suffice to let one last ballot choose among n−2 runoff winners? | Social choice |
+| [EE-015](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ranks.md) | If at most three judges reverse any pair, how many can get every single position wrong? | Rank aggregation |
 
 ## Load a question
 
@@ -61,7 +68,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains all eleven records. The first seven records are unchanged. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains all fifteen records. The first eleven records are unchanged. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -69,12 +76,12 @@ The single public split contains all eleven records. The first seven records are
 - `first_attempt` and `refinement` explain how a broad idea became a specific target.
 - `bounds`, `notes_url` and `references` give preliminary mathematical results, a worked note and related reading. Hide these columns for an unaided attempt.
 - `lean_toolchain`, `lean_statement` and `lean_targets` give the version, complete Lean source for the problem and names of the target propositions. Some targets take a proposed numerical answer as an argument.
-- `supporting_lemmas` lists separate declarations proved in [One Lap](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap), [Cuts](https://github.com/skulitom/erdos-elsewhere/tree/main/Cuts) or [Repeat](https://github.com/skulitom/erdos-elsewhere/tree/main/Dynamics).
+- `supporting_lemmas` lists separate declarations proved in [One Lap](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap), [Cuts](https://github.com/skulitom/erdos-elsewhere/tree/main/Cuts), [Repeat](https://github.com/skulitom/erdos-elsewhere/tree/main/Dynamics) or [Ballots](https://github.com/skulitom/erdos-elsewhere/tree/main/Ballots).
 
 ## Construction and limits
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All eleven statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 59 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All fifteen statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 92 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

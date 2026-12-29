@@ -1,8 +1,34 @@
 # Erdős Elsewhere
 
-Eleven short mathematical questions in three volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
+Fifteen short mathematical questions in four volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
 
-[Browse all eleven on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+[Browse all fifteen on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+
+## Volume 4 · Ballots
+
+Three judges rank eight contestants. A majority prefers A to B, B to C and so on, with every pair agreeing with alphabetical order. **How many judges put even one contestant in the right place?** It can be zero.
+
+![A circular majority vote, a five-name committee list, a runoff tally and eleven rankings with no correct positions](ballots.svg)
+
+[Download the Ballots demo](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/ballots.html) · [Four JSONL records](data/ballots.jsonl) · [Lean sources](Ballots)
+
+Open the downloaded file in a browser. All four experiments work offline. Swap two names on one ballot, try a different committee list, cast the last vote in a runoff or inspect all 28 pairs in the judges’ rankings.
+
+### [EE-012 · The dissenting ballot](notes/dissent.md)
+
+Seven candidates sit in a circle. Three voters suffice for each candidate to beat the next three clockwise by two votes to one. At this threshold, all ballots must follow one of two routes around the circle. How far can they stray if the required support slips a little?
+
+### [EE-013 · A list for any size](notes/list.md)
+
+Each voter approves two neighbors on a line of candidates. Pick one list before you learn how many people will be seated. Can you always represent at least $(1+\sqrt5)/4$ of the voters you could have reached by knowing the size in advance? Five candidates already rule out any larger guarantee.
+
+### [EE-014 · The last ballot](notes/runoff.md)
+
+Fourteen voters have ranked five candidates. In a runoff the fifteenth voter can elect C, D or E by changing just one ranking. How few voters suffice to give the last voter a choice of $n-2$ different winners among $n$ candidates?
+
+### [EE-015 · Nobody got a place right](notes/ranks.md)
+
+Every judge gets every position wrong. Allow one judge to disagree on each pair and at most three judges can rank eight contestants. Allow two and you can have eight judges. Allow three and you can have eleven. Is the same addition rule exact for every even field of contestants?
 
 ## Volume 3 · Repeat
 
@@ -82,10 +108,14 @@ Estimate the mean height of a circular trail by taking 1, 2, 4, 8, … evenly sp
 
 **Candidate** means the question has a precise formulation and some preliminary analysis. Novelty, open status and difficulty have not been established. The notes link to related literature and give arguments that still need independent review.
 
-Each research target is defined as a proposition. No target is assumed as an axiom. [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
+Each research target is defined as a proposition. No target is assumed as an axiom. [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
 
 | Topic | Lean 4 checks | Further arguments in the note |
 | --- | --- | --- |
+| [Dissent](Ballots/Dissent.lean) | Three voters for every odd circle, and a bound on disagreements in a directed triangle | Two exact reading orders and logarithmic growth of the stability constant |
+| [List](Ballots/Seats.lean) | The universal upper bound and two steps in the greedy argument | Greedy guarantee of three quarters via a comparison of paths |
+| [Runoff](Ballots/Runoff.lean) | Vote conservation, rising minimum, electorate lower bound and the condition for two possible eliminations | Exact maximum number of winners and a construction with a large electorate |
+| [Ranks](Ballots/Ranks.lean) | Chain bound, the two-dissenter construction, and combining panels at powers of two | Exact one-dissenter result, including a bound on how far every rank can move |
 | [Pixel](Dynamics/Pixel.lean) | Six changes on the infinite grid, local voting inequality | Summing disagreements over the grid to bound the count by 37 |
 | [Cups](Dynamics/Cups.lean) | Conservation, parity and the implication from one cup to all five | Spread lower bound from seven moves onward |
 | [Piles](Dynamics/Piles.lean) | Conservation, characterization of fixed positions and settling in at most the tallest height minus one move | Exact time for a single pile and reduction of the search for rivals |
@@ -112,9 +142,12 @@ python checks.py
 python cuts_checks.py
 python settings_check.py
 python dynamics_checks.py
+python ballots_checks.py
 ```
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 59 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 92 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+
+`ballots_checks.py` enumerates circular orders through nine names, checks 5,454 small approval profiles, tries every final ballot in four runoff examples and finds the exact three-dissenter maxima for four, six and eight contestants.
 
 `dynamics_checks.py` replays the voting tile, enumerates cup schedules, checks all 215,307 starting partitions through 40 cards and searches for high-scoring rings of up to 1,024 bulbs. The larger ring searches use the upper bound in the lights note.
 
@@ -124,13 +157,13 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The three UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The four UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
 from pathlib import Path
 
-rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics") for line in
+rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots") for line in
         Path(f"data/{name}.jsonl").read_text(encoding="utf-8").splitlines()]
 print(rows[1]["question"])
 Path("Track.lean").write_text(rows[1]["lean_statement"], encoding="utf-8")
