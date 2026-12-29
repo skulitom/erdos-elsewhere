@@ -1,5 +1,5 @@
 ---
-pretty_name: "Erdős Elsewhere · One Lap"
+pretty_name: "Erdős Elsewhere"
 license: mit
 language:
   - en
@@ -13,26 +13,34 @@ tags:
   - probability
   - geometry
   - real-analysis
+  - fair-division
+  - optimization
 configs:
   - config_name: default
     data_files:
       - split: train
-        path: data/one-lap.jsonl
+        path:
+          - data/one-lap.jsonl
+          - data/cuts.jsonl
 ---
 
-# Erdős Elsewhere · One Lap
+# Erdős Elsewhere
 
-Three AI-assisted research questions about a lap of length one. Each entry pairs a short mathematical question with independently compilable Lean 4 definitions, notes on how the idea evolved, preliminary bounds and links to related work.
+Seven AI-assisted research questions in two volumes. **One Lap** explores a loop of length one. **Cuts** asks what happens when you divide a stick, a sheet, a ribbon or a square. Each entry pairs a short mathematical question with independently compilable Lean 4 definitions, notes on how the idea evolved, preliminary bounds and links to related work.
 
 **These are candidate questions.** They are inspired by Paul Erdős’s problem-posing style. They were not posed by him. Novelty, difficulty and open status remain unverified.
 
-[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download the offline interactive demo](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html)
+[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download One Lap](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html) · [Download Cuts](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/cuts.html)
 
 | ID | Question | Field |
 | --- | --- | --- |
 | [EE-001](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/empty-arc.md) | How long an empty arc can pairwise independent points leave on average? | Probability |
 | [EE-002](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/half-a-lap.md) | Which convex track gives two walkers half a lap apart the largest midpoint hull? | Convex geometry |
 | [EE-003](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-start.md) | Can one starting point keep sampling errors small through every doubling of the grid? | Real analysis |
+| [EE-004](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/announced-cut.md) | How many cuts can you save by hearing the fraction before choosing a stick? | Probability |
+| [EE-005](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/thirds.md) | Can the midpoints of all one-third cuts surround more than a sixth of a convex sheet? | Convex geometry |
+| [EE-006](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ribbon.md) | How evenly can three cuts divide a ribbon whose neighboring weights differ by at most one? | Fair division |
+| [EE-007](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/settings.md) | Can three cut ratios keep a square optimally subdivided forever? | Geometric optimization |
 
 ## Load a question
 
@@ -44,7 +52,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains all three records. It has no answer key, held-out set or difficulty labels. The split name is a loading convention.
+The single public split contains all seven records. The original three IDs and fields are unchanged. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -52,12 +60,12 @@ The single public split contains all three records. It has no answer key, held-o
 - `first_attempt` and `refinement` explain how a broad idea became a specific target.
 - `bounds`, `notes_url` and `references` give preliminary mathematical results, a worked note and related reading. Hide these columns for an unaided attempt.
 - `lean_toolchain`, `lean_statement` and `lean_targets` give the version, complete Lean source for the problem and names of the target propositions. Some targets take a proposed real constant as an argument.
-- `supporting_lemmas` lists separate declarations proved in the [Lean project](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap).
+- `supporting_lemmas` lists separate declarations proved in [One Lap](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap) or [Cuts](https://github.com/skulitom/erdos-elsewhere/tree/main/Cuts).
 
 ## Construction and limits
 
-The collection was developed with OpenAI Codex by brainstorming loop-based questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
+The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All three statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 12 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All seven statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 34 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

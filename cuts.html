@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuts · Erdős Elsewhere</title>
+<style>
+:root {
+  --paper:#f8fbff; --ink:#082e53; --blue:#2456d4; --orange:#e75b2d;
+  --teal:#098679; --muted:#435f78; --rule:#ceddea; --serif:Georgia,serif;
+  color:var(--ink); background:var(--paper); font:17px/1.5 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {width:min(1140px,92%); margin:auto}
+a {color:var(--blue); text-underline-offset:4px}
+a:hover {color:var(--ink)}
+button,input {font:inherit; cursor:pointer; color:inherit; accent-color:var(--blue)}
+button {border:none; background:transparent; padding:0}
+:focus-visible {outline:3px solid var(--orange); outline-offset:4px}
+header,nav,footer,.control,dl div,figcaption,.actions {display:flex; align-items:center}
+header,footer,.control,dl div,.actions {justify-content:space-between; gap:12px}
+header {padding:clamp(18px,4vh,42px) 0 15px}
+.wordmark {display:flex; align-items:center; gap:12px; font:38px var(--serif); letter-spacing:-1.7px}
+header a,footer {color:var(--muted); font-size:.88rem}
+nav {gap:clamp(24px,5vw,68px); border-bottom:1px solid var(--rule)}
+[role=tab] {color:var(--muted); padding:13px 0; font-weight:600; border-bottom:3px solid transparent}
+[role=tab]:hover {color:var(--blue)}
+[aria-selected=true] {color:var(--blue); border-color:currentColor}
+section {display:grid; grid-template-columns:1.43fr 1fr; gap:5%; align-items:center;
+  padding:clamp(28px,4vw,58px) 2% clamp(38px,5vw,72px);
+  grid-template-areas:"figure question" "figure panel"; row-gap:0}
+[hidden] {display:none}
+.question {grid-area:question; align-self:end}
+h1 {font:normal clamp(35px,4.15vw,54px)/1.06 var(--serif); margin:0; letter-spacing:-1.6px; text-wrap:balance}
+p {margin:16px 0 22px; text-wrap:pretty}
+figure {grid-area:figure; margin:0; min-width:0}
+figure svg {display:block; width:100%; overflow:visible}
+svg text {fill:var(--ink); font-family:var(--serif)}
+figcaption {justify-content:center; flex-wrap:wrap; gap:6px 20px; font-size:.86rem; color:var(--muted)}
+figcaption span {display:inline-flex; gap:8px; align-items:center}
+figcaption i {width:18px; height:4px; border-radius:3px; background:var(--orange)}
+figcaption .dot {width:10px; height:10px; border-radius:50%; background:var(--blue)}
+figcaption .diamond {width:10px; height:10px; border-radius:0; transform:rotate(45deg)}
+figcaption .square {width:10px; height:10px; background:var(--teal); border-radius:0}
+figcaption .hull {height:13px; border:2px solid var(--teal); background:#c2ece6}
+.panel {grid-area:panel; align-self:start}
+.control {font-weight:600; font-size:.94rem}
+output {color:var(--blue)}
+input[type=range] {display:block; width:100%; height:28px; margin:6px 0 14px}
+dl {margin:14px 0 20px}
+dl div {padding:8px 0; border-bottom:1px solid var(--rule)}
+dt {font-size:.94rem}
+dd {margin:0; font:23px var(--serif); font-variant-numeric:lining-nums tabular-nums}
+.explain {font-size:.91rem; color:var(--muted); margin:14px 0 22px}
+.primary {border-radius:7px; color:white; background:var(--blue); font-size:.95rem;
+  padding:11px 18px; display:inline-flex; align-items:center; gap:10px; font-weight:600}
+.primary:hover {background:var(--ink)}
+.actions a {font-size:.92rem}
+.shapes {display:flex; margin:0 0 18px; border:1px solid #b5cce1; border-radius:8px}
+.shapes button {flex:1; padding:10px 4px; font-size:.89rem; font-weight:600; border-radius:7px}
+.shapes button:hover {background:#e5edff}
+.shapes button[aria-pressed=true] {background:var(--ink); color:white}
+
+.piece {display:grid; grid-template-columns:3.7em 1fr 4.3em; gap:10px; text-align:left;
+  width:100%; align-items:center; border:1px solid transparent; padding:9px 8px;
+  font-weight:600; font-size:.94rem; border-radius:5px}
+.piece:hover,.piece.current {border-color:#acc5ec; background:#eef5ff}
+.piece:focus-visible {outline-offset:-3px}
+.piece .size {text-align:right}
+.piece span:nth-child(2) {background:#d9e6f2; border-radius:2px; height:11px; position:relative}
+.piece i {display:block; width:var(--length); background:var(--blue); height:100%;
+  border-radius:2px; min-width:1px}
+.piece.ready i {background:var(--teal)}
+.piece.default {color:white; background:var(--blue)}
+.piece.default i {background:#fff}
+.piece.default span:nth-child(2) {background:#90b7ed}
+.piece.default:hover {background:var(--ink)}
+.piece[disabled] {cursor:default}
+#pieces {max-height:244px; overflow:auto; margin-bottom:14px}
+#pieces:empty {display:none}
+#message {min-height:1.5em; margin-bottom:9px}
+figcaption .ready {background:var(--teal)}
+#ribbon .squares {cursor:pointer}
+#ribbon .squares:hover rect {stroke:var(--orange); stroke-width:2}
+dl strong {color:var(--blue); font-weight:normal}
+@media(max-width:960px) {
+ section {grid-template-columns:1.2fr 1fr}
+}
+footer {border-top:1px solid var(--rule); padding:20px 0 30px}
+@media(max-width:800px) {
+  body {width:min(90%,540px)}
+  section {grid-template-columns:1fr; grid-template-areas:"question" "figure" "panel"; gap:16px; padding:28px 0 36px}
+  .question p {margin:12px 0 0}
+  figure {width:min(100%,420px); justify-self:center}
+  figcaption {gap:5px 14px; font-size:.8rem}
+  .wordmark {font-size:31px; gap:6px}
+  header a,footer {font-size:.8rem}
+  nav {justify-content:space-between; gap:6px; font-size:.93rem}
+  .panel {padding-top:6px}
+}
+@media(max-width:390px) {
+  :root {font-size:16px}
+  .wordmark {font-size:28px}
+  .primary {padding:11px}
+  nav {font-size:.84rem}
+  .piece {grid-template-columns:3.6em 1fr 4em}
+  .actions {gap:8px}
+  dd {font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M3 7H24L12 33H3Z" fill="#2456d4"/>
+      <path d="M37 7H30L18 33H37Z" fill="#098679"/>
+      <path d="M29 3L13 37" stroke="#e75b2d" stroke-width="2.5"/>
+    </svg>
+    Cuts
+  </div>
+  <a href="https://github.com/skulitom/erdos-elsewhere">Erdős Elsewhere</a>
+</header>
+<nav role="tablist" aria-label="Questions">
+  <button role="tab" id="prob" aria-controls="stick" aria-selected="true">Stick</button>
+  <button role="tab" id="geo" aria-controls="sheet" aria-selected="false" tabindex="-1">Sheet</button>
+  <button role="tab" id="fair" aria-controls="ribbon" aria-selected="false" tabindex="-1">Ribbon</button>
+  <button role="tab" id="rect" aria-controls="settings" aria-selected="false" tabindex="-1">Rectangles</button>
+</nav>
+<main>
+<section id="stick" role="tabpanel" aria-labelledby="prob">
+  <div class="question">
+    <h1>The announced cut</h1>
+    <p>A machine announces a random fraction before every cut. You choose which piece to feed it. How few cuts can you use to get every piece down to one unit or less?</p>
+  </div>
+  <figure>
+    <svg id="preview" viewBox="0 0 560 340" role="img" aria-label="Proposed split and the pieces it would produce"></svg>
+    <figcaption><span><i class="dot"></i>Longer than one</span><span><i class="square"></i>One or less</span><span><i></i>Next cut</span></figcaption>
+  </figure>
+  <div class="panel">
+    <dl aria-live="polite">
+      <div><dt>Announced fraction</dt><dd id="ratio"></dd></div>
+      <div><dt>Cuts made</dt><dd id="round"></dd></div>
+    </dl>
+    <p id="message" class="control" aria-live="polite"></p>
+    <div id="pieces" role="group" aria-label="Choose a piece to cut"></div>
+    <p class="explain">You start with five units. Every fraction is drawn uniformly between zero and one. Even a short piece can use up a draw. Lengths are rounded for display.</p>
+    <div class="actions">
+      <button class="primary" id="reset">New stick</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/announced-cut.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+<section id="sheet" role="tabpanel" aria-labelledby="geo" hidden>
+  <div class="question">
+    <h1>A third of a sheet</h1>
+    <p>Slice off exactly one third of a convex sheet. Mark the middle of the cut. Can the hull of all possible marks cover more than a sixth of the sheet?</p>
+  </div>
+  <figure>
+    <svg id="paper" viewBox="0 0 560 470" role="img" aria-label="One-third slice, chord midpoint and approximate convex hull of all marks"></svg>
+    <figcaption><span><i class="dot"></i>Midpoint</span><span><i></i>Cut</span><span><i class="hull"></i>Sampled hull</span></figcaption>
+  </figure>
+  <div class="panel">
+    <div class="shapes" role="group" aria-label="Sheet shape">
+      <button aria-pressed="true" data-sheet="0">Triangle</button>
+      <button aria-pressed="false" data-sheet="1">Square</button>
+    </div>
+    <label class="control" for="angle">Cut angle <output id="degrees" for="angle"></output></label>
+    <input type="range" id="angle" min="0" max="359" value="17">
+    <dl>
+      <div><dt>Blue slice</dt><dd id="share"></dd></div>
+      <div><dt>Hull area / sheet area</dt><dd id="hullArea"></dd></div>
+    </dl>
+    <p class="explain" id="sheetNote"></p>
+    <div class="actions">
+      <button class="primary" id="turn">Turn 180°</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/thirds.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+<section id="ribbon" role="tabpanel" aria-labelledby="fair" hidden>
+  <div class="question">
+    <h1>Three cuts in a ribbon</h1>
+    <p>Divide ten swatches into two shares of five. Neighbors differ in weight by at most one. With at most three cuts, how close can the two totals get?</p>
+  </div>
+  <figure>
+    <svg id="cloth" viewBox="0 0 560 480" role="img" aria-label="Ribbon weights and a grid of absolute differences for all 36 choices of run lengths"></svg>
+    <figcaption><span><i class="dot"></i>First share</span><span><i class="square"></i>Second share</span><span><i></i>Selected cuts</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="a">First run length, a <output id="aVal" for="a"></output></label>
+    <input type="range" id="a" min="0" max="5" value="2">
+    <label class="control" for="b">Second run length, b <output id="bVal" for="b"></output></label>
+    <input type="range" id="b" min="0" max="5" value="3">
+    <dl>
+      <div><dt>First total</dt><dd id="first"></dd></div>
+      <div><dt>Second total</dt><dd id="second"></dd></div>
+      <div><dt>Absolute difference</dt><dd id="difference"></dd></div>
+    </dl>
+    <p class="explain">The four runs have lengths a, b, 5 − a and 5 − b. A zero run disappears. Each grid cell shows the difference for one choice. Select a cell or use the sliders.</p>
+    <div class="actions">
+      <button class="primary" id="best">Show a best split</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ribbon.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+<section id="settings" role="tabpanel" aria-labelledby="rect" hidden>
+  <div class="question">
+    <h1>How many settings?</h1>
+    <p>Split a unit square into ever more rectangles. How well can a cutter with just three fixed ratios control the longest diagonal?</p>
+  </div>
+  <figure>
+    <svg id="squares" viewBox="0 0 560 470" role="img" aria-label="A rectangular subdivision with its longest diagonal highlighted"></svg>
+    <figcaption><span><i class="hull"></i>Chosen rectangle</span><span><i></i>Longest diagonal</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="count">Number of rectangles, n <output id="n" for="count"></output></label>
+    <input type="range" id="count" min="1" max="35" value="13">
+    <dl>
+      <div><dt>Longest diagonal, d</dt><dd id="diagonal"></dd></div>
+      <div><dt>Score, n × d²</dt><dd id="score"></dd></div>
+      <div><dt>Next setting</dt><dd id="next"></dd></div>
+    </dl>
+    <p class="explain">Each step splits the longer dimension of the highlighted rectangle. The settings keep about 69.39%, 58.20% or 52% on the larger side. This 35-stage example keeps the score below 3.281072.</p>
+    <div class="actions">
+      <button class="primary" id="step">Make next cut</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/settings.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>These AI-assisted questions have unverified novelty and open status.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const blue="#2456d4", ink="#082e53", teal="#098679", orange="#e75b2d";
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function selectTab(chosen) {
+  for(const tab of tabs) {
+    const active=chosen===tab;
+    tab.setAttribute("aria-selected",active);
+    tab.tabIndex=active ? 0 : -1;
+    $(tab.getAttribute("aria-controls")).hidden=!active;
+  }
+}
+tabs.forEach((tab,i)=>{
+  tab.onclick=()=>selectTab(tab);
+  tab.onkeydown=e=>{
+    const target={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];
+    if(target===undefined) return;
+    e.preventDefault();
+    selectTab(tabs[target]);tabs[target].focus();
+  };
+});
+
+const text=(x,y,content,size=22,color=ink)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" style="fill:${color}">${content}</text>`;
+const line=(a,b,color,w=2,extra="")=>`<path d="M${a}L${b}" stroke="${color}" stroke-width="${w}" ${extra}/>`;
+const box=(x,y,w,h,c,extra="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${extra}/>`;
+const percent=x=>(x*100).toFixed(3)+"%";
+
+// EE-004. The new ratio is generated only when a paid cut has been made or a game begins.
+let pieces,ratio,turns;
+const lengthText=x=>x<.0005?"<0.001":x.toFixed(3);
+function preview(i) {
+  const y=pieces[i], left=ratio*y, right=y-left, cut=48+464*ratio;
+  const tint=x=>x<=1?teal:blue;
+  let svg=text(280,48,`Piece ${i+1}`,24)+text(280,98,lengthText(y),46);
+  svg+=box(48,130,464,36,tint(y),'rx="3"');
+  for(let j=0;j<=10;j++) svg+=line([48+j*46.4,130],[48+j*46.4,139],"white",1.4);
+  svg+=line([cut,112],[cut,185],orange,5);
+  svg+=line([48+232*ratio,174],[151,215],"#9bb6cc",2)+line([280+232*ratio,174],[409,215],"#9bb6cc",2);
+  svg+=box(48,222,206*ratio,23,tint(left))+box(512-206*(1-ratio),222,206*(1-ratio),23,tint(right));
+  svg+=text(151,290,lengthText(left),31,tint(left))+text(409,290,lengthText(right),31,tint(right));
+  $("preview").innerHTML=svg;
+  $("preview").setAttribute("aria-label",`Piece ${i+1}, length ${lengthText(y)}, would split into ${lengthText(left)} and ${lengthText(right)}`);
+  [...$("pieces").children].forEach((el,j)=>el.classList.toggle("current",j===i));
+}
+function newDraw() {
+  const longest=pieces.reduce((i,y,j)=>y>pieces[i]?j:i,0);
+  const done=pieces[longest]<=1;
+  $("pieces").replaceChildren();
+  $("round").textContent=turns;
+  if(done) {
+    $("ratio").textContent="Finished";
+    $("message").textContent=`All ${pieces.length} pieces fit. Total length is five.`;
+    let x=48,svg=text(280,80,`${turns} cuts`,46);
+    for(const y of pieces) {
+      svg+=box(x,128,464*y/5,50,teal,'stroke="white" stroke-width="1.6"');x+=464*y/5;
+    }
+    $("preview").innerHTML=svg+text(280,239,`Longest piece   ${lengthText(pieces[longest])}`,28);
+    $("preview").setAttribute("aria-label","Finished. All lengths are at most one.");
+    return;
+  }
+  do {ratio=Math.random()} while(ratio===0);
+  $("ratio").textContent=ratio.toFixed(5);
+  $("message").textContent="Choose a piece to cut";
+  pieces.forEach((y,i)=>{
+    const button=document.createElement("button");
+    button.className="piece"+(y<=1?" ready":"")+(pieces.length===1?" default":"");
+    button.innerHTML=`<span>Cut ${i+1}</span><span><i style="--length:${100*y/pieces[longest]}%"></i></span><span class="size">${lengthText(y)}</span>`;
+    button.setAttribute("aria-label",`Cut piece ${i+1}, length ${lengthText(y)}${y<=1?", already short":""}`);
+    button.onmouseenter=button.onfocus=()=>preview(i);
+    button.onclick=e=>{
+      const left=y*ratio;
+      pieces.splice(i,1,left,y-left); turns++;
+      newDraw();
+      if(e.detail===0) ($("pieces").children[i]||$("reset")).focus();
+    };
+    $("pieces").append(button);
+  });
+  preview(longest);
+}
+function resetStick() {pieces=[5];turns=0;newDraw()}
+$("reset").onclick=resetStick;
+
+// EE-005. Clip by a half-plane, searching for one third of the area.
+const sheets=[[[280,25],[530,445],[30,445]],[[75,30],[485,30],[485,440],[75,440]]];
+const area=p=>Math.abs(p.reduce((sum,[x,y],i)=>{
+  const [u,v]=p[(i+1)%p.length];return sum+x*v-y*u;
+},0))/2;
+function slice(p,degrees) {
+  const a=degrees*Math.PI/180;
+  const proj=([x,y])=>-x*Math.sin(a)-y*Math.cos(a);
+  const values=p.map(proj), target=area(p)/3;
+  let lo=Math.min(...values), hi=Math.max(...values), cap, chord;
+  for(let step=0;step<47;step++) {
+    const split=(lo+hi)/2;
+    cap=[];chord=[];
+    p.forEach((v,i)=>{
+      const j=(i+1)%p.length, d=values[i]-split, e=values[j]-split;
+      if(d>=0) cap.push(v);
+      if((d>=0)!==(e>=0)) {
+        const hit=v.map((x,k)=>x+(p[j][k]-x)*d/(d-e));
+        cap.push(hit); chord.push(hit);
+      }
+    });
+    if(area(cap)>target) lo=split; else hi=split;
+  }
+  const mid=chord[0].map((x,k)=>(x+chord[1][k])/2);
+  return {cap,chord,mid};
+}
+function hull(points) {
+  const turn=([x,y],[u,v],[s,t])=>(u-x)*(t-y)-(v-y)*(s-x);
+  function chain(pts) {
+    const result=[];
+    for(const p of pts) {
+      while(result.length>=2 && turn(result.at(-2),result.at(-1),p)<=0) result.pop();
+      result.push(p);
+    }
+    result.pop();
+    return result;
+  }
+  points.sort(([x,y],[u,v])=>x-u||y-v);
+  return chain(points).concat(chain(points.reverse()));
+}
+let sheetIndex=0;
+const hulls=[];
+function drawSheet() {
+  const p=sheets[sheetIndex], angle=+$("angle").value;
+  const {cap,chord,mid}=slice(p,angle);
+  const outline=hulls[sheetIndex]??=hull(Array.from({length:720},(_,i)=>slice(p,i/2).mid));
+  const poly=(pts,fill,stroke="none")=>`<polygon points="${pts.join(" ")}" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+  $("paper").innerHTML=poly(p,"#eef4ff")+poly(cap,"#b5d2ff")+poly(p,"none",ink)+
+    poly(outline,"#b7e6df",teal)+line(...chord,orange,5)+
+    `<circle cx="${mid[0]}" cy="${mid[1]}" r="11" fill="${blue}" stroke="white" stroke-width="2.5"/>`;
+  $("degrees").value=angle+"°";
+  $("share").textContent=percent(area(cap)/area(p));
+  $("hullArea").textContent="≈ "+percent(area(outline)/area(p));
+  $("sheetNote").textContent="The outline uses 720 sampled directions. "+(sheetIndex===0?
+    "The triangle’s exact hull is a hexagon covering one sixth of the sheet.":
+    "A half turn selects the parallel cut on the other side of the square.");
+}
+const shapeButtons=[...document.querySelectorAll("[data-sheet]")];
+shapeButtons.forEach((b,i)=>b.onclick=()=>{
+  sheetIndex=i;
+  shapeButtons.forEach((el,j)=>el.setAttribute("aria-pressed",i===j));
+  drawSheet();
+});
+$("angle").oninput=drawSheet;
+$("turn").onclick=()=>{$("angle").value=(+$("angle").value+180)%360;drawSheet()};
+
+// EE-006. A and B receive alternating runs of lengths a, b, 5−a, 5−b.
+const weights=[0,1,2,3,3,4,4,5,6,7];
+const owns=(i,a,b)=>i<a || (i>=a+b && i<5+b);
+function totals(a,b) {
+  const sum=[0,0];
+  weights.forEach((w,i)=>sum[owns(i,a,b)?0:1]+=w);
+  return [sum[0],sum[1],Math.abs(sum[0]-sum[1])];
+}
+function choose(a,b) {$("a").value=a;$("b").value=b;drawRibbon()}
+function drawRibbon() {
+  const a=+$("a").value,b=+$("b").value;
+  let svg=text(280,32,"Swatch weights",24);
+  weights.forEach((w,i)=>{
+    const x=20+52*i;
+    svg+=box(x,59,51,57,owns(i,a,b)?blue:teal)+text(x+26,96,w,28,"white");
+    if(i>0 && owns(i,a,b)!==owns(i-1,a,b)) svg+=line([x,48],[x,127],orange,5);
+  });
+  svg+=text(280,165,"Absolute difference",24);
+  svg+=text(103,204,"b",22)+text(143,204,"a",22);
+  for(let i=0;i<6;i++){
+    svg+=text(189+i*45,204,i,21);
+    svg+=text(103,247+i*41,i,21);
+    for(let j=0;j<6;j++){
+      const diff=totals(i,j)[2], x=168+45*i, y=221+41*j;
+      const selected=i===a&&j===b;
+      svg+=`<g class="squares" data-a="${i}" data-b="${j}">`+
+        box(x,y,42,38,selected?orange:diff===3?"#b7e6df":"#e0ecfc",'rx="4"')+
+        text(x+21,y+26,diff,22,selected?"white":ink)+"</g>";
+    }
+  }
+  $("cloth").innerHTML=svg;
+  $("aVal").value=a;$("bVal").value=b;
+  const [u,v,d]=totals(a,b);
+  $("first").textContent=u;$("second").textContent=v;$("difference").textContent=d;
+}
+$("a").oninput=$("b").oninput=drawRibbon;
+$("cloth").onclick=e=>{
+  const cell=e.target.closest(".squares");
+  if(cell) choose(cell.dataset.a,cell.dataset.b);
+};
+$("best").onclick=()=>choose(1,3);
+
+// EE-007. Retaining the original order resolves ties by creation time.
+const ratios={A:.6939111124913606,B:.5820267805292207,C:.52};
+const word="ABCBBCBCBCCCCCCCBBBBBBBCBBBBBBBCCC";
+const stages=[];
+let boxes=[{x:0,y:0,w:1,h:1}];
+for(let n=1;n<=word.length+1;n++) {
+  const lengths=boxes.map(p=>p.w*p.w+p.h*p.h);
+  const d2=Math.max(...lengths), pick=lengths.indexOf(d2), key=word[n-1];
+  const {x,y,w,h}=boxes[pick];
+  stages.push({boxes,pick,d2,key});
+  if(!key) break;
+  const t=ratios[key];
+  const children=w>=h?
+    [{x,y,w:w*t,h},{x:x+w*t,y,w:w*(1-t),h}]:
+    [{x,y,w,h:h*t},{x,y:y+h*t,w,h:h*(1-t)}];
+  boxes=boxes.filter((_,i)=>i!==pick).concat(children);
+}
+function drawSettings() {
+  const n=+$("count").value, stage=stages[n-1];
+  const {boxes,pick,d2,key}=stage;
+  const X=t=>70+420*t, Y=t=>25+420*t;
+  const p=boxes[pick];
+  let svg=boxes.map(({x,y,w,h},i)=>box(X(x),Y(y),420*w,420*h,i===pick?"#b7e6df":"#edf4ff",
+    `stroke="${ink}" stroke-width="2"`)).join("");
+  svg+=line([X(p.x),Y(p.y)],[X(p.x+p.w),Y(p.y+p.h)],orange,5);
+  $("squares").innerHTML=svg;
+  $("n").value=n;
+  $("diagonal").textContent=Math.sqrt(d2).toFixed(6);
+  $("score").textContent=(n*d2).toFixed(7);
+  $("next").textContent=key?key+" · "+(ratios[key]*100).toFixed(3)+"%":"End of example";
+  $("step").textContent=key?"Make next cut":"Start over";
+}
+$("count").oninput=drawSettings;
+$("step").onclick=()=>{$("count").value=+$("count").value%35+1;drawSettings()};
+resetStick();
+drawSheet();
+drawRibbon();
+drawSettings();
+</script>
+</body>
+</html>

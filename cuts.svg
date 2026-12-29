@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2240 600" font-family="Georgia,serif" fill="#082e53">
+<title>Cuts. Four illustrated questions</title>
+<rect width="2240" height="600" fill="#f8fbff" rx="18"/>
+<g transform="translate(0 84)"><text x="280" y="48" font-size="24" text-anchor="middle" style="fill:#082e53">Piece 1</text>
+<text x="280" y="98" font-size="46" text-anchor="middle" style="fill:#082e53">5.000</text>
+<rect x="48" y="130" width="464" height="36" fill="#2456d4" rx="3">
+</rect>
+<path d="M48,130L48,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M94.4,130L94.4,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M140.8,130L140.8,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M187.2,130L187.2,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M233.6,130L233.6,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M280,130L280,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M326.4,130L326.4,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M372.8,130L372.8,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M419.2,130L419.2,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M465.599,130L465.599,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M512,130L512,139" stroke="white" stroke-width="1.4">
+</path>
+<path d="M278.731,112L278.731,185" stroke="#e75b2d" stroke-width="5">
+</path>
+<path d="M163.365,174L151,215" stroke="#9bb6cc" stroke-width="2">
+</path>
+<path d="M395.365,174L409,215" stroke="#9bb6cc" stroke-width="2">
+</path>
+<rect x="48" y="222" width="102.437" height="23" fill="#2456d4">
+</rect>
+<rect x="408.437" y="222" width="103.562" height="23" fill="#2456d4">
+</rect>
+<text x="151" y="290" font-size="31" text-anchor="middle" style="fill:#2456d4">2.486</text>
+<text x="409" y="290" font-size="31" text-anchor="middle" style="fill:#2456d4">2.514</text></g>
+<text font-size="36" x="280" y="552" text-anchor="middle">The announced cut</text>
+<g transform="translate(560 24)"><polygon points="280,25 530,445 30,445" fill="#eef4ff" stroke="none" stroke-width="3" stroke-linejoin="round">
+</polygon>
+<polygon points="280,25 400.075,226.727 106.498,316.482" fill="#b5d2ff" stroke="none" stroke-width="3" stroke-linejoin="round">
+</polygon>
+<polygon points="280,25 530,445 30,445" fill="none" stroke="#082e53" stroke-width="3" stroke-linejoin="round">
+</polygon>
+<polygon points="196.785,304.900 238.200,235.663 321.799,235.663 363.214,304.900 321.485,374.939 238.514,374.939" fill="#b7e6df" stroke="#098679" stroke-width="3" stroke-linejoin="round">
+</polygon>
+<path d="M400.075,226.727L106.498,316.482" stroke="#e75b2d" stroke-width="5">
+</path>
+<circle cx="253.287" cy="271.604" r="11" fill="#2456d4" stroke="white" stroke-width="2.5">
+</circle></g>
+<text font-size="36" x="840" y="552" text-anchor="middle">A third of a sheet</text>
+<g transform="translate(1120 22)"><text x="280" y="32" font-size="24" text-anchor="middle" style="fill:#082e53">Swatch weights</text>
+<rect x="20" y="59" width="51" height="57" fill="#2456d4">
+</rect>
+<text x="46" y="96" font-size="28" text-anchor="middle" style="fill:white">0</text>
+<rect x="72" y="59" width="51" height="57" fill="#2456d4">
+</rect>
+<text x="98" y="96" font-size="28" text-anchor="middle" style="fill:white">1</text>
+<rect x="124" y="59" width="51" height="57" fill="#098679">
+</rect>
+<text x="150" y="96" font-size="28" text-anchor="middle" style="fill:white">2</text>
+<path d="M124,48L124,127" stroke="#e75b2d" stroke-width="5">
+</path>
+<rect x="176" y="59" width="51" height="57" fill="#098679">
+</rect>
+<text x="202" y="96" font-size="28" text-anchor="middle" style="fill:white">3</text>
+<rect x="228" y="59" width="51" height="57" fill="#098679">
+</rect>
+<text x="254" y="96" font-size="28" text-anchor="middle" style="fill:white">3</text>
+<rect x="280" y="59" width="51" height="57" fill="#2456d4">
+</rect>
+<text x="306" y="96" font-size="28" text-anchor="middle" style="fill:white">4</text>
+<path d="M280,48L280,127" stroke="#e75b2d" stroke-width="5">
+</path>
+<rect x="332" y="59" width="51" height="57" fill="#2456d4">
+</rect>
+<text x="358" y="96" font-size="28" text-anchor="middle" style="fill:white">4</text>
+<rect x="384" y="59" width="51" height="57" fill="#2456d4">
+</rect>
+<text x="410" y="96" font-size="28" text-anchor="middle" style="fill:white">5</text>
+<rect x="436" y="59" width="51" height="57" fill="#098679">
+</rect>
+<text x="462" y="96" font-size="28" text-anchor="middle" style="fill:white">6</text>
+<path d="M436,48L436,127" stroke="#e75b2d" stroke-width="5">
+</path>
+<rect x="488" y="59" width="51" height="57" fill="#098679">
+</rect>
+<text x="514" y="96" font-size="28" text-anchor="middle" style="fill:white">7</text>
+<text x="280" y="165" font-size="24" text-anchor="middle" style="fill:#082e53">Absolute difference</text>
+<text x="103" y="204" font-size="22" text-anchor="middle" style="fill:#082e53">b</text>
+<text x="143" y="204" font-size="22" text-anchor="middle" style="fill:#082e53">a</text>
+<text x="189" y="204" font-size="21" text-anchor="middle" style="fill:#082e53">0</text>
+<text x="103" y="247" font-size="21" text-anchor="middle" style="fill:#082e53">0</text>
+<g class="squares" data-a="0" data-b="0">
+<rect x="168" y="221" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="189" y="247" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="0" data-b="1">
+<rect x="168" y="262" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="189" y="288" font-size="22" text-anchor="middle" style="fill:#082e53">9</text>
+</g>
+<g class="squares" data-a="0" data-b="2">
+<rect x="168" y="303" width="42" height="38" fill="#b7e6df" rx="4">
+</rect>
+<text x="189" y="329" font-size="22" text-anchor="middle" style="fill:#082e53">3</text>
+</g>
+<g class="squares" data-a="0" data-b="3">
+<rect x="168" y="344" width="42" height="38" fill="#b7e6df" rx="4">
+</rect>
+<text x="189" y="370" font-size="22" text-anchor="middle" style="fill:#082e53">3</text>
+</g>
+<g class="squares" data-a="0" data-b="4">
+<rect x="168" y="385" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="189" y="411" font-size="22" text-anchor="middle" style="fill:#082e53">9</text>
+</g>
+<g class="squares" data-a="0" data-b="5">
+<rect x="168" y="426" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="189" y="452" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<text x="234" y="204" font-size="21" text-anchor="middle" style="fill:#082e53">1</text>
+<text x="103" y="288" font-size="21" text-anchor="middle" style="fill:#082e53">1</text>
+<g class="squares" data-a="1" data-b="0">
+<rect x="213" y="221" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="234" y="247" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="1" data-b="1">
+<rect x="213" y="262" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="234" y="288" font-size="22" text-anchor="middle" style="fill:#082e53">11</text>
+</g>
+<g class="squares" data-a="1" data-b="2">
+<rect x="213" y="303" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="234" y="329" font-size="22" text-anchor="middle" style="fill:#082e53">7</text>
+</g>
+<g class="squares" data-a="1" data-b="3">
+<rect x="213" y="344" width="42" height="38" fill="#b7e6df" rx="4">
+</rect>
+<text x="234" y="370" font-size="22" text-anchor="middle" style="fill:#082e53">3</text>
+</g>
+<g class="squares" data-a="1" data-b="4">
+<rect x="213" y="385" width="42" height="38" fill="#b7e6df" rx="4">
+</rect>
+<text x="234" y="411" font-size="22" text-anchor="middle" style="fill:#082e53">3</text>
+</g>
+<g class="squares" data-a="1" data-b="5">
+<rect x="213" y="426" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="234" y="452" font-size="22" text-anchor="middle" style="fill:#082e53">9</text>
+</g>
+<text x="279" y="204" font-size="21" text-anchor="middle" style="fill:#082e53">2</text>
+<text x="103" y="329" font-size="21" text-anchor="middle" style="fill:#082e53">2</text>
+<g class="squares" data-a="2" data-b="0">
+<rect x="258" y="221" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="279" y="247" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="2" data-b="1">
+<rect x="258" y="262" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="279" y="288" font-size="22" text-anchor="middle" style="fill:#082e53">13</text>
+</g>
+<g class="squares" data-a="2" data-b="2">
+<rect x="258" y="303" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="279" y="329" font-size="22" text-anchor="middle" style="fill:#082e53">11</text>
+</g>
+<g class="squares" data-a="2" data-b="3">
+<rect x="258" y="344" width="42" height="38" fill="#e75b2d" rx="4">
+</rect>
+<text x="279" y="370" font-size="22" text-anchor="middle" style="fill:white">7</text>
+</g>
+<g class="squares" data-a="2" data-b="4">
+<rect x="258" y="385" width="42" height="38" fill="#b7e6df" rx="4">
+</rect>
+<text x="279" y="411" font-size="22" text-anchor="middle" style="fill:#082e53">3</text>
+</g>
+<g class="squares" data-a="2" data-b="5">
+<rect x="258" y="426" width="42" height="38" fill="#b7e6df" rx="4">
+</rect>
+<text x="279" y="452" font-size="22" text-anchor="middle" style="fill:#082e53">3</text>
+</g>
+<text x="324" y="204" font-size="21" text-anchor="middle" style="fill:#082e53">3</text>
+<text x="103" y="370" font-size="21" text-anchor="middle" style="fill:#082e53">3</text>
+<g class="squares" data-a="3" data-b="0">
+<rect x="303" y="221" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="324" y="247" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="3" data-b="1">
+<rect x="303" y="262" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="324" y="288" font-size="22" text-anchor="middle" style="fill:#082e53">15</text>
+</g>
+<g class="squares" data-a="3" data-b="2">
+<rect x="303" y="303" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="324" y="329" font-size="22" text-anchor="middle" style="fill:#082e53">13</text>
+</g>
+<g class="squares" data-a="3" data-b="3">
+<rect x="303" y="344" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="324" y="370" font-size="22" text-anchor="middle" style="fill:#082e53">11</text>
+</g>
+<g class="squares" data-a="3" data-b="4">
+<rect x="303" y="385" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="324" y="411" font-size="22" text-anchor="middle" style="fill:#082e53">7</text>
+</g>
+<g class="squares" data-a="3" data-b="5">
+<rect x="303" y="426" width="42" height="38" fill="#b7e6df" rx="4">
+</rect>
+<text x="324" y="452" font-size="22" text-anchor="middle" style="fill:#082e53">3</text>
+</g>
+<text x="369" y="204" font-size="21" text-anchor="middle" style="fill:#082e53">4</text>
+<text x="103" y="411" font-size="21" text-anchor="middle" style="fill:#082e53">4</text>
+<g class="squares" data-a="4" data-b="0">
+<rect x="348" y="221" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="369" y="247" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="4" data-b="1">
+<rect x="348" y="262" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="369" y="288" font-size="22" text-anchor="middle" style="fill:#082e53">15</text>
+</g>
+<g class="squares" data-a="4" data-b="2">
+<rect x="348" y="303" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="369" y="329" font-size="22" text-anchor="middle" style="fill:#082e53">15</text>
+</g>
+<g class="squares" data-a="4" data-b="3">
+<rect x="348" y="344" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="369" y="370" font-size="22" text-anchor="middle" style="fill:#082e53">13</text>
+</g>
+<g class="squares" data-a="4" data-b="4">
+<rect x="348" y="385" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="369" y="411" font-size="22" text-anchor="middle" style="fill:#082e53">11</text>
+</g>
+<g class="squares" data-a="4" data-b="5">
+<rect x="348" y="426" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="369" y="452" font-size="22" text-anchor="middle" style="fill:#082e53">9</text>
+</g>
+<text x="414" y="204" font-size="21" text-anchor="middle" style="fill:#082e53">5</text>
+<text x="103" y="452" font-size="21" text-anchor="middle" style="fill:#082e53">5</text>
+<g class="squares" data-a="5" data-b="0">
+<rect x="393" y="221" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="414" y="247" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="5" data-b="1">
+<rect x="393" y="262" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="414" y="288" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="5" data-b="2">
+<rect x="393" y="303" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="414" y="329" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="5" data-b="3">
+<rect x="393" y="344" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="414" y="370" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="5" data-b="4">
+<rect x="393" y="385" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="414" y="411" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g>
+<g class="squares" data-a="5" data-b="5">
+<rect x="393" y="426" width="42" height="38" fill="#e0ecfc" rx="4">
+</rect>
+<text x="414" y="452" font-size="22" text-anchor="middle" style="fill:#082e53">17</text>
+</g></g>
+<text font-size="36" x="1400" y="552" text-anchor="middle">Three cuts in a ribbon</text>
+<g transform="translate(1680 22)"><rect x="70" y="152.114" width="169.627" height="117.336" fill="#b7e6df" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="239.627" y="25" width="121.815" height="142.277" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="239.627" y="167.277" width="121.815" height="102.174" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="361.442" y="25" width="128.557" height="113.568" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="361.442" y="138.568" width="128.557" height="104.832" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="70" y="269.451" width="169.627" height="102.174" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="70" y="371.625" width="169.627" height="73.374" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="361.442" y="243.4" width="128.557" height="104.832" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="361.442" y="348.232" width="128.557" height="96.768" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="239.627" y="269.451" width="121.815" height="91.285" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="239.627" y="360.736" width="121.815" height="84.263" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="70" y="25" width="88.206" height="127.114" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<rect x="158.206" y="25" width="81.421" height="127.114" fill="#edf4ff" stroke="#082e53" stroke-width="2">
+</rect>
+<path d="M70,152.114L239.627,269.451" stroke="#e75b2d" stroke-width="5">
+</path></g>
+<text font-size="36" x="1960" y="552" text-anchor="middle">How many settings?</text>
+</svg>
