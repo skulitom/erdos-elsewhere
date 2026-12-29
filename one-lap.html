@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Lap · Erdős Elsewhere</title>
+<style>
+:root {
+  --paper:#f8fbff; --ink:#082e53; --blue:#2456d4; --orange:#e75b2d;
+  --teal:#098679; --muted:#435f78; --rule:#ceddea; --serif:Georgia,serif;
+  color:var(--ink); background:var(--paper); font:17px/1.5 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {width:min(1140px,92%); margin:auto}
+a {color:var(--blue); text-underline-offset:4px}
+a:hover {color:var(--ink)}
+button,input {font:inherit; cursor:pointer; color:inherit; accent-color:var(--blue)}
+button {border:none; background:transparent; padding:0}
+:focus-visible {outline:3px solid var(--orange); outline-offset:4px}
+header,nav,footer,.control,dl div,figcaption,.actions {display:flex; align-items:center}
+header,footer,.control,dl div,.actions {justify-content:space-between; gap:12px}
+header {padding:clamp(18px,4vh,42px) 0 15px}
+.wordmark {display:flex; align-items:center; gap:12px; font:38px var(--serif); letter-spacing:-1.7px}
+header a,footer {color:var(--muted); font-size:.88rem}
+nav {gap:clamp(24px,5vw,68px); border-bottom:1px solid var(--rule)}
+[role=tab] {color:var(--muted); padding:13px 0; font-weight:600; border-bottom:3px solid transparent}
+[role=tab]:hover {color:var(--blue)}
+[aria-selected=true] {color:var(--blue); border-color:currentColor}
+section {display:grid; grid-template-columns:1.43fr 1fr; gap:5%; align-items:center;
+  padding:clamp(28px,4vw,58px) 2% clamp(38px,5vw,72px);
+  grid-template-areas:"figure question" "figure panel"; row-gap:0}
+[hidden] {display:none}
+.question {grid-area:question; align-self:end}
+h1 {font:normal clamp(35px,4.15vw,54px)/1.06 var(--serif); margin:0; letter-spacing:-1.6px; text-wrap:balance}
+p {margin:16px 0 22px; text-wrap:pretty}
+figure {grid-area:figure; margin:0; min-width:0}
+figure svg {display:block; width:100%; overflow:visible}
+svg text {fill:var(--ink); font-family:var(--serif)}
+figcaption {justify-content:center; flex-wrap:wrap; gap:6px 20px; font-size:.86rem; color:var(--muted)}
+figcaption span {display:inline-flex; gap:8px; align-items:center}
+figcaption i {width:18px; height:4px; border-radius:3px; background:var(--orange)}
+figcaption .dot {width:10px; height:10px; border-radius:50%; background:var(--blue)}
+figcaption .diamond {width:10px; height:10px; border-radius:0; transform:rotate(45deg)}
+figcaption .square {width:10px; height:10px; background:var(--teal); border-radius:0}
+figcaption .hull {height:13px; border:2px solid var(--teal); background:#c2ece6}
+.panel {grid-area:panel; align-self:start}
+.control {font-weight:600; font-size:.94rem}
+output {color:var(--blue)}
+input[type=range] {display:block; width:100%; height:28px; margin:6px 0 14px}
+dl {margin:14px 0 20px}
+dl div {padding:8px 0; border-bottom:1px solid var(--rule)}
+dt {font-size:.94rem}
+dd {margin:0; font:23px var(--serif); font-variant-numeric:lining-nums tabular-nums}
+.explain {font-size:.91rem; color:var(--muted); margin:14px 0 22px}
+.primary {border-radius:7px; color:white; background:var(--blue); font-size:.95rem;
+  padding:11px 18px; display:inline-flex; align-items:center; gap:10px; font-weight:600}
+.primary:hover {background:var(--ink)}
+.actions a {font-size:.92rem}
+.shapes {display:flex; margin:0 0 18px; border:1px solid #b5cce1; border-radius:8px}
+.shapes button {flex:1; padding:10px 4px; font-size:.89rem; font-weight:600; border-radius:7px}
+.shapes button:hover {background:#e5edff}
+.shapes button[aria-pressed=true] {background:var(--ink); color:white}
+#sums div {display:grid; grid-template-columns:6em 1fr 5em}
+#sums dd {text-align:right}
+.bar {height:6px; background:#e0e9f3; position:relative}
+.bar::before {content:""; display:block; height:100%; width:var(--value); background:var(--blue)}
+.bar::after {content:""; position:absolute; height:14px; width:2px; background:var(--orange); left:30.4%; top:-4px}
+footer {border-top:1px solid var(--rule); padding:20px 0 30px}
+@media(max-width:800px) {
+  body {width:min(90%,540px)}
+  section {grid-template-columns:1fr; grid-template-areas:"question" "figure" "panel"; gap:16px; padding:28px 0 36px}
+  .question p {margin:12px 0 0}
+  figure {width:min(100%,420px); justify-self:center}
+  figcaption {gap:5px 14px; font-size:.8rem}
+  .wordmark {font-size:31px; gap:6px}
+  header a,footer {font-size:.8rem}
+  nav {justify-content:space-between; gap:6px; font-size:.93rem}
+  .panel {padding-top:6px}
+}
+@media(max-width:390px) {
+  :root {font-size:16px}
+  .wordmark {font-size:28px}
+  .primary {padding:11px}
+  #sums div {grid-template-columns:5.5em 1fr 4.7em; gap:6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">
+    <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="16" fill="none" stroke="#2456d4" stroke-width="3" stroke-dasharray="76 25"/>
+      <path d="M20 4A16 16 0 0 1 36 20" fill="none" stroke="#e75b2d" stroke-width="3"/>
+      <circle cx="20" cy="4" r="4" fill="#082e53"/><circle cx="36" cy="20" r="4" fill="#082e53"/>
+    </svg>
+    One Lap
+  </div>
+  <a href="https://github.com/skulitom/erdos-elsewhere">Erdős Elsewhere</a>
+</header>
+<nav role="tablist" aria-label="Questions">
+  <button role="tab" id="prob" aria-controls="arc" aria-selected="true">Probability</button>
+  <button role="tab" id="geo" aria-controls="walk" aria-selected="false" tabindex="-1">Geometry</button>
+  <button role="tab" id="real" aria-controls="trail" aria-selected="false" tabindex="-1">Analysis</button>
+</nav>
+<main>
+<section id="arc" role="tabpanel" aria-labelledby="prob">
+  <div class="question">
+    <h1>The longest empty arc</h1>
+    <p>Every pair of points is independent and uniform on a circle of length one. How long can the largest gap be on average?</p>
+  </div>
+  <figure>
+    <svg id="circle" viewBox="0 0 560 460" role="img" aria-label="A circle with points, a reserved empty sector and the longest gap"></svg>
+    <figcaption><span><i class="dot"></i>Point</span><span><i class="hull"></i>Empty sector</span><span><i></i>Longest gap</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="count">Points per occupied sector <output id="countVal" for="count"></output></label>
+    <input type="range" id="count" min="2" max="10" step="1" value="5">
+    <dl>
+      <div><dt>Guaranteed gap</dt><dd id="floor"></dd></div>
+      <div><dt>Longest gap this draw</dt><dd id="gap"></dd></div>
+    </dl>
+    <p class="explain" id="recipe"></p>
+    <div class="actions">
+      <button class="primary" id="shuffle"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 8A7 7 0 1 0 16 14M17 3V8H12" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle points</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/empty-arc.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+<section id="walk" role="tabpanel" aria-labelledby="geo" hidden>
+  <div class="question">
+    <h1>Half a lap apart</h1>
+    <p>Two walkers circle a convex park at equal speed, half a lap apart. Which park of perimeter one gives their midpoint the largest convex hull?</p>
+  </div>
+  <figure>
+    <svg id="park" viewBox="0 0 560 460" role="img" aria-label="Two walkers joined by a string and the hull of the midpoint trail"></svg>
+    <figcaption><span><i class="dot"></i>Walkers</span><span><i class="diamond"></i>Midpoint</span><span><i class="hull"></i>Midpoint hull</span></figcaption>
+  </figure>
+  <div class="panel">
+    <div class="shapes" role="group" aria-label="Park shape">
+      <button aria-pressed="true" data-park="0">Equilateral</button>
+      <button aria-pressed="false" data-park="1">Scalene</button>
+      <button aria-pressed="false" data-park="2">Square</button>
+    </div>
+    <label class="control" for="distance">First walker's position <output id="lap" for="distance"></output></label>
+    <input type="range" id="distance" min="0" max="1000" step="1" value="78">
+    <dl><div><dt>Hull area over a full lap</dt><dd id="area"></dd></div></dl>
+    <p class="explain" id="parkNote"></p>
+    <div class="actions">
+      <button class="primary" id="play">Start walking</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/half-a-lap.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+<section id="trail" role="tabpanel" aria-labelledby="real" hidden>
+  <div class="question">
+    <h1>One start for every grid</h1>
+    <p>Measure a trail at evenly spaced points, doubling the readings each lap. Can one start keep the error small on every lap?</p>
+  </div>
+  <figure>
+    <svg id="plot" viewBox="0 0 560 410" role="img" aria-label="The height of a periodic trail and four readings a quarter lap apart"></svg>
+    <figcaption><span><i class="diamond"></i>Start</span><span><i class="dot"></i>Add for 2</span><span><i class="square"></i>Add for 4</span></figcaption>
+  </figure>
+  <div class="panel">
+    <label class="control" for="phase">Starting position <output id="phaseVal" for="phase"></output></label>
+    <input type="range" id="phase" min="0" max="1000" step="1" value="605">
+    <dl id="sums">
+      <div><dt>1 reading</dt><dd class="bar" aria-hidden="true"></dd><dd></dd></div>
+      <div><dt>2 readings</dt><dd class="bar" aria-hidden="true"></dd><dd></dd></div>
+      <div><dt>4 readings</dt><dd class="bar" aria-hidden="true"></dd><dd></dd></div>
+    </dl>
+    <p class="explain">The trail has mean zero and slope at most one in magnitude. Each bar shows the absolute sum of the readings. At least one always reaches the orange mark at 0.076.</p>
+    <div class="actions">
+      <button class="primary" id="best">Try a best start</button>
+      <a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-start.md">Read the proof note</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>These AI-assisted questions have unverified novelty and open status.</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const blue="#2456d4", ink="#082e53", teal="#098679", orange="#e75b2d";
+const unit = x => x - Math.floor(x);
+const point = ([x,y],r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="white" stroke-width="1.5"/>`;
+const diamond = ([x,y],r) => `<path d="M${x} ${y-r}l${r} ${r} -${r} ${r} -${r} -${r}Z" fill="${orange}" stroke="white" stroke-width="2"/>`;
+const line = (a,b,c,w=1,extra="") => `<path d="M${a}L${b}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const label = (x,y,txt,size=19,anchor="middle") => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}">${txt}</text>`;
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(chosen) {
+  pause();
+  for (const tab of tabs) {
+    const selected = tab===chosen;
+    tab.setAttribute("aria-selected", selected);
+    tab.tabIndex=selected ? 0 : -1;
+    $(tab.getAttribute("aria-controls")).hidden=!selected;
+  }
+}
+tabs.forEach((tab,i) => {
+  tab.onclick=() => selectTab(tab);
+  tab.onkeydown=e => {
+    const target = {ArrowLeft:(i+2)%3, ArrowRight:(i+1)%3, Home:0, End:2}[e.key];
+    if(target===undefined) return;
+    e.preventDefault();
+    selectTab(tabs[target]);
+    tabs[target].focus();
+  };
+});
+
+// EE-001. Labels are invisible, so a final permutation leaves the figure unchanged.
+const polar = (t,r) => [280+r*Math.sin(2*Math.PI*t),228-r*Math.cos(2*Math.PI*t)];
+function arc(t,u,r) {
+  return `M${polar(t,r)}A${r} ${r} 0 ${u-t>0.5?1:0} 1 ${polar(u,r)}`;
+}
+function drawCircle() {
+  const k=+$("count").value, m=k+1, omit=Math.floor(Math.random()*m);
+  const pts=[];
+  let svg="";
+  for(let j=0;j<m;j++) {
+    const a=j/m,b=(j+1)/m;
+    if(j===omit) {
+      svg+=`<path d="${arc(a,b,178)}L${polar(b,106)}A106 106 0 0 0 ${polar(a,106)}Z" fill="#c2ece6" stroke="${teal}" stroke-width="1.7"/>`;
+    } else {
+      for(let i=0;i<k;i++) pts.push((j+Math.random())/m);
+    }
+    svg+=line(polar(a,106),polar(a,188),"#7998b5",1.25);
+  }
+  pts.sort((a,b)=>a-b);
+  let start=0,gap=0;
+  pts.forEach((p,i)=>{
+    const g=(pts[i+1]??(pts[0]+1))-p;
+    if(g>gap) { start=p; gap=g; }
+  });
+  svg+='<circle cx="280" cy="228" r="178" fill="none" stroke="#7496ba" stroke-width="2"/>';
+  for(let i=0;i<100;i++) svg+=line(polar(i/100,197),polar(i/100,i%5?201:206),"#94aec6",1.2);
+  svg+=`<path d="${arc(start,start+gap,211)}" fill="none" stroke="${orange}" stroke-width="7" stroke-linecap="round"/>`;
+  for(const t of [start,start+gap]) svg+=line(polar(t,178),polar(t,211),orange,2);
+  svg+=pts.map(t=>point(polar(t,178),k<7?6.5:4.8,blue)).join("");
+  $("circle").innerHTML=svg+label(280,235,k*k,70)+label(280,268,"points",23);
+  $("countVal").value=k;
+  $("gap").textContent=gap.toFixed(4);
+  $("floor").textContent=`1/${m} ≈ ${(1/m).toFixed(4)}`;
+  $("recipe").textContent=`Leave one of ${m} equal sectors empty at random. Place ${k} points independently in each remaining sector and shuffle their labels.`;
+}
+$("count").oninput=$("shuffle").onclick=drawCircle;
+
+// EE-002. For any triangle the three vertex events give the entire midpoint hull.
+const tracks=[
+  [[280,36],[500,36+220*Math.sqrt(3)],[60,36+220*Math.sqrt(3)]],
+  [[168,60],[519,382],[41,382]],
+  [[101,51],[459,51],[459,409],[101,409]]
+];
+const captions=[
+  "The midpoint travels along a smaller equilateral triangle. Its sides are a quarter as long as the park’s sides.",
+  "The midpoint turns whenever a walker reaches a corner. Try moving between two turns along one of the inner triangle’s sides.",
+  "The walkers are opposite through the center at every moment. The midpoint stays still and its hull has zero area."
+];
+let shape=0, frame=0, lastTime=0, progress=0;
+function drawPark() {
+  const v=tracks[shape], next=i=>v[(i+1)%v.length];
+  const lengths=v.map(([x,y],i)=>Math.hypot(x-next(i)[0],y-next(i)[1]));
+  const offsets=[0];
+  for(const len of lengths) offsets.push(offsets.at(-1)+len);
+  const perimeter=offsets.at(-1);
+  function at(t) {
+    const s=unit(t)*perimeter;
+    let i=0;
+    while(i<v.length-1 && offsets[i+1]<s) i++;
+    const u=(s-offsets[i])/lengths[i];
+    return v[i].map((x,j)=>x+(next(i)[j]-x)*u);
+  }
+  const mid=(a,b)=>a.map((x,i)=>(x+b[i])/2);
+  const marks=v.map((p,i)=>mid(p,at(offsets[i]/perimeter+0.5)));
+  const twice=marks.reduce((sum,[x,y],i)=>{
+    const [u,w]=marks[(i+1)%marks.length];
+    return sum+x*w-u*y;
+  },0);
+  const t=+$("distance").value/1000;
+  const a=at(t), b=at(t+0.5);
+  let svg=`<polygon points="${v.join(" ")}" fill="#edf4ff" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;
+  for(let i=0;i<60;i++) svg+=`<circle cx="${at(i/60)[0]}" cy="${at(i/60)[1]}" r="${i%5?2:3}" fill="${ink}"/>`;
+  if(shape!==2) svg+=`<polygon points="${marks.join(" ")}" fill="#c2ece6" stroke="${teal}" stroke-width="4" stroke-linejoin="round"/>`;
+  svg+=line(a,b,ink,2.5,'stroke-dasharray="7 4"')+point(a,11,blue)+point(b,11,blue)+diamond(mid(a,b),13);
+  $("park").innerHTML=svg;
+  $("area").textContent=(Math.abs(twice)/(2*perimeter**2)).toFixed(6);
+  $("parkNote").textContent=captions[shape];
+  $("lap").value=t.toFixed(3);
+}
+function pause() {
+  cancelAnimationFrame(frame);
+  frame=0;
+  $("play").textContent="Start walking";
+}
+function advance(now) {
+  progress=unit(progress+Math.min(100,now-lastTime)/16000);
+  lastTime=now;
+  $("distance").value=Math.round(progress*1000);
+  drawPark();
+  frame=requestAnimationFrame(advance);
+}
+$("play").onclick=()=>{
+  if(frame) return pause();
+  progress=+$("distance").value/1000;
+  lastTime=performance.now();
+  $("play").textContent="Pause";
+  frame=requestAnimationFrame(advance);
+};
+$("distance").oninput=()=>{ pause(); drawPark(); };
+const shapes=[...document.querySelectorAll("[data-park]")];
+shapes.forEach((button,i)=>button.onclick=()=>{
+  shape=i;
+  shapes.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+  drawPark();
+});
+
+// EE-003. Draw the exact piecewise-linear graph through its breakpoints.
+const b=19/250, d=Math.sqrt(63)/500, r=3*b/2;
+function height(t) {
+  const x=Math.min(t,Math.abs(t-0.5),1-t);
+  const tent=Math.max(0,d-Math.abs(x-r));
+  const u=b/2-Math.max(0,x-r)-tent, v=Math.min(x,r)-tent;
+  return t<0.5 ? u+v : u-v;
+}
+const X=t=>75+450*t, Y=h=>174-h*800;
+const knots=[0,r-d,r,r+d,0.25].flatMap(x=>[x,0.5-x,0.5+x,1-x]).sort((a,b)=>a-b);
+function drawGraph() {
+  const phase=+$("phase").value/1000;
+  const positions=[0,0.5,0.25,0.75].map(dt=>unit(phase+dt));
+  const values=positions.map(height);
+  let svg=label(75,27,"Trail height",20,"start");
+  for(const h of [-0.2,-0.1,0,0.1]) {
+    svg+=line([75,Y(h)],[525,Y(h)],h?"#d3dfec":"#84a0bc",h?1.4:2);
+    svg+=label(61,Y(h)+6,h.toString().replace("-","−"),19,"end");
+  }
+  for(const t of [0,0.25,0.5,0.75,1]) {
+    svg+=line([X(t),42],[X(t),358],"#d3dfec");
+    svg+=label(X(t),384,t,19);
+  }
+  svg+=`<path d="M${knots.map(t=>[X(t),Y(height(t))]).join("L")}" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  positions.forEach((t,i)=>{
+    const x=X(t), y=Y(values[i]);
+    svg+=line([x,Y(0)],[x,y],[orange,blue,teal,teal][i],3,'stroke-dasharray="5 3"');
+    if(i===0) svg+=diamond([x,y],12);
+    else if(i===1) svg+=point([x,y],9,blue);
+    else svg+=`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="${teal}" stroke="white" stroke-width="2"/>`;
+  });
+  $("plot").innerHTML=svg;
+  $("phaseVal").value=phase.toFixed(3);
+  [...$("sums").children].forEach((row,i)=>{
+    const error=Math.abs(values.slice(0,2**i).reduce((a,b)=>a+b,0));
+    row.querySelector(".bar").style.setProperty("--value",error*400+"%");
+    row.lastElementChild.textContent=error.toFixed(5);
+  });
+}
+$("phase").oninput=drawGraph;
+$("best").onclick=()=>{ $("phase").value=30; drawGraph(); };
+drawCircle();
+drawPark();
+drawGraph();
+</script>
+</body>
+</html>
