@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from dataset import VOLUMES
+from dataset import MODULE_RANGES, VOLUMES
 
 ROOT = Path(__file__).resolve().parent
 
@@ -31,13 +31,23 @@ def main():
             file.write_text(row["lean_statement"] + tests, encoding="utf-8")
             print(row["id"], run("lake", "env", "lean", str(file)).strip(), flush=True)
         names = [name for r in rows for name in r["supporting_lemmas"]]
-        file.write_text("import OneLap\nimport Cuts\nimport Dynamics\nimport Ballots\nimport Branches\n" +
+        assert len(names) == len(set(names))
+        imports = ["OneLap"] + [name for _, name in MODULE_RANGES]
+        file.write_text("".join(f"import {name}\n" for name in imports) +
                         "".join(f"#print axioms {name}\n" for name in names),
                         encoding="utf-8")
         audit = run("lake", "env", "lean", str(file))
         print(audit.strip())
-        if "sorryAx" in audit:
-            raise ValueError("A listed lemma depends on an unfinished proof.")
+        if "sorryAx" in audit or len(audit.splitlines()) != len(names):
+            raise ValueError("Incomplete proof or missing axiom report.")
+        allowed = {"propext", "Classical.choice", "Quot.sound"}
+        for line in audit.splitlines():
+            if "depends on axioms: [" in line:
+                used = set(line.split("[", 1)[1].removesuffix("]").split(", "))
+                if not used <= allowed:
+                    raise ValueError(f"Unexpected axiom dependency. {line}")
+            elif "does not depend on any axioms" not in line:
+                raise ValueError(f"Unexpected audit output. {line}")
 
 
 if __name__ == "__main__":

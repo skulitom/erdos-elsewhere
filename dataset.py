@@ -4,8 +4,9 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-VOLUMES = ("one-lap", "cuts", "dynamics", "ballots", "branches")
-MODULE_RANGES = ((7, "Cuts"), (11, "Dynamics"), (15, "Ballots"), (19, "Branches"))
+VOLUMES = ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice")
+MODULE_RANGES = ((7, "Cuts"), (11, "Dynamics"), (15, "Ballots"),
+                 (19, "Branches"), (23, "Dice"))
 BASE = "https://github.com/skulitom/erdos-elsewhere/blob/main/"
 QUESTIONS = (ROOT / "OneLap/Questions.lean").read_text(encoding="utf-8")
 HEADER = QUESTIONS.split("namespace OneLap.", 1)[0]
@@ -367,8 +368,81 @@ def branches():
         ["https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2017.40"])
 
 
+def dice():
+    yield row(
+        20, "Order statistics", "lead",
+        "Split 1,…,2n between two dice with n equally likely faces each. Roll each die "
+        "k times independently. The higher of the two maxima wins. A favorite wins with "
+        "probability at least 3/4. Let N_r be the least n for which a fixed pair has "
+        "alternating favorites at some r+1 strictly increasing positive integer roll "
+        "counts. Do constants C > 0 and q > 1 exist with N_r/(C q^r) tending to 1?",
+        "How often can increasing the number of rolls reverse which die is favored?",
+        "Count only decisive changes. Vary the number of faces and ask for the precise "
+        "growth of the least size that permits r changes.",
+        "Lean proves N₂ = 43. An example gives N₃ ≤ 543. The note argues for lower "
+        "and upper bounds by constant multiples of q^r with 12.09 < q < 12.10.",
+        "Lead", ["geometric"],
+        ["size_cons_le", "total", "at_most", "slope", "decreasing", "increasing",
+         "envelope", "rearrange", "small_table", "no_comeback", "top_required",
+         "two_lower", "two_upper", "two_exact"],
+        ["https://people.eecs.berkeley.edu/~yss/Pub/BS-AoS14.pdf"])
+    yield row(
+        21, "Nontransitive dice", "cycle",
+        "Three dice A, B, C have finitely many distinct labels and arbitrary face "
+        "probabilities. No two dice share a label. In a match each player rolls twice, "
+        "all rolls independent. Both keep the higher roll or both keep the lower roll. "
+        "The larger kept value wins. Score the least chance of A beating B, B beating "
+        "C or C beating A across both rules. Can the score reach 61%? Can every design "
+        "be matched or beaten by labels in ascending order C B A C B A C with respective "
+        "probabilities y, x, 1−x, 1−2y, 1−x, x, y for some 0 ≤ x ≤ 1 and 0 ≤ y ≤ 1/2?",
+        "Can three dice keep a winning cycle under opposite rules for choosing a roll?",
+        "Optimize the weakest of six probabilities. Swapping adjacent labels reduces "
+        "the possible orders. A symmetric candidate uses seven groups of labels.",
+        "The seven-group family's optimum lies between 0.607212975 and 0.607212977. "
+        "The usual cyclic-triple inequality bounds the unrestricted score by (√5−1)/2.",
+        "Cycle", ["reaches", "seven"],
+        ["valid", "high", "low", "formula", "six", "swap_gain", "example_bound",
+         "family_cap", "consequence"],
+        ["https://arxiv.org/abs/2012.05198", "https://arxiv.org/abs/1602.00969"])
+    yield row(
+        22, "Probability and fairness", "team",
+        "A and B play for red, C and D for blue. Each has an n-faced die, all faces "
+        "equally likely, with labels 1,…,4n used exactly once. Players in a game roll "
+        "independently once. Highest wins. Every pair must give each player probability "
+        "1/2 to win and every trio must give each player probability 1/3. When all four "
+        "play, can red win at least 53% of the time? What is the supremum over all "
+        "positive integers n and valid labelings?",
+        "How much does passing all small fairness tests say about the full game?",
+        "There is a sharp individual ceiling. Ask how close two teammates can come "
+        "to their ceilings simultaneously.",
+        "25/48 ≤ supremum ≤ 5/9. On six faces the exact maximum is 660/1296. A die "
+        "can be reduced to at most ten groups without decreasing the team score.",
+        "Team", ["fiftyThree", "sharp"],
+        ["below_mono", "below_faces", "cross", "covariance", "difference", "tilted",
+         "individual", "team_cap", "six", "large_example"],
+        ["https://doi.org/10.1080/00029890.2024.2345576"])
+    yield row(
+        23, "Extreme values", "tie",
+        "Choose a single distribution on the nonnegative integers. For each n, let P_n "
+        "be the probability that exactly two of n independent draws share the maximum. "
+        "Can the lower limit of P_n as n tends to infinity exceed 20.1%? Does some "
+        "geometric distribution, with probability (1−r)r^j at j for 0 < r < 1, have "
+        "a lower limit at least as large as that of every distribution?",
+        "What die gives a large table a good chance of having exactly two winners?",
+        "A bounded die eventually fails. Allow infinitely many scores and optimize the "
+        "lower limit to account for oscillations as the table grows.",
+        "The best geometric guarantee lies between 0.200600 and 0.200602. Lean proves "
+        "a universal upper bound of 0.2036329911.",
+        "Tie", ["beats", "geometric"],
+        ["constants", "log_test", "loss_slope", "ratio_bound", "column_formula",
+         "column_bound", "small_column", "budget_nonneg", "budget_step", "finite_budget",
+         "part_nonneg", "row_summable", "total_bound", "total_nonneg", "total_lower",
+         "universal"],
+        ["https://www.ivfm.uni-hannover.de/fileadmin/stochastik/Publications/Gruebel/rg_On_the_multiplicity_of_the_maximum.pdf"])
+
+
 if __name__ == "__main__":
-    collections = (one_lap(), cuts(), dynamics(), ballots(), branches())
+    collections = (one_lap(), cuts(), dynamics(), ballots(), branches(), dice())
     for volume, rows in zip(VOLUMES, collections, strict=True):
         out = ROOT / "data" / f"{volume}.jsonl"
         data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)

@@ -21,6 +21,8 @@ tags:
   - voting-theory
   - metric-geometry
   - trees
+  - order-statistics
+  - dice
 configs:
   - config_name: default
     data_files:
@@ -31,17 +33,18 @@ configs:
           - data/dynamics.jsonl
           - data/ballots.jsonl
           - data/branches.jsonl
+          - data/dice.jsonl
 ---
 
 # Erdős Elsewhere
 
-Nineteen AI-assisted research questions in five volumes. **One Lap** explores a loop of length one. **Cuts** asks what happens when you divide a stick, a sheet, a ribbon or a square. **Repeat** explores discrete dynamics through a voting grid, five cups of water, a card game and a ring of lights. **Ballots** asks how much a majority can hide about individual rankings, who gets represented and what a single voter can change. **Branches** explores the geometry of trees through a moving station, a courier’s route, a missing ruler and a pair of maps.
+Twenty-three AI-assisted research questions in six volumes. **One Lap** explores a loop of length one. **Cuts** asks what happens when you divide a stick, a sheet, a ribbon or a square. **Repeat** explores discrete dynamics through a voting grid, five cups of water, a card game and a ring of lights. **Ballots** asks how much a majority can hide about individual rankings, who gets represented and what a single voter can change. **Branches** explores the geometry of trees through a moving station, a courier’s route, a missing ruler and a pair of maps. **Dice** asks how the odds change with the scoring rule, the number of rolls and the people at the table.
 
 Each entry pairs a short mathematical question with independently compilable Lean 4 definitions, notes on how the idea evolved, preliminary bounds and links to related work.
 
 **These are candidate questions.** They are inspired by Paul Erdős’s problem-posing style. They were not posed by him. Novelty, difficulty and open status remain unverified.
 
-[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download One Lap](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html) · [Download Cuts](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/cuts.html) · [Download Repeat](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dynamics.html) · [Download Ballots](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/ballots.html) · [Download Branches](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/branches.html)
+[Source, Lean proofs and reproducible checks](https://github.com/skulitom/erdos-elsewhere) · [Download One Lap](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/one-lap.html) · [Download Cuts](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/cuts.html) · [Download Repeat](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dynamics.html) · [Download Ballots](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/ballots.html) · [Download Branches](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/branches.html) · [Download Dice](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dice.html)
 
 | ID | Question | Field |
 | --- | --- | --- |
@@ -64,6 +67,10 @@ Each entry pairs a short mathematical question with independently compilable Lea
 | [EE-017](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leg.md) | Can a courier minimize the longest leg and still travel at most four times the tree’s length? | Tree metrics |
 | [EE-018](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ruler.md) | How many rulers recover every leaf distance even if one ruler disappears? | Metric geometry |
 | [EE-019](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/twins.md) | Can two trees of length k hold more than k²+1 labels with all combined distances at least two? | Metric geometry |
+| [EE-020](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/lead.md) | How many faces let the favorite change repeatedly as each die gets more rolls? | Order statistics |
+| [EE-021](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cycle.md) | Can every win in a three-die cycle reach 61% under both high and low rules? | Nontransitive dice |
+| [EE-022](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/team.md) | Can a team of two win 53% of four-player games if every pair and trio is fair? | Probability and fairness |
+| [EE-023](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tie.md) | Can a fixed scoring rule keep two-way ties for first above 20.1% in the lower limit? | Extreme values |
 
 ## Load a question
 
@@ -75,7 +82,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains all nineteen records. The first fifteen records are unchanged. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains all twenty-three records. The first nineteen records are unchanged. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -83,12 +90,12 @@ The single public split contains all nineteen records. The first fifteen records
 - `first_attempt` and `refinement` explain how a broad idea became a specific target.
 - `bounds`, `notes_url` and `references` give preliminary mathematical results, a worked note and related reading. Hide these columns for an unaided attempt.
 - `lean_toolchain`, `lean_statement` and `lean_targets` give the version, complete Lean source for the problem and names of the target propositions. Some targets take a proposed numerical answer as an argument.
-- `supporting_lemmas` lists separate declarations proved in [One Lap](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap), [Cuts](https://github.com/skulitom/erdos-elsewhere/tree/main/Cuts), [Repeat](https://github.com/skulitom/erdos-elsewhere/tree/main/Dynamics), [Ballots](https://github.com/skulitom/erdos-elsewhere/tree/main/Ballots) or [Branches](https://github.com/skulitom/erdos-elsewhere/tree/main/Branches).
+- `supporting_lemmas` lists separate declarations proved in [One Lap](https://github.com/skulitom/erdos-elsewhere/tree/main/OneLap), [Cuts](https://github.com/skulitom/erdos-elsewhere/tree/main/Cuts), [Repeat](https://github.com/skulitom/erdos-elsewhere/tree/main/Dynamics), [Ballots](https://github.com/skulitom/erdos-elsewhere/tree/main/Ballots), [Branches](https://github.com/skulitom/erdos-elsewhere/tree/main/Branches) or [Dice](https://github.com/skulitom/erdos-elsewhere/tree/main/Dice).
 
 ## Construction and limits
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All nineteen statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 126 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All twenty-three statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 175 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

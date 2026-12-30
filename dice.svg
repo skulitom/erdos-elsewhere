@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2320 630" font-family="Trebuchet MS,Arial,sans-serif" fill="#112c56">
+<title>Dice. Four questions about the odds of winning</title>
+<rect width="2320" height="630" fill="#f1f6ff" rx="18"/>
+<g transform="translate(10 24)"><g font-family="Trebuchet MS, Arial, sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="29" fill="#12346b">
+</rect>
+<text x="28" y="43" font-size="21" fill="#c4d9ff" text-anchor="start" font-weight="400">Highest labels</text>
+<text x="532" y="43" font-size="21" fill="#c4d9ff" text-anchor="end" font-weight="400">Lowest labels</text>
+<rect x="28" y="67" width="118.5" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="28" y="62" width="118.5" height="58" rx="11" fill="#ff937b">
+</rect>
+<text x="87.25" y="99.5" font-size="25" fill="#112c56" text-anchor="middle" font-weight="700">A × 1</text>
+<rect x="156.5" y="67" width="118.5" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="156.5" y="62" width="118.5" height="58" rx="11" fill="#81ccff">
+</rect>
+<text x="215.75" y="99.5" font-size="25" fill="#112c56" text-anchor="middle" font-weight="700">B × 11</text>
+<rect x="285" y="67" width="118.5" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="285" y="62" width="118.5" height="58" rx="11" fill="#ff937b">
+</rect>
+<text x="344.25" y="99.5" font-size="25" fill="#112c56" text-anchor="middle" font-weight="700">A × 42</text>
+<rect x="413.5" y="67" width="118.5" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="413.5" y="62" width="118.5" height="58" rx="11" fill="#81ccff">
+</rect>
+<text x="472.75" y="99.5" font-size="25" fill="#112c56" text-anchor="middle" font-weight="700">B × 32</text>
+<text x="28" y="181" font-size="25" fill="#fbfdff" text-anchor="start" font-weight="700">A’s chance to win</text>
+<text x="530" y="181" font-size="24" fill="#81ccff" text-anchor="end" font-weight="700">B favored</text>
+<rect x="75" y="237" width="445" height="52" rx="4" fill="#483e66">
+</rect>
+<rect x="75" y="393" width="445" height="52" rx="4" fill="#135180">
+</rect>
+<line x1="75" y1="445" x2="520" y2="445" stroke="#6e94c8" stroke-width="1">
+</line>
+<text x="64" y="452" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">0%</text>
+<line x1="75" y1="393" x2="520" y2="393" stroke="#fbfdff" stroke-width="2" stroke-dasharray="7 6">
+</line>
+<text x="64" y="400" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">25%</text>
+<line x1="75" y1="341" x2="520" y2="341" stroke="#6e94c8" stroke-width="1">
+</line>
+<text x="64" y="348" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">50%</text>
+<line x1="75" y1="289" x2="520" y2="289" stroke="#fbfdff" stroke-width="2" stroke-dasharray="7 6">
+</line>
+<text x="64" y="296" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">75%</text>
+<line x1="75" y1="237" x2="520" y2="237" stroke="#6e94c8" stroke-width="1">
+</line>
+<text x="64" y="244" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">100%</text>
+<text x="75" y="475" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">1</text>
+<text x="186.565" y="475" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">3</text>
+<text x="298.131" y="475" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">9</text>
+<text x="409.696" y="475" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">27</text>
+<text x="520" y="475" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">80</text>
+<text x="520" y="212" font-size="18" fill="#c4d9ff" text-anchor="end" font-weight="400">Rolls per die</text>
+<line x1="298.131" y1="445" x2="298.131" y2="237" stroke="#ffda75" stroke-width="2">
+</line>
+<polyline fill="none" stroke="#ffda75" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" points="75,288.972 145.39,325.541 186.565,350.941 215.78,368.251 238.44,379.707 256.955,386.934 272.609,391.113 286.17,393.101 298.131,393.52 308.83,392.824 318.509,391.34 327.345,389.307 335.474,386.895 342.999,384.231 350.006,381.404 356.56,378.48 362.716,375.506 368.521,372.514 374.011,369.529 379.22,366.569 384.175,363.643 388.899,360.762 393.413,357.931 397.735,355.152 401.881,352.429 405.864,349.763 409.696,347.153 413.389,344.601 416.953,342.105 420.396,339.666 423.725,337.282 426.95,334.953 430.074,332.677 433.106,330.453 436.05,328.281 438.911,326.159 441.693,324.086 444.401,322.061 447.039,320.083 449.61,318.151 452.118,316.264 454.565,314.421 456.954,312.62 459.289,310.862 461.571,309.144 463.803,307.466 465.987,305.828 468.125,304.227 470.219,302.663 472.271,301.136 474.282,299.645 476.253,298.188 478.188,296.765 480.086,295.375 481.949,294.018 483.779,292.692 485.577,291.396 487.343,290.131 489.079,288.896 490.786,287.689 492.464,286.51 494.115,285.359 495.74,284.234 497.34,283.136 498.914,282.063 500.464,281.015 501.992,279.991 503.496,278.991 504.979,278.015 506.44,277.061 507.88,276.129 509.301,275.219 510.701,274.331 512.083,273.462 513.446,272.614 514.791,271.786 516.119,270.977 517.429,270.187 518.723,269.415 520,268.661">
+</polyline>
+<circle cx="75" cy="288.972" r="6" fill="#fbfdff" stroke="#0b295a" stroke-width="3">
+</circle>
+<circle cx="298.131" cy="393.52" r="6" fill="#fbfdff" stroke="#0b295a" stroke-width="3">
+</circle>
+<circle cx="497.34" cy="283.136" r="6" fill="#fbfdff" stroke="#0b295a" stroke-width="3">
+</circle>
+<circle cx="298.131" cy="393.52" r="10" fill="#ffda75" stroke="#0b295a" stroke-width="3">
+</circle>
+</g></g>
+<text font-size="36" x="290" y="585" text-anchor="middle">The changing favorite</text>
+<g transform="translate(590 24)"><g font-family="Trebuchet MS, Arial, sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="29" fill="#12346b">
+</rect>
+<text x="42" y="74" font-size="30" fill="#ff937b" text-anchor="middle" font-weight="700">A</text>
+<rect x="79" y="39" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="79" y="34" width="63" height="59" rx="11" fill="#ff937b">
+</rect>
+<text x="110.5" y="72.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">4</text>
+<rect x="156" y="39" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="156" y="34" width="63" height="59" rx="11" fill="#ff937b">
+</rect>
+<text x="187.5" y="72.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">5</text>
+<rect x="233" y="39" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="233" y="34" width="63" height="59" rx="11" fill="#ff937b">
+</rect>
+<text x="264.5" y="72.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">6</text>
+<rect x="310" y="39" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="310" y="34" width="63" height="59" rx="11" fill="#ff937b">
+</rect>
+<text x="341.5" y="72.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">7</text>
+<rect x="387" y="39" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="387" y="34" width="63" height="59" rx="11" fill="#ff937b">
+</rect>
+<text x="418.5" y="72.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">16</text>
+<rect x="464" y="39" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="464" y="34" width="63" height="59" rx="11" fill="#ff937b">
+</rect>
+<text x="495.5" y="72.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">17</text>
+<text x="42" y="155" font-size="30" fill="#81ccff" text-anchor="middle" font-weight="700">B</text>
+<rect x="79" y="120" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="79" y="115" width="63" height="59" rx="11" fill="#81ccff">
+</rect>
+<text x="110.5" y="153.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">2</text>
+<rect x="156" y="120" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="156" y="115" width="63" height="59" rx="11" fill="#81ccff">
+</rect>
+<text x="187.5" y="153.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">3</text>
+<rect x="233" y="120" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="233" y="115" width="63" height="59" rx="11" fill="#81ccff">
+</rect>
+<text x="264.5" y="153.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">12</text>
+<rect x="310" y="120" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="310" y="115" width="63" height="59" rx="11" fill="#81ccff">
+</rect>
+<text x="341.5" y="153.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">13</text>
+<rect x="387" y="120" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="387" y="115" width="63" height="59" rx="11" fill="#81ccff">
+</rect>
+<text x="418.5" y="153.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">14</text>
+<rect x="464" y="120" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="464" y="115" width="63" height="59" rx="11" fill="#81ccff">
+</rect>
+<text x="495.5" y="153.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">15</text>
+<text x="42" y="236" font-size="30" fill="#ffda75" text-anchor="middle" font-weight="700">C</text>
+<rect x="79" y="201" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="79" y="196" width="63" height="59" rx="11" fill="#ffda75">
+</rect>
+<text x="110.5" y="234.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">1</text>
+<rect x="156" y="201" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="156" y="196" width="63" height="59" rx="11" fill="#ffda75">
+</rect>
+<text x="187.5" y="234.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">8</text>
+<rect x="233" y="201" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="233" y="196" width="63" height="59" rx="11" fill="#ffda75">
+</rect>
+<text x="264.5" y="234.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">9</text>
+<rect x="310" y="201" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="310" y="196" width="63" height="59" rx="11" fill="#ffda75">
+</rect>
+<text x="341.5" y="234.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">10</text>
+<rect x="387" y="201" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="387" y="196" width="63" height="59" rx="11" fill="#ffda75">
+</rect>
+<text x="418.5" y="234.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">11</text>
+<rect x="464" y="201" width="63" height="59" rx="11" fill="#0b295a">
+</rect>
+<rect x="464" y="196" width="63" height="59" rx="11" fill="#ffda75">
+</rect>
+<text x="495.5" y="234.68" font-size="27" fill="#112c56" text-anchor="middle" font-weight="700">18</text>
+<text x="31" y="305" font-size="24" fill="#fbfdff" text-anchor="start" font-weight="700">Higher roll kept</text>
+<text x="528" y="305" font-size="21" fill="#c4d9ff" text-anchor="end" font-weight="400">Win chance</text>
+<text x="31" y="355" font-size="22" fill="#fbfdff" text-anchor="start" font-weight="400">A over B</text>
+<rect x="145" y="337" width="270" height="22" rx="7" fill="#32588c">
+</rect>
+<rect x="145" y="337" width="163.333" height="22" rx="7" fill="#ff937b">
+</rect>
+<line x1="280" y1="332" x2="280" y2="364" stroke="#fbfdff" stroke-width="2.5">
+</line>
+<text x="532" y="356" font-size="22" fill="#fbfdff" text-anchor="end" font-weight="700">60.49%</text>
+<text x="31" y="406" font-size="22" fill="#fbfdff" text-anchor="start" font-weight="400">B over C</text>
+<rect x="145" y="388" width="270" height="22" rx="7" fill="#32588c">
+</rect>
+<rect x="145" y="388" width="167.5" height="22" rx="7" fill="#81ccff">
+</rect>
+<line x1="280" y1="383" x2="280" y2="415" stroke="#fbfdff" stroke-width="2.5">
+</line>
+<text x="532" y="407" font-size="22" fill="#fbfdff" text-anchor="end" font-weight="700">62.04%</text>
+<text x="31" y="457" font-size="22" fill="#fbfdff" text-anchor="start" font-weight="400">C over A</text>
+<rect x="145" y="439" width="270" height="22" rx="7" fill="#32588c">
+</rect>
+<rect x="145" y="439" width="162.5" height="22" rx="7" fill="#ffda75">
+</rect>
+<line x1="280" y1="434" x2="280" y2="466" stroke="#fbfdff" stroke-width="2.5">
+</line>
+<text x="532" y="458" font-size="22" fill="#fbfdff" text-anchor="end" font-weight="700">60.19%</text>
+</g></g>
+<text font-size="36" x="870" y="585" text-anchor="middle">High or low?</text>
+<g transform="translate(1170 24)"><g font-family="Trebuchet MS, Arial, sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="29" fill="#12346b">
+</rect>
+<text x="29" y="48" font-size="26" fill="#fbfdff" text-anchor="start" font-weight="700">4 players</text>
+<text x="532" y="48" font-size="23" fill="#c4d9ff" text-anchor="end" font-weight="400">Highest roll</text>
+<rect x="28" y="89" width="55" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="28" y="84" width="55" height="58" rx="11" fill="#ff937b">
+</rect>
+<text x="55.5" y="122.52" font-size="28" fill="#112c56" text-anchor="middle" font-weight="700">A</text>
+<text x="108" y="102" font-size="20" fill="#c4d9ff" text-anchor="start" font-weight="400">2   ·   7   ·   10   ·   15   ·   18   ·   23</text>
+<rect x="108" y="119" width="293" height="22" rx="7" fill="#32588c">
+</rect>
+<rect x="108" y="119" width="73.25" height="22" rx="7" fill="#ff937b">
+</rect>
+<line x1="181.25" y1="114" x2="181.25" y2="146" stroke="#fbfdff" stroke-width="2.5">
+</line>
+<text x="532" y="139" font-size="24" fill="#fbfdff" text-anchor="end" font-weight="700">25.00%</text>
+<rect x="28" y="186" width="55" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="28" y="181" width="55" height="58" rx="11" fill="#ff937b">
+</rect>
+<text x="55.5" y="219.52" font-size="28" fill="#112c56" text-anchor="middle" font-weight="700">B</text>
+<text x="108" y="199" font-size="20" fill="#c4d9ff" text-anchor="start" font-weight="400">4   ·   5   ·   11   ·   14   ·   17   ·   24</text>
+<rect x="108" y="216" width="293" height="22" rx="7" fill="#32588c">
+</rect>
+<rect x="108" y="216" width="75.963" height="22" rx="7" fill="#ff937b">
+</rect>
+<line x1="181.25" y1="211" x2="181.25" y2="243" stroke="#fbfdff" stroke-width="2.5">
+</line>
+<text x="532" y="236" font-size="24" fill="#fbfdff" text-anchor="end" font-weight="700">25.93%</text>
+<rect x="28" y="283" width="55" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="28" y="278" width="55" height="58" rx="11" fill="#81ccff">
+</rect>
+<text x="55.5" y="316.52" font-size="28" fill="#112c56" text-anchor="middle" font-weight="700">C</text>
+<text x="108" y="296" font-size="20" fill="#c4d9ff" text-anchor="start" font-weight="400">3   ·   6   ·   9   ·   16   ·   19   ·   22</text>
+<rect x="108" y="313" width="293" height="22" rx="7" fill="#32588c">
+</rect>
+<rect x="108" y="313" width="73.25" height="22" rx="7" fill="#81ccff">
+</rect>
+<line x1="181.25" y1="308" x2="181.25" y2="340" stroke="#fbfdff" stroke-width="2.5">
+</line>
+<text x="532" y="333" font-size="24" fill="#fbfdff" text-anchor="end" font-weight="700">25.00%</text>
+<rect x="28" y="380" width="55" height="58" rx="11" fill="#0b295a">
+</rect>
+<rect x="28" y="375" width="55" height="58" rx="11" fill="#81ccff">
+</rect>
+<text x="55.5" y="413.52" font-size="28" fill="#112c56" text-anchor="middle" font-weight="700">D</text>
+<text x="108" y="393" font-size="20" fill="#c4d9ff" text-anchor="start" font-weight="400">1   ·   8   ·   12   ·   13   ·   20   ·   21</text>
+<rect x="108" y="410" width="293" height="22" rx="7" fill="#32588c">
+</rect>
+<rect x="108" y="410" width="70.537" height="22" rx="7" fill="#81ccff">
+</rect>
+<line x1="181.25" y1="405" x2="181.25" y2="437" stroke="#fbfdff" stroke-width="2.5">
+</line>
+<text x="532" y="430" font-size="24" fill="#fbfdff" text-anchor="end" font-weight="700">24.07%</text>
+<text x="280" y="483" font-size="20" fill="#c4d9ff" text-anchor="middle" font-weight="400">Labels shown above each bar</text>
+</g></g>
+<text font-size="36" x="1450" y="585" text-anchor="middle">The red team</text>
+<g transform="translate(1750 24)"><g font-family="Trebuchet MS, Arial, sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="29" fill="#12346b">
+</rect>
+<text x="30" y="45" font-size="25" fill="#fbfdff" text-anchor="start" font-weight="700">Chance of exactly two winners</text>
+<line x1="86" y1="364" x2="523" y2="364" stroke="#6e94c8" stroke-width="1">
+</line>
+<text x="76" y="371" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">19.0%</text>
+<line x1="86" y1="235.5" x2="523" y2="235.5" stroke="#6e94c8" stroke-width="1">
+</line>
+<text x="76" y="242.5" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">20.0%</text>
+<line x1="86" y1="107" x2="523" y2="107" stroke="#6e94c8" stroke-width="1">
+</line>
+<text x="76" y="114" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">21.0%</text>
+<line x1="86" y1="107" x2="86" y2="364" stroke="#32588c" stroke-width="1">
+</line>
+<text x="86" y="398" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">10</text>
+<line x1="173.4" y1="107" x2="173.4" y2="364" stroke="#32588c" stroke-width="1">
+</line>
+<text x="173.4" y="398" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">100</text>
+<line x1="260.8" y1="107" x2="260.8" y2="364" stroke="#32588c" stroke-width="1">
+</line>
+<text x="260.8" y="398" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">1k</text>
+<line x1="348.2" y1="107" x2="348.2" y2="364" stroke="#32588c" stroke-width="1">
+</line>
+<text x="348.2" y="398" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">10k</text>
+<line x1="435.6" y1="107" x2="435.6" y2="364" stroke="#32588c" stroke-width="1">
+</line>
+<text x="435.6" y="398" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">100k</text>
+<line x1="523" y1="107" x2="523" y2="364" stroke="#32588c" stroke-width="1">
+</line>
+<text x="523" y="398" font-size="19" fill="#c4d9ff" text-anchor="middle" font-weight="400">1m</text>
+<line x1="86" y1="222.65" x2="523" y2="222.65" stroke="#fbfdff" stroke-width="2" stroke-dasharray="7 6">
+</line>
+<polyline fill="none" stroke="#88e5cc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" points="86,129.472 86.874,129.472 87.748,129.472 88.622,178.651 89.496,178.651 90.37,178.651 91.244,178.651 92.118,219.745 92.992,219.745 93.866,219.745 94.74,249.057 95.614,249.057 96.488,249.057 97.362,249.057 98.236,266.096 99.11,266.096 99.984,266.096 100.858,272.182 101.732,272.182 102.606,272.182 103.48,269.485 104.354,269.485 105.228,260.41 106.102,260.41 106.976,260.41 107.85,247.239 108.724,247.239 109.598,231.94 110.472,231.94 111.346,231.94 112.22,216.097 113.094,216.097 113.968,200.904 114.842,200.904 115.716,187.197 116.59,187.197 117.464,175.511 118.338,175.511 119.212,166.131 120.086,159.152 120.96,159.152 121.834,154.526 122.708,154.526 123.582,152.105 124.456,151.675 125.33,151.675 126.204,152.985 127.078,155.762 127.952,155.762 128.826,159.735 129.7,164.64 130.574,164.64 131.448,170.229 132.322,176.276 133.196,182.578 134.07,182.578 134.944,188.958 135.818,195.263 136.692,201.365 137.566,207.158 138.44,212.558 139.314,217.501 140.188,221.938 141.062,225.837 141.936,229.18 142.81,231.958 143.684,234.175 144.558,235.842 145.432,236.977 146.306,237.602 147.18,237.747 148.054,237.442 148.928,236.721 149.802,234.172 150.676,232.418 151.55,230.393 152.424,225.673 153.298,223.047 154.172,220.288 155.046,214.492 155.92,211.511 156.794,205.513 157.668,202.541 158.542,196.748 159.416,193.962 160.29,188.682 161.164,186.211 162.038,181.656 162.912,177.661 163.786,174.264 164.66,172.796 165.534,170.325 166.408,168.472 167.282,167.22 168.156,166.545 169.03,166.416 169.904,166.794 170.778,167.637 171.652,168.902 172.526,171.487 173.4,173.602 174.274,175.977 175.148,179.927 176.022,182.758 176.896,187.201 177.77,190.241 178.644,194.834 179.518,197.874 180.392,202.337 181.266,206.613 182.14,210.64 183.014,214.364 183.888,217.747 184.762,220.757 185.636,223.375 186.51,225.589 187.384,227.907 188.258,229.173 189.132,230.045 190.006,230.617 190.88,230.627 191.754,230.121 192.628,229.072 193.502,227.539 194.376,225.584 195.25,223.268 196.124,220.653 196.998,217.798 197.872,213.978 198.746,210.787 199.62,206.709 200.494,203.431 201.368,199.378 202.242,195.44 203.116,191.676 203.99,188.136 204.864,184.858 205.738,181.876 206.612,178.719 207.486,176.458 208.36,174.202 209.234,172.448 210.108,171.191 210.982,170.417 211.856,170.104 212.73,170.289 213.604,170.884 214.478,172.039 215.352,173.638 216.226,175.623 217.1,177.934 217.974,180.902 218.848,183.723 219.722,187.132 220.596,190.667 221.47,194.261 222.344,197.852 223.218,201.822 224.092,205.236 224.966,208.894 225.84,212.314 226.714,215.457 227.588,218.589 228.462,221.312 229.336,223.61 230.21,225.473 231.084,226.902 231.958,227.98 232.832,228.558 233.706,228.661 234.58,228.319 235.454,227.478 236.328,226.197 237.202,224.525 238.076,222.336 238.95,220.019 239.824,217.252 240.698,214.04 241.572,210.661 242.446,207.184 243.32,203.671 244.194,199.931 245.068,196.278 245.942,192.763 246.816,189.219 247.69,185.931 248.564,182.934 249.438,180.098 250.312,177.513 251.186,175.478 252.06,173.762 252.934,172.434 253.808,171.594 254.682,171.221 255.556,171.305 256.43,171.845 257.304,172.86 258.178,174.285 259.052,176.164 259.926,178.381 260.8,180.996 261.674,183.851 262.548,187.022 263.422,190.461 264.296,193.832 265.17,197.495 266.044,201.108 266.918,204.749 267.792,208.225 268.666,211.609 269.54,214.833 270.414,217.739 271.288,220.383 272.162,222.71 273.036,224.613 273.91,226.173 274.784,227.232 275.658,227.881 276.532,228.061 277.406,227.777 278.28,227.036 279.154,225.846 280.028,224.222 280.902,222.243 281.776,219.838 282.65,217.164 283.524,214.131 284.398,210.935 285.272,207.557 286.146,203.975 287.02,200.405 287.894,196.752 288.768,193.231 289.642,189.752 290.516,186.45 291.39,183.377 292.264,180.583 293.138,178.111 294.012,175.962 294.886,174.217 295.76,172.898 296.634,172.02 297.508,171.587 298.382,171.619 299.256,172.106 300.13,173.046 301.004,174.433 301.878,176.223 302.752,178.409 303.626,180.924 304.5,183.757 305.374,186.865 306.248,190.153 307.122,193.606 307.996,197.167 308.87,200.777 309.744,204.373 310.618,207.854 311.492,211.242 312.366,214.405 313.24,217.36 314.114,220.021 314.988,222.344 315.862,224.293 316.736,225.839 317.61,226.967 318.484,227.646 319.358,227.87 320.232,227.635 321.106,226.941 321.98,225.806 322.854,224.24 323.728,222.285 324.602,219.959 325.476,217.3 326.35,214.352 327.224,211.165 328.098,207.792 328.972,204.264 329.846,200.693 330.72,197.088 331.594,193.536 332.468,190.095 333.342,186.8 334.216,183.729 335.09,180.914 335.964,178.403 336.838,176.241 337.712,174.465 338.586,173.111 339.46,172.188 340.334,171.717 341.208,171.706 342.082,172.153 342.956,173.057 343.83,174.397 344.704,176.144 345.578,178.289 346.452,180.774 347.326,183.567 348.2,186.635 349.074,189.914 349.948,193.346 350.822,196.888 351.696,200.481 352.57,204.05 353.444,207.563 354.318,210.932 355.192,214.128 356.066,217.084 356.94,219.753 357.814,222.098 358.688,224.085 359.562,225.667 360.436,226.826 361.31,227.542 362.184,227.806 363.058,227.61 363.932,226.958 364.806,225.864 365.68,224.34 366.554,222.415 367.428,220.117 368.302,217.491 369.176,214.567 370.05,211.402 370.924,208.049 371.798,204.557 372.672,200.985 373.546,197.401 374.42,193.842 375.294,190.391 376.168,187.086 377.042,183.988 377.916,181.151 378.79,178.622 379.664,176.434 380.538,174.632 381.412,173.24 382.286,172.281 383.16,171.774 384.034,171.725 384.908,172.135 385.782,172.997 386.656,174.297 387.53,176.016 388.404,178.119 389.278,180.579 390.152,183.354 391.026,186.392 391.9,189.651 392.774,193.071 393.648,196.604 394.522,200.185 395.396,203.763 396.27,207.268 397.144,210.656 398.018,213.863 398.892,216.838 399.766,219.535 400.64,221.907 401.514,223.917 402.388,225.533 403.262,226.727 404.136,227.481 405.01,227.781 405.884,227.623 406.758,227.009 407.632,225.95 408.506,224.461 409.38,222.569 410.254,220.303 411.128,217.7 412.002,214.804 412.876,211.66 413.75,208.32 414.624,204.84 415.498,201.277 416.372,197.687 417.246,194.13 418.12,190.666 418.994,187.352 419.868,184.239 420.742,181.38 421.616,178.822 422.49,176.607 423.364,174.772 424.238,173.347 425.112,172.353 425.986,171.809 426.86,171.723 427.734,172.096 428.608,172.922 429.482,174.188 430.356,175.871 431.23,177.946 432.104,180.377 432.978,183.124 433.852,186.144 434.726,189.386 435.6,192.796 436.474,196.319 437.348,199.899 438.222,203.475 439.096,206.99 439.97,210.387 440.844,213.608 441.718,216.604 442.592,219.323 443.466,221.724 444.34,223.764 445.214,225.412 446.088,226.641 446.962,227.43 447.836,227.767 448.71,227.646 449.584,227.069 450.458,226.045 451.332,224.591 452.206,222.73 453.08,220.493 453.954,217.916 454.828,215.041 455.702,211.917 456.576,208.592 457.45,205.121 458.324,201.563 459.198,197.973 460.072,194.414 460.946,190.941 461.82,187.611 462.694,184.481 463.568,181.6 464.442,179.018 465.316,176.775 466.19,174.908 467.064,173.449 467.938,172.42 468.812,171.84 469.686,171.717 470.56,172.053 471.434,172.843 472.308,174.074 473.182,175.725 474.056,177.769 474.93,180.173 475.804,182.896 476.678,185.895 477.552,189.121 478.426,192.519 479.3,196.036 480.174,199.612 481.048,203.191 481.922,206.712 482.796,210.12 483.67,213.357 484.544,216.373 485.418,219.116 486.292,221.543 487.166,223.613 488.04,225.294 488.914,226.557 489.788,227.382 490.662,227.755 491.536,227.671 492.41,227.13 493.284,226.141 494.158,224.72 495.032,222.891 495.906,220.683 496.78,218.132 497.654,215.28 498.528,212.173 499.402,208.862 500.276,205.402 501.15,201.848 502.024,198.26 502.898,194.695 503.772,191.213 504.646,187.871 505.52,184.723 506.394,181.821 507.268,179.213 508.142,176.941 509.016,175.043 509.89,173.551 510.764,172.487 511.638,171.871 512.512,171.711 513.386,172.011 514.26,172.765 515.134,173.961 516.008,175.579 516.882,177.593 517.756,179.969 518.63,182.669 519.504,185.648 520.378,188.857 521.252,192.243 522.126,195.752 523,199.326">
+</polyline>
+<line x1="321.98" y1="107" x2="321.98" y2="364" stroke="#ffda75" stroke-width="2">
+</line>
+<circle cx="321.98" cy="225.806" r="10" fill="#ffda75" stroke="#0b295a" stroke-width="3">
+</circle>
+<text x="523" y="84" font-size="19" fill="#c4d9ff" text-anchor="end" font-weight="400">20.1% target</text>
+<rect x="28" y="434" width="504" height="53" rx="13" fill="#0b295a">
+</rect>
+<text x="49" y="468" font-size="23" fill="#fbfdff" text-anchor="start" font-weight="400">5,012 players</text>
+<text x="511" y="469" font-size="25" fill="#ffda75" text-anchor="end" font-weight="700">20.075%</text>
+</g></g>
+<text font-size="36" x="2030" y="585" text-anchor="middle">Room for two</text>
+</svg>

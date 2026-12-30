@@ -1,8 +1,34 @@
 # Erdős Elsewhere
 
-Nineteen short mathematical questions in five volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
+Twenty-three short mathematical questions in six volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
 
-[Browse all nineteen on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+[Browse all twenty-three on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+
+## Volume 6 · Dice
+
+Roll two dice once each. A wins three quarters of the time. Give each die nine rolls and compare the highest scores. Now B wins three quarters of the time. **Give them 64 rolls each and A is back on top.** How many faces do the dice need? Exactly 43 each.
+
+![Four dice experiments showing changing favorites, a cycle of winning rolls, team scores and a two-way tie](dice.svg)
+
+[Download the Dice demo](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/dice.html) · [Four JSONL records](data/dice.jsonl) · [Lean sources](Dice)
+
+Open the downloaded file in a browser. All four experiments run offline. Add rolls, switch the rule for keeping a score, take players out of a game or try a table of a million players.
+
+### [EE-020 · The changing favorite](notes/lead.md)
+
+Count a change only when the other die becomes at least a three-in-four favorite. If $N_r$ is the fewest faces that allow $r$ changes, does $N_r$ approach a constant times $q^r$ in ratio? The note gives an argument for the exponential growth rate.
+
+### [EE-021 · High or low?](notes/cycle.md)
+
+Roll twice and keep the higher result. A beats B, B beats C and C beats A, each with probability over 60%. The same dice still work if everyone keeps the lower result. Can any design reach 61% in every matchup?
+
+### [EE-022 · The red team](notes/team.md)
+
+With four players and four ordinary cubes, every pair and every trio can have a fair game while red wins 660 of 1,296 four-player games. With more faces, can the two red players win at least 53% between them?
+
+### [EE-023 · Room for two](notes/tie.md)
+
+Choose a single scoring rule for every table size. How often can exactly two players tie for the highest score? A simple rule guarantees just over 20% in the limit. Can any rule beat 20.1%?
 
 ## Volume 5 · Branches
 
@@ -134,10 +160,14 @@ Estimate the mean height of a circular trail by taking 1, 2, 4, 8, … evenly sp
 
 **Candidate** means the question has a precise formulation and some preliminary analysis. Novelty, open status and difficulty have not been established. The notes link to related literature and give arguments that still need independent review.
 
-Each research target is defined as a proposition. No target is assumed as an axiom. [Branches](Branches), [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
+Each research target is defined as a proposition. No target is assumed as an axiom. [Dice](Dice), [Branches](Branches), [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
 
 | Topic | Lean 4 checks | Further arguments in the note |
 | --- | --- | --- |
+| [Favorite](Dice/Lead.lean) | Reordering bound and exact minimum of 43 faces for two changes | Exponential growth up to constant factors |
+| [Cycle](Dice/Cycle.lean) | Six-face example, both rules and a tight interval for the proposed family | Reduction to cyclic orders and exhaustive small cases |
+| [Team](Dice/Team.lean) | Both constructions, weighted covariance, individual and team upper bounds | Six-face optimum and reduction to ten groups per die |
+| [Ties](Dice/Tie.lean) | Logarithmic sum bound and universal ceiling of 0.2036329911 | Limiting behavior and rational bounds for geometric distributions |
 | [Station](Branches/Station.lean) | Half-diameter bound for a single move, peak estimate and balance in the three-town example | Total travel on stars with one town per tip |
 | [Tour](Branches/Leg.lean) | Lower bound, shortcut inequalities and two-hub arithmetic | Sharp bound for two hubs and a logarithmic bound for all trees |
 | [Rulers](Branches/Ruler.lean) | Five drawings for eight leaves, survival after one loss and local counting inequalities | Lower bound, eight drawings for 32 leaves and existence of a limiting ratio |
@@ -174,9 +204,12 @@ python settings_check.py
 python dynamics_checks.py
 python ballots_checks.py
 python branches_checks.py
+python dice_checks.py
 ```
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 126 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 175 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+
+`dice_checks.py` verifies three changes of favorite, tests cycles through ten faces, finds all 192 qualifying six-face team labelings and certifies bounds for the two infinite series using rational intervals.
 
 `branches_checks.py` tests station travel on 8,564 weighted trees, tries all cyclic delivery orders on 8,768 small examples, checks both ruler constructions and searches 1,266 pairs of tree shapes on four grids.
 
@@ -190,13 +223,13 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The five UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The six UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
 from pathlib import Path
 
-rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots", "branches") for line in
+rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice") for line in
         Path(f"data/{name}.jsonl").read_text(encoding="utf-8").splitlines()]
 print(rows[1]["question"])
 Path("Track.lean").write_text(rows[1]["lean_statement"], encoding="utf-8")
