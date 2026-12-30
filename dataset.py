@@ -4,9 +4,9 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-VOLUMES = ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice")
+VOLUMES = ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice", "words")
 MODULE_RANGES = ((7, "Cuts"), (11, "Dynamics"), (15, "Ballots"),
-                 (19, "Branches"), (23, "Dice"))
+                 (19, "Branches"), (23, "Dice"), (27, "Words"))
 BASE = "https://github.com/skulitom/erdos-elsewhere/blob/main/"
 QUESTIONS = (ROOT / "OneLap/Questions.lean").read_text(encoding="utf-8")
 HEADER = QUESTIONS.split("namespace OneLap.", 1)[0]
@@ -441,8 +441,78 @@ def dice():
         ["https://www.ivfm.uni-hannover.de/fileadmin/stochastik/Publications/Gruebel/rg_On_the_multiplicity_of_the_maximum.pdf"])
 
 
+def words():
+    yield row(
+        24, "Subsequences with gaps", "hop",
+        "Lay out a positive number of A and B tiles in a row. One tile of an adversary's "
+        "choice breaks, leaving its position in place. You must still be able to spell "
+        "every message of length k ≥ 1 over A and B by starting on any intact tile and "
+        "jumping forward two or three positions at a time, landing only on intact tiles. "
+        "Must the row have at least 4k tiles? For k ≥ 3, must every working row of "
+        "length 4k alternate within each half?",
+        "How short a row can spell every message using jumps of two or three?",
+        "Without a failure the exact answer is 3k−1. Allow the adversary to break one "
+        "tile, keeping distances fixed. Ask also about the structure of the best rows.",
+        "Lean proves 3k ≤ R(k) ≤ 4k for the minimum length R(k). The finite search "
+        "gives equality at 4k through k = 6 and two layouts up to exchange for k = 3…6.",
+        "Hop", ["sharp", "onlyTwo"],
+        ["jump", "span", "latest", "parity", "shift", "blocked", "four", "adversary",
+         "three"],
+        ["https://arxiv.org/abs/2206.13896"])
+    yield row(
+        25, "Twins in words", "queue",
+        "Read a binary word from left to right, giving each letter to one of two readers "
+        "or discarding it. The two copies must finish identical. After each prefix their "
+        "lengths may differ by at most d ≥ 1. Let δ_d be the limit as n grows of the "
+        "largest minimum fraction discarded over words of length n. Is δ_d = O(1/d)? "
+        "Does d δ_d tend to 1?",
+        "Can two readers copy almost all of a long text while staying close together?",
+        "Fix the lead before taking the limit in word length. With lead four a repeating "
+        "46-letter word beats the obstruction from runs of equal odd length.",
+        "δ_d tends to zero and δ_d ≥ 1/(d+1) for d ≥ 2. The finite-state calculation "
+        "gives δ_d = 1/3, 1/3, 1/4, 5/23 and 2/11 for d = 1 through 5.",
+        "Queue", ["reciprocal", "leading"],
+        ["balance", "length_bound", "loosen", "concat", "join", "empty", "three",
+         "thirds", "guarantee", "open_block", "symmetric", "lead_limit",
+         "to_read", "to_run", "two_readers"],
+        ["https://arxiv.org/abs/1204.2180"])
+    yield row(
+        26, "Pattern counts", "nest",
+        "Arrange n copies each of A and B, where n ≥ 3. Count increasing quadruples of "
+        "positions spelling ABBA and those spelling BAAB. Score the smaller count. "
+        "Is the maximum the largest value of (n−j)j²(j−1)/2 over integers 1 ≤ j < n? "
+        "Must every winner have the form A^(n−j) B^j A^j B^(n−j) for some such j, "
+        "up to exchanging A and B?",
+        "How often can two complementary patterns both occur in a balanced binary word?",
+        "Four blocks match the leading term obtained from a continuous bound. Ask for "
+        "the exact finite optimum and the shape of every maximizer.",
+        "The note gives a leading term of 27n⁴/512. Lean checks the four-block formula "
+        "and the last algebraic inequalities. Both targets hold through n = 12 by enumeration.",
+        "Nest", ["sharp", "unique"],
+        ["complement", "exchange", "legal", "skip_run", "single_run", "first_run",
+         "double_run", "formula", "example_eight", "two_points", "smaller",
+         "weighted", "relax", "asymptotic"],
+        ["https://arxiv.org/abs/2306.07870"])
+    yield row(
+        27, "Palindromic partitions", "mirror",
+        "Split a binary word into nonempty consecutive pieces. Pay one coin for each "
+        "piece and one for each letter changed so that each piece reads the same "
+        "forwards and backwards. Let F(n) be the largest minimum cost over words of "
+        "length n. Does F(n)/n tend to 5/22? Is 22F(n)−5n bounded above?",
+        "How expensive can it be to make a word into a sequence of palindromes?",
+        "Allow a trade between cuts and changes. A 22-letter period improves the "
+        "earlier rate 3/14. Ask whether it is asymptotically extremal.",
+        "5/22 ≤ lim F(n)/n ≤ 1/4. Lean proves that m ≥ 1 repeats of "
+        "AAABAABABBBAAABABBABBB cost exactly 5m+1. Averaging over reflections gives "
+        "F(n) ≤ 2+n/4.",
+        "Mirror", ["rate", "bounded"],
+        ["split_scan", "periodic", "phase", "short", "outer", "peel", "layer", "v_phase",
+         "piece", "telescope", "lower", "middle", "exact_price"],
+        ["https://arxiv.org/abs/1004.1278"])
+
+
 if __name__ == "__main__":
-    collections = (one_lap(), cuts(), dynamics(), ballots(), branches(), dice())
+    collections = (one_lap(), cuts(), dynamics(), ballots(), branches(), dice(), words())
     for volume, rows in zip(VOLUMES, collections, strict=True):
         out = ROOT / "data" / f"{volume}.jsonl"
         data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)

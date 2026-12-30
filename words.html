@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words · Erdős Elsewhere</title>
+<style>
+:root{--paper:#fffaf0;--ink:#30203d;--active:#79375d;--muted:#675367;--edge:#cfbfc3;--board:#372042;--sun:#ffce65;--lilac:#e5c9ff}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px clamp(16px,4.3vw,64px) 30px;max-width:1300px;background:var(--paper);color:var(--ink);font:17px/1.47 "Trebuchet MS",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--active);text-underline-offset:4px}
+:focus-visible{outline:3px solid #b24321;outline-offset:4px}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button,select{background:transparent;border:1.5px solid var(--edge);border-radius:5px;padding:7px 14px;min-height:42px}
+button:hover,select:hover{background:#f7e6ed;border-color:var(--active)}
+button:disabled{cursor:default}
+button[aria-pressed=true]{background:var(--active);color:white;border-color:var(--active)}
+header,nav,.title,.navlink,.row,.options,footer{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:10px}
+.title{gap:13px;font-size:clamp(34px,4.2vw,53px);line-height:1;font-family:Georgia,serif;letter-spacing:-.055em;font-weight:bold}
+.title svg{width:1.35em}
+header a,footer{font-size:15px}
+nav{margin:25px 0 34px;border-block:1.5px solid var(--edge);gap:clamp(10px,3.8vw,58px);padding:0 2px}
+[role=tab]{display:flex;gap:9px;align-items:center;border:0;border-radius:0;padding:14px 0;font-weight:600;color:var(--muted);position:relative}
+[role=tab][aria-selected=true]{color:var(--active)}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;inset:auto 0 -2px;height:4px;background:currentColor}
+[role=tab] svg{width:23px;height:23px}
+[hidden]{display:none!important}
+section{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(350px,1fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,75px)}
+figure{margin:0;grid-column:1;grid-row:1/3;align-self:center}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:15px;max-width:60ch;margin:12px 9px 0}
+.intro,.controls{grid-column:2}
+.intro{margin-top:4px}
+h1{font-family:Georgia,serif;font-size:clamp(36px,4.1vw,58px);line-height:1.02;letter-spacing:-.04em;max-width:18ch;margin:0 0 15px;text-wrap:balance}
+p{margin:0 0 16px;max-width:55ch}
+.controls{display:flex;flex-direction:column;gap:12px;align-self:start;margin-top:5px}
+.row{font-weight:bold}
+select{min-width:0;padding-right:5px;text-align:right;font-weight:normal;max-width:65%}
+output{font-size:1.14em;color:var(--active)}
+input[type=range]{margin:-7px 0 -5px;width:100%;accent-color:var(--active);height:32px}
+.options{gap:9px;flex-wrap:wrap}
+.options button{flex:1;white-space:nowrap;padding:7px 9px;font-weight:bold}
+.options button:disabled{opacity:.8}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:7px 0 0;border-top:1.5px solid var(--edge);padding-top:14px}
+dt,.hint{font-size:15px;color:var(--muted)}
+dd{margin:1px 0 0;font-size:clamp(23px,2.7vw,34px);letter-spacing:-.03em;line-height:1.2;font-weight:bold}
+.hint{margin:0}
+.navlink{margin-top:3px;font-size:16px;gap:22px}
+.reset{border:0;padding:0;color:var(--active);text-decoration:underline;text-underline-offset:4px;font-size:16px;min-height:36px}
+footer{margin-top:38px;padding-top:17px;border-top:1px solid var(--edge);color:var(--muted);flex-wrap:wrap}
+@media(max-width:820px){
+  body{max-width:650px;padding-top:18px}
+  nav{justify-content:space-between;margin:16px 0 22px;gap:5px}
+  [role=tab]{font-size:15px;padding:12px 2px;gap:5px}
+  [role=tab] svg{width:19px;height:19px}
+  section{display:flex;flex-direction:column}
+  .intro{order:-1}
+  h1{max-width:none;font-size:clamp(30px,7.7vw,42px);margin-bottom:10px}
+  figcaption{margin:9px 1px 10px}
+  figure{width:100%}
+  footer{margin-top:26px}
+}
+@media(max-width:485px){
+  body{font-size:16px}
+  [role=tab] svg{display:none}
+  header a,figcaption,.hint,footer,dt{font-size:14px}
+  .title{gap:7px}
+  .options{gap:6px}
+  .options button{padding-inline:5px}
+  .row{gap:5px}
+}
+textarea{font:600 17px/1.44 Consolas,monospace;letter-spacing:.065em;color:var(--ink);width:100%;min-width:0;cursor:text;resize:vertical;padding:7px 11px;border-radius:5px;border:1.5px solid var(--edge);background:#fffcf8;overflow-wrap:anywhere;word-break:break-all;min-height:66px}
+@media(max-width:390px){textarea{font-size:16px;letter-spacing:.04em;padding-inline:7px}}
+.kicker{font-size:13px;color:var(--active);font-weight:bold;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+.title svg{width:1.45em}
+.letters{display:flex;gap:6px}
+.letters button,.swap button{font:bold 25px Georgia,serif;background:#ffe0a0;border:1px solid #ae8245;color:#372042;border-bottom-width:3px}
+.letters button{flex:1;padding:5px}
+.letters .b,.swap .b{background:#e8d5fa;border-color:#a68dba}
+.letters button:hover,.swap button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.swap{display:grid;gap:5px;grid-template-columns:repeat(var(--cols),1fr)}
+.swap button{padding:0;min-width:0;font-size:21px;min-height:36px;position:relative}
+.swap button[aria-pressed=true]{background:var(--ink);color:#fffaf0}
+.options{gap:8px}
+.result{margin-top:1px}
+dd{font-family:Georgia,serif}
+.reset{cursor:pointer}
+#strip [data-tile]{cursor:pointer}
+#strip [data-tile]:hover rect:last-of-type{stroke:white;stroke-width:3}
+.note{max-width:50ch}
+@media(max-width:485px){[role=tab]{font-size:14px}.kicker{font-size:11px}.swap{gap:3px}.swap button{min-height:34px;font-size:17px}.result{gap:6px}.options button{font-size:14px}.navlink{gap:15px}.controls{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="title">
+  <svg viewBox="0 0 79 54" aria-hidden="true" fill="#372042" font-family="Georgia, serif" font-size="32" font-weight="bold" text-anchor="middle">
+   <g transform="rotate(-11 23 27)"><rect x="5" y="5" width="38" height="42" rx="5" fill="#ffce65" stroke="#372042" stroke-width="2.4"/><text x="24" y="37">A</text></g>
+   <g transform="rotate(9 55 27)"><rect x="36" y="7" width="38" height="42" rx="5" fill="#e2c2f8" stroke="#372042" stroke-width="2.4"/><text x="55" y="39">B</text></g>
+  </svg>Words
+ </div>
+ <a href="https://github.com/skulitom/erdos-elsewhere">Erdős Elsewhere</a>
+</header>
+<nav role="tablist" aria-label="Experiments">
+  <button role="tab" id="tabHop" aria-selected="true" aria-controls="hop">Tiles</button>
+  <button role="tab" id="tabQueue" aria-selected="false" aria-controls="queue" tabindex="-1">Readers</button>
+  <button role="tab" id="tabNest" aria-selected="false" aria-controls="nest" tabindex="-1">ABBA</button>
+  <button role="tab" id="tabMirror" aria-selected="false" aria-controls="mirror" tabindex="-1">Palindromes</button>
+</nav>
+<main>
+<section id="hop" role="tabpanel" aria-labelledby="tabHop">
+  <div class="intro">
+    <div class="kicker">Volume 7 &nbsp; / &nbsp; EE-024</div>
+    <h1>One broken tile</h1>
+    <p>A tile breaks, leaving a hole. Can you still spell every four-letter message by hopping forward two or three places at a time? You can start anywhere.</p>
+  </div>
+  <figure>
+    <svg id="strip" viewBox="0 0 560 510" role="img" aria-label="One broken tile"></svg>
+    <figcaption>Select any tile to break it. The numbered positions run left to right, then continue on the next line. Mint tiles spell your message.</figcaption>
+  </figure>
+  <div class="controls">
+    <label class="row">Row <select id="layout"><option value="all">16 alternating tiles</option><option value="mid">16 with a switch</option><option value="less">15 alternating tiles</option></select></label>
+    <div class="row">Message <span class="hint">Tap a letter to flip it</span></div>
+    <div id="message" class="letters" role="group" aria-label="Change the message"></div>
+    <label class="row" for="hole">Broken position <output id="holeNum" for="hole">4</output></label>
+    <input id="hole" type="range" min="0" max="15" value="4">
+    <div class="options"><button id="challenge">Find a failure on 15 tiles</button></div>
+    <dl class="result" aria-live="polite">
+      <div><dt>Paths for this message</dt><dd id="paths"></dd></div>
+      <div><dt>Messages possible</dt><dd id="possible"></dd></div>
+    </dl>
+    <p class="hint">Try the shorter row. Can a different arrangement of 15 tiles survive every break?</p>
+    <div class="navlink"><a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/hop.md">See the construction</a><button class="reset" id="hopReset">Reset</button></div>
+  </div>
+</section>
+<section id="queue" role="tabpanel" aria-labelledby="tabQueue" hidden>
+  <div class="intro">
+    <div class="kicker">Volume 7 &nbsp; / &nbsp; EE-025</div>
+    <h1>Two readers</h1>
+    <p>Give each letter to one reader or skip it. The two copies must finish identical. How much text can they keep if neither reader can get far ahead?</p>
+  </div>
+  <figure>
+    <svg id="readers" viewBox="0 0 560 510" role="img" aria-label="Two readers"></svg>
+    <figcaption>Gold and mint show which reader gets each letter. A slash means skip. The graph traces the difference between their copy lengths.</figcaption>
+  </figure>
+  <div class="controls">
+    <label class="row">Example <select id="period"><option value="0">3 letters</option><option value="1">6 letters</option><option value="2">8 letters</option><option value="3" selected>46 letters</option><option value="4">22 letters</option><option value="5">ABAB</option><option value="6">Your text</option></select></label>
+    <label class="row" for="source">Text <span class="hint">Up to 48 A’s and B’s</span></label>
+    <textarea rows="2" id="source" maxlength="48" autocomplete="off" spellcheck="false">BBBAAAAABBBBBAAABBBBBAAAAABBBBBAAAAABBBAAAAABB</textarea>
+    <label class="row" for="limit">Maximum lead <output for="limit" id="leadNum">4</output></label>
+    <input type="range" id="limit" min="1" max="5" value="4">
+    <dl class="result" aria-live="polite">
+      <div><dt>Letters kept</dt><dd id="kept"></dd></div>
+      <div><dt>Letters skipped</dt><dd id="lost"></dd></div>
+    </dl>
+    <p class="hint">The best assignment is computed for this text. For the research question, imagine texts of unbounded length.</p>
+    <div class="navlink"><a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/queue.md">Read the calculation</a><button class="reset" id="queueReset">Reset</button></div>
+  </div>
+</section>
+<section id="nest" role="tabpanel" aria-labelledby="tabNest" hidden>
+  <div class="intro">
+    <div class="kicker">Volume 7 &nbsp; / &nbsp; EE-026</div>
+    <h1>ABBA and BAAB</h1>
+    <p>Start with equal numbers of A’s and B’s. Pick four positions in order, skipping any letters you like. Can you make both patterns more common?</p>
+  </div>
+  <figure>
+    <svg id="patterns" viewBox="0 0 560 510" role="img" aria-label="ABBA and BAAB"></svg>
+    <figcaption>Each arch joins matching letters in one example. The score is the smaller of the two counts. A single swap can change both.</figcaption>
+  </figure>
+  <div class="controls">
+    <label class="row" for="pairs">Copies of each letter <output id="pairNum" for="pairs">6</output></label>
+    <input type="range" id="pairs" min="3" max="10" value="6">
+    <div class="row"><span>Arrange the word</span><span class="hint" id="swapHint">Pick two letters to swap</span></div>
+    <div class="swap" id="swap" role="group" aria-label="Swap letters"></div>
+    <div class="options"><button id="nextPick">Next example</button><button id="shuffle">Shuffle</button></div>
+    <dl class="result" aria-live="polite">
+      <div><dt>Your score</dt><dd id="score"></dd></div>
+      <div><dt>Best four blocks</dt><dd id="goal"></dd></div>
+    </dl>
+    <p class="hint">The four-block construction is the conjectured optimum. Try beating it or tying it with a different shape.</p>
+    <div class="navlink"><a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/nest.md">See the formula</a><button class="reset" id="nestReset">Reset</button></div>
+  </div>
+</section>
+<section id="mirror" role="tabpanel" aria-labelledby="tabMirror" hidden>
+  <div class="intro">
+    <div class="kicker">Volume 7 &nbsp; / &nbsp; EE-027</div>
+    <h1>The price of a palindrome</h1>
+    <p>Pay one coin for each piece and one for every letter you change. What’s the cheapest way to make every piece read the same in both directions?</p>
+  </div>
+  <figure>
+    <svg id="repair" viewBox="0 0 560 510" role="img" aria-label="The price of a palindrome"></svg>
+    <figcaption>Vertical ticks divide pieces. The highlighted letters change to match their mirror partners. The price counts pieces and changes.</figcaption>
+  </figure>
+  <div class="controls">
+    <label class="row">Example <select id="sample"><option value="0">22-letter block</option><option value="1">Two repeats</option><option value="2">Earlier 14-letter block</option><option value="3">ABBAAB</option><option value="4">Your text</option></select></label>
+    <label class="row" for="mirrorWord">Text <span class="hint">Up to 44 A’s and B’s</span></label>
+    <textarea rows="2" id="mirrorWord" maxlength="44" autocomplete="off" spellcheck="false">AAABAABABBBAAABABBABBB</textarea>
+    <div class="options"><button aria-pressed="true" id="edits">Allow changes</button><button aria-pressed="false" id="cuts">Cuts only</button></div>
+    <dl class="result" aria-live="polite">
+      <div><dt>Lowest price</dt><dd id="cost"></dd></div>
+      <div><dt>Letters changed</dt><dd id="changes"></dd></div>
+    </dl>
+    <p class="hint">Try two repeats of the 22-letter block. Each extra repeat adds exactly five coins when changes are allowed.</p>
+    <div class="navlink"><a href="https://github.com/skulitom/erdos-elsewhere/blob/main/notes/mirror.md">Read the proof</a><button class="reset" id="mirrorReset">Reset</button></div>
+  </div>
+</section>
+</main>
+<footer><a href="https://huggingface.co/datasets/Skulitom/erdos-elsewhere">Browse the dataset</a><span>AI-assisted questions. Novelty and open status remain unverified.</span></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i);
+const set=(id,value)=>{$(id).textContent=value;};
+const tabs=[...document.querySelectorAll("[role=tab]")];
+function showTab(index,focus=false){
+  for(const [i,t] of tabs.entries()){
+    const on=index===i;
+    t.setAttribute("aria-selected",on);
+    t.tabIndex=on?0:-1;
+    $(t.getAttribute("aria-controls")).hidden=!on;
+    if(on&&focus)t.focus();
+  }
+}
+tabs.forEach((tab,i)=>{
+  tab.onclick=()=>showTab(i);
+  tab.onkeydown=e=>{
+    const next={ArrowRight:(i+1)%4,ArrowLeft:(i+3)%4,Home:0,End:3}[e.key];
+    if(next!==undefined){e.preventDefault();showTab(next,true);}
+  };
+});
+const start=tabs.findIndex(t=>"#"+t.getAttribute("aria-controls")===location.hash);
+showTab(Math.max(0,start));
+
+const white="#fff7e6", ink="#301d3c", muted="#d8bfdb", blush="#ff998e", gold="#ffce65",
+      boardColor="#392344", dark="#251531", grape="#654472", pale="#e7cdf9", mint="#82e4c1", line="#8e7096";
+const round=x=>+x.toFixed(3);
+function txt(x,y,s,size=24,c=white,anchor="middle",bold=false){
+  return '<text x="'+round(x)+'" y="'+round(y)+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+(bold?700:400)+'">'+s+'</text>';
+}
+function box(x,y,w,h,c,r=0){
+  return '<rect x="'+round(x)+'" y="'+round(y)+'" width="'+round(Math.max(w,0))+'" height="'+round(h)+'" rx="'+r+'" fill="'+c+'"/>';
+}
+function rule(x,y,a,b,color=line,w=2,dashed=false){
+  return '<line x1="'+round(x)+'" y1="'+round(y)+'" x2="'+round(a)+'" y2="'+round(b)+'" stroke="'+color+'" stroke-width="'+w+'"'+(dashed?' stroke-dasharray="7 6"':'')+'/>';
+}
+
+function title(x,y,s,size,col=white,anchor="middle"){
+  return '<g font-family="Georgia,serif">'+txt(x,y,s,size,col,anchor,true)+'</g>';
+}
+function board(id,svg,desc){
+  $(id).innerHTML='<g font-family="Trebuchet MS,Arial,sans-serif">'+box(0,0,560,510,boardColor,15)+
+    '<rect x="10" y="10" width="540" height="490" rx="9" fill="none" stroke="#795884" stroke-width="1.5"/>'+svg+'</g>';
+  $(id).setAttribute("aria-label",desc);
+}
+function block(x,y,w,h,c,s,size,col=ink){
+  const r=Math.min(6,w*.105);
+  return box(x,y+Math.min(5,h*.095),w,h,dark,r)+box(x,y,w,h,c,r)+title(x+w/2,y+h*.51+size*.32,s,size,col);
+}
+function arch(x1,x2,y,h,col,thick=3){
+  return '<path d="M'+round(x1)+' '+y+' C '+[x1,y-h,x2,y-h,x2,y].map(round).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="'+thick+'" stroke-linecap="round"/>';
+}
+function tabLetters(id,s,step,fn,selected=-1){
+  const focus=$(id).contains(document.activeElement)?[...$(id).children].indexOf(document.activeElement):-1;
+  $(id).replaceChildren(...[...s].map((c,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className=c.toLowerCase();b.textContent=c;
+    b.setAttribute("aria-label",step+" "+(i+1)+", currently "+c);
+    if(id==="swap")b.setAttribute("aria-pressed",i===selected);
+    b.onclick=()=>fn(i);
+    return b;
+  }));
+  if(focus!==-1)$(id).children[focus]?.focus({preventScroll:true});
+}
+function textInput(id,select,i,fn){
+  $(id).oninput=()=>{
+    const field=$(id),s=field.value.toUpperCase().replace(/[^AB]/g,"");
+    if(field.value!==s)field.value=s;
+    $(select).value=String(i);
+    fn();
+  };
+  $(select).onchange=()=>{
+    if(+$(select).value===i){$(id).focus();$(id).select();}
+    else fn(true);
+  };
+}
+
+// One broken tile
+let message="ABBA";
+const messages=range(16).map(n=>range(4).map(i=>n>>i&1?"B":"A").join(""));
+function routes(row,word,z){
+  const found=[];
+  function extend(i,path){
+    if(i===z||row[i]!==word[path.length])return;
+    const next=path.concat(i);
+    if(next.length===word.length){found.push(next);return;}
+    extend(i+2,next);extend(i+3,next);
+  }
+  for(let i=0;i<row.length;i++)extend(i,[]);
+  return found;
+}
+function drawHop(){
+  const layout=$("layout").value;
+  const row=layout==="mid"?"ABABABABBABABABA":("AB".repeat(8).slice(0,layout==="less"?15:16));
+  $("hole").max=row.length-1;
+  const z=+$("hole").value, paths=routes(row,message,z), walk=paths[0]||[];
+  const possible=messages.filter(w=>routes(row,w,z).length).length;
+  set("holeNum",z);set("paths",paths.length);set("possible",possible+" / 16");
+  tabLetters("message",message,"Flip position",i=>{
+    message=[...message].map((c,j)=>i===j?c==="A"?"B":"A":c).join("");drawHop();
+  });
+  let s=title(41,66,"Spell",35,white,"start");
+  for(const [i,c] of [...message].entries())s+=block(161+63*i,24,51,58,c==="A"?gold:pale,c,36);
+  s+=txt(522,60,paths.length?"✓":"×",37,paths.length?mint:blush,"end",true);
+  const X=i=>63+62*(i%8),Y=i=>i<8?152:299;
+  for(let i=1;i<walk.length;i++){
+    const a=walk[i-1],b=walk[i];
+    if(Y(a)===Y(b))s+=arch(X(a),X(b),Y(a)-6,48,mint,3.5);
+    else{
+      s+=rule(X(a),243,X(a),259,mint,3)+rule(X(a),259,X(b),259,mint,3)+rule(X(b),259,X(b),288,mint,3);
+      s+='<path d="M'+(X(b)-6)+' 281l6 10 6-10" fill="'+mint+'"/>';
+    }
+  }
+  for(const [i,c] of [...row].entries()){
+    const x=X(i),y=Y(i),hit=walk.includes(i);
+    s+='<g data-tile="'+i+'">'+block(x-25,y,50,57,i===z?dark:hit?mint:c==="A"?gold:pale,i===z?"":c,35);
+    if(i===z)s+=rule(x-14,y+13,x+14,y+43,blush,5)+rule(x+14,y+13,x-14,y+43,blush,5);
+    s+=txt(x,y+84,i,20,i===z?blush:hit?mint:muted,"middle",hit)+'</g>';
+  }
+  const route=walk.length?walk.join("   →   "):"No path";
+  s+=box(31,411,498,69,dark,8)+txt(52,454,"Route",22,muted,"start")+title(504,456,route,29,walk.length?mint:blush,"end");
+  board("strip",s,"Row "+row+". Broken position "+z+". Message "+message+". "+route+". "+possible+" of 16 messages possible.");
+}
+$("strip").onclick=e=>{
+  const el=e.target.closest("[data-tile]");
+  if(el){$("hole").value=el.dataset.tile;drawHop();}
+};
+$("hole").oninput=$("layout").onchange=drawHop;
+$("challenge").onclick=()=>{
+  for(const w of messages)for(let i=0;i<15;i++)if(!routes("ABABABABABABABA",w,i).length){
+    $("layout").value="less";$("hole").value=i;message=w;drawHop();return;
+  }
+};
+$("hopReset").onclick=()=>{$("layout").value="all";$("hole").value=4;message="ABBA";drawHop();};
+drawHop();
+
+// Two readers. Retain a best path to every queue, without pruning.
+const periods=["AAB","BBBAAA","ABBBBBAA","BBBAAAAABBBBBAAABBBBBAAAAABBBBBAAAAABBBAAAAABB","AAAAABBBBBAAAAAAAAABBB","ABAB"];
+function splitText(text,d){
+  let states=new Map([["",{pairs:0,steps:""}]]);
+  for(const c of text){
+    const next=new Map();
+    function add(q,pairs,steps){
+      if(!next.has(q)||next.get(q).pairs<pairs)next.set(q,{pairs,steps});
+    }
+    for(const [q,{pairs,steps}] of states){
+      if(q.startsWith(c))add(q.slice(1),pairs+1,steps+"2");
+      if(q.length<d)add(q+c,pairs,steps+"1");
+      add(q,pairs,steps+".");
+    }
+    states=next;
+  }
+  return states.get("");
+}
+function drawQueue(preset=false){
+  if(preset===true){
+    const index=+$("period").value;
+    $("source").value=periods[index];$("limit").value=index<5?index+1:2;
+  }
+  const text=$("source").value,d=+$("limit").value,n=text.length;
+  const {pairs,steps}=splitText(text,d);
+  set("kept",2*pairs+" / "+n);set("lost",n-2*pairs);set("leadNum",d);
+  const colors={"1":gold,"2":mint,".":grape};
+  let s=title(34,52,"Shared text",31,white,"start")+txt(526,52,n+" letters",22,muted,"end");
+  const cols=Math.min(n||1,16),dx=Math.min(47,496/cols);
+  let copy="",lead=0,points=[[61,325]];
+  for(let i=0;i<n;i++){
+    const c=text[i],step=steps[i],x=280-cols*dx/2+dx*(i%cols),y=71+47*Math.floor(i/cols)+(3-Math.ceil(n/cols))*22;
+    s+=block(x+1.8,y,dx-3.6,36,colors[step],c,21,step==="."?muted:ink);
+    if(step===".")s+=rule(x+3,y+34,x+dx-3,y+2,white,2.3);
+    if(step==="1"){copy+=c;lead++;}
+    if(step==="2")lead--;
+    points.push([61+456*(i+1)/n,325-58*lead/d]);
+  }
+  if(!n)s+=txt(280,144,"Enter a line of A’s and B’s",24,muted);
+  s+=txt(33,244,"Lead",22,white,"start",true)+txt(524,244,"Limit "+d,21,muted,"end");
+  for(const [y,t] of [[267,d],[325,0]])s+=txt(37,y+7,t,19,muted)+rule(61,y,517,y,line,1.5,y===267);
+  s+='<polyline points="'+points.map(p=>p.map(round).join(",")).join(" ")+'" fill="none" stroke="'+pale+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  s+=rule(32,350,528,350,grape,2);
+  for(const [i,c] of [gold,mint].entries()){
+    const y=384+59*i;
+    s+=txt(34,y+6,"Reader "+(i+1),20,c,"start",true);
+    const gap=Math.min(28,375/Math.max(1,pairs));
+    if(!copy)s+=txt(149,y+6,"Empty",20,muted,"start");
+    for(const [j,ch] of [...copy].entries())s+=title(151+j*gap,y+8,ch,Math.min(25,gap*1.14),c);
+  }
+  board("readers",s,"Both readers copy "+(copy||"an empty word")+". "+(n-pairs*2)+" letters skipped. Assignments with dots for skips "+steps+".");
+}
+textInput("source","period",6,drawQueue);
+$("limit").oninput=()=>drawQueue();
+$("queueReset").onclick=()=>{$("period").value=3;drawQueue(true);};
+drawQueue(true);
+
+// ABBA and BAAB
+let word="",selected=-1,example=0;
+function findPattern(text,goal){
+  const examples=[];
+  function visit(indices,first){
+    if(indices.length===4){examples.push(indices);return;}
+    for(let i=first;i<=text.length-4+indices.length;i++){
+      if(text[i]===goal[indices.length])visit(indices.concat(i),i+1);
+    }
+  }
+  visit([],0);return examples;
+}
+function drawNest(start=false){
+  const n=+$("pairs").value;
+  let best=-1,k=1;
+  for(let j=1;j<n;j++){
+    const score=(n-j)*j*j*(j-1)/2;
+    if(score>best){best=score;k=j;}
+  }
+  if(start===true){
+    word="A".repeat(n-k)+"B".repeat(k)+"A".repeat(k)+"B".repeat(n-k);selected=-1;example=0;
+  }
+  $("swap").style.setProperty("--cols",n);
+  tabLetters("swap",word,"Select position",i=>{
+    if(selected===-1)selected=i;
+    else{
+      const a=[...word];[a[i],a[selected]]=[a[selected],a[i]];word=a.join("");
+      selected=-1;example=0;
+    }
+    drawNest();
+  },selected);
+  set("swapHint",selected===-1?"Pick two letters to swap":"Picked "+(selected+1)+". Pick another.");
+  const A=findPattern(word,"ABBA"),B=findPattern(word,"BAAB"),score=Math.min(A.length,B.length);
+  set("pairNum",n);set("score",score);set("goal",best);
+  $("nextPick").disabled=Math.max(A.length,B.length)<2;
+  let s="",size=Math.min(60,496/word.length);
+  const x=i=>280+(i-(word.length-1)/2)*size;
+  const details=[];
+  for(const [r,list] of [A,B].entries()){
+    const goal=r?"BAAB":"ABBA", y=155+r*220;
+    const match=list.length?list[example%list.length]:[],main=r?mint:gold,accent=r?gold:mint;
+    s+=title(36,y-93,goal,37,main,"start")+txt(523,y-94,list.length+" "+(list.length===1?"way":"ways"),25,white,"end",true);
+    if(match.length){
+      s+=arch(x(match[0]),x(match[3]),y-5,79,main,4)+arch(x(match[1]),x(match[2]),y-5,36,accent,4);
+    }else s+=txt(280,y-35,"No occurrence",21,muted);
+    for(const [i,c] of [...word].entries()){
+      const j=match.indexOf(i);
+      s+=block(x(i)-size/2+1.6,y,size-3.2,47,j<0?grape:j===0||j===3?main:accent,c,Math.min(30,size*.83),j<0?pale:ink);
+    }
+    const which=match.map(i=>i+1).join(" · ");
+    if(match.length)s+=txt(280,y+80,which,21,muted);
+    details.push(list.length+" ways to read "+goal+(which?", including positions "+which:""));
+  }
+  s+=rule(34,258,526,258,grape,2);
+  board("patterns",s,word+". "+details.join(". ")+". Score "+score+".");
+}
+$("pairs").oninput=()=>drawNest(true);
+$("nextPick").onclick=()=>{example++;drawNest();};
+$("shuffle").onclick=()=>{
+  const a=[...word];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];
+  }
+  word=a.join("");selected=-1;example=0;drawNest();
+};
+$("nestReset").onclick=()=>{$("pairs").value=6;drawNest(true);};
+drawNest(true);
+
+// The price of a palindrome
+const tile="AAABAABABBBAAABABBABBB",samples=[tile,tile+tile,"AAABABBBAABABB","ABBAAB"];
+let editable=true;
+function partition(text,allow){
+  const n=text.length;
+  const dp=[{price:0,pieces:[]}];
+  for(let end=1;end<=n;end++){
+    let best={price:Infinity,pieces:[]};
+    for(let start=0;start<end;start++){
+      let errors=0;
+      for(let i=start,j=end-1;i<j;i++,j--)errors+=text[i]!==text[j];
+      if(!allow&&errors)continue;
+      const price=dp[start].price+errors+1;
+      if(price<best.price || (price===best.price&&dp[start].pieces.length+1<best.pieces.length))
+        best={price,pieces:dp[start].pieces.concat(end)};
+    }
+    dp.push(best);
+  }
+  const {price,pieces}=dp[n];
+  const out=[...text],changes=[],repaired=[];
+  let start=0;
+  for(const end of pieces){
+    for(let i=start,j=end-1;i<j;i++,j--)if(out[i]!==out[j]){out[j]=out[i];changes.push(j);}
+    repaired.push(out.slice(start,end).join(""));
+    start=end;
+  }
+  return {price,pieces,changes,out:out.join(""),repaired};
+}
+function drawMirror(preset=false){
+  if(preset===true)$("mirrorWord").value=samples[+$("sample").value];
+  const text=$("mirrorWord").value;
+  const {price,pieces,changes,out,repaired}=partition(text,editable);
+  $("edits").setAttribute("aria-pressed",editable);$("cuts").setAttribute("aria-pressed",!editable);
+  set("cost",price+(price===1?" coin":" coins"));set("changes",changes.length);
+  let s="";
+  const n=text.length,cols=n>12?Math.ceil(n/2):Math.max(n,1),dx=Math.min(49,493/cols),rows=n>12?2:1;
+  for(const [r,w] of [text,out].entries()){
+    const y=55+176*r;
+    s+=title(34,y,r?"Palindromes":"Original",31,white,"start");
+    s+=txt(524,y,r?changes.length+(changes.length===1?" edit":" edits"):n+" letters",22,r?mint:muted,"end");
+    if(!w)s+=txt(280,y+80,r?"Empty word":"Enter some letters",22,muted);
+    for(let i=0;i<n;i++){
+      const x=280-(cols*dx/2)+(i%cols)*dx,top=y+21+Math.floor(i/cols)*55+(2-rows)*25;
+      const change=changes.includes(i),c=change?r?mint:blush:r?pale:grape;
+      s+=block(x+2.7,top,dx-5.4,39,c,w[i],Math.min(26,dx*.75),change||r?ink:white);
+      if(pieces.includes(i)&&i>0)s+=rule(x,top-5,x,top+47,gold,2.7);
+      if((i+1)%cols===0&&i+1<n&&pieces.includes(i+1))s+=rule(x+dx,top-5,x+dx,top+47,gold,2.7);
+    }
+  }
+  s+=box(31,391,498,88,dark,8);
+  for(const [i,v] of [pieces.length,changes.length,price].entries()){
+    const x=[116,282,449][i];
+    s+=title(x,435,v,37,[gold,mint,white][i])+txt(x,463,["Pieces","Changes","Coins"][i],19,muted);
+  }
+  s+=title(199,444,"+",32,muted)+title(365,444,"=",32,muted);
+  board("repair",s,"Original "+text+". Palindromes "+repaired.join(" | ")+". "+changes.length+" changes. "+price+" coins.");
+}
+textInput("mirrorWord","sample",4,drawMirror);
+$("edits").onclick=()=>{editable=true;drawMirror();};
+$("cuts").onclick=()=>{editable=false;drawMirror();};
+$("mirrorReset").onclick=()=>{editable=true;$("sample").value="0";drawMirror(true);};
+drawMirror(true);
+</script>
+</body>
+</html>

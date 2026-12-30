@@ -1,8 +1,34 @@
 # Erdős Elsewhere
 
-Twenty-three short mathematical questions in six volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
+Twenty-seven short mathematical questions in seven volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
 
-[Browse all twenty-three on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+[Browse all twenty-seven on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+
+## Volume 7 · Words
+
+Write down `AAABAABABBBAAABABBABBB`. You can cut it into pieces and change letters until every piece is a palindrome. Pay one coin per piece and one per changed letter. **The cheapest price is six coins. Every extra copy of the block adds exactly five.** Can a different word drive the long-run price higher?
+
+![Four experiments with two letters showing a path around a broken tile, identical readings, nested patterns and a palindrome repair](words.svg)
+
+[Download the Words demo](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/words.html) · [Four JSONL records](data/words.jsonl) · [Lean sources](Words)
+
+Open the downloaded file in a browser. Break a tile, hand two readers a line of your own, swap letters or compare the costs of cutting and editing. The four experiments run offline.
+
+### [EE-024 · One broken tile](notes/hop.md)
+
+After one tile breaks, spell any $k$-letter message by jumping two or three spaces at a time. An alternating row of $4k$ tiles works. Can a shorter row survive every break?
+
+### [EE-025 · Two readers](notes/queue.md)
+
+The readers need identical copies and can never use the same letter. With a lead of at most four, a repeating 46-letter line forces them to skip ten letters per repeat. How quickly does the worst loss fall as the allowed lead grows?
+
+### [EE-026 · ABBA and BAAB](notes/nest.md)
+
+Arrange eight copies of each letter. You can get 180 ways to read ABBA and 180 to read BAAB, skipping letters as needed. Does the same four-block pattern always give the highest possible smaller count?
+
+### [EE-027 · The price of a palindrome](notes/mirror.md)
+
+The worst limiting price lies between $5/22$ and $1/4$ coin per letter. Is the lower bound sharp? Can the total ever exceed five coins per 22 letters by an unbounded amount?
 
 ## Volume 6 · Dice
 
@@ -160,10 +186,14 @@ Estimate the mean height of a circular trail by taking 1, 2, 4, 8, … evenly sp
 
 **Candidate** means the question has a precise formulation and some preliminary analysis. Novelty, open status and difficulty have not been established. The notes link to related literature and give arguments that still need independent review.
 
-Each research target is defined as a proposition. No target is assumed as an axiom. [Dice](Dice), [Branches](Branches), [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
+Each research target is defined as a proposition. No target is assumed as an axiom. [Words](Words), [Dice](Dice), [Branches](Branches), [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
 
 | Topic | Lean 4 checks | Further arguments in the note |
 | --- | --- | --- |
+| [Tiles](Words/Hop.lean) | Alternating construction and bounds of $3k$ and $4k$ | Exhaustive layouts through $k=6$ |
+| [Readers](Words/Queue.lean) | Equivalence of queues and two bounded-lead readings, guarantee from triples | Exact limiting rates through lead five and an obstruction for all larger leads |
+| [ABBA](Words/Nest.lean) | Exact count for the four blocks and moment inequalities | Reduction to two support points and the leading term $27n^4/512$ |
+| [Palindromes](Words/Mirror.lean) | Exact price of $5m+1$ for all $m$ repeats of a 22-letter word | Averaging bound and reflection test |
 | [Favorite](Dice/Lead.lean) | Reordering bound and exact minimum of 43 faces for two changes | Exponential growth up to constant factors |
 | [Cycle](Dice/Cycle.lean) | Six-face example, both rules and a tight interval for the proposed family | Reduction to cyclic orders and exhaustive small cases |
 | [Team](Dice/Team.lean) | Both constructions, weighted covariance, individual and team upper bounds | Six-face optimum and reduction to ten groups per die |
@@ -205,9 +235,12 @@ python dynamics_checks.py
 python ballots_checks.py
 python branches_checks.py
 python dice_checks.py
+python words_checks.py
 ```
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 175 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 226 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+
+`words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
 `dice_checks.py` verifies three changes of favorite, tests cycles through ten faces, finds all 192 qualifying six-face team labelings and certifies bounds for the two infinite series using rational intervals.
 
@@ -223,13 +256,13 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The six UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The seven UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
 from pathlib import Path
 
-rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice") for line in
+rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice", "words") for line in
         Path(f"data/{name}.jsonl").read_text(encoding="utf-8").splitlines()]
 print(rows[1]["question"])
 Path("Track.lean").write_text(rows[1]["lean_statement"], encoding="utf-8")

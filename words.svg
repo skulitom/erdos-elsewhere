@@ -1,0 +1,1247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2320 630" font-family="Trebuchet MS,Arial,sans-serif" fill="#30203d">
+<title>Words. Four experiments with A and B</title>
+<rect width="2320" height="630" fill="#fffaf0" rx="18"/>
+<g transform="translate(10 24)"><g font-family="Trebuchet MS,Arial,sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="15" fill="#392344">
+</rect>
+<rect x="10" y="10" width="540" height="490" rx="9" fill="none" stroke="#795884" stroke-width="1.5">
+</rect>
+<g font-family="Georgia,serif">
+<text x="41" y="66" font-size="35" fill="#fff7e6" text-anchor="start" font-weight="700">Spell</text>
+</g>
+<rect x="161" y="29" width="51" height="58" rx="5.354" fill="#251531">
+</rect>
+<rect x="161" y="24" width="51" height="58" rx="5.354" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="186.5" y="65.1" font-size="36" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="224" y="29" width="51" height="58" rx="5.354" fill="#251531">
+</rect>
+<rect x="224" y="24" width="51" height="58" rx="5.354" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="249.5" y="65.1" font-size="36" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="287" y="29" width="51" height="58" rx="5.354" fill="#251531">
+</rect>
+<rect x="287" y="24" width="51" height="58" rx="5.354" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="312.5" y="65.1" font-size="36" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="350" y="29" width="51" height="58" rx="5.354" fill="#251531">
+</rect>
+<rect x="350" y="24" width="51" height="58" rx="5.354" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="375.5" y="65.1" font-size="36" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="522" y="60" font-size="37" fill="#82e4c1" text-anchor="end" font-weight="700">✓</text>
+<path d="M63 146 C 63 98 249 98 249 146" fill="none" stroke="#82e4c1" stroke-width="3.5" stroke-linecap="round">
+</path>
+<path d="M249 146 C 249 98 373 98 373 146" fill="none" stroke="#82e4c1" stroke-width="3.5" stroke-linecap="round">
+</path>
+<line x1="373" y1="243" x2="373" y2="259" stroke="#82e4c1" stroke-width="3">
+</line>
+<line x1="373" y1="259" x2="63" y2="259" stroke="#82e4c1" stroke-width="3">
+</line>
+<line x1="63" y1="259" x2="63" y2="288" stroke="#82e4c1" stroke-width="3">
+</line>
+<path d="M57 281l6 10 6-10" fill="#82e4c1">
+</path>
+<g data-tile="0">
+<rect x="38" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="38" y="152" width="50" height="57" rx="5.25" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="63" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="63" y="236" font-size="20" fill="#82e4c1" text-anchor="middle" font-weight="700">0</text>
+</g>
+<g data-tile="1">
+<rect x="100" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="100" y="152" width="50" height="57" rx="5.25" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="125" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="125" y="236" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">1</text>
+</g>
+<g data-tile="2">
+<rect x="162" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="162" y="152" width="50" height="57" rx="5.25" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="187" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="187" y="236" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">2</text>
+</g>
+<g data-tile="3">
+<rect x="224" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="224" y="152" width="50" height="57" rx="5.25" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="249" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="249" y="236" font-size="20" fill="#82e4c1" text-anchor="middle" font-weight="700">3</text>
+</g>
+<g data-tile="4">
+<rect x="286" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="286" y="152" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<g font-family="Georgia,serif">
+<text x="311" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">
+</text>
+</g>
+<line x1="297" y1="165" x2="325" y2="195" stroke="#ff998e" stroke-width="5">
+</line>
+<line x1="325" y1="165" x2="297" y2="195" stroke="#ff998e" stroke-width="5">
+</line>
+<text x="311" y="236" font-size="20" fill="#ff998e" text-anchor="middle" font-weight="400">4</text>
+</g>
+<g data-tile="5">
+<rect x="348" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="348" y="152" width="50" height="57" rx="5.25" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="373" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="373" y="236" font-size="20" fill="#82e4c1" text-anchor="middle" font-weight="700">5</text>
+</g>
+<g data-tile="6">
+<rect x="410" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="410" y="152" width="50" height="57" rx="5.25" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="435" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="435" y="236" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">6</text>
+</g>
+<g data-tile="7">
+<rect x="472" y="157" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="472" y="152" width="50" height="57" rx="5.25" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="497" y="192.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="497" y="236" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">7</text>
+</g>
+<g data-tile="8">
+<rect x="38" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="38" y="299" width="50" height="57" rx="5.25" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="63" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="63" y="383" font-size="20" fill="#82e4c1" text-anchor="middle" font-weight="700">8</text>
+</g>
+<g data-tile="9">
+<rect x="100" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="100" y="299" width="50" height="57" rx="5.25" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="125" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="125" y="383" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">9</text>
+</g>
+<g data-tile="10">
+<rect x="162" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="162" y="299" width="50" height="57" rx="5.25" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="187" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="187" y="383" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">10</text>
+</g>
+<g data-tile="11">
+<rect x="224" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="224" y="299" width="50" height="57" rx="5.25" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="249" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="249" y="383" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">11</text>
+</g>
+<g data-tile="12">
+<rect x="286" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="286" y="299" width="50" height="57" rx="5.25" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="311" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="311" y="383" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">12</text>
+</g>
+<g data-tile="13">
+<rect x="348" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="348" y="299" width="50" height="57" rx="5.25" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="373" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="373" y="383" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">13</text>
+</g>
+<g data-tile="14">
+<rect x="410" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="410" y="299" width="50" height="57" rx="5.25" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="435" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<text x="435" y="383" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">14</text>
+</g>
+<g data-tile="15">
+<rect x="472" y="304" width="50" height="57" rx="5.25" fill="#251531">
+</rect>
+<rect x="472" y="299" width="50" height="57" rx="5.25" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="497" y="339.27" font-size="35" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="497" y="383" font-size="20" fill="#d8bfdb" text-anchor="middle" font-weight="400">15</text>
+</g>
+<rect x="31" y="411" width="498" height="69" rx="8" fill="#251531">
+</rect>
+<text x="52" y="454" font-size="22" fill="#d8bfdb" text-anchor="start" font-weight="400">Route</text>
+<g font-family="Georgia,serif">
+<text x="504" y="456" font-size="29" fill="#82e4c1" text-anchor="end" font-weight="700">0   →   3   →   5   →   8</text>
+</g>
+</g></g>
+<text font-family="Georgia,serif" font-weight="700" font-size="35" x="290" y="585" text-anchor="middle">One broken tile</text>
+<g transform="translate(590 24)"><g font-family="Trebuchet MS,Arial,sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="15" fill="#392344">
+</rect>
+<rect x="10" y="10" width="540" height="490" rx="9" fill="none" stroke="#795884" stroke-width="1.5">
+</rect>
+<g font-family="Georgia,serif">
+<text x="34" y="52" font-size="31" fill="#fff7e6" text-anchor="start" font-weight="700">Shared text</text>
+</g>
+<text x="526" y="52" font-size="22" fill="#d8bfdb" text-anchor="end" font-weight="400">46 letters</text>
+<rect x="33.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="33.8" y="71" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="47.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="64.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="64.8" y="71" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="78.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="95.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="95.8" y="71" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="109.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="126.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="126.8" y="71" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="140.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="157.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="157.8" y="71" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="171.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="188.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="188.8" y="71" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="202.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="219.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="219.8" y="71" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="233.5" y="96.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">A</text>
+</g>
+<line x1="221" y1="105" x2="246" y2="73" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="250.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="250.8" y="71" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="264.5" y="96.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">A</text>
+</g>
+<line x1="252" y1="105" x2="277" y2="73" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="281.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="281.8" y="71" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="295.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="312.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="312.8" y="71" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="326.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="343.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="343.8" y="71" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="357.5" y="96.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">B</text>
+</g>
+<line x1="345" y1="105" x2="370" y2="73" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="374.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="374.8" y="71" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="388.5" y="96.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">B</text>
+</g>
+<line x1="376" y1="105" x2="401" y2="73" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="405.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="405.8" y="71" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="419.5" y="96.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">B</text>
+</g>
+<line x1="407" y1="105" x2="432" y2="73" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="436.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="436.8" y="71" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="450.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="467.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="467.8" y="71" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="481.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="498.8" y="74.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="498.8" y="71" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="512.5" y="96.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="33.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="33.8" y="118" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="47.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="64.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="64.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="78.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="95.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="95.8" y="118" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="109.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="126.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="126.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="140.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="157.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="157.8" y="118" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="171.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="188.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="188.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="202.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="219.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="219.8" y="118" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="233.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="250.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="250.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="264.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="281.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="281.8" y="118" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="295.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="312.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="312.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="326.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="343.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="343.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="357.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="374.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="374.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="388.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="405.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="405.8" y="118" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="419.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="436.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="436.8" y="118" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="450.5" y="143.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">B</text>
+</g>
+<line x1="438" y1="152" x2="463" y2="120" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="467.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="467.8" y="118" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="481.5" y="143.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">B</text>
+</g>
+<line x1="469" y1="152" x2="494" y2="120" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="498.8" y="121.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="498.8" y="118" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="512.5" y="143.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="33.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="33.8" y="165" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="47.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="64.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="64.8" y="165" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="78.5" y="190.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">A</text>
+</g>
+<line x1="66" y1="199" x2="91" y2="167" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="95.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="95.8" y="165" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="109.5" y="190.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">A</text>
+</g>
+<line x1="97" y1="199" x2="122" y2="167" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="126.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="126.8" y="165" width="27.4" height="36" rx="2.877" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="140.5" y="190.08" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="700">A</text>
+</g>
+<line x1="128" y1="199" x2="153" y2="167" stroke="#fff7e6" stroke-width="2.3">
+</line>
+<rect x="157.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="157.8" y="165" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="171.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="188.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="188.8" y="165" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="202.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="219.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="219.8" y="165" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="233.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="250.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="250.8" y="165" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="264.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="281.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="281.8" y="165" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="295.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="312.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="312.8" y="165" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="326.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="343.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="343.8" y="165" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="357.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="374.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="374.8" y="165" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="388.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="405.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="405.8" y="165" width="27.4" height="36" rx="2.877" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="419.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="436.8" y="168.42" width="27.4" height="36" rx="2.877" fill="#251531">
+</rect>
+<rect x="436.8" y="165" width="27.4" height="36" rx="2.877" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="450.5" y="190.08" font-size="21" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="33" y="244" font-size="22" fill="#fff7e6" text-anchor="start" font-weight="700">Lead</text>
+<text x="524" y="244" font-size="21" fill="#d8bfdb" text-anchor="end" font-weight="400">Limit 4</text>
+<text x="37" y="274" font-size="19" fill="#d8bfdb" text-anchor="middle" font-weight="400">4</text>
+<line x1="61" y1="267" x2="517" y2="267" stroke="#8e7096" stroke-width="1.5" stroke-dasharray="7 6">
+</line>
+<text x="37" y="332" font-size="19" fill="#d8bfdb" text-anchor="middle" font-weight="400">0</text>
+<line x1="61" y1="325" x2="517" y2="325" stroke="#8e7096" stroke-width="1.5">
+</line>
+<polyline points="61,325 70.913,310.5 80.826,325 90.739,310.5 100.652,296 110.565,281.5 120.478,267 130.391,267 140.304,267 150.217,281.5 160.13,267 170.043,267 179.957,267 189.87,267 199.783,281.5 209.696,296 219.609,310.5 229.522,325 239.435,310.5 249.348,325 259.261,310.5 269.174,325 279.087,310.5 289,325 298.913,310.5 308.826,325 318.739,310.5 328.652,296 338.565,281.5 348.478,267 358.391,267 368.304,267 378.217,281.5 388.13,267 398.043,267 407.957,267 417.87,267 427.783,281.5 437.696,296 447.609,310.5 457.522,325 467.435,310.5 477.348,325 487.261,310.5 497.174,325 507.087,310.5 517,325" fill="none" stroke="#e7cdf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+</polyline>
+<line x1="32" y1="350" x2="528" y2="350" stroke="#654472" stroke-width="2">
+</line>
+<text x="34" y="390" font-size="20" fill="#ffce65" text-anchor="start" font-weight="700">Reader 1</text>
+<g font-family="Georgia,serif">
+<text x="151" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="171.833" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="192.667" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="213.5" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="234.333" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="255.167" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="276" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="296.833" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="317.667" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="338.5" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="359.333" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="380.167" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="401" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="421.833" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="442.667" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="463.5" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="484.333" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="505.167" y="392" font-size="23.749" fill="#ffce65" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="34" y="449" font-size="20" fill="#82e4c1" text-anchor="start" font-weight="700">Reader 2</text>
+<g font-family="Georgia,serif">
+<text x="151" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="171.833" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="192.667" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="213.5" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="234.333" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="255.167" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="276" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="296.833" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="317.667" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="338.5" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="359.333" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="380.167" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="401" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="421.833" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="442.667" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="463.5" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="484.333" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">A</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="505.167" y="451" font-size="23.749" fill="#82e4c1" text-anchor="middle" font-weight="700">B</text>
+</g>
+</g></g>
+<text font-family="Georgia,serif" font-weight="700" font-size="35" x="870" y="585" text-anchor="middle">Two readers</text>
+<g transform="translate(1170 24)"><g font-family="Trebuchet MS,Arial,sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="15" fill="#392344">
+</rect>
+<rect x="10" y="10" width="540" height="490" rx="9" fill="none" stroke="#795884" stroke-width="1.5">
+</rect>
+<g font-family="Georgia,serif">
+<text x="36" y="62" font-size="37" fill="#ffce65" text-anchor="start" font-weight="700">ABBA</text>
+</g>
+<text x="523" y="61" font-size="25" fill="#fff7e6" text-anchor="end" font-weight="700">50 ways</text>
+<path d="M52.667 150 C 52.667 71 300.667 71 300.667 150" fill="none" stroke="#ffce65" stroke-width="4" stroke-linecap="round">
+</path>
+<path d="M94 150 C 94 114 135.333 114 135.333 150" fill="none" stroke="#82e4c1" stroke-width="4" stroke-linecap="round">
+</path>
+<rect x="33.6" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="33.6" y="155" width="38.133" height="47" rx="4.004" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="52.667" y="188.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="74.933" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="74.933" y="155" width="38.133" height="47" rx="4.004" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="94" y="188.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="116.267" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="116.267" y="155" width="38.133" height="47" rx="4.004" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="135.333" y="188.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="157.6" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="157.6" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="176.667" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="198.933" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="198.933" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="218" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="240.267" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="240.267" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="259.333" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="281.6" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="281.6" y="155" width="38.133" height="47" rx="4.004" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="300.667" y="188.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="322.933" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="322.933" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="342" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="364.267" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="364.267" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="383.333" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="405.6" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="405.6" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="424.667" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="446.933" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="446.933" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="466" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="488.267" y="159.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="488.267" y="155" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="507.333" y="188.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="280" y="235" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="400">1 · 2 · 3 · 7</text>
+<g font-family="Georgia,serif">
+<text x="36" y="282" font-size="37" fill="#82e4c1" text-anchor="start" font-weight="700">BAAB</text>
+</g>
+<text x="523" y="281" font-size="25" fill="#fff7e6" text-anchor="end" font-weight="700">50 ways</text>
+<path d="M94 370 C 94 291 507.333 291 507.333 370" fill="none" stroke="#82e4c1" stroke-width="4" stroke-linecap="round">
+</path>
+<path d="M300.667 370 C 300.667 334 342 334 342 370" fill="none" stroke="#ffce65" stroke-width="4" stroke-linecap="round">
+</path>
+<rect x="33.6" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="33.6" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="52.667" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="74.933" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="74.933" y="375" width="38.133" height="47" rx="4.004" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="94" y="408.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="116.267" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="116.267" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="135.333" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="157.6" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="157.6" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="176.667" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="198.933" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="198.933" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="218" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="240.267" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="240.267" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="259.333" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="281.6" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="281.6" y="375" width="38.133" height="47" rx="4.004" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="300.667" y="408.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="322.933" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="322.933" y="375" width="38.133" height="47" rx="4.004" fill="#ffce65">
+</rect>
+<g font-family="Georgia,serif">
+<text x="342" y="408.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="364.267" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="364.267" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="383.333" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="405.6" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="405.6" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="424.667" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="446.933" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="446.933" y="375" width="38.133" height="47" rx="4.004" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="466" y="408.57" font-size="30" fill="#e7cdf9" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="488.267" y="379.465" width="38.133" height="47" rx="4.004" fill="#251531">
+</rect>
+<rect x="488.267" y="375" width="38.133" height="47" rx="4.004" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="507.333" y="408.57" font-size="30" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<text x="280" y="455" font-size="21" fill="#d8bfdb" text-anchor="middle" font-weight="400">2 · 7 · 8 · 12</text>
+<line x1="34" y1="258" x2="526" y2="258" stroke="#654472" stroke-width="2">
+</line>
+</g></g>
+<text font-family="Georgia,serif" font-weight="700" font-size="35" x="1450" y="585" text-anchor="middle">ABBA and BAAB</text>
+<g transform="translate(1750 24)"><g font-family="Trebuchet MS,Arial,sans-serif">
+<rect x="0" y="0" width="560" height="510" rx="15" fill="#392344">
+</rect>
+<rect x="10" y="10" width="540" height="490" rx="9" fill="none" stroke="#795884" stroke-width="1.5">
+</rect>
+<g font-family="Georgia,serif">
+<text x="34" y="55" font-size="31" fill="#fff7e6" text-anchor="start" font-weight="700">Original</text>
+</g>
+<text x="524" y="55" font-size="22" fill="#d8bfdb" text-anchor="end" font-weight="400">22 letters</text>
+<rect x="36.2" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="36.2" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="55.909" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="81.018" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="81.018" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="100.727" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="125.836" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="125.836" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="145.545" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<line x1="123.136" y1="71" x2="123.136" y2="123" stroke="#ffce65" stroke-width="2.7">
+</line>
+<rect x="170.655" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="170.655" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="190.364" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="215.473" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="215.473" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="235.182" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="260.291" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="260.291" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="280" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="305.109" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="305.109" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="324.818" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="349.927" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="349.927" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="369.636" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="394.745" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="394.745" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="414.455" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<line x1="392.045" y1="71" x2="392.045" y2="123" stroke="#ffce65" stroke-width="2.7">
+</line>
+<rect x="439.564" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="439.564" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="459.273" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="484.382" y="79.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="484.382" y="76" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="504.091" y="104.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="36.2" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="36.2" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="55.909" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="81.018" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="81.018" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="100.727" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="125.836" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="125.836" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="145.545" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="170.655" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="170.655" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="190.364" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="215.473" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="215.473" y="131" width="39.418" height="39" rx="4.138" fill="#ff998e">
+</rect>
+<g font-family="Georgia,serif">
+<text x="235.182" y="159.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="260.291" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="260.291" y="131" width="39.418" height="39" rx="4.138" fill="#ff998e">
+</rect>
+<g font-family="Georgia,serif">
+<text x="280" y="159.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="305.109" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="305.109" y="131" width="39.418" height="39" rx="4.138" fill="#ff998e">
+</rect>
+<g font-family="Georgia,serif">
+<text x="324.818" y="159.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="349.927" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="349.927" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="369.636" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="394.745" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="394.745" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="414.455" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="439.564" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="439.564" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="459.273" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="484.382" y="134.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="484.382" y="131" width="39.418" height="39" rx="4.138" fill="#654472">
+</rect>
+<g font-family="Georgia,serif">
+<text x="504.091" y="159.21" font-size="26" fill="#fff7e6" text-anchor="middle" font-weight="700">B</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="34" y="231" font-size="31" fill="#fff7e6" text-anchor="start" font-weight="700">Palindromes</text>
+</g>
+<text x="524" y="231" font-size="22" fill="#82e4c1" text-anchor="end" font-weight="400">3 edits</text>
+<rect x="36.2" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="36.2" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="55.909" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="81.018" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="81.018" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="100.727" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="125.836" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="125.836" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="145.545" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<line x1="123.136" y1="247" x2="123.136" y2="299" stroke="#ffce65" stroke-width="2.7">
+</line>
+<rect x="170.655" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="170.655" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="190.364" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="215.473" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="215.473" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="235.182" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="260.291" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="260.291" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="280" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="305.109" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="305.109" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="324.818" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="349.927" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="349.927" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="369.636" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="394.745" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="394.745" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="414.455" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<line x1="392.045" y1="247" x2="392.045" y2="299" stroke="#ffce65" stroke-width="2.7">
+</line>
+<rect x="439.564" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="439.564" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="459.273" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="484.382" y="255.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="484.382" y="252" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="504.091" y="280.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="36.2" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="36.2" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="55.909" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="81.018" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="81.018" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="100.727" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="125.836" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="125.836" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="145.545" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="170.655" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="170.655" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="190.364" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="215.473" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="215.473" y="307" width="39.418" height="39" rx="4.138" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="235.182" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="260.291" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="260.291" y="307" width="39.418" height="39" rx="4.138" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="280" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="305.109" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="305.109" y="307" width="39.418" height="39" rx="4.138" fill="#82e4c1">
+</rect>
+<g font-family="Georgia,serif">
+<text x="324.818" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="349.927" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="349.927" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="369.636" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">A</text>
+</g>
+<rect x="394.745" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="394.745" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="414.455" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="439.564" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="439.564" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="459.273" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="484.382" y="310.705" width="39.418" height="39" rx="4.138" fill="#251531">
+</rect>
+<rect x="484.382" y="307" width="39.418" height="39" rx="4.138" fill="#e7cdf9">
+</rect>
+<g font-family="Georgia,serif">
+<text x="504.091" y="335.21" font-size="26" fill="#301d3c" text-anchor="middle" font-weight="700">B</text>
+</g>
+<rect x="31" y="391" width="498" height="88" rx="8" fill="#251531">
+</rect>
+<g font-family="Georgia,serif">
+<text x="116" y="435" font-size="37" fill="#ffce65" text-anchor="middle" font-weight="700">3</text>
+</g>
+<text x="116" y="463" font-size="19" fill="#d8bfdb" text-anchor="middle" font-weight="400">Pieces</text>
+<g font-family="Georgia,serif">
+<text x="282" y="435" font-size="37" fill="#82e4c1" text-anchor="middle" font-weight="700">3</text>
+</g>
+<text x="282" y="463" font-size="19" fill="#d8bfdb" text-anchor="middle" font-weight="400">Changes</text>
+<g font-family="Georgia,serif">
+<text x="449" y="435" font-size="37" fill="#fff7e6" text-anchor="middle" font-weight="700">6</text>
+</g>
+<text x="449" y="463" font-size="19" fill="#d8bfdb" text-anchor="middle" font-weight="400">Coins</text>
+<g font-family="Georgia,serif">
+<text x="199" y="444" font-size="32" fill="#d8bfdb" text-anchor="middle" font-weight="700">+</text>
+</g>
+<g font-family="Georgia,serif">
+<text x="365" y="444" font-size="32" fill="#d8bfdb" text-anchor="middle" font-weight="700">=</text>
+</g>
+</g></g>
+<text font-family="Georgia,serif" font-weight="700" font-size="35" x="2030" y="585" text-anchor="middle">The price of a palindrome</text>
+</svg>
