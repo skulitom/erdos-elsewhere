@@ -97,11 +97,14 @@ configs:
           - data/trends.jsonl
           - data/valleys.jsonl
           - data/mirrors.jsonl
+          - data/tropics.jsonl
+          - data/leaves.jsonl
+          - data/carpets.jsonl
 ---
 
 # Erdős Elsewhere
 
-252 AI-assisted mathematical research questions in 63 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+264 AI-assisted mathematical research questions in 66 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -174,6 +177,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [61. Trends](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-61) | Robust statistics | [EE-241](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/steepest-window.md) · [EE-242](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/median-of-rows.md) · [EE-243](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/turn-the-record.md) · [EE-244](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/opposite-trends.md) |
 | [62. Valleys](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-62) | Persistent homology | [EE-245](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/same-valleys.md) · [EE-246](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/barcode-coincidence.md) · [EE-247](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/last-deep-valley.md) · [EE-248](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/valley-reversals.md) |
 | [63. Mirrors](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-63) | Lattice optics | [EE-249](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/single-mirror-loop.md) · [EE-250](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/shortest-escape.md) · [EE-251](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/mirror-histogram.md) · [EE-252](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/light-reaches.md) |
+| [64. Tropics](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-64) | Max-plus algebra | [EE-253](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-tropical-rings.md) · [EE-254](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tropical-delay.md) · [EE-255](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tropical-clock.md) · [EE-256](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stationary-scores.md) |
+| [65. Leaves](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-65) | Alphabetic coding | [EE-257](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/alternating-leaves.md) · [EE-258](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/fibonacci-trees.md) · [EE-259](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rotate-optima.md) · [EE-260](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/myopic-merges.md) |
+| [66. Carpets](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-66) | Analysis on fractals | [EE-261](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/largest-hole.md) · [EE-262](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/best-carpet-hubs.md) · [EE-263](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/carpet-bends.md) · [EE-264](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/carpet-corners.md) |
 
 ## Load a question
 
@@ -185,7 +191,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 252 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 264 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -199,6 +205,6 @@ The single public split contains 252 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 252 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1125 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 264 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1177 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

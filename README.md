@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**252 questions in 63 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**264 questions in 66 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Mirrors
+## Latest volume · Carpets
 
-Trace rays through two kinds of mirror tiles. Make one long circuit, shorten every escape and count the loops in random rooms.
+Travel between surviving cells of a Sierpiński carpet. Look for the best hubs, minimum turns and growth of the number of shortest routes.
 
-### [EE-249 · A room with just one circuit](notes/single-mirror-loop.md)
+### [EE-261 · Does one hole explain every detour?](notes/largest-hole.md)
 
-In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. For n ≥ 2, can a board have exactly one closed circuit of length L if and only if L is a positive multiple of four no larger than 4⌈(n−1)²/2⌉?
+In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For any two retained cells, is their shortest distance the maximum of their Manhattan distance and the distances obtained by deleting just one of the square holes at a time from the full grid?
 
-### [EE-250 · The shortest possible worst escape](notes/shortest-escape.md)
+### [EE-262 · A ring of best meeting places](notes/best-carpet-hubs.md)
 
-In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. Among boards with no closed circuit, is the minimum possible longest boundary-to-boundary route equal to 2n−2 for even n and 2n−1 for odd n?
+In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For r ≥ 1 put s = 3^(r−1). Is the minimum sum of distances to all retained cells 8^r(7s+1)/4, attained precisely at (s−1,y) and (2s,y) and their coordinate swaps, where y is s−1, 2s or s+i for 0 ≤ i < s with no ternary digit 1?
 
-### [EE-251 · One peak in the loop count?](notes/mirror-histogram.md)
+### [EE-263 · How many turns must a shortest route make?](notes/carpet-bends.md)
 
-In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Let a(n,k) count boards with k closed circuits, ignoring open paths. Whenever k ≥ 1 and a(n,k) is positive, is a(n,k)² strictly greater than a(n,k−1) a(n,k+1)?
+In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For each pair of retained cells take the fewest changes of axis among shortest routes between them. Is the maximum over pairs exactly 2r−1 for every r ≥ 2?
 
-### [EE-252 · How much of a random room sees the outside?](notes/light-reaches.md)
+### [EE-264 · The factor between scales](notes/carpet-corners.md)
 
-In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. Choose each pairing independently with probability one half. If M(n) is the expected total length of the open routes, counting each once, is M(n)^4 bounded above and below by positive constant multiples of n^7 for all sufficiently large n?
+In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. Let A(r) count shortest routes from (0,0) to the diagonally opposite corner. Does A(r+1)/A(r)³ converge to a limit strictly between 4748 and 4749?
 
 ## Complete collection
 
@@ -93,6 +93,9 @@ In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join a
 | [61. Trends](catalog.md#volume-61) | Robust statistics | [EE-241 to EE-244](data/trends.jsonl) |
 | [62. Valleys](catalog.md#volume-62) | Persistent homology | [EE-245 to EE-248](data/valleys.jsonl) |
 | [63. Mirrors](catalog.md#volume-63) | Lattice optics | [EE-249 to EE-252](data/mirrors.jsonl) |
+| [64. Tropics](catalog.md#volume-64) | Max-plus algebra | [EE-253 to EE-256](data/tropics.jsonl) |
+| [65. Leaves](catalog.md#volume-65) | Alphabetic coding | [EE-257 to EE-260](data/leaves.jsonl) |
+| [66. Carpets](catalog.md#volume-66) | Analysis on fractals | [EE-261 to EE-264](data/carpets.jsonl) |
 
 ## Original interactive volumes
 
@@ -336,7 +339,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1125 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1177 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -354,7 +357,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 63 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 66 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

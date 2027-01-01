@@ -1,0 +1,74 @@
+{
+  "volume": 65,
+  "library": "Leaves",
+  "name": "Leaves",
+  "slug": "leaves",
+  "area": "Alphabetic coding",
+  "blurb": "Keep the symbols in order while building binary search trees. Count tied optima and measure the cost of changing the shape.",
+  "entries": [
+    {
+      "number": 257,
+      "module": "Alternate",
+      "page": "alternating-leaves",
+      "area": "Alphabetic coding",
+      "question": "In a full ordered binary tree put a given list of weights on the leaves from left to right. The cost is the sum of each weight times its depth, with the root at depth zero. Let C(w) be the minimum cost and U(n) the minimum for n unit weights. Among all orders of n ones and n copies of an integer k ≥ 2, does the alternating order maximize C with value (k+1)(n+U(n)) for every n ≥ 1?",
+      "first_attempt": "Which ordering makes a fixed collection of symbols hardest to search?",
+      "refinement": "Equality would say that keeping each adjacent light-heavy pair as siblings loses nothing in the worst order. Neither equal depths nor a prescribed tree shape is assumed.",
+      "bounds": "Enumeration through n = 7 for k = 2, 3, 4, 5, 6, 10 and 100 agrees. Lean compares two orders of four letters and evaluates the proposed value at n = 3, k = 4.",
+      "targets": [
+        "worstOrder"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cs/0611037"
+      ]
+    },
+    {
+      "number": 258,
+      "module": "Ties",
+      "page": "fibonacci-trees",
+      "area": "Extremal coding theory",
+      "question": "In a full ordered binary tree put a given list of weights on the leaves from left to right. The cost is the sum of each weight times its depth, with the root at depth zero. For every n ≥ 2 and every list of n weights from {1,2}, is the number of minimum-cost shapes at most the nth Fibonacci number, with F(1) = F(2) = 1?",
+      "first_attempt": "How ambiguous can the optimal ordered code be?",
+      "refinement": "Count ordered tree shapes, even when some weights coincide. Restrict the weights to the smallest alphabet with nontrivial variation.",
+      "bounds": "All lists through length 16 satisfy the bound. At lengths 7, 8 and 9 the maximum counts are 12, 17 and 30. Lean verifies the first equality examples and the count for a seven-letter word.",
+      "targets": [
+        "fibCeiling"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cs/0605099"
+      ]
+    },
+    {
+      "number": 259,
+      "module": "Barrier",
+      "page": "rotate-optima",
+      "area": "Rotation graphs",
+      "question": "For a full ordered binary tree with n unit-weight leaves, let the cost be the sum of leaf depths. A rotation changes ((A,B),C) to (A,(B,C)) or back at any node. If n = 3·2^r with r ≥ 1, is 2^(r−1) the smallest extra cost above optimum sufficient to join every two optimal trees by rotations?",
+      "first_attempt": "Are all best trees connected by cost-neutral changes?",
+      "refinement": "Permit detours and bound the maximum cost along the whole route. Even with unit weights a rotation between equally good regions can require an uphill move.",
+      "bounds": "Searching the rotation graphs gives excess 1 on six leaves and 2 on twelve. Lean proves the local cost identity and exhibits a six-leaf move costing one.",
+      "targets": [
+        "exactBarrier"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1610.06023"
+      ]
+    },
+    {
+      "number": 260,
+      "module": "Adjacent",
+      "page": "myopic-merges",
+      "area": "Greedy algorithms",
+      "question": "In a full ordered binary tree put a given list of weights on the leaves from left to right. The cost is the sum of each weight times its depth, with the root at depth zero. For weights from {1,2}, repeatedly merge an adjacent pair of minimum sum, replacing it by that sum. For every tie choice, is the sum of all merge charges at most the optimal tree cost plus half the total weight?",
+      "first_attempt": "How bad can greedy alphabetic merging be?",
+      "refinement": "Charge each merge the new weight. The total equals the weighted depth of the constructed tree. Compare additive loss per unit weight across different sizes.",
+      "bounds": "All lists of lengths 2 through 13 and all greedy choices satisfy the bound. A twelve-letter example loses 6 on total weight 16. Lean checks the first costly tie with four ones.",
+      "targets": [
+        "mergeLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cs/0611037"
+      ]
+    }
+  ]
+}

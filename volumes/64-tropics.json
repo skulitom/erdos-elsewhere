@@ -1,0 +1,76 @@
+{
+  "volume": 64,
+  "library": "Tropics",
+  "name": "Tropics",
+  "slug": "tropics",
+  "area": "Max-plus algebra",
+  "blurb": "Chase the best reward through a matrix of zeros, ones and twos. Measure the delay before repetition and the space needed for a long period.",
+  "entries": [
+    {
+      "number": 253,
+      "module": "Race",
+      "page": "two-tropical-rings",
+      "area": "Max-plus dynamics",
+      "question": "Start with n scores equal to zero. For a fixed n by n matrix A with entries 0, 1 or 2, replace each score i by max over j of A(i,j) plus the old score j, then subtract the new minimum from every score. Take two disjoint directed cycles of lengths 1 ≤ a < b with n = a+b. Give one edge of each weight 1, the other cycle edges weight 2 and all remaining entries weight 0. Does the score vector first enter its eventual cycle at time a⌈b/(b−a)⌉, with least period b?",
+      "first_attempt": "How long before the more profitable circuit takes over?",
+      "refinement": "Keep all the zero-weight shortcuts. Normalize after every update and ask for the first periodic state, counting the initial state as time zero.",
+      "bounds": "All pairs with b ≤ 22 agree. Lean follows the system with cycles of lengths one and two through the first repetition.",
+      "targets": [
+        "twoRings"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1310.2475"
+      ]
+    },
+    {
+      "number": 254,
+      "module": "Delay",
+      "page": "tropical-delay",
+      "area": "Finite dynamical systems",
+      "question": "Start with n scores equal to zero. For a fixed n by n matrix A with entries 0, 1 or 2, replace each score i by max over j of A(i,j) plus the old score j, then subtract the new minimum from every score. For every n ≥ 1 and every such matrix, must some score vector at an integer time t with 4t ≤ n² + 4n recur at a strictly later time?",
+      "first_attempt": "How long can all the early score vectors remain distinct?",
+      "refinement": "Separate the time of entering a cycle from the possibly much longer time needed to see a repeat. Two competing circuits suggest the leading term.",
+      "bounds": "The largest delays over all matrices of orders 1, 2, 3 are 0, 2, 4. The two-ring tests reach (n²−1)/4 for odd n through 43. Lean follows an example with delay four.",
+      "targets": [
+        "transientBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1310.2475",
+        "https://arxiv.org/abs/1307.3716"
+      ]
+    },
+    {
+      "number": 255,
+      "module": "Period",
+      "page": "tropical-clock",
+      "area": "Tropical linear algebra",
+      "question": "Start with n scores equal to zero. For a fixed n by n matrix A with entries 0, 1 or 2, replace each score i by max over j of A(i,j) plus the old score j, then subtract the new minimum from every score. For p ≥ 2, can least eventual period p occur in dimension n exactly when there is a nonempty list of positive integers with sum at most n, least common multiple p and a common divisor greater than one?",
+      "first_attempt": "Can several short circuits make a clock longer than the dimension?",
+      "refinement": "The circuits must remain competitive. Impose a common divisor on their lengths to allow matching nonintegral average rewards.",
+      "bounds": "Periods agree with the criterion for all matrices through order three. Two explicit circuits of lengths four and six give period twelve. Lean checks the first nontrivial orbit and arithmetic for the period-twelve example.",
+      "targets": [
+        "periodCriterion"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1307.3716",
+        "https://arxiv.org/abs/1310.2475"
+      ]
+    },
+    {
+      "number": 256,
+      "module": "Fixed",
+      "page": "stationary-scores",
+      "area": "Tropical fixed points",
+      "question": "Use a strongly connected directed graph on n ≥ 7 vertices with no loops. Give the diagonal reward 2, the graph edges reward 1 and other entries 0. Update each score i to the maximum of reward(i,j) plus score j, then subtract the new minimum. Is the maximum possible number of fixed vectors with entries 0,1,2 and minimum zero exactly 3^(n−1)+1?",
+      "first_attempt": "How many normalized score vectors can a connected system preserve?",
+      "refinement": "Turn the fixed point equation into a three-color constraint on directed edges. The best small graphs suggest a change after six vertices.",
+      "bounds": "Searching minimally strongly connected graphs gives maxima 10, 31, 91, 258, 730 for n = 3 through 7. Lean checks the edge obstruction and the arithmetic behind a two-hub example.",
+      "targets": [
+        "fixedMaximum"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1307.3716"
+      ]
+    }
+  ]
+}

@@ -827,3 +827,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-250 | [The shortest possible worst escape](notes/shortest-escape.md) | Discrete geometric optics | 4 |
 | EE-251 | [One peak in the loop count?](notes/mirror-histogram.md) | Enumerative statistical mechanics | 5 |
 | EE-252 | [How much of a random room sees the outside?](notes/light-reaches.md) | Random lattice paths | 4 |
+
+## Volume 64
+
+**Tropics** · Chase the best reward through a matrix of zeros, ones and twos. Measure the delay before repetition and the space needed for a long period.
+
+[Lean](Tropics) · [Experiments](experiments/tropics.py) · [Records](data/tropics.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-253 | [A race between unequal circuits](notes/two-tropical-rings.md) | Max-plus dynamics | 5 |
+| EE-254 | [Is one quarter the right quadratic coefficient?](notes/tropical-delay.md) | Finite dynamical systems | 5 |
+| EE-255 | [The smallest room for a period](notes/tropical-clock.md) | Tropical linear algebra | 4 |
+| EE-256 | [How many score vectors stay put?](notes/stationary-scores.md) | Tropical fixed points | 4 |
+
+## Volume 65
+
+**Leaves** · Keep the symbols in order while building binary search trees. Count tied optima and measure the cost of changing the shape.
+
+[Lean](Leaves) · [Experiments](experiments/leaves.py) · [Records](data/leaves.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-257 | [The most expensive order](notes/alternating-leaves.md) | Alphabetic coding | 4 |
+| EE-258 | [How many optimal shapes?](notes/fibonacci-trees.md) | Extremal coding theory | 5 |
+| EE-259 | [Between the best shapes](notes/rotate-optima.md) | Rotation graphs | 5 |
+| EE-260 | [The price of the cheapest pair](notes/myopic-merges.md) | Greedy algorithms | 4 |
+
+## Volume 66
+
+**Carpets** · Travel between surviving cells of a Sierpiński carpet. Look for the best hubs, minimum turns and growth of the number of shortest routes.
+
+[Lean](Carpets) · [Experiments](experiments/carpets.py) · [Records](data/carpets.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-261 | [Does one hole explain every detour?](notes/largest-hole.md) | Fractal metric geometry | 4 |
+| EE-262 | [A ring of best meeting places](notes/best-carpet-hubs.md) | Metric location theory | 4 |
+| EE-263 | [How many turns must a shortest route make?](notes/carpet-bends.md) | Discrete geometry | 4 |
+| EE-264 | [The factor between scales](notes/carpet-corners.md) | Asymptotic enumeration | 4 |

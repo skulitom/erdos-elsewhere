@@ -1,0 +1,74 @@
+{
+  "volume": 66,
+  "library": "Carpets",
+  "name": "Carpets",
+  "slug": "carpets",
+  "area": "Analysis on fractals",
+  "blurb": "Travel between surviving cells of a Sierpiński carpet. Look for the best hubs, minimum turns and growth of the number of shortest routes.",
+  "entries": [
+    {
+      "number": 261,
+      "module": "Detour",
+      "page": "largest-hole",
+      "area": "Fractal metric geometry",
+      "question": "In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For any two retained cells, is their shortest distance the maximum of their Manhattan distance and the distances obtained by deleting just one of the square holes at a time from the full grid?",
+      "first_attempt": "Can the detours forced by holes at different scales add up?",
+      "refinement": "Use each entire missing square in the recursive construction as one obstacle. With a single such square the horizontal and vertical escape costs are explicit.",
+      "bounds": "Every ordered pair through level three matches the rule. Lean checks the sole obstruction at level one, a detour at level two and a route realizing the latter.",
+      "targets": [
+        "oneObstacle"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1501.03178"
+      ]
+    },
+    {
+      "number": 262,
+      "module": "Hubs",
+      "page": "best-carpet-hubs",
+      "area": "Metric location theory",
+      "question": "In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For r ≥ 1 put s = 3^(r−1). Is the minimum sum of distances to all retained cells 8^r(7s+1)/4, attained precisely at (s−1,y) and (2s,y) and their coordinate swaps, where y is s−1, 2s or s+i for 0 ≤ i < s with no ternary digit 1?",
+      "first_attempt": "Where should one put a meeting point on a carpet?",
+      "refinement": "The geometric center is missing. Test the complete equality set as well as the minimum total walking distance.",
+      "bounds": "Breadth-first searches at levels 1 through 4 give totals 16, 352, 8192 and 194560, with 8, 12, 20 and 36 minimizing cells. Lean checks the candidate set on one side of the second carpet and the recurrence for the predicted totals.",
+      "targets": [
+        "carpetMedian"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1501.03178"
+      ]
+    },
+    {
+      "number": 263,
+      "module": "Turns",
+      "page": "carpet-bends",
+      "area": "Discrete geometry",
+      "question": "In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For each pair of retained cells take the fewest changes of axis among shortest routes between them. Is the maximum over pairs exactly 2r−1 for every r ≥ 2?",
+      "first_attempt": "Can a shortest route be drawn with a bounded number of straight pieces?",
+      "refinement": "At the first level two turns may be necessary. Starting at the second level, the data suggest two extra turns for each additional scale.",
+      "bounds": "All-pairs searches give maxima 3, 5 and 7 at levels 2, 3 and 4. A single pair needs 9 turns at level 5. Lean verifies a three-turn route of Manhattan length on the second carpet.",
+      "targets": [
+        "bendDiameter"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1501.03178"
+      ]
+    },
+    {
+      "number": 264,
+      "module": "Corners",
+      "page": "carpet-corners",
+      "area": "Asymptotic enumeration",
+      "question": "In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. Let A(r) count shortest routes from (0,0) to the diagonally opposite corner. Does A(r+1)/A(r)³ converge to a limit strictly between 4748 and 4749?",
+      "first_attempt": "How rapidly does the number of corner routes grow under refinement?",
+      "refinement": "The side triples, so compare the next count to the cube of the present one. The interval comes from the last two measured ratios.",
+      "bounds": "A(1), A(2), A(3) are 2, 100, 33477260. The ratios ending at levels 7 and 8 are approximately 4748.03182 and 4748.03184. Lean checks the first count and the combination of two predecessor counts.",
+      "targets": [
+        "cornerRatio"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2110.06404"
+      ]
+    }
+  ]
+}
