@@ -1,0 +1,74 @@
+{
+  "volume": 33,
+  "library": "Gates",
+  "name": "Gates",
+  "slug": "gates",
+  "area": "Boolean functions",
+  "blurb": "Connect independent switches in series or in parallel. How much of the wiring can we infer from the chance that a signal gets through?",
+  "entries": [
+    {
+      "number": 129,
+      "module": "Depth",
+      "page": "shallow-switches",
+      "area": "Boolean circuits",
+      "question": "For any odd m between 0 and 2^n, can the probability m/2^n be realized using exactly n independent fair switches, each used once, with binary series and parallel gates and depth at most 2⌈log₂ n⌉? A single switch has depth zero.",
+      "first_attempt": "Can one realize every odd numerator with the minimum possible switch count?",
+      "refinement": "Appending a switch encodes one digit at a time but can cost a level per digit. Keep the switch count fixed and balance the tree.",
+      "bounds": "The worst minimum depths from n = 13 through 18 are 7, 7, 7, 7, 8 and 8. At ten switches, 293/1024 needs six levels.",
+      "targets": [
+        "twiceHeight"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1209.0715"
+      ]
+    },
+    {
+      "number": 130,
+      "module": "Slope",
+      "page": "nearly-fair-gates",
+      "area": "Boolean function analysis",
+      "question": "Form a binary series and parallel circuit with n independent switches, each used once and closing with probability p. For arbitrarily large n can its success probability F satisfy F(1/2) = 1/2 − 2^(−n) and F′(1/2) ≥ n^(1/4)?",
+      "first_attempt": "How sharply can a series and parallel circuit respond to a small common bias?",
+      "refinement": "Force the closest possible output below a half with n fair inputs. Then optimize the derivative at that exact output.",
+      "bounds": "The largest derivatives under the constraint at n = 8, 12, 16 are about 1.844, 1.959, 2.177. Adjoining a single switch to a large parallel group always attains the probability, with derivative tending to one.",
+      "targets": [
+        "fairSlope"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1209.0715"
+      ]
+    },
+    {
+      "number": 131,
+      "module": "Crossings",
+      "page": "switching-leaders",
+      "area": "Real polynomials",
+      "question": "Two circuits each use n independent switches exactly once, joined by series and parallel gates. As their common closing probability p increases from zero to one, can their strict reliability ordering reverse at most C√n times for an absolute C?",
+      "first_attempt": "Can two circuits trade places more than once as their components improve?",
+      "refinement": "A six-switch example gives two reversals. Ask for a sublinear bound on strict changes of order, excluding tangencies and identical curves.",
+      "bounds": "A nonzero difference of degree at most n vanishes at both endpoints, leaving at most n−2 interior roots when n ≥ 2.",
+      "targets": [
+        "fewReversals"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1209.0715"
+      ]
+    },
+    {
+      "number": 132,
+      "module": "Routes",
+      "page": "hidden-routes",
+      "area": "Reliability theory",
+      "question": "Two binary series and parallel networks each use n independent switches, each once, and have the same reliability for every common closing probability p. Must the larger number of inclusion-minimal sets of switches sufficient for success be at most (9/8)^n times the smaller?",
+      "first_attempt": "Does the reliability polynomial tell us how many minimal routes the network has?",
+      "refinement": "Equal curves can conceal different counts. Repeating such a pair in series multiplies the ratio, so test an exponential upper bound.",
+      "bounds": "A pair on six switches has four versus six minimal routes. At ten switches the greatest ratio is 14/6 by exact comparison of coefficient lists.",
+      "targets": [
+        "routeRatio"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1209.0715"
+      ]
+    }
+  ]
+}

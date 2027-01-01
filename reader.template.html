@@ -175,6 +175,9 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="mosaic"){
+    return a.map(([x,y,w,h,i])=>rect(105+292*x,13+292*y,Math.max(1,w*292-2),Math.max(1,h*292-2),palette[i%5],2)).join("");
+  }
   if(type==="arches"){
     const x=i=>32+436*i/(a.length-1);
     let svg=line(14,158,486,158,faint,1.5);

@@ -1,0 +1,74 @@
+{
+  "volume": 34,
+  "library": "Shelves",
+  "name": "Shelves",
+  "slug": "shelves",
+  "area": "Combinatorial dynamics",
+  "blurb": "Take a book down, read it and return it to the front. A repeating reading list turns each position into a measure of how long a book has been away.",
+  "entries": [
+    {
+      "number": 133,
+      "module": "Distances",
+      "page": "shelf-histograms",
+      "area": "Enumerative combinatorics",
+      "question": "Repeat a reading list containing each of n books exactly twice, moving each book to the front after reading it. Let Hₙ count the different histograms of shelf positions over one full period in steady state. Does the nth root of Hₙ tend to 27/4?",
+      "first_attempt": "Which histograms can arise when every title is equally frequent?",
+      "refinement": "Even the exponential growth rate may detect constraints that remove a substantial fraction of the weak compositions.",
+      "bounds": "Counting all length-n histograms of total mass 2n gives the proposed upper rate. The first seven counts are 1, 2, 5, 16, 62, 285 and 1444.",
+      "targets": [
+        "fullRate"
+      ],
+      "references": [
+        "https://www.cs.rochester.edu/~cding/Documents/Publications/pldi03.pdf"
+      ]
+    },
+    {
+      "number": 134,
+      "module": "Misses",
+      "page": "far-apart-books",
+      "area": "Extremal sequences",
+      "question": "Repeat a cyclic list of n books, each appearing twice. Move each requested book to the front. Require both forward distances between appearances of each book to be at least n−h steps. For each fixed h ≥ 0, is the minimum number of requests from the very back in steady state exactly 2⌈n/(h+1)⌉ for all sufficiently large n?",
+      "first_attempt": "Can we minimize the number of requests at the back while spacing out rereads?",
+      "refinement": "Reversing a collection of blocks gives an even count. An endpoint bound can differ by one, and a small example actually saves that one request.",
+      "bounds": "Every list needs at least ⌈2n/(h+1)⌉ back requests. At n = 6 and h = 4 the minimum is three. The proposed formula is eventual for each fixed h.",
+      "targets": [
+        "eventuallyPaired"
+      ],
+      "references": [
+        "https://www.cs.rochester.edu/~cding/Documents/Publications/pldi03.pdf"
+      ]
+    },
+    {
+      "number": 135,
+      "module": "Variance",
+      "page": "back-of-shelf",
+      "area": "Random matchings",
+      "question": "Uniformly shuffle two copies of each of n book titles. Repeat this list, moving every requested book to the front of a shelf. Let Z count requests in one steady-state period that take the very last book. Does Var(Z)/√n tend to a finite strictly positive limit?",
+      "first_attempt": "How concentrated is the number of requests for the last book?",
+      "refinement": "The mean has a short exact formula. Study fluctuations on the smaller scale suggested by counting overlapping gaps.",
+      "bounds": "The mean is 4^n/binomial(2n,n). Exact variances at n = 4, 5, 6, 7 are about 0.949, 0.970, 1.027 and 1.109.",
+      "targets": [
+        "varianceScale"
+      ],
+      "references": [
+        "https://www.cs.rochester.edu/~cding/Documents/Publications/pldi03.pdf"
+      ]
+    },
+    {
+      "number": 136,
+      "module": "Placement",
+      "page": "missing-book",
+      "area": "Reconstruction",
+      "question": "Repeat a list containing each of n books twice, returning every requested book to the front. Delete both copies of one book and record the resulting cyclic list of steady-state access positions. Given these n records as an unordered multiset, must the full cyclic position record be determined for all sufficiently large n? Rotations are identified and direction is retained.",
+      "first_attempt": "Does the collection of shorter reading logs determine the original one?",
+      "refinement": "Eight books give an ambiguous pair even with full ordered access positions on every card. Ask whether such coincidences eventually cease.",
+      "bounds": "At eight books, 127,072 distinct cyclic records give 127,071 distinct decks. The experiment retains repeated cards and never reverses a record to match it.",
+      "targets": [
+        "eventualRecovery"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2304.06565"
+      ]
+    }
+  ]
+}

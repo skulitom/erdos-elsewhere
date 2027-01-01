@@ -1,0 +1,74 @@
+{
+  "volume": 35,
+  "library": "Mosaics",
+  "name": "Mosaics",
+  "slug": "mosaics",
+  "area": "Geometric dissections",
+  "blurb": "Cut a square into rectangles of equal area, cutting one current rectangle all the way across at each step. How many shapes can the final pieces have?",
+  "entries": [
+    {
+      "number": 137,
+      "module": "Shapes",
+      "page": "different-tiles",
+      "area": "Geometric dissections",
+      "question": "Divide a square into n equal-area rectangles by successively cutting one current rectangle all the way across parallel to a side. Each final rectangle must have aspect ratio at most two. Counting shapes up to rotation, can we achieve at least (2/5 − ε)n distinct shapes for every ε > 0 and arbitrarily large n?",
+      "first_attempt": "Can the pieces be pairwise noncongruent?",
+      "refinement": "The final cut produces congruent twins. Limiting the aspect ratio makes every shape repeat, so ask how close we can get to one distinct shape per two tiles.",
+      "bounds": "Five pieces allow two shapes and ten allow four. The maximum at 24 pieces is eight. Every shape occurs at least twice under the aspect bound.",
+      "targets": [
+        "twoFifths"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2007.09639"
+      ]
+    },
+    {
+      "number": 138,
+      "module": "Aspect",
+      "page": "squared-saws",
+      "area": "Geometric optimization",
+      "question": "Cut the unit square into 2^d rectangles of equal area by full horizontal or vertical cuts of one current rectangle at a time. Each cut costs its length squared. Is the minimum total cost within a bounded additive error of d/√2 for all d?",
+      "first_attempt": "Should we always split the longer side into two equal parts?",
+      "refinement": "Repeated halving on a square has a two-level rhythm. A different aspect ratio suggests a lower cost per level. Can the best tree attain that cost starting from a square?",
+      "bounds": "Alternating equal splits cost 3d/4 for even d. At eight pieces the exact optimum is 34063/14400, less than the halving cost of 5/2.",
+      "targets": [
+        "squaredLaw"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2007.09639"
+      ]
+    },
+    {
+      "number": 139,
+      "module": "Coordinates",
+      "page": "row-denominators",
+      "area": "Arithmetic geometry",
+      "question": "Cut a unit square into rows, subdividing each row into equal-width rectangles. All n rectangles have equal area and aspect ratio at most two. For every n ≥ 4 can this be done with every vertical cut at a multiple of 1/K for a positive integer K ≤ C√n log₂ n, with an absolute C?",
+      "first_attempt": "How many horizontal measurement units suffice when all rows use the same ruler?",
+      "refinement": "Rows of two neighboring sizes give a bound of order n. Allow more sizes sharing divisors to reduce the common denominator.",
+      "bounds": "For n = 1009 the smallest denominator is 210, with possible row counts 30, 35 and 42. For every n from 4 to 511 a denominator of at most 168 works.",
+      "targets": [
+        "smallRuler"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2007.09639"
+      ]
+    },
+    {
+      "number": 140,
+      "module": "Strips",
+      "page": "ancestral-cuts",
+      "area": "Minimax geometry",
+      "question": "Cut the unit square into n equal-area rectangles by full axis-parallel cuts of individual rectangles. Charge each final tile the full length of every cut made on an ancestor of that tile. Is there an absolute c > 0 such that every n admits a plan charging each tile at most 3 − c/√n?",
+      "first_attempt": "Can every root-to-leaf path in the cut tree have total length below three?",
+      "refinement": "Look for a uniform saving on the scale of one tile’s side. A plan that bisects at every step cannot handle arbitrary tile counts.",
+      "bounds": "For n = 4^j equal bisections give cost 3 − 3/√n. At n = 17 the exact smallest maximum is 2081/765.",
+      "targets": [
+        "uniformSaving"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2007.09639"
+      ]
+    }
+  ]
+}

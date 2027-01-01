@@ -66,11 +66,14 @@ configs:
           - data/keys.jsonl
           - data/meanders.jsonl
           - data/tickets.jsonl
+          - data/gates.jsonl
+          - data/shelves.jsonl
+          - data/mosaics.jsonl
 ---
 
 # Erdős Elsewhere
 
-128 AI-assisted mathematical research questions in 32 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+140 AI-assisted mathematical research questions in 35 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -112,6 +115,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [30. Keys](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-30) | Harmonic analysis | [EE-117](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/every-window.md) · [EE-118](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rotating-signs.md) · [EE-119](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/both-ends-quiet.md) · [EE-120](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silent-moments.md) |
 | [31. Meanders](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-31) | Planar topology | [EE-121](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/nested-arches.md) · [EE-122](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-loop-rotations.md) · [EE-123](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/loop-spectrum.md) · [EE-124](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/meander-detour.md) |
 | [32. Tickets](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-32) | Counting and online decisions | [EE-125](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/odd-change.md) · [EE-126](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/opening-the-line.md) · [EE-127](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/separate-drawers.md) · [EE-128](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cashier-foresight.md) |
+| [33. Gates](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-33) | Boolean functions | [EE-129](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/shallow-switches.md) · [EE-130](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/nearly-fair-gates.md) · [EE-131](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/switching-leaders.md) · [EE-132](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/hidden-routes.md) |
+| [34. Shelves](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-34) | Combinatorial dynamics | [EE-133](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/shelf-histograms.md) · [EE-134](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/far-apart-books.md) · [EE-135](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/back-of-shelf.md) · [EE-136](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/missing-book.md) |
+| [35. Mosaics](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-35) | Geometric dissections | [EE-137](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/different-tiles.md) · [EE-138](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/squared-saws.md) · [EE-139](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/row-denominators.md) · [EE-140](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ancestral-cuts.md) |
 
 ## Load a question
 
@@ -123,7 +129,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 128 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 140 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -137,6 +143,6 @@ The single public split contains 128 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 128 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 624 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 140 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 671 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

@@ -417,3 +417,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-126 | [Where to open the line](notes/opening-the-line.md) | Cyclic orders | 3 |
 | EE-127 | [Split the box office](notes/separate-drawers.md) | Discrepancy theory | 3 |
 | EE-128 | [The value of seeing the line](notes/cashier-foresight.md) | Online algorithms | 4 |
+
+## Volume 33
+
+**Gates** · Connect independent switches in series or in parallel. How much of the wiring can we infer from the chance that a signal gets through?
+
+[Lean](Gates) · [Experiments](experiments/gates.py) · [Records](data/gates.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-129 | [How deep is a probability?](notes/shallow-switches.md) | Boolean circuits | 4 |
+| EE-130 | [Nearly fair and easily changed](notes/nearly-fair-gates.md) | Boolean function analysis | 3 |
+| EE-131 | [When the better circuit changes](notes/switching-leaders.md) | Real polynomials | 5 |
+| EE-132 | [Different ways to succeed](notes/hidden-routes.md) | Reliability theory | 3 |
+
+## Volume 34
+
+**Shelves** · Take a book down, read it and return it to the front. A repeating reading list turns each position into a measure of how long a book has been away.
+
+[Lean](Shelves) · [Experiments](experiments/shelves.py) · [Records](data/shelves.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-133 | [How many shelf profiles?](notes/shelf-histograms.md) | Enumerative combinatorics | 4 |
+| EE-134 | [Almost opposite pages](notes/far-apart-books.md) | Extremal sequences | 4 |
+| EE-135 | [Requests from the back](notes/back-of-shelf.md) | Random matchings | 3 |
+| EE-136 | [Delete a book and replay](notes/missing-book.md) | Reconstruction | 6 |
+
+## Volume 35
+
+**Mosaics** · Cut a square into rectangles of equal area, cutting one current rectangle all the way across at each step. How many shapes can the final pieces have?
+
+[Lean](Mosaics) · [Experiments](experiments/mosaics.py) · [Records](data/mosaics.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-137 | [How many shapes fit?](notes/different-tiles.md) | Geometric dissections | 4 |
+| EE-138 | [Charge the square of the cut](notes/squared-saws.md) | Geometric optimization | 3 |
+| EE-139 | [A common ruler for the rows](notes/row-denominators.md) | Arithmetic geometry | 4 |
+| EE-140 | [The most expensive tile](notes/ancestral-cuts.md) | Minimax geometry | 4 |
