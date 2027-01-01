@@ -428,6 +428,9 @@ def examples():
         ]
 
     exceptions = [(24, 32), (24, 48), (25, 30), (25, 50), (54, 30), (54, 50), (55, 32), (55, 48)]
+    overview = carpet(81, exceptions)
+    detail = [row[18:33].replace("--", "+-") for row in overview[1][25:35]]
+    assert sum(row.count("+-") for row in detail) == 2
     ratio = [sqrt(m) / 12 - float(Fraction(certs[str(m)][0])) / m**2 for m in range(3, 13)]
     return {
         297: [
@@ -467,8 +470,13 @@ def examples():
             ),
             (
                 "Eight edges reverse",
-                carpet(81, exceptions),
+                overview,
                 "On the fourth carpet red marks both endpoints of each reversed edge near the central hole.",
+            ),
+            (
+                "Beside the upper left corner",
+                ["grid", detail],
+                "The two drops start at (25, 30) and (24, 32). Each gold cell has higher voltage than its red neighbor to the right.",
             ),
             (
                 "Reversals per thousand cells",
