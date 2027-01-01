@@ -1,0 +1,74 @@
+{
+  "volume": 31,
+  "library": "Meanders",
+  "name": "Meanders",
+  "slug": "meanders",
+  "area": "Planar topology",
+  "blurb": "Draw disjoint arches above a line of dots, then do it again below. Trace the loops that thread the two drawings together.",
+  "entries": [
+    {
+      "number": 121,
+      "module": "Rainbow",
+      "page": "nested-arches",
+      "area": "Planar combinatorics",
+      "question": "Pair 2n ordered dots by noncrossing arches above the line. Draw a uniform noncrossing matching below. For every t, is the probability of at most t loops in the union maximized by the completely nested upper matching?",
+      "first_attempt": "Which upper pattern has the most partners making a single loop?",
+      "refinement": "Ask for one extremizer across the entire cumulative distribution. Counts at a single loop number need not be largest for the nested pattern.",
+      "bounds": "For each n from one through nine the nested pattern maximizes every lower tail by exact enumeration up to rotation.",
+      "targets": [
+        "rainbowTails"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2201.11572"
+      ]
+    },
+    {
+      "number": 122,
+      "module": "Rotations",
+      "page": "one-loop-rotations",
+      "area": "Extremal topology",
+      "question": "Take a noncrossing matching of 2n cyclically ordered dots and draw a rotated copy on the other side. For odd n divisible by three, must at least εn of the 2n shifts give more than one loop, for some absolute ε > 0?",
+      "first_attempt": "Can almost every rotation connect a matching to itself?",
+      "refinement": "For large odd primes the nested pattern works at all but two shifts. Keep a fixed small divisor in n and allow the shape to change.",
+      "bounds": "At n = 9 a three-block example achieves thirteen connected shifts, one more than the nested pattern. Exhaustive enumeration confirms optimality at that size.",
+      "targets": [
+        "rotationDeficit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2011.13449"
+      ]
+    },
+    {
+      "number": 123,
+      "module": "Spectrum",
+      "page": "loop-spectrum",
+      "area": "Log-concavity",
+      "question": "Fix any noncrossing pairing above 2n ordered dots. Let aⱼ be the number of noncrossing pairings below them making exactly j loops together. Is aⱼ² ≥ aⱼ₋₁ aⱼ₊₁ for every 1 < j < n?",
+      "first_attempt": "Must the number of partners peak only once as the loop count varies?",
+      "refinement": "Ask for ordinary log-concavity before averaging over upper matchings. The stronger binomially normalized version fails on six dots.",
+      "bounds": "All upper matchings through nine pairs pass the inequalities. At three pairs the nested matching has counts 2, 2, 1.",
+      "targets": [
+        "loopConcavity"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1708.05188"
+      ]
+    },
+    {
+      "number": 124,
+      "module": "Surgery",
+      "page": "meander-detour",
+      "area": "Reconfiguration",
+      "question": "Fix a noncrossing top matching A on 2n dots. Each of the noncrossing bottom matchings B and C forms one loop with A. Can B be changed into C in at most n−ℓ pairs of flips, where ℓ counts loops of B with C, keeping the bottom noncrossing throughout and one loop with A after each pair? A flip reconnects two bottom arches.",
+      "first_attempt": "Can a shortest flip path keep one loop at every second step?",
+      "refinement": "One flip changes the loop count. Even checking only at even times can force a detour, so allow up to twice the elementary lower bound.",
+      "bounds": "An example on twelve dots needs six flips against a lower bound of four. Through eight pairs of dots all tested detours cost at most two extra flips.",
+      "targets": [
+        "shortSurgery"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1708.05188"
+      ]
+    }
+  ]
+}

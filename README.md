@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**116 questions in 29 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**128 questions in 32 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.
 
-## Latest volume · Gardens
+## Latest volume · Tickets
 
-Plant one seed per day. By the deadline its patch has spread one step for each day of growth. Which planting plans survive a change of schedule?
+Tickets cost one. Each customer hands over one bill. The cashier must make change before the next customer arrives.
 
-### [EE-113 · A week without planting](notes/missed-days.md)
+### [EE-125 · The parity of the float](notes/odd-change.md)
 
-For even k ≥ 4, each day plant one seed on a path of k²/2 sites. At the deadline the seeds have radii k−1 down to zero, reaching all sites within that many steps. Can a fixed plan still cover the path after any d consecutive plantings are canceled, whenever 0 ≤ d ≤ k and 2(k−d)² ≥ k²?
+Shuffle n copies of each bill 1, 2 and 3 uniformly. Each customer buys a ticket costing one and must receive exact change before the next. Let R be the least initial number of ones needed, with no other starting bills. Does √n times (P(R even) − P(R odd)) converge to a finite strictly positive limit?
 
-### [EE-114 · Start on any day](notes/shifted-calendar.md)
+### [EE-126 · Where to open the line](notes/opening-the-line.md)
 
-A k-day planting list on a cycle of n sites may repeat locations. In any cyclic shift of the list, the first seed grows to radius k−1, the next to k−2, down to zero. If every shift covers the cycle, must n ≤ (2/3 − ε)k² for some absolute ε > 0 and all sufficiently large k?
+Arrange n copies of each bill 1, 2 and 3 around a circle. Customers buy one ticket costing one, in cyclic order, with exact change given immediately. Can the cashier choose a starting customer so that ⌈2n/3⌉ initial ones and no other starting bills suffice?
 
-### [EE-115 · A square garden without edges](notes/diamond-deadline.md)
+### [EE-127 · Split the box office](notes/separate-drawers.md)
 
-Plant k seeds on an n by n square grid with opposite sides identified. Their final radii are 0 through k−1, one of each, in horizontal and vertical steps. For every k ≥ 1 can we cover some such grid with n² ≥ (2k³+k)/3 − Ck² for an absolute constant C?
+A queue with equal numbers of bills 1, 2 and 3 can buy unit tickets from one empty till with immediate exact change. Divide it into successive groups of k customers, all of size k. Can we send one customer of each group to each of k separate cashiers, in group order, if every drawer starts with two ones?
 
-### [EE-116 · The last bare stretch](notes/longest-bare-run.md)
+### [EE-128 · The value of seeing the line](notes/cashier-foresight.md)
 
-On a cycle of n sites choose k distinct centers uniformly in order and give them radii 0 through k−1. Let L be the longest cyclic run of uncovered sites, zero if none. As k tends to infinity with k exp(−k²/n) tending to λ in (0,∞), does P(kL/n ≤ x) tend to exp(−λ exp(−x)) for every x ≥ 0?
+Tickets cost one. Each customer pays with a single bill worth 1 to 5. The cashier sees only the current and earlier payments and returns exact change immediately. Is there a constant C such that, knowing the horizon N, the cashier can always serve every line of at most N customers that could be served from empty with foresight, given ⌈3N/44⌉ + C starting ones?
 
 ## Complete collection
 
@@ -59,6 +59,9 @@ On a cycle of n sites choose k distinct centers uniformly in order and give them
 | [27. Echoes](catalog.md#volume-27) | Distance geometry | [EE-105 to EE-108](data/echoes.jsonl) |
 | [28. Scales](catalog.md#volume-28) | Combinatorial search | [EE-109 to EE-112](data/scales.jsonl) |
 | [29. Gardens](catalog.md#volume-29) | Growth on graphs | [EE-113 to EE-116](data/gardens.jsonl) |
+| [30. Keys](catalog.md#volume-30) | Harmonic analysis | [EE-117 to EE-120](data/keys.jsonl) |
+| [31. Meanders](catalog.md#volume-31) | Planar topology | [EE-121 to EE-124](data/meanders.jsonl) |
+| [32. Tickets](catalog.md#volume-32) | Counting and online decisions | [EE-125 to EE-128](data/tickets.jsonl) |
 
 ## Original interactive volumes
 
@@ -302,7 +305,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 586 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 624 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -320,7 +323,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 29 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 32 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

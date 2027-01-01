@@ -1,0 +1,74 @@
+{
+  "volume": 32,
+  "library": "Tickets",
+  "name": "Tickets",
+  "slug": "tickets",
+  "area": "Counting and online decisions",
+  "blurb": "Tickets cost one. Each customer hands over one bill. The cashier must make change before the next customer arrives.",
+  "entries": [
+    {
+      "number": 125,
+      "module": "Reserve",
+      "page": "odd-change",
+      "area": "Asymptotic enumeration",
+      "question": "Shuffle n copies of each bill 1, 2 and 3 uniformly. Each customer buys a ticket costing one and must receive exact change before the next. Let R be the least initial number of ones needed, with no other starting bills. Does √n times (P(R even) − P(R odd)) converge to a finite strictly positive limit?",
+      "first_attempt": "How much change does a typical queue require?",
+      "refinement": "The minimum reserve has visible even and odd fluctuations. A scaling limit for the reserve alone could miss that signal completely.",
+      "bounds": "For two copies of each bill the counts by reserve are 5, 16, 30, 19, 14, 5, 1. The scaled excess of even over odd is about 0.24 at n = 4 and 0.30 at n = 16.",
+      "targets": [
+        "positiveBias"
+      ],
+      "references": [
+        "https://beyondstep.keithmcnulty.org/ch09/ballot.html"
+      ]
+    },
+    {
+      "number": 126,
+      "module": "Circle",
+      "page": "opening-the-line",
+      "area": "Cyclic orders",
+      "question": "Arrange n copies of each bill 1, 2 and 3 around a circle. Customers buy one ticket costing one, in cyclic order, with exact change given immediately. Can the cashier choose a starting customer so that ⌈2n/3⌉ initial ones and no other starting bills suffice?",
+      "first_attempt": "Is there always a rotation that works with an empty till?",
+      "refinement": "Three blocks in the wrong order force a reserve growing linearly. Seek the sharp worst case after the best rotation.",
+      "bounds": "The three blocks of ones, threes and twos in this order need at least ⌈2n/3⌉. Search over circular words verifies the upper bound for n ≤ 5.",
+      "targets": [
+        "bestOpening"
+      ],
+      "references": [
+        "https://beyondstep.keithmcnulty.org/ch09/ballot.html"
+      ]
+    },
+    {
+      "number": 127,
+      "module": "Drawers",
+      "page": "separate-drawers",
+      "area": "Discrepancy theory",
+      "question": "A queue with equal numbers of bills 1, 2 and 3 can buy unit tickets from one empty till with immediate exact change. Divide it into successive groups of k customers, all of size k. Can we send one customer of each group to each of k separate cashiers, in group order, if every drawer starts with two ones?",
+      "first_attempt": "Can one small reserve per cashier absorb the cost of serving customers in parallel?",
+      "refinement": "Preserve the grouping, while choosing the assignment within each group with full knowledge of the queue. The difference between one and three extra singles is unresolved by simple balancing.",
+      "bounds": "For groups of two, 11 then 23 then 23 defeats one single per drawer. Coloring a bipartite multigraph gives three per drawer.",
+      "targets": [
+        "twoInEach"
+      ],
+      "references": [
+        "https://beyondstep.keithmcnulty.org/ch09/ballot.html"
+      ]
+    },
+    {
+      "number": 128,
+      "module": "Advice",
+      "page": "cashier-foresight",
+      "area": "Online algorithms",
+      "question": "Tickets cost one. Each customer pays with a single bill worth 1 to 5. The cashier sees only the current and earlier payments and returns exact change immediately. Is there a constant C such that, knowing the horizon N, the cashier can always serve every line of at most N customers that could be served from empty with foresight, given ⌈3N/44⌉ + C starting ones?",
+      "first_attempt": "Can a fixed handful of extra singles replace all knowledge of future payments?",
+      "refinement": "Two feasible continuations demand different kinds of change. Use the resulting linear lower bound as the target coefficient.",
+      "bounds": "A common prefix of length 9k and two possible endings force at least ⌈3k/4⌉ initial singles at horizon 11k. Four singles per arrival always suffice.",
+      "targets": [
+        "priceOfForesight"
+      ],
+      "references": [
+        "https://beyondstep.keithmcnulty.org/ch09/ballot.html"
+      ]
+    }
+  ]
+}

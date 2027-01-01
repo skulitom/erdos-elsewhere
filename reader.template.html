@@ -175,6 +175,16 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="arches"){
+    const x=i=>32+436*i/(a.length-1);
+    let svg=line(14,158,486,158,faint,1.5);
+    for(const [sweep,row] of [[1,a],[0,b]])row.forEach((j,i)=>{
+      if(j<=i)return;
+      const r=(x(j)-x(i))/2;
+      svg+='<path d="M '+x(i)+' 158 A '+r+' '+(.62*r)+' 0 0 '+sweep+' '+x(j)+' 158" stroke="'+palette[c[i]%5]+'" fill="none" stroke-width="4"/>';
+    });
+    return svg+a.map((_,i)=>dot(x(i),158,6,dark)+dot(x(i),158,4,ivory)).join("");
+  }
   if(type==="grid")return grid(a,250,458);
   if(type==="pair")return grid(a,127,225)+grid(b,373,225);
   if(type==="ribbon"){

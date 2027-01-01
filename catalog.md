@@ -378,3 +378,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-114 | [Start on any day](notes/shifted-calendar.md) | Periodic coverings | 3 |
 | EE-115 | [A square garden without edges](notes/diamond-deadline.md) | Metric coverings | 4 |
 | EE-116 | [The last bare stretch](notes/longest-bare-run.md) | Random coverings | 3 |
+
+## Volume 30
+
+**Keys** · A row of plus and minus signs makes a wave. Can the wave stay small after we take a piece, move the starting point or erase its low moments?
+
+[Lean](Keys) · [Experiments](experiments/keys.py) · [Records](data/keys.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-117 | [Every piece of a sign sequence](notes/every-window.md) | Harmonic analysis | 3 |
+| EE-118 | [A flat half-turn](notes/rotating-signs.md) | Complex polynomials | 2 |
+| EE-119 | [Quiet at both ends](notes/both-ends-quiet.md) | Fourth moments | 4 |
+| EE-120 | [A deep zero at one](notes/silent-moments.md) | Littlewood polynomials | 3 |
+
+## Volume 31
+
+**Meanders** · Draw disjoint arches above a line of dots, then do it again below. Trace the loops that thread the two drawings together.
+
+[Lean](Meanders) · [Experiments](experiments/meanders.py) · [Records](data/meanders.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-121 | [Nest every upper arch](notes/nested-arches.md) | Planar combinatorics | 3 |
+| EE-122 | [Rotations that make one loop](notes/one-loop-rotations.md) | Extremal topology | 3 |
+| EE-123 | [One fixed bank](notes/loop-spectrum.md) | Log-concavity | 4 |
+| EE-124 | [The price of keeping one loop](notes/meander-detour.md) | Reconfiguration | 3 |
+
+## Volume 32
+
+**Tickets** · Tickets cost one. Each customer hands over one bill. The cashier must make change before the next customer arrives.
+
+[Lean](Tickets) · [Experiments](experiments/tickets.py) · [Records](data/tickets.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-125 | [The parity of the float](notes/odd-change.md) | Asymptotic enumeration | 3 |
+| EE-126 | [Where to open the line](notes/opening-the-line.md) | Cyclic orders | 3 |
+| EE-127 | [Split the box office](notes/separate-drawers.md) | Discrepancy theory | 3 |
+| EE-128 | [The value of seeing the line](notes/cashier-foresight.md) | Online algorithms | 4 |
