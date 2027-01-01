@@ -1,0 +1,75 @@
+{
+  "volume": 38,
+  "library": "Brackets",
+  "name": "Brackets",
+  "slug": "brackets",
+  "area": "Tournament theory",
+  "blurb": "One player advances from each match. How much can we change by moving the names around a knockout bracket?",
+  "entries": [
+    {
+      "number": 149,
+      "module": "Fair",
+      "page": "fair-brackets",
+      "area": "Random tournaments",
+      "question": "In a deterministic tournament on n = 2^d players each player beats either n/2 or n/2−1 opponents. Seed a balanced knockout bracket uniformly. If pᵢ is player i’s chance of winning, does the maximum of |n pᵢ − 1| over all such tournaments and players tend to zero as d grows?",
+      "first_attempt": "Does an almost equal number of wins imply an almost fair draw?",
+      "refinement": "Count relative error. An absolute error tending to zero could still allow one player to be many times more likely than another to win.",
+      "bounds": "At n = 8 the extremes over players with three wins are 1024 and 4608 winning permutations out of 40320. With four wins they are 4224 and 11904.",
+      "targets": [
+        "relativeFairness"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2105.00193"
+      ]
+    },
+    {
+      "number": 150,
+      "module": "Upsets",
+      "page": "anyone-can-win",
+      "area": "Extremal tournaments",
+      "question": "Rank 2^d players from strongest to weakest. Reverse some pairwise results from the rule that the stronger player wins. For every ε > 0 and all sufficiently large d, can at most (1/2 + ε)d² reversals make every player a possible champion of a balanced knockout tournament, allowing a different draw for each?",
+      "first_attempt": "How many upsets allow everyone to win some draw?",
+      "refinement": "The weakest d players have a combined shortfall of d(d+1)/2 wins. Ask whether this necessary count gives the leading term.",
+      "bounds": "Six reversals suffice on eight players and the degree bound is tight there. The direct triangular construction misses two players at sixteen.",
+      "targets": [
+        "nearTriangle"
+      ],
+      "references": [
+        "https://theory.stanford.edu/~virgi/tournament3.pdf"
+      ]
+    },
+    {
+      "number": 151,
+      "module": "Pivot",
+      "page": "one-seed-swap",
+      "area": "Combinatorial design",
+      "question": "For arbitrarily large n = 2^d, can the results of all pairwise matches be chosen so that swapping the first seed with one chosen seed, possibly itself, gives n−1 different champions of the same balanced knockout bracket?",
+      "first_attempt": "Can moving a single fixed player give every possible winner?",
+      "refinement": "Swapping that player with its first opponent cannot change the outcome. Aim for every other move to produce a new winner.",
+      "bounds": "The ceiling of n−1 champions is attainable for n = 4 and 8. At eight the winners in order of the swapped slot can be 1, 1, 3, 2, 4, 5, 7, 6.",
+      "targets": [
+        "pivotChampions"
+      ],
+      "references": [
+        "https://theory.stanford.edu/~virgi/tournament3.pdf"
+      ]
+    },
+    {
+      "number": 152,
+      "module": "Universal",
+      "page": "universal-draws",
+      "area": "Extremal set systems",
+      "question": "Can one fix at most Cn² balanced knockout draws on n = 2^d labeled players before knowing the results, so that in every tournament where each player beats n/2 or n/2−1 opponents, every possible champion wins at least one listed draw? C must be absolute.",
+      "first_attempt": "Can a small list of draws witness every possible champion?",
+      "refinement": "A balanced field removes the obvious obstacle of players who need highly specific opponents just to advance. Require a single list to work across all such fields.",
+      "bounds": "At four players all three opening pairings are necessary. At eight, each possible champion wins at least eight of the 315 brackets counted up to swapping children.",
+      "targets": [
+        "universalDraws"
+      ],
+      "references": [
+        "https://theory.stanford.edu/~virgi/tournament3.pdf",
+        "https://arxiv.org/abs/2105.00193"
+      ]
+    }
+  ]
+}

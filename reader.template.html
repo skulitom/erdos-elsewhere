@@ -175,6 +175,21 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="bracket"){
+    const dx=402/(a.length-1),x=i=>48+i*dx,y=(i,j)=>158+292*((j+.5)/a[i].length-.5);
+    let paths="",nodes="";
+    a.forEach((row,i)=>row.forEach((v,j)=>{
+      const X=x(i),Y=y(i,j),winner=v===a.at(-1)[0];
+      if(i){
+        for(const k of [2*j,2*j+1]){
+          const prev=y(i-1,k),col=a[i-1][k]===v?(winner?yellow:teal):faint;
+          paths+=line(X-dx,prev,X-dx/2,prev,col,3)+line(X-dx/2,prev,X-dx/2,Y,col,3)+line(X-dx/2,Y,X,Y,winner?yellow:teal,3);
+        }
+      }
+      nodes+=dot(X,Y,15,winner?yellow:ivory)+txt(X,Y+6,v,17,dark);
+    }));
+    return paths+nodes;
+  }
   if(type==="mosaic"){
     return a.map(([x,y,w,h,i])=>rect(105+292*x,13+292*y,Math.max(1,w*292-2),Math.max(1,h*292-2),palette[i%5],2)).join("");
   }

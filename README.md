@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**140 questions in 35 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**152 questions in 38 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.
 
-## Latest volume · Mosaics
+## Latest volume · Brackets
 
-Cut a square into rectangles of equal area, cutting one current rectangle all the way across at each step. How many shapes can the final pieces have?
+One player advances from each match. How much can we change by moving the names around a knockout bracket?
 
-### [EE-137 · How many shapes fit?](notes/different-tiles.md)
+### [EE-149 · Nearly level players](notes/fair-brackets.md)
 
-Divide a square into n equal-area rectangles by successively cutting one current rectangle all the way across parallel to a side. Each final rectangle must have aspect ratio at most two. Counting shapes up to rotation, can we achieve at least (2/5 − ε)n distinct shapes for every ε > 0 and arbitrarily large n?
+In a deterministic tournament on n = 2^d players each player beats either n/2 or n/2−1 opponents. Seed a balanced knockout bracket uniformly. If pᵢ is player i’s chance of winning, does the maximum of |n pᵢ − 1| over all such tournaments and players tend to zero as d grows?
 
-### [EE-138 · Charge the square of the cut](notes/squared-saws.md)
+### [EE-150 · Enough upsets for everyone](notes/anyone-can-win.md)
 
-Cut the unit square into 2^d rectangles of equal area by full horizontal or vertical cuts of one current rectangle at a time. Each cut costs its length squared. Is the minimum total cost within a bounded additive error of d/√2 for all d?
+Rank 2^d players from strongest to weakest. Reverse some pairwise results from the rule that the stronger player wins. For every ε > 0 and all sufficiently large d, can at most (1/2 + ε)d² reversals make every player a possible champion of a balanced knockout tournament, allowing a different draw for each?
 
-### [EE-139 · A common ruler for the rows](notes/row-denominators.md)
+### [EE-151 · One movable seed](notes/one-seed-swap.md)
 
-Cut a unit square into rows, subdividing each row into equal-width rectangles. All n rectangles have equal area and aspect ratio at most two. For every n ≥ 4 can this be done with every vertical cut at a multiple of 1/K for a positive integer K ≤ C√n log₂ n, with an absolute C?
+For arbitrarily large n = 2^d, can the results of all pairwise matches be chosen so that swapping the first seed with one chosen seed, possibly itself, gives n−1 different champions of the same balanced knockout bracket?
 
-### [EE-140 · The most expensive tile](notes/ancestral-cuts.md)
+### [EE-152 · A short list of draws](notes/universal-draws.md)
 
-Cut the unit square into n equal-area rectangles by full axis-parallel cuts of individual rectangles. Charge each final tile the full length of every cut made on an ancestor of that tile. Is there an absolute c > 0 such that every n admits a plan charging each tile at most 3 − c/√n?
+Can one fix at most Cn² balanced knockout draws on n = 2^d labeled players before knowing the results, so that in every tournament where each player beats n/2 or n/2−1 opponents, every possible champion wins at least one listed draw? C must be absolute.
 
 ## Complete collection
 
@@ -65,6 +65,9 @@ Cut the unit square into n equal-area rectangles by full axis-parallel cuts of i
 | [33. Gates](catalog.md#volume-33) | Boolean functions | [EE-129 to EE-132](data/gates.jsonl) |
 | [34. Shelves](catalog.md#volume-34) | Combinatorial dynamics | [EE-133 to EE-136](data/shelves.jsonl) |
 | [35. Mosaics](catalog.md#volume-35) | Geometric dissections | [EE-137 to EE-140](data/mosaics.jsonl) |
+| [36. Drops](catalog.md#volume-36) | Approximation and refinement | [EE-141 to EE-144](data/drops.jsonl) |
+| [37. Sweeps](catalog.md#volume-37) | Averaging on graphs | [EE-145 to EE-148](data/sweeps.jsonl) |
+| [38. Brackets](catalog.md#volume-38) | Tournament theory | [EE-149 to EE-152](data/brackets.jsonl) |
 
 ## Original interactive volumes
 
@@ -308,7 +311,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 671 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 713 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -326,7 +329,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 35 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 38 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

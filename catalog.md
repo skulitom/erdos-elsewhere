@@ -456,3 +456,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-138 | [Charge the square of the cut](notes/squared-saws.md) | Geometric optimization | 3 |
 | EE-139 | [A common ruler for the rows](notes/row-denominators.md) | Arithmetic geometry | 4 |
 | EE-140 | [The most expensive tile](notes/ancestral-cuts.md) | Minimax geometry | 4 |
+
+## Volume 36
+
+**Drops** · Place points one at a time between zero and one. How close can the gaps stay to equal when the old marks must stay put?
+
+[Lean](Drops) · [Experiments](experiments/drops.py) · [Records](data/drops.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-141 | [Too much length in the long gaps](notes/excess-gaps.md) | Approximation theory | 3 |
+| EE-142 | [Does the cost force the gaps?](notes/log-gap-rigidity.md) | Stability of approximation | 4 |
+| EE-143 | [The cost of an integer ruler](notes/integer-refinement.md) | Discrete optimization | 4 |
+| EE-144 | [One mark can move](notes/two-gaps-three.md) | Online geometry | 4 |
+
+## Volume 37
+
+**Sweeps** · Replace two neighboring numbers by their mean. Does going straight down the line mix the numbers fastest?
+
+[Lean](Sweeps) · [Experiments](experiments/sweeps.py) · [Records](data/sweeps.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-145 | [Mix from one end](notes/straight-sweep.md) | Spectral optimization | 3 |
+| EE-146 | [Change direction every round](notes/changing-sweeps.md) | Products of projections | 3 |
+| EE-147 | [How far can an average travel?](notes/average-to-the-right.md) | Extremal dynamics | 4 |
+| EE-148 | [Take the smaller drop](notes/defer-the-drop.md) | Greedy algorithms | 3 |
+
+## Volume 38
+
+**Brackets** · One player advances from each match. How much can we change by moving the names around a knockout bracket?
+
+[Lean](Brackets) · [Experiments](experiments/brackets.py) · [Records](data/brackets.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-149 | [Nearly level players](notes/fair-brackets.md) | Random tournaments | 4 |
+| EE-150 | [Enough upsets for everyone](notes/anyone-can-win.md) | Extremal tournaments | 4 |
+| EE-151 | [One movable seed](notes/one-seed-swap.md) | Combinatorial design | 3 |
+| EE-152 | [A short list of draws](notes/universal-draws.md) | Extremal set systems | 3 |

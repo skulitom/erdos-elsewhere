@@ -1,0 +1,74 @@
+{
+  "volume": 36,
+  "library": "Drops",
+  "name": "Drops",
+  "slug": "drops",
+  "area": "Approximation and refinement",
+  "blurb": "Place points one at a time between zero and one. How close can the gaps stay to equal when the old marks must stay put?",
+  "entries": [
+    {
+      "number": 141,
+      "module": "Excess",
+      "page": "excess-gaps",
+      "area": "Approximation theory",
+      "question": "Starting with the unit interval, split one gap at an interior point at each step. With n gaps let Dₙ be the sum of all positive excesses of their lengths over 1/n. Must limsup Dₙ be at least 1 − (1 + log log 2)/log 2, using natural logarithms?",
+      "first_attempt": "Can we keep the gaps close to equal at every stage?",
+      "refinement": "Measure the total length that would need redistributing. Two stages already force a bound within 0.0003 of the logarithmic construction.",
+      "bounds": "Following uncut gaps gives (3−2√2)/2 ≈ 0.085786. An explicit nested sequence has limiting excess about 0.086071.",
+      "targets": [
+        "thresholdExcess"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1704.06823"
+      ]
+    },
+    {
+      "number": 142,
+      "module": "Stability",
+      "page": "log-gap-rigidity",
+      "area": "Stability of approximation",
+      "question": "Split one gap of the unit interval at each step. Suppose n times the sum of squared lengths at stage n tends to 1/(2(log 2)²). Can the gaps be paired with log(1+1/j)/log 2 for j = n through 2n−1 so that the sum of absolute differences tends to zero?",
+      "first_attempt": "Is a near-optimal placement sequence unique?",
+      "refinement": "Moving a whole subtree to the other side preserves every symmetric cost. Ask for convergence of the unordered lengths at a specific attainable cost.",
+      "bounds": "Logarithmic splits give the specified limit. Repeatedly halving a longest gap gives normalized costs ranging from one to 9/8.",
+      "targets": [
+        "logarithmicShape"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1704.06823"
+      ]
+    },
+    {
+      "number": 143,
+      "module": "Grid",
+      "page": "integer-refinement",
+      "area": "Discrete optimization",
+      "question": "Split an integer interval of length N at new integer marks until every gap is one. At each gap count m compare the sum of squared lengths with its minimum for m positive integers summing to N. Can all ratios in one sequence be kept at most 16/15 + ε for every ε > 0 and all sufficiently large N?",
+      "first_attempt": "How closely can one ordering of the marks imitate an optimal partition at every size?",
+      "refinement": "The freely chosen optimum changes with divisibility. Passing from mean gap three to mean gap two imposes a parity cost even when both means are exact.",
+      "bounds": "For N divisible by six every sequence has some ratio at least 16/15. At N = 30 equality is attainable, while N = 24 needs 13/12.",
+      "targets": [
+        "gridSixteenths"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1704.06823"
+      ]
+    },
+    {
+      "number": 144,
+      "module": "Rolling",
+      "page": "two-gaps-three",
+      "area": "Online geometry",
+      "question": "Start with two positive gaps on a circle of circumference one. At each step replace two consecutive gaps by three positive gaps of the same combined length. Must the upper limit of n times the sum of squares at n gaps be at least 1/(6 log²(3/2)), with natural logarithms?",
+      "first_attempt": "What does it buy to move one old mark when adding a new one?",
+      "refinement": "Rebuild exactly two neighboring gaps. A queue of logarithmic lengths gives an explicit target very close to the unattainable ideal of exact equality at every step.",
+      "bounds": "The lower bound from equal gaps is one. An explicit sequence gives limit about 1.013775.",
+      "targets": [
+        "twoForThree"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1704.06823"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "volume": 37,
+  "library": "Sweeps",
+  "name": "Sweeps",
+  "slug": "sweeps",
+  "area": "Averaging on graphs",
+  "blurb": "Replace two neighboring numbers by their mean. Does going straight down the line mix the numbers fastest?",
+  "entries": [
+    {
+      "number": 145,
+      "module": "Worst",
+      "page": "straight-sweep",
+      "area": "Spectral optimization",
+      "question": "Place n real numbers of sum zero on a path. Average the endpoints of every edge exactly once, in a chosen order. Does going from left to right minimize the worst ratio of final to initial sums of squares over nonzero inputs?",
+      "first_attempt": "Which order gives the strongest mixing?",
+      "refinement": "The input chosen after the order can be very different from an average input. Optimize the worst surviving energy.",
+      "bounds": "On four vertices a straight sweep keeps at most about 0.4101 of the energy, while averaging the two outside edges first allows 0.5. Numerical comparisons through eleven vertices favor a straight sweep.",
+      "targets": [
+        "straightBest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2110.14609"
+      ]
+    },
+    {
+      "number": 146,
+      "module": "Switching",
+      "page": "changing-sweeps",
+      "area": "Products of projections",
+      "question": "A sweep of an n-vertex path replaces the two endpoint values of each edge by their mean once, in any order. For every prescribed list of t sweeps, possibly all different, is there a zero-sum input of positive squared energy retaining at least cos(π/n)^(4t) of its energy?",
+      "first_attempt": "Can changing the order between sweeps accelerate the slowest mode?",
+      "refinement": "Allow an arbitrary sequence of orders, chosen before the input. Test an explicit exponential barrier rather than optimize one round at a time.",
+      "bounds": "On four vertices a straight sweep has a vector scaled by 1/2. For two sweeps on that path the smallest worst energy ratio found is 1/8, above the proposed 1/16.",
+      "targets": [
+        "switchingBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2110.14609"
+      ]
+    },
+    {
+      "number": 147,
+      "module": "Drift",
+      "page": "average-to-the-right",
+      "area": "Extremal dynamics",
+      "question": "Start with unit mass at site zero of the nonnegative integers. One move replaces the masses on neighboring sites by their average. Let M(t) be the greatest center of mass ∑ j xⱼ attainable after t moves. Does M(t)³/t converge to a finite strictly positive constant?",
+      "first_attempt": "How fast can local averaging move the center of mass?",
+      "refinement": "The order of growth can be bounded on both sides by cube roots. Ask whether a definite leading constant survives optimization over all schedules.",
+      "bounds": "Convex truncation bounds the center by L + √(t/L) for any positive integer L. Repeatedly averaging a largest drop gives a lower bound of order t^(1/3).",
+      "targets": [
+        "driftLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2404.02351"
+      ]
+    },
+    {
+      "number": 148,
+      "module": "Greedy",
+      "page": "defer-the-drop",
+      "area": "Greedy algorithms",
+      "question": "Start with unit mass at zero on the nonnegative integers and repeatedly average neighboring masses. A greedy move takes a largest adjacent drop. Is there an ε > 0 such that for arbitrarily large t every greedy schedule, even with the best tie choices, attains at most 1−ε times the greatest possible center of mass after t moves?",
+      "first_attempt": "Does the best immediate gain always lead to the best eventual position?",
+      "refinement": "Exact search first separates greedy and optimal schedules on move fourteen. Ask for a proportional loss along an unbounded set of horizons.",
+      "bounds": "After fourteen moves the best unrestricted center is 27664/16384. The best greedy one is 27584/16384. The two optima agree at every shorter positive horizon.",
+      "targets": [
+        "persistentLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2404.02351"
+      ]
+    }
+  ]
+}
