@@ -2,6 +2,13 @@
 
 Open a title for the worked note. The last column counts the supporting results checked in Lean.
 
+## Reading paths
+
+- **Empty arcs and parking** — [EE-001 · The longest empty arc](notes/empty-arc.md) → [EE-100 · One empty arc, revisited](notes/one-empty-arc.md) → [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-200 · The last empty space](notes/last-empty-space.md)
+- **Rankings and fair trades** — [EE-161 · How many ways to share?](notes/counting-baskets.md) → [EE-181 · A card left waiting](notes/waiting-to-swap.md) → [EE-197 · One edit, two trades](notes/repair-a-ranking.md)
+- **Finding a moving target** — [EE-165 · Everyone meets on camera](notes/runners-on-time.md) → [EE-173 · A chance to rest](notes/resting-firefly.md) → [EE-198 · One flash per tick](notes/flash-on-a-loop.md)
+- **What can one measurement tell you?** — [EE-132 · Different ways to succeed](notes/hidden-routes.md) → [EE-169 · Three strings, one spectrum](notes/three-strings.md) → [EE-185 · One break, one reading](notes/one-broken-wire.md) → [EE-199 · Listen to the copper](notes/copper-and-switches.md)
+
 ## Volume 1
 
 **One Lap** · Problems on a circle
@@ -612,3 +619,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-186 | [A slit from the top](notes/slit-in-a-grid.md) | Extremal network geometry | 3 |
 | EE-187 | [Which bridges to keep?](notes/spacing-bridges.md) | Discrete potential theory | 4 |
 | EE-188 | [Three unavoidable ties](notes/corners-and-wires.md) | Electrical network identification | 4 |
+
+## Volume 48
+
+**Pockets** · Drop each parcel into the first bin with room. Can more space, a different order or one small edit make the packing worse?
+
+[Lean](Pockets) · [Experiments](experiments/pockets.py) · [Records](data/pockets.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-189 | [Three rises in one packing curve](notes/bigger-pockets.md) | Sensitivity of First Fit | 4 |
+| EE-190 | [Does shuffling help?](notes/shuffle-the-parcels.md) | Random-order algorithms | 4 |
+| EE-191 | [Exchange the first two](notes/first-two-parcels.md) | Online packing | 4 |
+| EE-192 | [Choose the first parcel](notes/ring-of-parcels.md) | Cyclic packing | 4 |
+
+## Volume 49
+
+**Coins** · Stand disks on a shelf so every disk touches the floor. How much horizontal space can they share?
+
+[Lean](Coins) · [Experiments](experiments/coins.py) · [Records](data/coins.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-193 | [How much shelf can disks share?](notes/disks-in-the-gaps.md) | Geometric packing density | 4 |
+| EE-194 | [No single reversal helps](notes/reverse-some-coins.md) | Local optimization | 4 |
+| EE-195 | [How many tangencies fit?](notes/farey-coins.md) | Contact graphs | 4 |
+| EE-196 | [One more set of disks](notes/one-more-set.md) | Asymptotic geometric optimization | 4 |
+
+## Volume 50
+
+**Homecoming** · Four meetings between earlier volumes, ending where the collection began, on a circle.
+
+[Lean](Homecoming) · [Experiments](experiments/homecoming.py) · [Records](data/homecoming.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-197 | [One edit, two trades](notes/repair-a-ranking.md) | Fair division and adjacent swaps | 4 |
+| EE-198 | [One flash per tick](notes/flash-on-a-loop.md) | Pursuit and incidence geometry | 4 |
+| EE-199 | [Listen to the copper](notes/copper-and-switches.md) | Reliability and conductance | 6 |
+| EE-200 | [The last empty space](notes/last-empty-space.md) | Limited independence and circular parking | 14 |

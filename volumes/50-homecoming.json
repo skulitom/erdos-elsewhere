@@ -1,0 +1,76 @@
+{
+  "volume": 50,
+  "library": "Homecoming",
+  "name": "Homecoming",
+  "slug": "homecoming",
+  "area": "Problems across fields",
+  "blurb": "Four meetings between earlier volumes, ending where the collection began, on a circle.",
+  "entries": [
+    {
+      "number": 197,
+      "module": "Repair",
+      "page": "repair-a-ranking",
+      "area": "Fair division and adjacent swaps",
+      "question": "Three people strictly rank 3m gifts. Each has m gifts and in every prefix of each person's ranking neither rival leads that person by more than one gift. If one person exchanges two adjacent ranks, can fairness always be restored with at most two swaps of gift owners?",
+      "first_attempt": "Can one adjacent change in a ranking be repaired with a single exchange?",
+      "refinement": "One exchange can fail even with nine gifts. Permit a second and require fairness only at the end of the repair.",
+      "bounds": "The nine-gift witness needs two exchanges. Lean checks that it starts fair, rules out every single exchange after the edit and checks the final division.",
+      "targets": [
+        "repair"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2612.18859"
+      ]
+    },
+    {
+      "number": 198,
+      "module": "Beacon",
+      "page": "flash-on-a-loop",
+      "area": "Pursuit and incidence geometry",
+      "question": "On a ring of n ≥ 2 sites a runner occupies a+vt modulo n at integer time t, with both the start a and speed v unknown. Can one fix at most 2n−1 successive flashes, one site per tick starting at time t = 0, that guarantee a sighting for every integer a and v?",
+      "first_attempt": "Does watching one site for a lap and then moving at unit speed always suffice?",
+      "refinement": "This plan works at every prime size, but at six sites a runner can slip through both parts. Allow any fixed schedule and keep the same time limit.",
+      "bounds": "At n = 2, 3, 4, 5, 6 the exact minima are 3, 5, 7, 9, 10 flashes. Lean checks the ten-flash example against all 36 start and speed pairs.",
+      "targets": [
+        "shortFilm"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1804.09511"
+      ]
+    },
+    {
+      "number": 199,
+      "module": "Copper",
+      "page": "copper-and-switches",
+      "area": "Reliability and conductance",
+      "question": "Take two series-parallel networks of n independent switches, each switch used once. Suppose the networks have the same connection probability for every common closing probability p. With every switch replaced by a unit resistor, is the sixth power of the larger effective conductance at most n times the sixth power of the smaller?",
+      "first_attempt": "Does equality of the entire reliability curve force equal conductance?",
+      "refinement": "Even a proposed eighth-power bound fails at thirteen switches. Substitution multiplies the ratio while raising the size multiplicatively, so ask about a power of n.",
+      "bounds": "At size thirteen a pair gives ratio 305/217. Exact enumeration of the extreme conductances at each polynomial through fourteen switches satisfies the sixth-power bound.",
+      "targets": [
+        "sixthRoot"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1209.0715",
+        "https://arxiv.org/abs/2411.02111"
+      ]
+    },
+    {
+      "number": 200,
+      "module": "Vacancy",
+      "page": "last-empty-space",
+      "area": "Limited independence and circular parking",
+      "question": "On a circle with m ≥ 2 parking spaces, m−1 drivers each choose a starting space uniformly. Every pair of choices is independent. In label order each driver parks at the first free space clockwise, starting with the chosen one. Is the expected total number of steps driven at most C m^(3/2) for an absolute C?",
+      "first_attempt": "Is the cost of parking with one final vacancy controlled by the longest arc that nobody requested?",
+      "refinement": "Traffic counts repeated requests along every arc. Pairwise independence controls the variance on one fixed arc. Can the maximum excess over nested arcs be bounded without losing a logarithm?",
+      "bounds": "Independent requests give order m^(3/2) from below. Dyadic blocks give O(m^(3/2) log m) from above. Lean proves the exact five-space optimum of 14/5. Matching rational bounds give the optima from three through eleven spaces.",
+      "targets": [
+        "traffic"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2103.17180",
+        "https://arxiv.org/abs/1611.09821"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,9 @@ header{height:88px;padding:0 3vw;display:flex;align-items:center;justify-content
 aside{background:#f0f5ff;border-right:1px solid var(--line);padding:22px clamp(14px,1.6vw,28px) 0;position:sticky;top:0;max-height:100dvh;height:calc(100dvh - 88px);display:flex;flex-direction:column;font-size:15px}
 aside label{font-weight:600;margin-bottom:7px}
 aside input,aside select{padding:10px 11px;border:1px solid var(--line);border-radius:5px;width:100%;background:white;margin-bottom:10px;font-size:16px}
+#save-rows{margin:5px 0 1px;font-size:14px}
+#related{display:flex;flex-wrap:wrap;column-gap:21px;row-gap:5px;font-size:15px}
+#connections{margin:14px 6px 0;font-size:15px;color:var(--gray)}
 aside nav{overflow:auto;margin:4px -9px 0;padding:0 9px 36px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 aside nav a{padding:10px 9px;display:flex;gap:10px;text-decoration:none;color:var(--ink);line-height:1.3;border-radius:5px}
 aside nav a:hover{background:#dce7fc}
@@ -98,6 +101,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
     <input type="search" placeholder="Topic, word or ID" id="search" autocomplete="off">
     <select id="volume" aria-label="Filter by volume"><option value="">All volumes</option></select>
     <div class="row"><span id="count" role="status"></span><button id="clear">Clear filters</button></div>
+    <button id="save-rows" type="button">Save results (.jsonl)</button>
     <nav id="entries" aria-label="Filtered questions"></nav>
   </aside>
   <main>
@@ -144,6 +148,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
         <div id="proofs"></div><ul id="refs"></ul>
       </div></details>
     </div>
+    <nav id="connections" aria-label="Related questions" hidden><strong>Related questions</strong><div id="related"></div></nav>
     <footer>AI-assisted candidates. Novelty and open status remain unverified.<a href="https://github.com/skulitom/erdos-elsewhere/blob/main/LICENSE">MIT License</a></footer>
   </main>
 </div>
@@ -175,6 +180,41 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="parking"){
+    const sites=range(a.length).map(i=>{
+      const angle=2*Math.PI*i/a.length;
+      return [250+129*Math.sin(angle),164-129*Math.cos(angle)];
+    });
+    let s="";
+    for(const [i,[x,y]] of sites.entries()){
+      const [u,v]=sites[(i+1)%a.length],len=Math.hypot(u-x,v-y);
+      const dx=(u-x)/len,dy=(v-y)/len,endX=u-35*dx,endY=v-35*dy;
+      s+=line(x+32*dx,y+32*dy,endX,endY,b[i]?rose:faint,b[i]?6:2);
+      if(b[i]){
+        for(const k of [-1,1])s+=line(endX+dx,endY+dy,endX-15*dx+k*11*dy,endY-15*dy-k*11*dx,rose,6);
+      }
+    }
+    for(const [i,[x,y]] of sites.entries()){
+      const color=a[i]>1?yellow:teal;
+      s+=dot(x,y,28,i===c?ivory:color);
+      if(i===c)s+=dot(x,y,25,dark);
+      s+=txt(x,y+10,a[i],30,i===c?ivory:dark);
+    }
+    s+=txt(250,169,b.reduce((x,y)=>x+y,0),42)+txt(250,195,"steps",21);
+    return s;
+  }
+  if(type==="coins"){
+    const h=2*Math.max(...a.map(([r])=>r)),scale=Math.min(442/b,224/h);
+    const left=250-b*scale/2,bottom=145+scale*h/2;
+    let s=line(left-9,bottom+2,509-left,bottom+2,ivory,3);
+    for(const x of [left,500-left])s+=line(x,bottom+3,x,bottom-h*scale-10,faint,2);
+    for(const [radius,center,index] of a){
+      const r=scale*radius,x=left+center*scale,y=bottom-r,col=palette[index%5];
+      s+=dot(x,y,r,col);
+      if(r>=7)s+=dot(x,y,r-2,dark)+dot(x,y,Math.max(2,r*.06),col);
+    }
+    return s+txt(250,303,"Width "+Number(b.toFixed(2)),19,ivory);
+  }
   if(type==="wires"){
     const labels=range(a),X=j=>42+416*j/b.length,Y=i=>37+236*i/(a-1);
     const hues=palette.concat(["#a7d876","#86baff","#ffc4ea"]);
@@ -344,6 +384,7 @@ function volumeDemo(r){
   const section=r.notes_url.split("/").at(-1).replace(/\.md$/,"");
   $("open-demo").href=$("demo").href+(r.volume>2?"#"+section:"");
 }
+const byId=new Map(rows.map(r=>[r.id,r]));
 const volumes=new Map(rows.map(r=>[r.volume,r.name]));
 for(const [i,name] of volumes)$("volume").add(new Option(i+". "+name,i));
 function contents(){
@@ -353,6 +394,8 @@ function contents(){
     return (!vol||r.volume===vol)&&search.every(key=>index.includes(key));
   });
   set("count",filtered.length+" of "+rows.length+" questions");
+  $("save-rows").disabled=!filtered.length;
+  set("save-rows","Save "+filtered.length+(filtered.length===1?" row":" rows")+" (.jsonl)");
   const nav=$("entries");nav.replaceChildren();
   let previous=0;
   for(const r of filtered){
@@ -376,6 +419,15 @@ function display(r){
   set("version",r.lean_toolchain);set("targets",r.lean_targets.join(", "));
   set("proofs",r.supporting_lemmas.join(" · "));
   $("note").href=r.notes_url;
+  const related=$("related");
+  related.replaceChildren();
+  for(const id of assets.related[r.id]){
+    const target=byId.get(id),a=document.createElement("a");
+    a.href="#"+id;a.textContent=id+" · "+target.title;
+    a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();go(target);};
+    related.append(a);
+  }
+  $("connections").hidden=!related.childElementCount;
   $("refs").replaceChildren(...r.references.map((url,i)=>{
     const a=document.createElement("a"),li=document.createElement("li");
     a.href=url;a.textContent="Source "+(i+1)+" · "+new URL(url).hostname;li.append(a);return li;
@@ -412,6 +464,14 @@ $("next").onclick=()=>walk(1);$("prev").onclick=()=>walk(-1);
 $("random").onclick=()=>{const a=filtered.filter(r=>r!==selected);go(a[Math.floor(Math.random()*a.length)]);};
 $("back").onclick=()=>draw(+$("slide").value-1);$("forward").onclick=()=>draw(+$("slide").value+1);
 $("slide").oninput=()=>draw(+$("slide").value);
+$("save-rows").onclick=()=>{
+  const lines=filtered.map(({volume,name,slug,frames,...record})=>JSON.stringify(record));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"application/x-ndjson;charset=utf-8"}));
+  a.download="erdos-elsewhere-"+lines.length+".jsonl";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
 $("search").oninput=$("volume").onchange=contents;
 $("search").onkeydown=e=>{if(e.key==="Enter")$("entries").querySelector("a")?.click();};
 $("clear").onclick=()=>{$("search").value=$("volume").value="";contents();};

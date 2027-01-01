@@ -55,6 +55,16 @@ def main():
         "demos": {slug: (ROOT / f"{slug}.html").read_text(encoding="utf-8")
                   for slug in VOLUMES[:len(OLD)]},
     }
+    # A link in either note makes the two questions neighbors in the reader.
+    by_file = {r["notes_url"].split("/")[-1]: r["id"] for r in rows}
+    connections = {r["id"]: set() for r in rows}
+    for src, note in assets["notes"].items():
+        for path in re.findall(r"\]\((?:\./)?([\w-]+\.md)(?:#[^)]*)?\)", note):
+            dest = by_file.get(path)
+            if dest and src != dest:
+                connections[src].add(dest)
+                connections[dest].add(src)
+    assets["related"] = {src: sorted(ids) for src, ids in connections.items()}
     template = (ROOT / "reader.template.html").read_text(encoding="utf-8")
     for token, payload in (("/*DATA*/", rows), ("/*ASSETS*/", assets)):
         assert template.count(token) == 1
@@ -64,6 +74,16 @@ def main():
 
     toc = ["| Volume | Subject | Problems |", "| --- | --- | --- |"]
     cat = ["# All questions", "", "Open a title for the worked note. The last column counts the supporting results checked in Lean."]
+    cat += ["", "## Reading paths", ""]
+    for subject, route in [
+        ("Empty arcs and parking", (1, 100, 101, 200)),
+        ("Rankings and fair trades", (161, 181, 197)),
+        ("Finding a moving target", (165, 173, 198)),
+        ("What can one measurement tell you?", (132, 169, 185, 199)),
+    ]:
+        links = [f"[{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})"
+                 for r in (rows[number-1] for number in route)]
+        cat += [f"- **{subject}** — " + " → ".join(links)]
     for i, name, theme, slug, group in index:
         ids = group[0]["id"] + " to " + group[-1]["id"]
         toc.append(f"| [{i}. {name}](catalog.md#volume-{i}) | {theme} | [{ids}](data/{slug}.jsonl) |")
@@ -90,7 +110,7 @@ def main():
     pre = ["# Erdős Elsewhere", "",
            f"**{n} questions in {len(names)} volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.", "",
            f"[Download the offline reader]({RAW}reader.html) · [Browse the questions](catalog.md) · [Hugging Face]({HUB}) · [Reproduce the results](#reproduce-the-results)", "",
-           "Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.", "",
+           "Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.", "",
            f"## Latest volume · {recent['name']}", "", recent["blurb"], ""]
     for r in index[-1][-1]:
         pre += [f"### [{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})", "", r["question"], ""]
@@ -108,7 +128,7 @@ def main():
              f"{n} AI-assisted mathematical research questions in {len(names)} volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.", "",
              "**Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.", "",
              f"[Repository]({HOME}) · [All questions]({BASE}catalog.md) · [Download the offline reader]({RAW}reader.html)", "",
-             "The reader works offline. It contains the questions, Lean files, Markdown notes and interactive examples. Links to external publications need an internet connection.", "",
+             "The reader works offline. It contains the questions, Lean files, Markdown notes and interactive examples. Use the JSONL download button to save the whole split or just the rows matching a search. Links to external publications need an internet connection.", "",
              "| Volume | Subject | Questions |", "| --- | --- | --- |"]
     for i, name, theme, _, group in index:
         notes = " · ".join(f"[{r['id']}]({r['notes_url']})" for r in group)
