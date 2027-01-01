@@ -326,3 +326,16 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-098 | [The price of a second look](notes/second-look.md) | Optimal stopping and random walks | 5 |
 | EE-099 | [How big is the news?](notes/vector-news.md) | Vector balancing and dissemination | 7 |
 | EE-100 | [One empty arc, revisited](notes/one-empty-arc.md) | Limited independence and discrete moments | 9 |
+
+## Volume 26
+
+**Parking** · Every driver moves forward to the first free space. Changing who goes first can move the entire queue.
+
+[Lean](Parking) · [Experiments](experiments/parking.py) · [Records](data/parking.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-101 | [Who pays for the traffic?](notes/parking-tail.md) | Extremal probability | 5 |
+| EE-102 | [How many get their first choice?](notes/lucky-counts.md) | Log-concavity | 4 |
+| EE-103 | [The unluckiest driver](notes/parking-records.md) | Random permutations | 4 |
+| EE-104 | [The same queue both ways](notes/two-queues.md) | Scheduling | 4 |

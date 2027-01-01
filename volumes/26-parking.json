@@ -1,0 +1,74 @@
+{
+  "volume": 26,
+  "library": "Parking",
+  "name": "Parking",
+  "slug": "parking",
+  "area": "Parking functions",
+  "blurb": "Every driver moves forward to the first free space. Changing who goes first can move the entire queue.",
+  "entries": [
+    {
+      "number": 101,
+      "module": "Squares",
+      "page": "parking-tail",
+      "area": "Extremal probability",
+      "question": "On spaces 0 through n−1, each of n drivers parks at the first free space at or above their preferred number. Assume the sorted preferences satisfy pᵢ ≤ i, indexing from zero. Write D = ∑(i−pᵢ). With uniform random arrival order, is the expected sum of distances driven beyond the first t extra spaces per driver at most ∑ from j=t+1 to D of (1−t/(j+1)), for every integer t ≥ 0?",
+      "first_attempt": "Which preference lists lead to the most driving?",
+      "refinement": "The total distance D is fixed by the preferences. Give each driver a free allowance t and count only the excess, which rewards concentrating the delays.",
+      "bounds": "The list 0,0,1,…,D−1 on D+1 spaces attains the proposed bound for every D ≥ 1. All lists through ten spaces pass every threshold.",
+      "targets": [
+        "excessBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1611.09821"
+      ]
+    },
+    {
+      "number": 102,
+      "module": "Lucky",
+      "page": "lucky-counts",
+      "area": "Log-concavity",
+      "question": "Permute n labeled drivers, each parking in the first free space at or above their preference on 0 through n−1. Assume their sorted preferences satisfy pᵢ ≤ i starting at zero. Let aⱼ count the orders in which exactly j drivers get their first choice. Must bⱼ = aⱼ / binomial(n,j) satisfy bⱼ² ≥ bⱼ₋₁ bⱼ₊₁ for 0 < j < n?",
+      "first_attempt": "Does the generating polynomial counting lucky drivers have only real zeros for each fixed multiset of preferences?",
+      "refinement": "At eight cars there is a quartic factor with negative discriminant. Retain the coefficient inequalities that real roots would have implied.",
+      "bounds": "The proposed inequalities hold for every sorted preference list through ten drivers. The eight-car counterexample to real-rootedness has nonzero counts 972, 6312, 14508, 13920, 4608.",
+      "targets": [
+        "normalizedCounts"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2412.07873"
+      ]
+    },
+    {
+      "number": 103,
+      "module": "Peak",
+      "page": "parking-records",
+      "area": "Random permutations",
+      "question": "In uniform random order, n drivers park at the first free space at or above their preference on 0 through n−1. Sorted preferences satisfy pᵢ ≤ i starting at zero. Let D = ∑(i−pᵢ) ≥ 1 and let M be the largest extra distance. For every integer t ≥ 0, is E[max(M−t,0)] at most its value for the D+1 preferences 0,0,1,…,D−1 on D+1 spaces?",
+      "first_attempt": "Does that comparison list maximize the probability of exceeding each threshold?",
+      "refinement": "Three drivers all wanting space zero always produce a delay of two. The four-driver comparison with the same total delay can have a peak of one. Compare the average excess over the threshold instead.",
+      "bounds": "All lists through ten spaces pass the integrated tail test. The comparison lists on three, four and five spaces have expected peaks 5/3, 29/12 and 37/12.",
+      "targets": [
+        "largestDelay"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2507.07243"
+      ]
+    },
+    {
+      "number": 104,
+      "module": "Pairs",
+      "page": "two-queues",
+      "area": "Scheduling",
+      "question": "There are n spaces numbered from zero. In arrival order each driver parks at the first free space at or above their preference. Sorted preferences pᵢ satisfy pᵢ ≤ i, indexing from zero. Can the drivers be ordered so that in both that order and its reverse the sum of squared extra distances is at most twice ∑(i−pᵢ)²?",
+      "first_attempt": "Can the same queue be optimal whichever end goes first?",
+      "refinement": "Two drivers wanting zero and one wanting one already force a penalty of two in one direction. Test that exact factor for all inputs.",
+      "bounds": "The factor two is necessary. Ordering the even ranks from largest to smallest, then the odd ranks from smallest to largest, passes every sorted list through eleven spaces.",
+      "targets": [
+        "bothWays"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2507.07243"
+      ]
+    }
+  ]
+}

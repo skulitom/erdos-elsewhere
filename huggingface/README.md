@@ -59,11 +59,12 @@ configs:
           - data/arrows.jsonl
           - data/calls.jsonl
           - data/reunion.jsonl
+          - data/parking.jsonl
 ---
 
 # Erdős Elsewhere
 
-100 AI-assisted mathematical research questions in 25 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+104 AI-assisted mathematical research questions in 26 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -98,6 +99,7 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [23. Arrows](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-23) | Geometric balancing | [EE-088](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/small-diameter.md) · [EE-089](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/forced-launch.md) · [EE-090](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/walking-energy.md) · [EE-091](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-color-walk.md) |
 | [24. Calls](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-24) | Information dissemination | [EE-092](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/four-friends.md) · [EE-093](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/round-orders.md) · [EE-094](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/call-length.md) · [EE-095](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/start-anywhere.md) |
 | [25. Reunion](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-25) | Problems across fields | [EE-096](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cyclic-ballots.md) · [EE-097](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/fair-punch.md) · [EE-098](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/second-look.md) · [EE-099](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/vector-news.md) · [EE-100](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-empty-arc.md) |
+| [26. Parking](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-26) | Parking functions | [EE-101](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/parking-tail.md) · [EE-102](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/lucky-counts.md) · [EE-103](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/parking-records.md) · [EE-104](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-queues.md) |
 
 ## Load a question
 
@@ -109,7 +111,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 100 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 104 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -123,6 +125,6 @@ The single public split contains 100 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 100 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 524 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 104 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 541 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).
