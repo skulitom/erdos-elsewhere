@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**104 questions in 26 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**116 questions in 29 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.
 
-## Latest volume · Parking
+## Latest volume · Gardens
 
-Every driver moves forward to the first free space. Changing who goes first can move the entire queue.
+Plant one seed per day. By the deadline its patch has spread one step for each day of growth. Which planting plans survive a change of schedule?
 
-### [EE-101 · Who pays for the traffic?](notes/parking-tail.md)
+### [EE-113 · A week without planting](notes/missed-days.md)
 
-On spaces 0 through n−1, each of n drivers parks at the first free space at or above their preferred number. Assume the sorted preferences satisfy pᵢ ≤ i, indexing from zero. Write D = ∑(i−pᵢ). With uniform random arrival order, is the expected sum of distances driven beyond the first t extra spaces per driver at most ∑ from j=t+1 to D of (1−t/(j+1)), for every integer t ≥ 0?
+For even k ≥ 4, each day plant one seed on a path of k²/2 sites. At the deadline the seeds have radii k−1 down to zero, reaching all sites within that many steps. Can a fixed plan still cover the path after any d consecutive plantings are canceled, whenever 0 ≤ d ≤ k and 2(k−d)² ≥ k²?
 
-### [EE-102 · How many get their first choice?](notes/lucky-counts.md)
+### [EE-114 · Start on any day](notes/shifted-calendar.md)
 
-Permute n labeled drivers, each parking in the first free space at or above their preference on 0 through n−1. Assume their sorted preferences satisfy pᵢ ≤ i starting at zero. Let aⱼ count the orders in which exactly j drivers get their first choice. Must bⱼ = aⱼ / binomial(n,j) satisfy bⱼ² ≥ bⱼ₋₁ bⱼ₊₁ for 0 < j < n?
+A k-day planting list on a cycle of n sites may repeat locations. In any cyclic shift of the list, the first seed grows to radius k−1, the next to k−2, down to zero. If every shift covers the cycle, must n ≤ (2/3 − ε)k² for some absolute ε > 0 and all sufficiently large k?
 
-### [EE-103 · The unluckiest driver](notes/parking-records.md)
+### [EE-115 · A square garden without edges](notes/diamond-deadline.md)
 
-In uniform random order, n drivers park at the first free space at or above their preference on 0 through n−1. Sorted preferences satisfy pᵢ ≤ i starting at zero. Let D = ∑(i−pᵢ) ≥ 1 and let M be the largest extra distance. For every integer t ≥ 0, is E[max(M−t,0)] at most its value for the D+1 preferences 0,0,1,…,D−1 on D+1 spaces?
+Plant k seeds on an n by n square grid with opposite sides identified. Their final radii are 0 through k−1, one of each, in horizontal and vertical steps. For every k ≥ 1 can we cover some such grid with n² ≥ (2k³+k)/3 − Ck² for an absolute constant C?
 
-### [EE-104 · The same queue both ways](notes/two-queues.md)
+### [EE-116 · The last bare stretch](notes/longest-bare-run.md)
 
-There are n spaces numbered from zero. In arrival order each driver parks at the first free space at or above their preference. Sorted preferences pᵢ satisfy pᵢ ≤ i, indexing from zero. Can the drivers be ordered so that in both that order and its reverse the sum of squared extra distances is at most twice ∑(i−pᵢ)²?
+On a cycle of n sites choose k distinct centers uniformly in order and give them radii 0 through k−1. Let L be the longest cyclic run of uncovered sites, zero if none. As k tends to infinity with k exp(−k²/n) tending to λ in (0,∞), does P(kL/n ≤ x) tend to exp(−λ exp(−x)) for every x ≥ 0?
 
 ## Complete collection
 
@@ -56,6 +56,9 @@ There are n spaces numbered from zero. In arrival order each driver parks at the
 | [24. Calls](catalog.md#volume-24) | Information dissemination | [EE-092 to EE-095](data/calls.jsonl) |
 | [25. Reunion](catalog.md#volume-25) | Problems across fields | [EE-096 to EE-100](data/reunion.jsonl) |
 | [26. Parking](catalog.md#volume-26) | Parking functions | [EE-101 to EE-104](data/parking.jsonl) |
+| [27. Echoes](catalog.md#volume-27) | Distance geometry | [EE-105 to EE-108](data/echoes.jsonl) |
+| [28. Scales](catalog.md#volume-28) | Combinatorial search | [EE-109 to EE-112](data/scales.jsonl) |
+| [29. Gardens](catalog.md#volume-29) | Growth on graphs | [EE-113 to EE-116](data/gardens.jsonl) |
 
 ## Original interactive volumes
 
@@ -299,7 +302,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 541 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 586 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -317,7 +320,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 26 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 29 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

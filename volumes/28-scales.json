@@ -1,0 +1,76 @@
+{
+  "volume": 28,
+  "library": "Scales",
+  "name": "Scales",
+  "slug": "scales",
+  "area": "Combinatorial search",
+  "blurb": "Two heavy coins hide in a row. The spring scale can weigh only consecutive blocks. What changes when tests must be planned in advance?",
+  "entries": [
+    {
+      "number": 109,
+      "module": "Adaptive",
+      "page": "two-heavy-coins",
+      "area": "Adaptive search",
+      "question": "Exactly two of n coins in a row are heavy. A test counts the heavy coins in any consecutive interval, chosen after seeing previous answers. For n = 4^d can one always identify the pair in at most 3d + C tests for some absolute C?",
+      "first_attempt": "Can we attain the information bound for two hidden coins?",
+      "refinement": "A first split has constrained branch sizes. Leave room above the ternary bound and ask for a uniform saving over two binary searches.",
+      "bounds": "For nine coins the optimum is five, although four tests have enough possible transcripts. For one heavy coin in each of two specified nine-coin blocks the optimum is six.",
+      "targets": [
+        "threePerTwoBits"
+      ],
+      "references": [
+        "https://www.pacm.princeton.edu/events/coin-weighing-interval-queries",
+        "https://arxiv.org/abs/2609.38489",
+        "https://arxiv.org/abs/1805.02977"
+      ]
+    },
+    {
+      "number": 110,
+      "module": "Wire",
+      "page": "short-weighings",
+      "area": "Extremal set systems",
+      "question": "On a circle of hm coins, exactly h−1 are heavy. Use (h−1)m fixed arc counts that determine the heavy set. For even h ≥ 4 and m ≥ 3 is the minimum sum of arc lengths 2(h−1)m + m−2?",
+      "first_attempt": "Can every test in a shortest list have length two?",
+      "refinement": "Switch to an even group size and minimize the total number of coins handled. A mixture of lengths two and three emerges.",
+      "bounds": "An endpoint argument gives a lower bound of 2(h−1)m. Exhaustive search gives the proposed excess m−2 for h = 4 and 3 ≤ m ≤ 8.",
+      "targets": [
+        "evenLengthLaw"
+      ],
+      "references": [
+        "https://www.pacm.princeton.edu/events/coin-weighing-interval-queries"
+      ]
+    },
+    {
+      "number": 111,
+      "module": "Batches",
+      "page": "three-batches",
+      "area": "Search in rounds",
+      "question": "Two heavy coins hide among n in a row. Each of three rounds permits up to t interval counts, all chosen before any answers from that round are seen. Is the largest searchable n equal to (3/2)t³ + O(t²)?",
+      "first_attempt": "How does the number of rounds affect the power of t?",
+      "refinement": "One round cuts the row in only O(t) places, fixing the polynomial order. The leading coefficient tests how much unresolved ambiguity can be carried between rounds.",
+      "bounds": "The block plan gives the proposed lower coefficient. Following the largest surviving subinterval gives a rough upper coefficient of eight.",
+      "targets": [
+        "cubicCapacity"
+      ],
+      "references": [
+        "https://www.pacm.princeton.edu/events/coin-weighing-interval-queries"
+      ]
+    },
+    {
+      "number": 112,
+      "module": "Distinct",
+      "page": "half-full-scale",
+      "area": "Extremal combinatorics",
+      "question": "Choose q fixed interval counts on a row of 2q coins so that a single heavy coin would be located uniquely. If exactly q coins are heavy instead, must the plan give at least (3^q + 1)/2 distinct answer vectors?",
+      "first_attempt": "Which plan reports the most information when half the coins are heavy?",
+      "refinement": "The symmetric half-length plan gives unusually few reports. Test its extremality in the opposite direction, retaining perfect resolution of single coins.",
+      "bounds": "The half-length plan attains the displayed value. Searching all endpoint matchings confirms the minimum for q from two to six.",
+      "targets": [
+        "fewestReports"
+      ],
+      "references": [
+        "https://www.pacm.princeton.edu/events/coin-weighing-interval-queries"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "volume": 27,
+  "library": "Echoes",
+  "name": "Echoes",
+  "slug": "echoes",
+  "area": "Distance geometry",
+  "blurb": "Given all the distances but none of their labels, can we recover a ruler? Missing marks, repeated readings and large gaps give different clues.",
+  "entries": [
+    {
+      "number": 105,
+      "module": "Holes",
+      "page": "four-missing-marks",
+      "area": "Inverse problems",
+      "question": "Start with the integer marks 0 through N and erase exactly four interior marks. Record the distance between each pair of surviving marks, with repetitions and without labels. For N ≥ 12, can two such rulers that are neither identical nor reflections have the same record if and only if N is divisible by three?",
+      "first_attempt": "Does knowing nearly all the marks were present force uniqueness?",
+      "refinement": "Four holes can hide different rulers of arbitrarily large lengths. A construction with period three in the length suggests an exact converse.",
+      "bounds": "The construction works for all multiples of three from 12 onward. Enumeration verifies both directions for every N from 12 through 54.",
+      "targets": [
+        "multiplesOfThree"
+      ],
+      "references": [
+        "https://dodona.be/exercises/1441444585/media/Lemke2003.pdf"
+      ]
+    },
+    {
+      "number": 106,
+      "module": "Twice",
+      "page": "twice-on-a-ruler",
+      "area": "Additive combinatorics",
+      "question": "Can two different finite sets of nonnegative integers, each starting at zero, have arbitrarily many marks, identical multisets of positive pairwise distances, and no distance used more than twice, without being reflections of each other?",
+      "first_attempt": "How far can ambiguity persist if the distance list has almost no repetitions?",
+      "refinement": "Copying a small example far down the line repeats the offset once per original mark. Limiting every multiplicity rules out that shortcut.",
+      "bounds": "A pair exists with nine marks and span 26. The counting bound for n marks is span at least n(n−1)/4. No ten-mark pair occurs through span 32 in the finite search.",
+      "targets": [
+        "arbitrarilyMany"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/GolombRuler.html",
+        "https://epubs.siam.org/doi/10.1137/0603035"
+      ]
+    },
+    {
+      "number": 107,
+      "module": "Gap",
+      "page": "hiding-a-gap",
+      "area": "Discrete geometry",
+      "question": "Two rulers each have n ≥ 2 distinct integer marks, starting at zero, and the same multiset of pairwise distances. Let G and H be their respective largest gaps between consecutive marks. Is G ≤ C√n H for some universal constant C?",
+      "first_attempt": "Can the larger gap exceed the smaller by more than a constant factor?",
+      "refinement": "Using sums on one ruler and differences on the other gives a ratio growing at least as fast as a constant times √n. Ask for a matching upper bound.",
+      "bounds": "For n = (k+2)² and k ≥ 2 the ratio can exceed k/2. Comparing both gaps to the common span gives G ≤ (n−1)H.",
+      "targets": [
+        "rootLoss"
+      ],
+      "references": [
+        "https://epubs.siam.org/doi/10.1137/0603035"
+      ]
+    },
+    {
+      "number": 108,
+      "module": "Shuffle",
+      "page": "scrambled-gaps",
+      "area": "Reconstruction of sequences",
+      "question": "Arrange 1 through r in a row, and record the sum of each nonempty contiguous block with multiplicity, forgetting block lengths and locations. For arbitrarily large r, can two permutations other than each other or their reverses give the same record?",
+      "first_attempt": "Do the pairwise distances of a ruler determine it once the exact multiset of its gaps is also known and all gaps differ?",
+      "refinement": "Even using precisely the first eight positive integers as gaps leaves an ambiguity. Seek examples with no bound on the number of gaps.",
+      "bounds": "The first example uses eight gaps. Every smaller positive size gives uniqueness up to reversal by enumeration. The example relies on mixing sums of different block lengths.",
+      "targets": [
+        "unboundedShuffles"
+      ],
+      "references": [
+        "https://dodona.be/exercises/1441444585/media/Lemke2003.pdf"
+      ]
+    }
+  ]
+}

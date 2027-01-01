@@ -1,0 +1,75 @@
+{
+  "volume": 29,
+  "library": "Gardens",
+  "name": "Gardens",
+  "slug": "gardens",
+  "area": "Growth on graphs",
+  "blurb": "Plant one seed per day. By the deadline its patch has spread one step for each day of growth. Which planting plans survive a change of schedule?",
+  "entries": [
+    {
+      "number": 113,
+      "module": "Outage",
+      "page": "missed-days",
+      "area": "Interval coverings",
+      "question": "For even k ≥ 4, each day plant one seed on a path of k²/2 sites. At the deadline the seeds have radii k−1 down to zero, reaching all sites within that many steps. Can a fixed plan still cover the path after any d consecutive plantings are canceled, whenever 0 ≤ d ≤ k and 2(k−d)² ≥ k²?",
+      "first_attempt": "What fraction of planting days can we lose?",
+      "refinement": "Arbitrary losses can erase both seeds over a site. Require one stretch of missed plantings and aim for the bound forced by losing the oldest seeds.",
+      "bounds": "Deleting the first d plantings leaves at most (k−d)² sites worth of growth. Two parallel tilings attain the bound for every even k from four through sixteen.",
+      "targets": [
+        "outageBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1507.06524"
+      ]
+    },
+    {
+      "number": 114,
+      "module": "Calendar",
+      "page": "shifted-calendar",
+      "area": "Periodic coverings",
+      "question": "A k-day planting list on a cycle of n sites may repeat locations. In any cyclic shift of the list, the first seed grows to radius k−1, the next to k−2, down to zero. If every shift covers the cycle, must n ≤ (2/3 − ε)k² for some absolute ε > 0 and all sufficiently large k?",
+      "first_attempt": "Can we cover k² sites regardless of the starting day?",
+      "refinement": "In space and time the patches are triangles. Ask if the required period makes even the planar covering benchmark asymptotically unattainable.",
+      "bounds": "For even k ≥ 4 two seeds per location give n = k(k+2)/2. A continuous covering comparison gives n ≤ (2/3)(k+1)². The issue is a strict gap in the leading coefficient.",
+      "targets": [
+        "strictCalendarGap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1507.06524",
+        "https://doi.org/10.1007/s00454-009-9203-1"
+      ]
+    },
+    {
+      "number": 115,
+      "module": "Diamonds",
+      "page": "diamond-deadline",
+      "area": "Metric coverings",
+      "question": "Plant k seeds on an n by n square grid with opposite sides identified. Their final radii are 0 through k−1, one of each, in horizontal and vertical steps. For every k ≥ 1 can we cover some such grid with n² ≥ (2k³+k)/3 − Ck² for an absolute constant C?",
+      "first_attempt": "How nearly can the total area of the patches be used?",
+      "refinement": "A torus removes the corners of the garden. The remaining loss comes from fitting together diamonds of many different sizes.",
+      "bounds": "The sum of the planar patch sizes is (2k³+k)/3. The largest attainable side lengths for k from two to six are 2, 4, 6, 8 and 11.",
+      "targets": [
+        "quadraticWaste"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1911.01342"
+      ]
+    },
+    {
+      "number": 116,
+      "module": "Gaps",
+      "page": "longest-bare-run",
+      "area": "Random coverings",
+      "question": "On a cycle of n sites choose k distinct centers uniformly in order and give them radii 0 through k−1. Let L be the longest cyclic run of uncovered sites, zero if none. As k tends to infinity with k exp(−k²/n) tending to λ in (0,∞), does P(kL/n ≤ x) tend to exp(−λ exp(−x)) for every x ≥ 0?",
+      "first_attempt": "When is the cycle completely covered?",
+      "refinement": "Examine the size of the last gaps in the same scaling window. Sampling is without replacement even when a chosen site is already covered by another seed.",
+      "bounds": "For independent centers a block of b consecutive sites is missed with probability ∏ᵢ(1−(2i+b)/n) when all these lengths fit. The target uses distinct centers.",
+      "targets": [
+        "bareRunLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2509.02562"
+      ]
+    }
+  ]
+}

@@ -339,3 +339,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-102 | [How many get their first choice?](notes/lucky-counts.md) | Log-concavity | 4 |
 | EE-103 | [The unluckiest driver](notes/parking-records.md) | Random permutations | 4 |
 | EE-104 | [The same queue both ways](notes/two-queues.md) | Scheduling | 4 |
+
+## Volume 27
+
+**Echoes** · Given all the distances but none of their labels, can we recover a ruler? Missing marks, repeated readings and large gaps give different clues.
+
+[Lean](Echoes) · [Experiments](experiments/echoes.py) · [Records](data/echoes.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-105 | [Four missing marks](notes/four-missing-marks.md) | Inverse problems | 4 |
+| EE-106 | [Use each distance at most twice](notes/twice-on-a-ruler.md) | Additive combinatorics | 4 |
+| EE-107 | [How large a gap can hide?](notes/hiding-a-gap.md) | Discrete geometry | 4 |
+| EE-108 | [Scramble the gaps](notes/scrambled-gaps.md) | Reconstruction of sequences | 4 |
+
+## Volume 28
+
+**Scales** · Two heavy coins hide in a row. The spring scale can weigh only consecutive blocks. What changes when tests must be planned in advance?
+
+[Lean](Scales) · [Experiments](experiments/scales.py) · [Records](data/scales.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-109 | [Two heavy coins in a row](notes/two-heavy-coins.md) | Adaptive search | 4 |
+| EE-110 | [The total length of a weighing plan](notes/short-weighings.md) | Extremal set systems | 4 |
+| EE-111 | [Close the lab twice](notes/three-batches.md) | Search in rounds | 4 |
+| EE-112 | [Half the coins are heavy](notes/half-full-scale.md) | Extremal combinatorics | 3 |
+
+## Volume 29
+
+**Gardens** · Plant one seed per day. By the deadline its patch has spread one step for each day of growth. Which planting plans survive a change of schedule?
+
+[Lean](Gardens) · [Experiments](experiments/gardens.py) · [Records](data/gardens.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-113 | [A week without planting](notes/missed-days.md) | Interval coverings | 4 |
+| EE-114 | [Start on any day](notes/shifted-calendar.md) | Periodic coverings | 3 |
+| EE-115 | [A square garden without edges](notes/diamond-deadline.md) | Metric coverings | 4 |
+| EE-116 | [The last bare stretch](notes/longest-bare-run.md) | Random coverings | 3 |
