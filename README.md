@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**348 questions in 87 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**360 questions in 90 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Snakes
+## Latest volume · Impacts
 
-Walk through squares without letting distant steps share a side. Corner contacts can seal rooms even though the adjacency graph stays a path.
+Start a row of point masses with a single push. Compare the first signal at the far end, the echoes, and the last collision anywhere.
 
-### [EE-345 · A path around almost half as many holes](notes/snake-boundary.md)
+### [EE-357 · One push and a triangular count](notes/impact-count.md)
 
-A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. Holes are bounded components of its planar complement. For every real ε > 0 and all sufficiently large n, can an n-square snake have h holes with (n−2h)² ≤ (6+ε)n?
+At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. For n ≥ 8, is the greatest possible number of collisions exactly n(n−1)/2?
 
-### [EE-346 · The price of a bend](notes/snake-bends.md)
+### [EE-358 · How late can the front arrive?](notes/impact-arrival.md)
 
-A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. Holes are bounded components of its planar complement. If t is the number of direction changes and h the number of holes, is there a constant c > 0 such that t ≥ 2h + c√h for every snake with sufficiently many holes?
+At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. For n ≥ 2, does the first impact involving the last particle always occur by time n√n?
 
-### [EE-347 · A hole at every step](notes/snake-burst.md)
+### [EE-359 · A very late last collision](notes/impact-finish.md)
 
-A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. Holes are bounded components of its planar complement. Add the squares in order. For every k ≥ 3, is 3k+10 the least length in squares for which the last k additions each increase the hole count?
+At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. Is there an absolute constant C > 1 such that every impact occurs by time C^n for all n ≥ 2?
 
-### [EE-348 · How long can the closing loops be?](notes/snake-span.md)
+### [EE-360 · How often can the final mass be hit?](notes/impact-echo.md)
 
-A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. For every pair of squares meeting only at a corner and more than two steps apart, add their index difference to S. Is 6S ≤ n² for every snake of n squares?
+At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. For every positive k, is there some n and mass order in which the last particle is struck at least k times?
 
 ## Complete collection
 
@@ -117,6 +117,9 @@ A snake is a sequence of distinct closed unit grid squares with two squares shar
 | [85. Drifts](catalog.md#volume-85) | Markov chains | [EE-337 to EE-340](data/drifts.jsonl) |
 | [86. Promotion](catalog.md#volume-86) | Young tableaux | [EE-341 to EE-344](data/promotion.jsonl) |
 | [87. Snakes](catalog.md#volume-87) | Planar topology | [EE-345 to EE-348](data/snakes.jsonl) |
+| [88. Probes](catalog.md#volume-88) | Decision theory | [EE-349 to EE-352](data/probes.jsonl) |
+| [89. Nodes](catalog.md#volume-89) | Approximation theory | [EE-353 to EE-356](data/nodes.jsonl) |
+| [90. Impacts](catalog.md#volume-90) | Mathematical mechanics | [EE-357 to EE-360](data/impacts.jsonl) |
 
 ## Original interactive volumes
 
@@ -361,7 +364,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1541 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1595 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -379,7 +382,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 87 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 90 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

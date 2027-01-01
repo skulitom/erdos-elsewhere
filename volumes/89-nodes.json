@@ -1,0 +1,74 @@
+{
+  "volume": 89,
+  "library": "Nodes",
+  "name": "Nodes",
+  "slug": "nodes",
+  "area": "Approximation theory",
+  "blurb": "Fit a polynomial from a few readings on an integer grid. Which sample positions make the leading coefficient least sensitive to error?",
+  "entries": [
+    {
+      "number": 353,
+      "module": "Drift",
+      "page": "node-drift",
+      "area": "Discrete approximation",
+      "question": "For d+1 distinct nodes in {0,…,n}, their cost is the sum over nodes x of the reciprocal of the product of distances from x to all other nodes. Fix 1 ≤ d ≤ n. As the grid grows from 0,…,n to 0,…,n+1, must every minimizing choice on the new grid be obtained from every old minimizer by moving each ranked node zero or one place right?",
+      "first_attempt": "How much can optimal sampling locations jump?",
+      "refinement": "Compare sorted samples on consecutive grids, including the worst choice among ties on both grids.",
+      "bounds": "Exact interpolation certificates support the rule through n+1 = 180 and d ≤ 24. Lean checks sample costs on three adjacent grids.",
+      "targets": [
+        "drift"
+      ],
+      "references": [
+        "https://dlmf.nist.gov/3.11"
+      ]
+    },
+    {
+      "number": 354,
+      "module": "Ties",
+      "page": "node-ties",
+      "area": "Polynomial extremal problems",
+      "question": "For d+1 distinct nodes in {0,…,n}, their cost is the sum over nodes x of the reciprocal of the product of distances from x to all other nodes. For every n ≥ d ≥ 6, are there strictly fewer than 2^(d−1) minimizing subsets?",
+      "first_attempt": "How many equally good grids can there be?",
+      "refinement": "An alternating polynomial can touch a level at adjacent integers. Ask whether every interior extremum can offer this choice at once in high degree.",
+      "bounds": "Degree five admits 16 optima at n = 68. The search finds no full tie for 6 ≤ d ≤ 24 through n = 180, or for 6 ≤ d ≤ 8 through n = 949. Lean checks the degree-five polynomial on all 69 grid points.",
+      "targets": [
+        "fewTies"
+      ],
+      "references": [
+        "https://dlmf.nist.gov/3.11"
+      ]
+    },
+    {
+      "number": 355,
+      "module": "Loss",
+      "page": "node-loss",
+      "area": "Numerical analysis",
+      "question": "For d+1 distinct nodes in {0,…,n}, their cost is the sum over nodes x of the reciprocal of the product of distances from x to all other nodes. Whenever n ≥ d² and d ≥ 1, is the minimum cost at most (2^(2d−1)/n^d)·(1+d³/(6n²))?",
+      "first_attempt": "How much accuracy does the integer grid cost?",
+      "refinement": "Use the continuous optimum as a baseline, and ask for a specific uniform second-order correction in the range n ≥ d².",
+      "bounds": "Among 1 ≤ d ≤ 24 and d² ≤ n ≤ 180 the largest relative excess scaled by n²/d³ is about 0.16133 at (17,4), just under 1/6. Lean checks that example and two exact continuous matches.",
+      "targets": [
+        "roundingBound"
+      ],
+      "references": [
+        "https://epubs.siam.org/doi/abs/10.1137/0523054"
+      ]
+    },
+    {
+      "number": 356,
+      "module": "Descent",
+      "page": "node-descent",
+      "area": "Discrete optimization",
+      "question": "For d+1 distinct nodes in {0,…,n}, their cost is the sum over nodes x of the reciprocal of the product of distances from x to all other nodes. Assume 1 ≤ d ≤ n and both endpoints are selected. From any nonoptimal choice, is there a one-unit slide of one interior node to a vacant position that strictly reduces both cost and the minimum sum of ranked absolute differences to an optimal choice?",
+      "first_attempt": "Can local improvements always find a shortest route to an optimum?",
+      "refinement": "The steepest decrease can waste a move. Ask for some cost-decreasing slide that also makes progress in distance.",
+      "bounds": "Every endpoint-containing selection through n = 18 passes. At n = 10 and d = 4 the steepest decrease can leave the distance unchanged. Lean checks the competing slides.",
+      "targets": [
+        "noDetour"
+      ],
+      "references": [
+        "https://dlmf.nist.gov/3.11"
+      ]
+    }
+  ]
+}

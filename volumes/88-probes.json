@@ -1,0 +1,74 @@
+{
+  "volume": 88,
+  "library": "Probes",
+  "name": "Probes",
+  "slug": "probes",
+  "area": "Decision theory",
+  "blurb": "Evaluate a formula of independent fair bits. The best next question can depend on which parts of the formula have survived.",
+  "entries": [
+    {
+      "number": 349,
+      "module": "Detour",
+      "page": "probe-detour",
+      "area": "Sequential decision theory",
+      "question": "A binary tree alternates AND and OR at successive internal nodes. Each leaf is a different independent fair bit. Query leaves adaptively at unit cost until the output is forced. Is the least expected cost under the rule that each subtree must be resolved before leaving it at most a universal constant times the unrestricted optimum?",
+      "first_attempt": "Should the first branch always be finished?",
+      "refinement": "Force fair leaves and alternating gates but allow different leaf depths. Compare each tree with its own best depth-first policy.",
+      "bounds": "The first strict gap is at seven leaves by enumeration. The greatest ratios at 7, 10, 13 and 16 leaves are about 1.028, 1.048, 1.050 and 1.081. Lean checks a seven-leaf separation.",
+      "targets": [
+        "boundedRatio"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1709.07358"
+      ]
+    },
+    {
+      "number": 350,
+      "module": "Hardest",
+      "page": "probe-exponent",
+      "area": "Average-case complexity",
+      "question": "A binary tree alternates AND and OR at successive internal nodes. Each leaf is a different independent fair bit. Query leaves adaptively at unit cost until the output is forced. For every such tree with n leaves, is its minimum expected cost A bounded by A^10 ≤ n^7?",
+      "first_attempt": "Which formulas demand the most information?",
+      "refinement": "Take the maximum over shapes while keeping the leaf law fixed. Ask for an inequality with no leading constant.",
+      "bounds": "Exhaustion through 16 leaves gives no violation. At four leaves the maximum is 21/8, just below 4^0.7. Lean checks the four-leaf optimum and the balanced depth-first calculation at 16 leaves.",
+      "targets": [
+        "sevenTenths"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1709.07358"
+      ]
+    },
+    {
+      "number": 351,
+      "module": "Twin",
+      "page": "probe-twins",
+      "area": "Boolean function analysis",
+      "question": "A binary tree alternates AND and OR at successive internal nodes. Each leaf is a different independent fair bit. Query leaves adaptively at unit cost until the output is forced. For arbitrarily large n, can two n-leaf trees have the same probability of a true output while the more expensive tree has optimal expected cost at least n^(1/3) times that of the cheaper tree?",
+      "first_attempt": "Does a coin with a given bias have a typical evaluation cost?",
+      "refinement": "Require exactly the same numerator over 2^n and the same number of bits. Look for a polynomial separation.",
+      "bounds": "At six leaves the ratio 5/3 is attainable. At 12 leaves it reaches 3139/1411. Lean checks both optimum costs and the shared numerator for the six-leaf example.",
+      "targets": [
+        "wideGap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1709.07358"
+      ]
+    },
+    {
+      "number": 352,
+      "module": "Pivot",
+      "page": "probe-pivot",
+      "area": "Decision trees",
+      "question": "A binary tree alternates AND and OR at successive internal nodes. Each leaf is a different independent fair bit. Query leaves adaptively at unit cost until the output is forced. A bit's influence is the probability that flipping it changes the output. Is there an absolute c > 0 such that some optimal first query always has influence at least c times the largest influence?",
+      "first_attempt": "Should we inspect the most influential bit first?",
+      "refinement": "Give the optimal policy the best possible tie break. Measure its first query against an influence computed before any observations.",
+      "bounds": "The smallest best-start ratio among eight-leaf trees is 47/51. At eleven leaves it drops to 305/621. Lean checks the full list of influences in the eight-leaf example.",
+      "targets": [
+        "pivotalStart"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1709.07358"
+      ]
+    }
+  ]
+}

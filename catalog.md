@@ -1146,3 +1146,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-346 | [The price of a bend](notes/snake-bends.md) | Discrete curvature | 4 |
 | EE-347 | [A hole at every step](notes/snake-burst.md) | Geometric growth | 5 |
 | EE-348 | [How long can the closing loops be?](notes/snake-span.md) | Geometric inequalities | 5 |
+
+## Volume 88
+
+**Probes** · Evaluate a formula of independent fair bits. The best next question can depend on which parts of the formula have survived.
+
+[Lean](Probes) · [Experiments](experiments/probes.py) · [Records](data/probes.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-349 | [The value of leaving a branch unfinished](notes/probe-detour.md) | Sequential decision theory | 6 |
+| EE-350 | [A seven-tenths power law](notes/probe-exponent.md) | Average-case complexity | 5 |
+| EE-351 | [Equal success, unequal work](notes/probe-twins.md) | Boolean function analysis | 5 |
+| EE-352 | [A first query with influence](notes/probe-pivot.md) | Decision trees | 4 |
+
+## Volume 89
+
+**Nodes** · Fit a polynomial from a few readings on an integer grid. Which sample positions make the leading coefficient least sensitive to error?
+
+[Lean](Nodes) · [Experiments](experiments/nodes.py) · [Records](data/nodes.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-353 | [One new sample location](notes/node-drift.md) | Discrete approximation | 4 |
+| EE-354 | [Six readings in sixteen ways](notes/node-ties.md) | Polynomial extremal problems | 5 |
+| EE-355 | [The penalty for integer nodes](notes/node-loss.md) | Numerical analysis | 4 |
+| EE-356 | [A shortest improving slide](notes/node-descent.md) | Discrete optimization | 4 |
+
+## Volume 90
+
+**Impacts** · Start a row of point masses with a single push. Compare the first signal at the far end, the echoes, and the last collision anywhere.
+
+[Lean](Impacts) · [Experiments](experiments/impacts.py) · [Records](data/impacts.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-357 | [One push and a triangular count](notes/impact-count.md) | Elastic collisions | 5 |
+| EE-358 | [How late can the front arrive?](notes/impact-arrival.md) | Propagation bounds | 4 |
+| EE-359 | [A very late last collision](notes/impact-finish.md) | Billiard dynamics | 4 |
+| EE-360 | [How often can the final mass be hit?](notes/impact-echo.md) | Elastic scattering | 4 |
