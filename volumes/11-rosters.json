@@ -1,0 +1,75 @@
+{
+  "volume": 11,
+  "library": "Rosters",
+  "name": "Rosters",
+  "slug": "rosters",
+  "area": "Scheduling",
+  "blurb": "A shift repeats forever. How evenly can you space duties while meeting quotas, changing the schedule or rotating the handoffs?",
+  "entries": [
+    {
+      "number": 40,
+      "module": "Gaps",
+      "page": "one-day-grace",
+      "area": "Cyclic scheduling",
+      "question": "Each of finitely many workers has a prescribed positive number of shifts, adding up to N. Repeat a roster of N days, with one worker per day. Can it always be arranged so that every gap between successive shifts of a worker with m shifts is between ⌊N/m⌋−1 and ⌈N/m⌉+1 days, inclusive?",
+      "first_attempt": "Can every worker receive only the two gap sizes nearest their own average?",
+      "refinement": "Quotas of 1, 2 and 3 already obstruct simultaneous exact rounding. Give everybody the same extra day of tolerance.",
+      "bounds": "Merging equally spaced appointments gives tolerance k−2 for k ≥ 2 workers. A one-day tolerance works for all integer partitions of N ≤ 19 in the experiment.",
+      "targets": [
+        "oneDay"
+      ],
+      "references": [
+        "https://user.eng.umd.edu/~jwh2/papers/Herrmann.IIE.Transactions.2011.pdf",
+        "https://arxiv.org/abs/2606.27104"
+      ]
+    },
+    {
+      "number": 41,
+      "module": "Swaps",
+      "page": "shift-exchange",
+      "area": "Combinatorial reconfiguration",
+      "question": "A cyclic roster of N days gives one worker each day. Call it valid when all gaps between successive duties of each worker with m duties lie in [⌊N/m⌋−1, ⌈N/m⌉+1]. Given two valid rosters with identical quotas, can one reach the other by swapping adjacent days, including the last and first, keeping every intermediate roster valid?",
+      "first_attempt": "Can one interchange two exactly spaced rosters without ever disturbing the ideal spacing?",
+      "refinement": "Perfect schedules can be isolated. Allow one day of grace at both ends of each interval and ask for connectivity under local exchanges.",
+      "bounds": "The two orders ABCABC and ACBACB connect via ACBABC. Search finds one component for every nonempty class with three workers through 12 days and four through 10.",
+      "targets": [
+        "connected"
+      ],
+      "references": [
+        "https://www.mdpi.com/1999-4893/11/4/52"
+      ]
+    },
+    {
+      "number": 42,
+      "module": "Delay",
+      "page": "waiting-cost",
+      "area": "Scheduling inequalities",
+      "question": "Three workers have positive quotas adding to N days in a repeating roster with one duty per day. Sum the squares of all cyclic gaps between successive duties of each worker, across all three workers. Can one keep this cost within 2N/5 of the sum of their separate minima, where each worker alone can choose any days?",
+      "first_attempt": "Is the excess cost always at most a third of the period?",
+      "refinement": "At quotas 2, 3, 5 the best cost is 108 against a baseline of 104. The resulting ratio 2/5 is the highest seen through 22 days.",
+      "bounds": "Independent random phases give an upper bound of N/2 for the excess. The proposed coefficient 2/5 is necessary at ten days and works through 22.",
+      "targets": [
+        "twoFifths"
+      ],
+      "references": [
+        "https://upcommons.upc.edu/bitstream/handle/2117/6269/The%20Response%20Time%20Variability%20Problem.%20A%20Review.pdf?sequence=1"
+      ]
+    },
+    {
+      "number": 43,
+      "module": "Handoffs",
+      "page": "all-handoffs",
+      "area": "Eulerian tours",
+      "question": "Schedule n workers, n ≥ 3, over a repeating cycle of n(n−1) days, one per day. Each ordered pair of distinct workers must occur exactly once on consecutive days, including the last-to-first handoff. Can every gap between successive duties of the same worker lie between n−3 and n+3 days?",
+      "first_attempt": "Can every worker hand off to every other worker and still have perfectly regular shifts?",
+      "refinement": "A constant gap of n repeats the same successor. Search at six workers rules out even a two-day tolerance. Try three.",
+      "bounds": "Any Euler tour of the complete directed graph gives the handoffs. The best symmetric tolerances for n = 3 through 7 are 1, 2, 2, 3 and 2. A tolerance of three also works for n = 8.",
+      "targets": [
+        "threeDays"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0095895618300790"
+      ]
+    }
+  ]
+}

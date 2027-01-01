@@ -1,0 +1,75 @@
+{
+  "volume": 9,
+  "library": "Bridges",
+  "name": "Bridges",
+  "slug": "bridges",
+  "area": "Random walks",
+  "blurb": "A random walker takes equally many steps up and down. When should you look, and how much can you learn?",
+  "entries": [
+    {
+      "number": 32,
+      "module": "Gaps",
+      "page": "bridge-snapshots",
+      "area": "Sampling random walks",
+      "question": "Shuffle n up-steps and n down-steps uniformly, starting at zero, with n ≥ 2. Choose three distinct interior times in advance. Score the largest observed height, including the starting zero. Is the expected score always maximized by four odd gaps between successive observation times and endpoints, differing by at most two, with the two longer gaps opposite if there are two?",
+      "first_attempt": "When should three cameras photograph a bridge?",
+      "refinement": "The nearest equally spaced integers can lose to an irregular schedule. Balance the odd integers first, then choose their cyclic order.",
+      "bounds": "At n = 4 the score totals over 70 walks are 58 for gaps 2,2,2,2 and 71 for 1,3,1,3. The proposed rule attains the optimum through n = 24.",
+      "targets": [
+        "spacing"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1705.06567"
+      ]
+    },
+    {
+      "number": 33,
+      "module": "Watch",
+      "page": "peak-calendar",
+      "area": "Excursion theory",
+      "question": "A uniformly shuffled walk has n up-steps and n down-steps. Of the times 0 through 2n−1 you must miss exactly m, chosen in advance. You win if you observe a global maximum at least once. Is the following rule optimal? Miss ⌊m/2⌋ even times and the rest odd. Within each parity with k misses, miss indices ⌊in/k⌋ for i = 0,…,k−1, numbering its n times from zero.",
+      "first_attempt": "Which half of the times should one skip?",
+      "refinement": "All peak times have the same parity. Optimize the probability of seeing a peak for every observation budget, taking ties into account.",
+      "bounds": "The rule is optimal in the exact search for all m and n ≤ 18. At n = 8 and m = 8 it misses the peak on 3,910 of 12,870 walks.",
+      "targets": [
+        "evenly"
+      ],
+      "references": [
+        "https://www.renyi.hu/~csaki/pdf/csaki-hu.pdf"
+      ]
+    },
+    {
+      "number": 34,
+      "module": "Queries",
+      "page": "midpoint-queries",
+      "area": "Adaptive sampling",
+      "question": "A walk has 2^d unit steps, k up and the rest down, shuffled uniformly. You know k. A query reveals the exact height at one chosen time. Later queries may depend on earlier answers. To reconstruct every step with certainty, does recursively querying the midpoint of each still ambiguous interval minimize the expected number of queries for every d and k?",
+      "first_attempt": "How many glimpses of a path are enough to reconstruct it?",
+      "refinement": "A nonadaptive schedule needs every interior time whenever both directions occur. Allow adaptation and focus on lengths that can be halved exactly.",
+      "bounds": "At lengths 4, 6 and 8 with equal step counts the exact expected optima are 14/6, 76/20 and 366/70. Halving succeeds at all powers of two through 64 for every k.",
+      "targets": [
+        "bisect"
+      ],
+      "references": [
+        "https://www-users.cse.umn.edu/~odlyzko/doc/random.walk.pdf"
+      ]
+    },
+    {
+      "number": 35,
+      "module": "Stop",
+      "page": "calling-peaks",
+      "area": "Optimal stopping",
+      "question": "A shuffled walk has n up-steps and n down-steps. Watch it unfold and call at most k times, possibly at the start or end. You win if a call lands at the global maximum, with ties allowed. Let K(n) be the least k giving success probability at least one half under optimal play. Does K(n)/√n converge? Is it eventually below 0.45?",
+      "first_attempt": "How valuable is a second chance to call the highest point?",
+      "refinement": "A fixed number of calls cannot sustain a fixed success probability. Find the constant in the square-root scale rather than the value of a single call.",
+      "bounds": "K(n) has order √n. Exact recursion gives K(25) = 2, K(49) = 3, K(100) = 5 and K(196) = 7.",
+      "targets": [
+        "limit",
+        "below"
+      ],
+      "references": [
+        "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1682-05.pdf"
+      ]
+    }
+  ]
+}

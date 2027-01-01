@@ -104,3 +104,55 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-029 | [Two paper cutouts](notes/paper-shapes.md) | Convex polyominoes | 3 |
 | EE-030 | [Hidden edges](notes/hidden-edges.md) | Digital geometry | 4 |
 | EE-031 | [How many can you hide?](notes/hide-rooks.md) | Permutation reconstruction | 3 |
+
+## Volume 9
+
+**Bridges** · A random walker takes equally many steps up and down. When should you look, and how much can you learn?
+
+[Lean](Bridges) · [Experiments](experiments/bridges.py) · [Records](data/bridges.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-032 | [Three snapshots](notes/bridge-snapshots.md) | Sampling random walks | 3 |
+| EE-033 | [A calendar for the peak](notes/peak-calendar.md) | Excursion theory | 4 |
+| EE-034 | [Pay by the look](notes/midpoint-queries.md) | Adaptive sampling | 4 |
+| EE-035 | [Call the peak](notes/calling-peaks.md) | Optimal stopping | 4 |
+
+## Volume 10
+
+**Chords** · Pair equally spaced points around a disk. Which lengths and crossings can coexist?
+
+[Lean](Chords) · [Experiments](experiments/chords.py) · [Records](data/chords.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-036 | [Two stacks](notes/two-stacks.md) | Geometric extremal problems | 4 |
+| EE-037 | [Every length once](notes/every-length-once.md) | Circular arrangements | 4 |
+| EE-038 | [The indispensable chord](notes/indispensable-chord.md) | Noncrossing matchings | 4 |
+| EE-039 | [A vote across every chord](notes/crossing-balance.md) | Discrepancy theory | 3 |
+
+## Volume 11
+
+**Rosters** · A shift repeats forever. How evenly can you space duties while meeting quotas, changing the schedule or rotating the handoffs?
+
+[Lean](Rosters) · [Experiments](experiments/rosters.py) · [Records](data/rosters.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-040 | [One day of grace](notes/one-day-grace.md) | Cyclic scheduling | 4 |
+| EE-041 | [The shift exchange](notes/shift-exchange.md) | Combinatorial reconfiguration | 3 |
+| EE-042 | [The price of sharing a calendar](notes/waiting-cost.md) | Scheduling inequalities | 4 |
+| EE-043 | [Every handoff once](notes/all-handoffs.md) | Eulerian tours | 4 |
+
+## Volume 12
+
+**Moves** · A single heap, a line of coins, a strip of tiles and a ring of prizes. Which player can force the outcome?
+
+[Lean](Moves) · [Experiments](experiments/moves.py) · [Records](data/moves.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-044 | [The last losing heap](notes/last-losing-heap.md) | Impartial games | 4 |
+| EE-045 | [The next tails-up trap](notes/doubling-coins.md) | Coin-turning games | 4 |
+| EE-046 | [Three rows of dominoes](notes/three-rows.md) | Game saturation | 4 |
+| EE-047 | [How many good first moves?](notes/safe-openings.md) | Discrete game theory | 4 |

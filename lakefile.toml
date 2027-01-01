@@ -1,6 +1,6 @@
 name = "one_lap"
-version = "0.8.0"
-defaultTargets = ["OneLap", "Cuts", "Dynamics", "Ballots", "Branches", "Dice", "Words", "Shadows"]
+version = "0.12.0"
+defaultTargets = ["OneLap", "Cuts", "Dynamics", "Ballots", "Branches", "Dice", "Words", "Shadows", "Bridges", "Chords", "Rosters", "Moves"]
 
 [[lean_lib]]
 name = "OneLap"
@@ -25,6 +25,18 @@ name = "Words"
 
 [[lean_lib]]
 name = "Shadows"
+
+[[lean_lib]]
+name = "Bridges"
+
+[[lean_lib]]
+name = "Chords"
+
+[[lean_lib]]
+name = "Rosters"
+
+[[lean_lib]]
+name = "Moves"
 
 [[require]]
 name = "mathlib"

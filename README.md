@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**31 questions in 8 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**47 questions in 12 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the downloaded HTML in a browser. Search by topic or ID, try the examples and save a standalone Lean file. Supporting results are tucked away so you can try each question first.
 
-## Latest volume · Shadows
+## Latest volume · Moves
 
-How different can two pictures be when they cast the same shadows in four directions?
+A single heap, a line of coins, a strip of tiles and a ring of prizes. Which player can force the outcome?
 
-### [EE-028 · Rooks behind glass](notes/rook-shadows.md)
+### [EE-044 · The last losing heap](notes/last-losing-heap.md)
 
-Place n rooks on an n by n board, one in each row and column. Record the number of rooks on every diagonal in both directions, keeping the diagonals labeled. Let M(n) be the largest number of placements with identical records. Does (M(n)/n!)^(1/n) converge? Is 16^n M(n) ≥ n! for all sufficiently large n?
+Fix an integer r ≥ 2. Players alternate splitting one heap of stones into two nonempty unequal heaps, with the larger at most r times the smaller. A player with no move loses. For each fixed r, does the first player win from every sufficiently large single heap?
 
-### [EE-029 · Two paper cutouts](notes/paper-shapes.md)
+### [EE-045 · The next tails-up trap](notes/doubling-coins.md)
 
-Two n by n pictures each have one nonempty interval of black cells in every row and column. In each picture consecutive rows share at least one black column. The pictures agree in their black counts on every row, column and diagonal of both slopes. Can they differ on more than half the board?
+Coins 1 through n start tails up except coin n. On a turn choose a heads-up coin i and a positive integer d with 2d < i. Turn i tails up and flip either coin i−d alone or both i−d and i−2d. No legal move loses. Is there an absolute constant C such that after each losing size m another losing size lies in [2m, 2m+C]?
 
-### [EE-030 · Hidden edges](notes/hidden-edges.md)
+### [EE-046 · Three rows of dominoes](notes/three-rows.md)
 
-Call two binary n by n images twins when all row, column and both diagonal counts agree. Count the horizontal and vertical neighboring pairs of different colors in each image. Can the difference between these two counts reach 2n(n−1) − (14−ε)n for some fixed ε > 0 and arbitrarily large odd n?
+Players alternate placing a horizontal or vertical domino on two empty neighboring cells of a 3 by n board, n ≥ 1. They stop when no move remains. Max wants as many dominoes as possible and Min as few as possible. Under optimal play, is the total always ⌊(4n+1)/3⌋, whichever player starts?
 
-### [EE-031 · How many can you hide?](notes/hide-rooks.md)
+### [EE-047 · How many good first moves?](notes/safe-openings.md)
 
-A board has n rooks, one per row and column. You know the position of every rook and choose which ones to cover. A friend sees the uncovered rooks and the original counts on every diagonal of both slopes. For every sufficiently large n, can you always hide at least n^(3/5) rooks while leaving a unique completion?
+Around a circle lie 2m+1 tokens, m worth one and the rest worth zero, with m ≥ 1. Alice takes any token. Then Bob and Alice alternate taking one token from either end of the remaining arc until empty. Set t = ⌈4m/9⌉. Are there always at least 2m+3−4t distinct openings from which Alice can guarantee at least t points?
 
 ## Complete collection
 
@@ -38,6 +38,10 @@ A board has n rooks, one per row and column. You know the position of every rook
 | [6. Dice](catalog.md#volume-6) | Probability | [EE-020 to EE-023](data/dice.jsonl) |
 | [7. Words](catalog.md#volume-7) | Combinatorics on words | [EE-024 to EE-027](data/words.jsonl) |
 | [8. Shadows](catalog.md#volume-8) | Discrete tomography | [EE-028 to EE-031](data/shadows.jsonl) |
+| [9. Bridges](catalog.md#volume-9) | Random walks | [EE-032 to EE-035](data/bridges.jsonl) |
+| [10. Chords](catalog.md#volume-10) | Circular matchings | [EE-036 to EE-039](data/chords.jsonl) |
+| [11. Rosters](catalog.md#volume-11) | Scheduling | [EE-040 to EE-043](data/rosters.jsonl) |
+| [12. Moves](catalog.md#volume-12) | Combinatorial games | [EE-044 to EE-047](data/moves.jsonl) |
 
 ## Original interactive volumes
 
@@ -261,7 +265,7 @@ Lean checks the definitions for type correctness and the listed proofs against t
 
 ## Reproduce the results
 
-Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The Python scripts use only the standard library.
+Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The default Python checks use only the standard library. The extended game tables in `experiments/moves.py --large` use NumPy for speed.
 
 ```sh
 lake exe cache get
@@ -279,9 +283,9 @@ python dice_checks.py
 python words_checks.py
 ```
 
-The last command runs Volume 8. Substitute any later script from [experiments](experiments) to replay that volume. `collection.py --check` verifies the offline reader and both indexes.
+`experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. The `--large` option on `chords.py`, `rosters.py` and `moves.py` repeats the larger searches in their notes. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 241 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 302 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -299,7 +303,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 8 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 12 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

@@ -1,0 +1,75 @@
+{
+  "volume": 10,
+  "library": "Chords",
+  "name": "Chords",
+  "slug": "chords",
+  "area": "Circular matchings",
+  "blurb": "Pair equally spaced points around a disk. Which lengths and crossings can coexist?",
+  "entries": [
+    {
+      "number": 36,
+      "module": "Stacks",
+      "page": "two-stacks",
+      "area": "Geometric extremal problems",
+      "question": "Pair 2n equally spaced points around a circle by straight chords. Forbid three chords that cross pairwise in their interiors. Score each chord by the square of the number of unit gaps on its shorter arc. Can a maximum total always be obtained with two stacks, each nested internally and every chord in one crossing every chord in the other?",
+      "first_attempt": "Would two equally large stacks maximize the score?",
+      "refinement": "At n = 4 the split 1 + 3 beats 2 + 2. Keep the two nested stacks but let their sizes vary, including an empty stack.",
+      "bounds": "Every score is at most n³. Two stacks give 7n³/12 up to an error linear in n for balanced sizes. Enumeration gives the proposed optimum for 1 ≤ n ≤ 8.",
+      "targets": [
+        "twoStacks"
+      ],
+      "references": [
+        "https://www.ub.edu/comb/vincentpilaud/documents/publications/PilaudRue_QuasiPlanarFamilies_DM.pdf"
+      ]
+    },
+    {
+      "number": 37,
+      "module": "Spectrum",
+      "page": "every-length-once",
+      "area": "Circular arrangements",
+      "question": "Let n ≥ 4 be 0 or 1 modulo 4. Pair 2n equally spaced points on a circle so that the shorter arc lengths, in unit gaps, are 1 through n exactly once. Is there an absolute constant C such that one can always get at least n(n−1)/4 − Cn crossing pairs of chords?",
+      "first_attempt": "Can all the available endpoints on every short arc belong to crossing chords?",
+      "refinement": "The unit chord forces a loss at the diameter. Ask if a linear loss is enough as the circle grows.",
+      "bounds": "Counting endpoints bounds the crossing count by n(n−1)/4 − 1. With the diameter fixed, the maximum for n = 4, 5, 8, 9, 12 is respectively 2, 4, 12, 15, 28.",
+      "targets": [
+        "linearLoss"
+      ],
+      "references": [
+        "https://doi.org/10.2478/s12175-008-0110-3"
+      ]
+    },
+    {
+      "number": 38,
+      "module": "Colors",
+      "page": "indispensable-chord",
+      "area": "Noncrossing matchings",
+      "question": "Color 2n points on a circle red and blue, n of each, with n ≥ 2. Suppose the colors do not strictly alternate. Pick uniformly among noncrossing perfect matchings that join unlike colors. With s = ⌊n/2⌋, must some single chord occur with probability at least (s+1)/(4s−2)?",
+      "first_attempt": "Which coloring admits the most noncrossing matchings?",
+      "refinement": "Counts by runs already have a literature. Ask instead how many matchings can be destroyed by forbidding one well-chosen edge, as a fraction of the total.",
+      "bounds": "A vertex in the smaller agreement class gives 1/s. Two alternating arcs attain the proposed stronger bound. Exact minimization over nonalternating colorings agrees through n = 10.",
+      "targets": [
+        "popularEdge"
+      ],
+      "references": [
+        "https://www.math.lsu.edu/~mahlburg/preprints/10.pdf"
+      ]
+    },
+    {
+      "number": 39,
+      "module": "Balance",
+      "page": "crossing-balance",
+      "area": "Discrepancy theory",
+      "question": "Draw n straight chords with 2n distinct endpoints on a circle and forbid three chords crossing pairwise. Can one color the chords red and blue so that, for every chord, the number of red chords crossing it and the number of blue chords crossing it differ by at most two?",
+      "first_attempt": "What happens if every chord listens only to the chords that cross it?",
+      "refinement": "Use a forbidden triple so that each set of voters is noncrossing. The five-cycle forces an error of two and a tree argument gives eight.",
+      "bounds": "The five-cycle rules out one. A partition into five noncrossing families yields eight. All admissible diagrams through seven chords admit two.",
+      "targets": [
+        "withinTwo"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0012365X98001927",
+        "https://www.sciencedirect.com/science/article/pii/0012365X95003492"
+      ]
+    }
+  ]
+}
