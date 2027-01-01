@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**276 questions in 69 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**288 questions in 72 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Avalanches
+## Latest volume · Races
 
-Start an almost full square sandpile. Watch the boundary losses, the first escape and the effect of changing the shape of the source.
+Race two balanced patterns on one stream of coin tosses. Look for a best reply, a safe opening, a cycle and a change of leader.
 
-### [EE-273 · The shrinking spill](notes/shrinking-spills.md)
+### [EE-285 · One beat ahead](notes/rightward-reply.md)
 
-On the square {−n,…,n}² a site with at least four grains sends one to each of its four neighbors, losing grains that leave the board. Start with three grains per site, add one at the center at a time and stabilize after each addition. Count a spill whenever an addition causes a positive loss. Is the jth spill always exactly 4(2n+3−2j) grains whenever j ≥ 1 and n ≥ 2j?
+Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. For m ≥ 2, if the opening word x has two consecutive equal bits in linear order, is its unique strongest reply obtained by moving the last bit to the front?
 
-### [EE-274 · When is the next spill?](notes/sand-clock.md)
+### [EE-286 · Opening with pairs](notes/safe-pairs.md)
 
-On the square {−n,…,n}² a site with at least four grains sends one to each of its four neighbors, losing grains that leave the board. Start with three grains per site, add one at the center at a time and stabilize after each addition. Count a spill whenever an addition causes a positive loss. Are there integers T(j) giving the addition number of the jth spill simultaneously for every n ≥ 2j and j ≥ 1, with T(j)/j² converging to a positive finite limit?
+Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. The opener chooses a word and the opponent sees it before choosing a reply. For m ≥ 4, are the only openings minimizing the strongest reply’s win probability the word made of floor(m/2) copies of 0011 followed by 01 if m is odd, and its bitwise complement?
 
-### [EE-275 · Every cell at the first escape?](notes/thin-first-spill.md)
+### [EE-287 · The weakest edge of a cycle](notes/three-way-coin-race.md)
 
-On {−n,…,n}² a site with at least four grains sends one to each of its four neighbors. Grains sent outside disappear. Start with two grains per site and add one grain at the center at a time, stabilizing after each. For every n ≥ 1, does every site topple during the first avalanche that loses grains, with each boundary site toppling exactly once?
+Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. For m ≥ 3 choose three distinct words and play three separate races, second against first, third against second, first against third. Is the maximum possible minimum of those three win probabilities at most 5/9, with equality exactly when 3 divides m?
 
-### [EE-276 · The intersection discount](notes/cross-source.md)
+### [EE-288 · Can two patterns tie twice?](notes/tie-at-one-bias.md)
 
-On {−n,…,n}² start with three grains per site. A site with at least four sends one to each of its four neighbors, losing grains that leave the square. Add one grain to every site in the central row and stabilize. In a fresh trial add one to every site in the union of the central row and column, counting their intersection once. Are the center toppling counts n+1 and 2n+1 respectively for all n ≥ 1?
+Two distinct binary words, each with m zeros and m ones for m ≥ 1, race to appear first as a contiguous block in the same sequence of independent tosses with probability p of a one. If they have equal chances at two distinct biases in (0,1), must they have equal chances for every bias there?
 
 ## Complete collection
 
@@ -99,6 +99,9 @@ On {−n,…,n}² start with three grains per site. A site with at least four se
 | [67. Handles](catalog.md#volume-67) | Combinatorial topology | [EE-265 to EE-268](data/handles.jsonl) |
 | [68. Deals](catalog.md#volume-68) | Nontransitive probability | [EE-269 to EE-272](data/deals.jsonl) |
 | [69. Avalanches](catalog.md#volume-69) | Self-organized criticality | [EE-273 to EE-276](data/avalanches.jsonl) |
+| [70. Beams](catalog.md#volume-70) | Discrete calculus of variations | [EE-277 to EE-280](data/beams.jsonl) |
+| [71. Juggling](catalog.md#volume-71) | Enumerative dynamics | [EE-281 to EE-284](data/juggling.jsonl) |
+| [72. Races](catalog.md#volume-72) | Probability on words | [EE-285 to EE-288](data/races.jsonl) |
 
 ## Original interactive volumes
 
@@ -342,7 +345,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1226 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1275 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -360,7 +363,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 69 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 72 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

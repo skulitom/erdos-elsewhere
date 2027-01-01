@@ -1,0 +1,74 @@
+{
+  "volume": 70,
+  "library": "Beams",
+  "name": "Beams",
+  "slug": "beams",
+  "area": "Discrete calculus of variations",
+  "blurb": "Clamp an integer profile to the floor. Charge for every change of slope, including the bends at the endpoints.",
+  "entries": [
+    {
+      "number": 277,
+      "module": "Holes",
+      "page": "missing-beam-areas",
+      "area": "Integer variational problems",
+      "question": "An integer profile h vanishes outside 1,…,n−1. Its area is the sum of its heights and its energy is the sum of (h(i−1)−2h(i)+h(i+1))² for 0 ≤ i ≤ n. Is there a constant C such that for every n ≥ 2, each integer A ≥ 0 with 3A + Cn ≤ n² occurs as the area of a nonnegative profile of energy at most six?",
+      "first_attempt": "How much area can six units of bending buy?",
+      "refinement": "A wide tent can cover a large area. Ask which smaller areas are impossible, even after changing the shape entirely.",
+      "bounds": "At span 8 only 17 is missing up to the maximum 18. At span 50 the first missing area is 773 and the maximum is 816. Lean verifies two profiles straddling the first hole at span 8 and a local moment identity.",
+      "targets": [
+        "almostFull"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703434"
+      ]
+    },
+    {
+      "number": 278,
+      "module": "Stability",
+      "page": "beam-stability",
+      "area": "Quantitative stability",
+      "question": "For m ≥ 1 let h be a nonnegative integer profile vanishing outside 1,…,8m−2, with area A equal to its sum. Form its second differences c at 0,…,8m−1. Let d be the sum of absolute differences between c and the word consisting of m ones, 2m zeros, 2m minus ones, 2m zeros and m ones. If the sum of the squares of c is at most 4m, must 3md² ≤ 32(12m³−A)?",
+      "first_attempt": "What shape encloses the most area?",
+      "refinement": "Charge for moving bends away from the proposed winning pattern. Test the coefficient at profiles far from the optimum as well as its near neighbors.",
+      "bounds": "Exact maximization by distance for m = 1,…,5 gives largest ratios md²/(12m³−A) of 8, 72/7, 32/3, 32/3 and 32/3 away from the template. Lean checks equality at positive distance for m = 3.",
+      "targets": [
+        "sharpLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703434"
+      ]
+    },
+    {
+      "number": 279,
+      "module": "Floor",
+      "page": "floor-of-a-beam",
+      "area": "Unilateral constraints",
+      "question": "An integer profile h vanishes outside 1,…,n−1. Its area is the sum of its heights and its energy is the sum of (h(i−1)−2h(i)+h(i+1))² for 0 ≤ i ≤ n. For every n ≥ 2 and every such profile of nonnegative area, is there a nonnegative integer profile on the same span with exactly the same area and no greater energy?",
+      "first_attempt": "Does a floor change the cheapest way to enclose a prescribed area?",
+      "refinement": "The profile may touch zero anywhere. Require just one minimizer that respects the floor, since signed profiles can tie it.",
+      "bounds": "For spans 2 through 14 and energy budgets through 18, the nonnegative areas attainable with and without the floor agree. Lean checks a sign-changing profile of area one, its reflection above the floor and a cheaper replacement than that reflection.",
+      "targets": [
+        "floorIsFree"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703434"
+      ]
+    },
+    {
+      "number": 280,
+      "module": "Rounding",
+      "page": "rounding-a-beam",
+      "area": "Discrete elasticity",
+      "question": "An integer profile h vanishes outside 1,…,n−1. Its area is the sum of its heights and its energy is the sum of (h(i−1)−2h(i)+h(i+1))² for 0 ≤ i ≤ n. For every n ≥ 2 and integer A ≥ 0 put D = binom(n+3,5). Can one find a nonnegative profile of area A and energy at most 6A²/D + max(7, (n+1)/4)?",
+      "first_attempt": "Can one round the optimal real curve cheaply?",
+      "refinement": "Fix the total area exactly. An allowance of six fails at span eleven. Test seven for short beams and the obstruction from half-integral bends for long ones.",
+      "bounds": "Exhaustive residual searches for spans 2 through 10 over a full area period find worst errors 6−6/D. At span eleven the worst is 6101/1001, first reached at area 139. Lean verifies a fourth-difference identity and an example at span seven with all eight bends half a unit from their continuous targets.",
+      "targets": [
+        "roundingBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703434"
+      ]
+    }
+  ]
+}

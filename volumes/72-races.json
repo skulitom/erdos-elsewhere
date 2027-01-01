@@ -1,0 +1,75 @@
+{
+  "volume": 72,
+  "library": "Races",
+  "name": "Races",
+  "slug": "races",
+  "area": "Probability on words",
+  "blurb": "Race two balanced patterns on one stream of coin tosses. Look for a best reply, a safe opening, a cycle and a change of leader.",
+  "entries": [
+    {
+      "number": 285,
+      "module": "Reply",
+      "page": "rightward-reply",
+      "area": "Stopping times",
+      "question": "Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. For m ≥ 2, if the opening word x has two consecutive equal bits in linear order, is its unique strongest reply obtained by moving the last bit to the front?",
+      "first_attempt": "Can one keep both the best reply and the opening word balanced?",
+      "refinement": "When the two symbols alternate, the rotated word ties the opener. Exclude just that case and test uniqueness among all balanced replies.",
+      "bounds": "Exhaustive races through m = 6 support uniqueness outside the alternating pair. Lean verifies the overlap scores at length six and a reply worth 41/64 against an alternating opener.",
+      "targets": [
+        "bestRotation"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2107.06952",
+        "https://arxiv.org/abs/1904.09888"
+      ]
+    },
+    {
+      "number": 286,
+      "module": "Defense",
+      "page": "safe-pairs",
+      "area": "Minimax probability",
+      "question": "Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. The opener chooses a word and the opponent sees it before choosing a reply. For m ≥ 4, are the only openings minimizing the strongest reply’s win probability the word made of floor(m/2) copies of 0011 followed by 01 if m is odd, and its bitwise complement?",
+      "first_attempt": "What opening stands up best to a fully informed opponent?",
+      "refinement": "The constraint fixes symbol counts. Test both the repeating four-bit core and the exceptional ending at lengths two modulo four.",
+      "bounds": "All replies give the predicted minimizers for m = 4,5,6 and minimax values 119/188, 73/112, 1911/3004. A restricted reply test agrees through m = 10. Lean checks the patterns, the eight-bit scores and the first ratio.",
+      "targets": [
+        "safest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2107.06952"
+      ]
+    },
+    {
+      "number": 287,
+      "module": "Triangle",
+      "page": "three-way-coin-race",
+      "area": "Nontransitive probability",
+      "question": "Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. For m ≥ 3 choose three distinct words and play three separate races, second against first, third against second, first against third. Is the maximum possible minimum of those three win probabilities at most 5/9, with equality exactly when 3 divides m?",
+      "first_attempt": "How decisive can a three-way cycle be?",
+      "refinement": "Each comparison is a fresh two-word race. Make the least convincing victory as strong as possible.",
+      "bounds": "For m = 3,4,5,6 the exact best minima are 5/9, 121/218, 61/110 and 5/9. Lean checks all three comparisons in a six-bit witness.",
+      "targets": [
+        "thirdPeriods"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1904.09888"
+      ]
+    },
+    {
+      "number": 288,
+      "module": "Bias",
+      "page": "tie-at-one-bias",
+      "area": "Random pattern matching",
+      "question": "Two distinct binary words, each with m zeros and m ones for m ≥ 1, race to appear first as a contiguous block in the same sequence of independent tosses with probability p of a one. If they have equal chances at two distinct biases in (0,1), must they have equal chances for every bias there?",
+      "first_attempt": "How often can a change in the coin favor the other pattern?",
+      "refinement": "Count ties even when the leader does not change. Clear the common probability of a full word so that only proper overlaps remain.",
+      "bounds": "For m ≤ 6 the nonzero comparison polynomials in the odds variable have at most one coefficient sign change. Lean factors the comparison for 0110 against 1100 and verifies opposite signs at 1/2 and 3/4.",
+      "targets": [
+        "singleTie"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1904.09888"
+      ]
+    }
+  ]
+}

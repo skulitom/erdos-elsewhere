@@ -905,3 +905,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-274 | [When is the next spill?](notes/sand-clock.md) | Growth processes | 4 |
 | EE-275 | [Every cell at the first escape?](notes/thin-first-spill.md) | Chip firing | 4 |
 | EE-276 | [The intersection discount](notes/cross-source.md) | Discrete potential theory | 4 |
+
+## Volume 70
+
+**Beams** · Clamp an integer profile to the floor. Charge for every change of slope, including the bends at the endpoints.
+
+[Lean](Beams) · [Experiments](experiments/beams.py) · [Records](data/beams.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-277 | [The first hole under a bent beam](notes/missing-beam-areas.md) | Integer variational problems | 4 |
+| EE-278 | [Paying for displaced bends](notes/beam-stability.md) | Quantitative stability | 5 |
+| EE-279 | [Can a beam do better below the floor?](notes/floor-of-a-beam.md) | Unilateral constraints | 4 |
+| EE-280 | [How much does integrality cost?](notes/rounding-a-beam.md) | Discrete elasticity | 4 |
+
+## Volume 71
+
+**Juggling** · Schedule throws without simultaneous landings. Vary the height of the next throw, place rests and swap neighboring destinations.
+
+[Lean](Juggling) · [Experiments](experiments/juggling.py) · [Records](data/juggling.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-281 | [One orbit with small changes of height](notes/six-beat-jumps.md) | Cyclic permutations | 4 |
+| EE-282 | [Spacing the rests](notes/where-to-rest.md) | Products of nonnegative matrices | 4 |
+| EE-283 | [Averaging over rest locations](notes/density-of-rests.md) | Log-concavity | 4 |
+| EE-284 | [How far apart are two routines?](notes/exchanging-landings.md) | Affine permutation distance | 4 |
+
+## Volume 72
+
+**Races** · Race two balanced patterns on one stream of coin tosses. Look for a best reply, a safe opening, a cycle and a change of leader.
+
+[Lean](Races) · [Experiments](experiments/races.py) · [Records](data/races.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-285 | [One beat ahead](notes/rightward-reply.md) | Stopping times | 4 |
+| EE-286 | [Opening with pairs](notes/safe-pairs.md) | Minimax probability | 4 |
+| EE-287 | [The weakest edge of a cycle](notes/three-way-coin-race.md) | Nontransitive probability | 4 |
+| EE-288 | [Can two patterns tie twice?](notes/tie-at-one-bias.md) | Random pattern matching | 4 |

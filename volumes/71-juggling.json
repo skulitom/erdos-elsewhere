@@ -1,0 +1,74 @@
+{
+  "volume": 71,
+  "library": "Juggling",
+  "name": "Juggling",
+  "slug": "juggling",
+  "area": "Enumerative dynamics",
+  "blurb": "Schedule throws without simultaneous landings. Vary the height of the next throw, place rests and swap neighboring destinations.",
+  "entries": [
+    {
+      "number": 281,
+      "module": "Six",
+      "page": "six-beat-jumps",
+      "area": "Cyclic permutations",
+      "question": "For every odd n ≥ 3, can one arrange 0,…,n−1 as h₀,…,hₙ₋₁ with h₀ = 0 so that i ↦ i+hᵢ modulo n fixes 0 and cycles through all other indices, while consecutive heights including the last and first differ by at most six in ordinary absolute value?",
+      "first_attempt": "Can all the throw heights occur in a single juggling pattern?",
+      "refinement": "Demand a single orbit on active beats. Measure jumps in the actual waiting times, including the jump back to the first beat.",
+      "bounds": "For odd n from 3 to 23 the least possible worst jumps in order are 2,3,4,5,5,5,5,6,6,5,5. Lean follows the orbit at nine beats and checks a witness using six at seventeen.",
+      "targets": [
+        "sixBeats"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0804.2229"
+      ]
+    },
+    {
+      "number": 282,
+      "module": "Rests",
+      "page": "where-to-rest",
+      "area": "Products of nonnegative matrices",
+      "question": "Call a length-n word h with entries 0,…,4 legal if its sum is 2n and i ↦ i+hᵢ modulo n permutes the beats 0,…,n−1. For 2 ≤ k and n ≥ 4k, fix k positions where h must be zero and require positive entries elsewhere. Is the number of legal words always maximized by the positions 0,4,8,…,4(k−1)?",
+      "first_attempt": "Which rest beats leave most ways to juggle?",
+      "refinement": "The throw ceiling is four. Ask whether all the excess space should go into a single gap, even if this is much less even than spreading it around.",
+      "bounds": "Exhaustive gap searches agree for k = 2,3,4,5 from n = 4k through 44,36,30,26 respectively. Lean computes completion counts at span eight using a six-state recurrence.",
+      "targets": [
+        "fourApart"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1508.05296"
+      ]
+    },
+    {
+      "number": 283,
+      "module": "Density",
+      "page": "density-of-rests",
+      "area": "Log-concavity",
+      "question": "Take words h of length n ≥ 2 on 0,…,M with sum bn such that i ↦ i+hᵢ modulo n permutes the beats. Assume 2 ≤ b < M. Let Cₖ count such words with exactly k zeros and let Dₖ = Cₖ/binom(n,k). Must Dₖ² > Dₖ₋₁ Dₖ₊₁ whenever 0 < k < n and both neighbors are positive?",
+      "first_attempt": "How fast do the counts fall when a juggler rests more often?",
+      "refinement": "Divide by the number of possible placements. This tests the average number of completions per rest set, including sets with no completion.",
+      "bounds": "The strict inequality holds in the checks for every ceiling through six, every eligible b and lengths through 32, and through 80 for b = 2 and ceiling four. Lean checks the three raw counts at length four with that ceiling.",
+      "targets": [
+        "restDensity"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0804.2229"
+      ]
+    },
+    {
+      "number": 284,
+      "module": "Exchange",
+      "page": "exchanging-landings",
+      "area": "Affine permutation distance",
+      "question": "Call a length-n word h with entries 0,…,4 legal if its sum is 2n and i ↦ i+hᵢ modulo n permutes the beats 0,…,n−1. One move replaces a consecutive pair a,b, possibly across the cut, by b+1,a−1 if the new word is legal. For every n ≥ 14, can any two legal words be joined in at most 2n moves, with some pair requiring all 2n?",
+      "first_attempt": "Can one routine be edited into any other by switching two landings at a time?",
+      "refinement": "Compare actual distances with the route through the constant routine. Keep the positions labelled, so a rotation is not a free move.",
+      "bounds": "Breadth-first search with a triangle bound gives diameters 8,8,12,14,16,16,20,22,24,25,28,30 for n = 4 through 15. Lean checks an eight-move walk at n = 4 and the local exchange arithmetic.",
+      "targets": [
+        "exchangeDiameter"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1111.3660"
+      ]
+    }
+  ]
+}
