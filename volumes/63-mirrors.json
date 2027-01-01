@@ -62,7 +62,7 @@
       "question": "In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. Choose each pairing independently with probability one half. If M(n) is the expected total length of the open routes, counting each once, is M(n)^4 bounded above and below by positive constant multiples of n^7 for all sufficiently large n?",
       "first_attempt": "Does the fraction of the room visible from outside decay at a power rate?",
       "refinement": "A vanishing fraction leaves open many possible scales. Take fourth powers to test a proposed exponent of seven quarters using integer arithmetic.",
-      "bounds": "M(2) = 31/4 and M(3) = 271/16. The script reports exact means through n = 4 and seeded estimates at larger sizes. Lean checks the sum across all sixteen boards of side two.",
+      "bounds": "M(2) = 31/4 and M(3) = 135/8. The script reports exact means through n = 4 and seeded estimates at larger sizes. Lean checks the sum across all sixteen boards of side two.",
       "targets": [
         "openGrowth"
       ],

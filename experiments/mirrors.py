@@ -238,6 +238,8 @@ if __name__ == "__main__":
                 total += 2 * n * n - sum(b)
             assert spec == set(range(4, 4 * U + 1, 4)) and best == M
             assert [dist[i] for i in range(len(dist))] == polynomial(n)
+            means = [0, 2, F(31, 4), F(135, 8), F(476875, 16384)]
+            assert F(total, 2 ** (n * n)) == means[n]
             print(
                 "EE-249 to 252 exact",
                 n,
