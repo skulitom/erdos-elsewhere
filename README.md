@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**240 questions in 60 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**252 questions in 63 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Tents
+## Latest volume · Mirrors
 
-Test midpoint inequalities at power-of-two distances. Ask which peaks survive extra tests and which distances matter most.
+Trace rays through two kinds of mirror tiles. Make one long circuit, shorten every escape and count the loops in random rooms.
 
-### [EE-237 · The tallest dyadic peak](notes/tent-crown.md)
+### [EE-249 · A room with just one circuit](notes/single-mirror-loop.md)
 
-On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For N = 2^r with r ≥ 1, is the largest achievable value of any f(i) exactly (6r + 2(1−(−1/2)^r))/9?
+In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. For n ≥ 2, can a board have exactly one closed circuit of length L if and only if L is a positive multiple of four no larger than 4⌈(n−1)²/2⌉?
 
-### [EE-238 · One high point under both inequalities](notes/mirror-tent.md)
+### [EE-250 · The shortest possible worst escape](notes/shortest-escape.md)
 
-On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For N = 2^r and any prescribed t, can a nonnegative function satisfying the same test for both signs attain at t the largest value possible under the original one-sided tests?
+In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. Among boards with no closed circuit, is the minimum possible longest boundary-to-boundary route equal to 2n−2 for even n and 2n−1 for odd n?
 
-### [EE-239 · One step short of a power of two](notes/uneven-tent.md)
+### [EE-251 · One peak in the loop count?](notes/mirror-histogram.md)
 
-On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For every r ≥ 1 and 2^(r−1) < N ≤ 2^r, is f(i) ≤ 2r/3 + 4 at every point?
+In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Let a(n,k) count boards with k closed circuits, ignoring open paths. Whenever k ≥ 1 and a(n,k) is positive, is a(n,k)² strictly greater than a(n,k−1) a(n,k+1)?
 
-### [EE-240 · The best places to test a midpoint](notes/few-radii.md)
+### [EE-252 · How much of a random room sees the outside?](notes/light-reaches.md)
 
-Let N = 2^r, r ≥ 1. Choose r distinct integer radii from 1 through N/2, other than the set of powers of two. Must there be real values f(0),…,f(N) with endpoints zero satisfying 2f(i) ≤ 2 + f(i−d) + f(i+d) at every chosen radius d wherever defined, yet exceeding (6r + 2(1−(−1/2)^r))/9 somewhere?
+In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. Choose each pairing independently with probability one half. If M(n) is the expected total length of the open routes, counting each once, is M(n)^4 bounded above and below by positive constant multiples of n^7 for all sufficiently large n?
 
 ## Complete collection
 
@@ -90,6 +90,9 @@ Let N = 2^r, r ≥ 1. Choose r distinct integer radii from 1 through N/2, other 
 | [58. Stairs](catalog.md#volume-58) | Monomial ideals | [EE-229 to EE-232](data/stairs.jsonl) |
 | [59. Riffles](catalog.md#volume-59) | Card shuffling | [EE-233 to EE-236](data/riffles.jsonl) |
 | [60. Tents](catalog.md#volume-60) | Approximate convexity | [EE-237 to EE-240](data/tents.jsonl) |
+| [61. Trends](catalog.md#volume-61) | Robust statistics | [EE-241 to EE-244](data/trends.jsonl) |
+| [62. Valleys](catalog.md#volume-62) | Persistent homology | [EE-245 to EE-248](data/valleys.jsonl) |
+| [63. Mirrors](catalog.md#volume-63) | Lattice optics | [EE-249 to EE-252](data/mirrors.jsonl) |
 
 ## Original interactive volumes
 
@@ -333,7 +336,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1074 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1125 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -351,7 +354,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 60 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 63 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

@@ -1,0 +1,75 @@
+{
+  "volume": 63,
+  "library": "Mirrors",
+  "name": "Mirrors",
+  "slug": "mirrors",
+  "area": "Lattice optics",
+  "blurb": "Trace rays through two kinds of mirror tiles. Make one long circuit, shorten every escape and count the loops in random rooms.",
+  "entries": [
+    {
+      "number": 249,
+      "module": "Single",
+      "page": "single-mirror-loop",
+      "area": "Lattice models",
+      "question": "In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. For n ≥ 2, can a board have exactly one closed circuit of length L if and only if L is a positive multiple of four no larger than 4⌈(n−1)²/2⌉?",
+      "first_attempt": "How long can light stay on a closed route?",
+      "refinement": "Ask for the whole length spectrum with no extra circuits. All other arcs must belong to trajectories that reach the boundary.",
+      "bounds": "Every proposed length is realized by the construction through n = 21. Full enumeration through n = 4 finds no others. Lean checks circuit lengths four and eight on specific boards.",
+      "targets": [
+        "circuitSpectrum"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1103.6046"
+      ]
+    },
+    {
+      "number": 250,
+      "module": "Escape",
+      "page": "shortest-escape",
+      "area": "Discrete geometric optics",
+      "question": "In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. Among boards with no closed circuit, is the minimum possible longest boundary-to-boundary route equal to 2n−2 for even n and 2n−1 for odd n?",
+      "first_attempt": "Can all the rays escape quickly?",
+      "refinement": "If internal circuits are allowed they can hide most of the arcs. Require every arc to be reachable from the boundary.",
+      "bounds": "Exhaustive minima for n = 1, 2, 3, 4 are 1, 2, 5, 6. The proposed constructions meet the target through n = 21. Lean checks the escape times of two small boards.",
+      "targets": [
+        "escapeTime"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1103.6046"
+      ]
+    },
+    {
+      "number": 251,
+      "module": "Counts",
+      "page": "mirror-histogram",
+      "area": "Enumerative statistical mechanics",
+      "question": "In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Let a(n,k) count boards with k closed circuits, ignoring open paths. Whenever k ≥ 1 and a(n,k) is positive, is a(n,k)² strictly greater than a(n,k−1) a(n,k+1)?",
+      "first_attempt": "How regular is the number of trapped rays?",
+      "refinement": "Count circuits without a chosen orientation or starting port. Ask for strict log concavity of the whole row.",
+      "bounds": "A calculation tracking the unfinished connections confirms the inequalities through n = 11, and matches direct enumeration through n = 4. Lean counts the two possible outcomes on the two-by-two board.",
+      "targets": [
+        "strictCounts"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1103.6046"
+      ]
+    },
+    {
+      "number": 252,
+      "module": "OpenPaths",
+      "page": "light-reaches",
+      "area": "Random lattice paths",
+      "question": "In each cell of an n by n grid pair the sides as NW and SE, or NE and SW. Join across shared sides. Length counts arcs, including both visits if a ray uses both arcs of a cell. Choose each pairing independently with probability one half. If M(n) is the expected total length of the open routes, counting each once, is M(n)^4 bounded above and below by positive constant multiples of n^7 for all sufficiently large n?",
+      "first_attempt": "Does the fraction of the room visible from outside decay at a power rate?",
+      "refinement": "A vanishing fraction leaves open many possible scales. Take fourth powers to test a proposed exponent of seven quarters using integer arithmetic.",
+      "bounds": "M(2) = 31/4 and M(3) = 271/16. The script reports exact means through n = 4 and seeded estimates at larger sizes. Lean checks the sum across all sixteen boards of side two.",
+      "targets": [
+        "openGrowth"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1406.4796",
+        "https://arxiv.org/abs/1103.6046"
+      ]
+    }
+  ]
+}

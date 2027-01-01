@@ -180,6 +180,22 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="mirrors"){
+    const n=a.length,side=280/n,h=side/2,x0=250-140,y0=18,colors=[ivory,yellow,teal];
+    let routes="",field="";
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const x=x0+side*j,y=y0+side*i,k=i*n+j,turn=a[i][j]==="1";
+      field+=rect(x+1,y+1,side-2,side-2,(i+j)%2?"#214699":"#2b50a6",3);
+      for(let z=0;z<2;z++){
+        const start=y+z*side,end=x+(turn!==Boolean(z)?side:0),id=b[k][z];
+        const path="M"+(x+h)+" "+start+" A"+h+" "+h+" 0 0 "+(turn?0:1)+" "+end+" "+(y+h);
+        routes+='<path d="'+path+'" fill="none" stroke="'+colors[id]+'" stroke-width="'+Math.min(id?8:5,side*.12)+'" stroke-linecap="round"/>';
+        if(id && ((i===0 && !z)||(i===n-1 && z)))routes+=dot(x+h,start,5,colors[id]);
+        if(id && (end===x0||end===x0+280))routes+=dot(end,y+h,5,colors[id]);
+      }
+    }
+    return field+routes;
+  }
   if(type==="parking"){
     const sites=range(a.length).map(i=>{
       const angle=2*Math.PI*i/a.length;

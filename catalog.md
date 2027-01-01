@@ -788,3 +788,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-238 | [One high point under both inequalities](notes/mirror-tent.md) | Stability of functional inequalities | 5 |
 | EE-239 | [One step short of a power of two](notes/uneven-tent.md) | Discrete inequalities | 4 |
 | EE-240 | [The best places to test a midpoint](notes/few-radii.md) | Extremal approximation | 4 |
+
+## Volume 61
+
+**Trends** · Find misleading slopes on a walk that comes all the way back. Compare medians, repeated medians, circular cuts and least squares.
+
+[Lean](Trends) · [Experiments](experiments/trends.py) · [Records](data/trends.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-241 | [How many slopes can look steep?](notes/steepest-window.md) | Robust regression | 4 |
+| EE-242 | [A trend that approaches full speed](notes/median-of-rows.md) | Repeated medians | 4 |
+| EE-243 | [Can most starting points suggest a climb?](notes/turn-the-record.md) | Circular time series | 4 |
+| EE-244 | [When two fitted lines disagree](notes/opposite-trends.md) | Least squares and robust regression | 5 |
+
+## Volume 62
+
+**Valleys** · Flood a permutation of heights. Count landscapes with a common barcode and estimate the lifetime of the deepest finite valley.
+
+[Lean](Valleys) · [Experiments](experiments/valleys.py) · [Records](data/valleys.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-245 | [How many landscapes share a barcode?](notes/same-valleys.md) | Inverse persistence | 4 |
+| EE-246 | [How rarely do two floods agree?](notes/barcode-coincidence.md) | Random persistence diagrams | 4 |
+| EE-247 | [Missing a very long bar](notes/last-deep-valley.md) | Extreme values in persistence | 4 |
+| EE-248 | [Connecting two landscapes by reversals](notes/valley-reversals.md) | Topological data analysis | 4 |
+
+## Volume 63
+
+**Mirrors** · Trace rays through two kinds of mirror tiles. Make one long circuit, shorten every escape and count the loops in random rooms.
+
+[Lean](Mirrors) · [Experiments](experiments/mirrors.py) · [Records](data/mirrors.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-249 | [A room with just one circuit](notes/single-mirror-loop.md) | Lattice models | 5 |
+| EE-250 | [The shortest possible worst escape](notes/shortest-escape.md) | Discrete geometric optics | 4 |
+| EE-251 | [One peak in the loop count?](notes/mirror-histogram.md) | Enumerative statistical mechanics | 5 |
+| EE-252 | [How much of a random room sees the outside?](notes/light-reaches.md) | Random lattice paths | 4 |

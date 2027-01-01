@@ -1,0 +1,74 @@
+{
+  "volume": 61,
+  "library": "Trends",
+  "name": "Trends",
+  "slug": "trends",
+  "area": "Robust statistics",
+  "blurb": "Find misleading slopes on a walk that comes all the way back. Compare medians, repeated medians, circular cuts and least squares.",
+  "entries": [
+    {
+      "number": 241,
+      "module": "Threshold",
+      "page": "steepest-window",
+      "area": "Robust regression",
+      "question": "Take n up-steps and n down-steps in any order, recording height at times 0 through 2n. A slope is the change of height divided by elapsed time between two different observations. For each rational threshold q from 1/3 to 1, does placing all the up-steps together between two runs of down-steps of lengths differing by at most one maximize the number of slopes at least q?",
+      "first_attempt": "How big can the median slope be on a closed walk?",
+      "refinement": "Test the entire upper tail above one third. At a low enough threshold, splitting the climb can improve the count.",
+      "bounds": "An exhaustive comparison at every possible change of threshold passes through n = 10. Lean checks the one-third count on eight steps and a shorter threshold counterexample at fourteen.",
+      "targets": [
+        "rampWins"
+      ],
+      "references": [
+        "https://journal.r-project.org/articles/RJ-2023-012/"
+      ]
+    },
+    {
+      "number": 242,
+      "module": "Repeated",
+      "page": "median-of-rows",
+      "area": "Repeated medians",
+      "question": "Take n up-steps and n down-steps in any order, recording height at times 0 through 2n. A slope is the change of height divided by elapsed time between two different observations. At each observation take the lower median of its 2n incident slopes, then the median of the resulting 2n+1 values. For n ≥ 2, is the maximum exactly (k−1)/(k+1), where k = ⌈n/2⌉?",
+      "first_attempt": "Can a repeated median be close to one on a round trip?",
+      "refinement": "Specify the lower middle value in each even row. The proposed bound tends to the allowed speed even though total displacement is zero.",
+      "bounds": "Exhaustive maxima agree through n = 8. Lean checks both sides of the threshold on a centered climb at n = 5.",
+      "targets": [
+        "rowMaximum"
+      ],
+      "references": [
+        "https://journal.r-project.org/articles/RJ-2023-012/"
+      ]
+    },
+    {
+      "number": 243,
+      "module": "Rotations",
+      "page": "turn-the-record",
+      "area": "Circular time series",
+      "question": "Take n up-steps and n down-steps in any order, recording height at times 0 through 2n. A slope is the change of height divided by elapsed time between two different observations. Can a circular step word with n ≥ 1 give a strictly positive lower median of all pairwise slopes at three quarters or more of its 2n cuts? Include both endpoints after each cut and count starting positions with multiplicity.",
+      "first_attempt": "Can the apparent trend survive a change of starting point?",
+      "refinement": "A strict majority of positive slopes is needed. The return to the initial height creates at least one tie in every reading.",
+      "bounds": "Enumeration through n = 10 never exceeds half the cuts. Explicit words reach 14 of 26 and 130 of 200. Lean checks all eight starting counts in a shorter example.",
+      "targets": [
+        "manyCuts"
+      ],
+      "references": [
+        "https://journal.r-project.org/articles/RJ-2023-012/"
+      ]
+    },
+    {
+      "number": 244,
+      "module": "Fit",
+      "page": "opposite-trends",
+      "area": "Least squares and robust regression",
+      "question": "Take n up-steps and n down-steps in any order, recording height at times 0 through 2n. A slope is the change of height divided by elapsed time between two different observations. If the lower median of all pairwise slopes is positive, must the least-squares slope with an intercept be at least −1/6 for every n ≥ 1?",
+      "first_attempt": "Do the two ways of measuring direction always agree in sign?",
+      "refinement": "A long slow climb can generate many positive pairs while a shorter fall controls the weighted sum. Seek a quantitative limit to this disagreement.",
+      "bounds": "A 1,700-step construction has 724,228 positive slopes out of 1,445,850 and a least-squares slope below −1/8. Lean checks the majority and the negative ratio from the integer totals.",
+      "targets": [
+        "agreementFloor"
+      ],
+      "references": [
+        "https://journal.r-project.org/articles/RJ-2023-012/"
+      ]
+    }
+  ]
+}

@@ -94,11 +94,14 @@ configs:
           - data/stairs.jsonl
           - data/riffles.jsonl
           - data/tents.jsonl
+          - data/trends.jsonl
+          - data/valleys.jsonl
+          - data/mirrors.jsonl
 ---
 
 # Erdős Elsewhere
 
-240 AI-assisted mathematical research questions in 60 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+252 AI-assisted mathematical research questions in 63 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -168,6 +171,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [58. Stairs](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-58) | Monomial ideals | [EE-229](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/small-square.md) · [EE-230](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/square-remembers.md) · [EE-231](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stair-settles.md) · [EE-232](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/full-stairs.md) |
 | [59. Riffles](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-59) | Card shuffling | [EE-233](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/packets-in-step.md) · [EE-234](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tail-of-shuffle.md) · [EE-235](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/deck-tour.md) · [EE-236](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/packet-pairs.md) |
 | [60. Tents](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-60) | Approximate convexity | [EE-237](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tent-crown.md) · [EE-238](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/mirror-tent.md) · [EE-239](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/uneven-tent.md) · [EE-240](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/few-radii.md) |
+| [61. Trends](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-61) | Robust statistics | [EE-241](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/steepest-window.md) · [EE-242](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/median-of-rows.md) · [EE-243](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/turn-the-record.md) · [EE-244](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/opposite-trends.md) |
+| [62. Valleys](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-62) | Persistent homology | [EE-245](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/same-valleys.md) · [EE-246](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/barcode-coincidence.md) · [EE-247](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/last-deep-valley.md) · [EE-248](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/valley-reversals.md) |
+| [63. Mirrors](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-63) | Lattice optics | [EE-249](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/single-mirror-loop.md) · [EE-250](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/shortest-escape.md) · [EE-251](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/mirror-histogram.md) · [EE-252](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/light-reaches.md) |
 
 ## Load a question
 
@@ -179,7 +185,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 240 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 252 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -193,6 +199,6 @@ The single public split contains 240 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 240 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1074 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 252 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1125 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

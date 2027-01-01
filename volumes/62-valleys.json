@@ -1,0 +1,75 @@
+{
+  "volume": 62,
+  "library": "Valleys",
+  "name": "Valleys",
+  "slug": "valleys",
+  "area": "Persistent homology",
+  "blurb": "Flood a permutation of heights. Count landscapes with a common barcode and estimate the lifetime of the deepest finite valley.",
+  "entries": [
+    {
+      "number": 245,
+      "module": "Fibers",
+      "page": "same-valleys",
+      "area": "Inverse persistence",
+      "question": "Permute heights 0,…,n−1 on a path. Flood upward, recording a pair (birth,death) whenever two components merge, with the younger minimum dying at the merge height. Omit zero-length pairs and the global minimum. For r ≥ 1 and n ≥ 2r−1, is the maximum number of permutations giving any one barcode with r−1 pairs exactly (2r)^(n−2r+1) · 2^(r−1) · (r−1)!?",
+      "first_attempt": "How much information does a list of valley lifetimes lose?",
+      "refinement": "Keep the full birth and death ranks, including their pairing. Compare barcodes with the same number of finite bars, counting reflections separately.",
+      "bounds": "All admissible sizes through n = 9 match the formula. Lean checks a three-vertex fiber and the merging order of an example with two finite bars.",
+      "targets": [
+        "largestFiber"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1706.06059"
+      ]
+    },
+    {
+      "number": 246,
+      "module": "Agreement",
+      "page": "barcode-coincidence",
+      "area": "Random persistence diagrams",
+      "question": "Permute heights 0,…,n−1 on a path. Flood upward, recording a pair (birth,death) whenever two components merge, with the younger minimum dying at the merge height. Omit zero-length pairs and the global minimum. Let P(n) be the probability that two independent uniform permutations give the same multiset of pairs, and let H(n) = 1 + 1/2 + … + 1/n. Does H(n)² P(n)^(1/n) tend to 16?",
+      "first_attempt": "What is the chance of agreeing by accident?",
+      "refinement": "Count ordered pairs of inputs with a shared diagram. Keeping both endpoint ranks of every bar turns this into a weighted count of simultaneous merges.",
+      "bounds": "The favorable ordered-pair counts for n = 3, 4, 5 are 20, 160, 2080. A recurrence agrees with enumeration through n = 9. Lean checks the counts through n = 3 and a merge-weight identity.",
+      "targets": [
+        "agreementRate"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2303.16176"
+      ]
+    },
+    {
+      "number": 247,
+      "module": "Record",
+      "page": "last-deep-valley",
+      "area": "Extreme values in persistence",
+      "question": "Permute heights 0,…,n−1 on a path. Flood upward, recording a pair (birth,death) whenever two components merge, with the younger minimum dying at the merge height. Omit zero-length pairs and the global minimum. Set n = 2k−1 and let p(k) be the probability in a uniform permutation that every recorded lifetime is strictly less than k−1. Does (log(4^k p(k)))³/k tend to 27π², with natural logarithms?",
+      "first_attempt": "How far is the longest finite bar from the full range of heights?",
+      "refinement": "Study the probability of missing all long bars. Restricting to 2k−1 vertices separates the lowest k ranks from the highest k−1.",
+      "bounds": "For k = 2, 3, 4, 5 the exact probabilities are 2/3, 11/30, 113/630 and 17/210. Lean checks the first count and two opposing paths. The asymptotic constant is suggested by a generating function.",
+      "targets": [
+        "deepTail"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1706.06059"
+      ]
+    },
+    {
+      "number": 248,
+      "module": "Reverse",
+      "page": "valley-reversals",
+      "area": "Topological data analysis",
+      "question": "Permute heights 0,…,n−1 on a path. Flood upward, recording a pair (birth,death) whenever two components merge, with the younger minimum dying at the merge height. Omit zero-length pairs and the global minimum. Suppose two permutations agree at both endpoints and have the same barcode both for the given heights and after replacing each height x by n−1−x. Can one be transformed into the other by reversing contiguous interior blocks while preserving both barcodes at every step?",
+      "first_attempt": "Do the two floods pin down the order of a landscape?",
+      "refinement": "Even fixing both endpoints leaves ambiguity. Look for paths inside each class of indistinguishable permutations, allowing a whole interior interval to reverse at once.",
+      "bounds": "All classes through n = 9 are connected by these moves. At n = 6 there are eight disconnected classes if only arbitrary interior transpositions are allowed. Lean checks a two-reversal example.",
+      "targets": [
+        "connected"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1706.06059",
+        "https://arxiv.org/abs/2303.16176"
+      ]
+    }
+  ]
+}
