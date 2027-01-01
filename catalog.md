@@ -866,3 +866,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-262 | [A ring of best meeting places](notes/best-carpet-hubs.md) | Metric location theory | 4 |
 | EE-263 | [How many turns must a shortest route make?](notes/carpet-bends.md) | Discrete geometry | 4 |
 | EE-264 | [The factor between scales](notes/carpet-corners.md) | Asymptotic enumeration | 4 |
+
+## Volume 67
+
+**Handles** · Pair the sides of a polygon, glue them in reverse orientation and read the genus from the diagram. How much can local changes accomplish?
+
+[Lean](Handles) · [Experiments](experiments/handles.py) · [Records](data/handles.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-265 | [How far can the glue reach?](notes/genus-span.md) | Topological combinatorics | 4 |
+| EE-266 | [Can the last handle be removed?](notes/undo-a-handle.md) | Surface moves | 5 |
+| EE-267 | [A rare short band on a fixed surface](notes/short-bands.md) | Random surfaces | 4 |
+| EE-268 | [Real zeros after banning short pairs?](notes/genus-zeros.md) | Genus polynomials | 4 |
+
+## Volume 68
+
+**Deals** · Distribute consecutive labels across three dice, never putting neighbors together. Seek the strongest cycle and the odds of an exact balance.
+
+[Lean](Deals) · [Experiments](experiments/deals.py) · [Records](data/deals.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-269 | [How much of the advantage survives?](notes/spaced-dice.md) | Extremal probability | 4 |
+| EE-270 | [Is the center always most crowded?](notes/dice-histogram.md) | Enumerative probability | 4 |
+| EE-271 | [The odds of exact balance](notes/balance-by-chance.md) | Local limit theory | 4 |
+| EE-272 | [The area of a balanced deal](notes/area-of-a-deal.md) | Probability and geometry | 4 |
+
+## Volume 69
+
+**Avalanches** · Start an almost full square sandpile. Watch the boundary losses, the first escape and the effect of changing the shape of the source.
+
+[Lean](Avalanches) · [Experiments](experiments/avalanches.py) · [Records](data/avalanches.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-273 | [The shrinking spill](notes/shrinking-spills.md) | Abelian sandpiles | 4 |
+| EE-274 | [When is the next spill?](notes/sand-clock.md) | Growth processes | 4 |
+| EE-275 | [Every cell at the first escape?](notes/thin-first-spill.md) | Chip firing | 4 |
+| EE-276 | [The intersection discount](notes/cross-source.md) | Discrete potential theory | 4 |

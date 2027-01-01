@@ -1,0 +1,75 @@
+{
+  "volume": 67,
+  "library": "Handles",
+  "name": "Handles",
+  "slug": "handles",
+  "area": "Combinatorial topology",
+  "blurb": "Pair the sides of a polygon, glue them in reverse orientation and read the genus from the diagram. How much can local changes accomplish?",
+  "entries": [
+    {
+      "number": 265,
+      "module": "Spans",
+      "page": "genus-span",
+      "area": "Topological combinatorics",
+      "question": "Match the 2n labeled sides of a polygon in pairs, gluing paired sides in opposite directions to form an orientable surface. A pair's span is the smaller cyclic distance between its two labels. Among diagrams of genus g with 2g ≤ n and n ≥ 1, is the largest total span n² minus the sum of ⌊s²/2⌋ over a division of n into 2g+1 nonnegative group sizes s differing by at most one?",
+      "first_attempt": "How many nearly antipodal identifications can a low-genus surface afford?",
+      "refinement": "Control the sum of the deficits instead of forbidding individual short chords. Reversing blocks in an antipodal diagram gives a concrete candidate.",
+      "bounds": "All genus classes through n = 7 agree with the prediction. Lean checks the genus and span of a five-pair example and its arithmetic target.",
+      "targets": [
+        "spanBudget"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1410.6148"
+      ]
+    },
+    {
+      "number": 266,
+      "module": "Untangle",
+      "page": "undo-a-handle",
+      "area": "Surface moves",
+      "question": "Match the 2n labeled sides of a polygon in pairs, gluing paired sides in opposite directions to form an orientable surface. A pair's span is the smaller cyclic distance between its two labels. In genus one, can the diagram reach genus zero by swapping neighboring endpoints around the circle without ever raising genus if and only if either now or after one genus-preserving swap there is a chord involved in every crossing? Chords cross when their endpoints alternate.",
+      "first_attempt": "Can one always lower genus by a succession of small moves?",
+      "refinement": "Even genus one has traps. Look for a certificate that requires trying at most one swap, while the route to genus zero may be long.",
+      "bounds": "All diagrams through n = 7 satisfy the proposed criterion. Of 12,012 genus-one diagrams at n = 7, exactly 4,004 cannot reach genus zero without a rise. Lean checks the triangle and its first move.",
+      "targets": [
+        "localCertificate"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1410.6148"
+      ]
+    },
+    {
+      "number": 267,
+      "module": "Thin",
+      "page": "short-bands",
+      "area": "Random surfaces",
+      "question": "Match the 2n labeled sides of a polygon in pairs, gluing paired sides in opposite directions to form an orientable surface. A pair's span is the smaller cyclic distance between its two labels. Fix g ≥ 1. In a uniform genus-g matching with every span at least two, let μ(n,g) be the mean number of pairs of span exactly two. Does n times (n²μ(n,g)/(12g(3g−2)) − 1) tend to −6(g−1) as n grows?",
+      "first_attempt": "How often is there a pair just beyond the forbidden distance?",
+      "refinement": "Count short pairs with multiplicity at fixed genus. Subtract the proposed leading term and magnify the discrepancy by n to expose the next order.",
+      "bounds": "Exact enumeration through n = 7 matches the marked-pair calculation. At n = 300 the scaled discrepancies from that calculation are approximately 0.003, −5.916 and −11.684 for g = 1, 2 and 3. Lean checks the two-pair mean and an algebraic rescaling.",
+      "targets": [
+        "shortBandLaw"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1402.6300",
+        "https://arxiv.org/abs/1108.5214"
+      ]
+    },
+    {
+      "number": 268,
+      "module": "Polynomial",
+      "page": "genus-zeros",
+      "area": "Genus polynomials",
+      "question": "Match the 2n labeled sides of a polygon in pairs, gluing paired sides in opposite directions to form an orientable surface. A pair's span is the smaller cyclic distance between its two labels. For n ≥ 3 let Pₙ(x) be the sum of x raised to the genus over all matchings with every span at least three. Does Pₙ split into linear factors over the reals for every n?",
+      "first_attempt": "Does every minimum-span restriction preserve real zeros?",
+      "refinement": "At nine pairs the cutoff six gives a cubic factor with nonreal roots. Fix the smallest cutoff that also excludes span two.",
+      "bounds": "All polynomials through n = 8 for the cutoff three pass exact discriminant tests after removing the forced factor x. Lean checks the first matching count and the negative discriminant at cutoff six.",
+      "targets": [
+        "realFactors"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1108.5214"
+      ]
+    }
+  ]
+}

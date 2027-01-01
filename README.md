@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**264 questions in 66 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**276 questions in 69 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Carpets
+## Latest volume · Avalanches
 
-Travel between surviving cells of a Sierpiński carpet. Look for the best hubs, minimum turns and growth of the number of shortest routes.
+Start an almost full square sandpile. Watch the boundary losses, the first escape and the effect of changing the shape of the source.
 
-### [EE-261 · Does one hole explain every detour?](notes/largest-hole.md)
+### [EE-273 · The shrinking spill](notes/shrinking-spills.md)
 
-In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For any two retained cells, is their shortest distance the maximum of their Manhattan distance and the distances obtained by deleting just one of the square holes at a time from the full grid?
+On the square {−n,…,n}² a site with at least four grains sends one to each of its four neighbors, losing grains that leave the board. Start with three grains per site, add one at the center at a time and stabilize after each addition. Count a spill whenever an addition causes a positive loss. Is the jth spill always exactly 4(2n+3−2j) grains whenever j ≥ 1 and n ≥ 2j?
 
-### [EE-262 · A ring of best meeting places](notes/best-carpet-hubs.md)
+### [EE-274 · When is the next spill?](notes/sand-clock.md)
 
-In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For r ≥ 1 put s = 3^(r−1). Is the minimum sum of distances to all retained cells 8^r(7s+1)/4, attained precisely at (s−1,y) and (2s,y) and their coordinate swaps, where y is s−1, 2s or s+i for 0 ≤ i < s with no ternary digit 1?
+On the square {−n,…,n}² a site with at least four grains sends one to each of its four neighbors, losing grains that leave the board. Start with three grains per site, add one at the center at a time and stabilize after each addition. Count a spill whenever an addition causes a positive loss. Are there integers T(j) giving the addition number of the jth spill simultaneously for every n ≥ 2j and j ≥ 1, with T(j)/j² converging to a positive finite limit?
 
-### [EE-263 · How many turns must a shortest route make?](notes/carpet-bends.md)
+### [EE-275 · Every cell at the first escape?](notes/thin-first-spill.md)
 
-In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. For each pair of retained cells take the fewest changes of axis among shortest routes between them. Is the maximum over pairs exactly 2r−1 for every r ≥ 2?
+On {−n,…,n}² a site with at least four grains sends one to each of its four neighbors. Grains sent outside disappear. Start with two grains per site and add one grain at the center at a time, stabilizing after each. For every n ≥ 1, does every site topple during the first avalanche that loses grains, with each boundary site toppling exactly once?
 
-### [EE-264 · The factor between scales](notes/carpet-corners.md)
+### [EE-276 · The intersection discount](notes/cross-source.md)
 
-In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates never both have digit 1 at the same ternary position. Move between retained cells sharing a side. Let A(r) count shortest routes from (0,0) to the diagonally opposite corner. Does A(r+1)/A(r)³ converge to a limit strictly between 4748 and 4749?
+On {−n,…,n}² start with three grains per site. A site with at least four sends one to each of its four neighbors, losing grains that leave the square. Add one grain to every site in the central row and stabilize. In a fresh trial add one to every site in the union of the central row and column, counting their intersection once. Are the center toppling counts n+1 and 2n+1 respectively for all n ≥ 1?
 
 ## Complete collection
 
@@ -96,6 +96,9 @@ In the 3^r by 3^r grid, indexed from zero, retain a cell if its two coordinates 
 | [64. Tropics](catalog.md#volume-64) | Max-plus algebra | [EE-253 to EE-256](data/tropics.jsonl) |
 | [65. Leaves](catalog.md#volume-65) | Alphabetic coding | [EE-257 to EE-260](data/leaves.jsonl) |
 | [66. Carpets](catalog.md#volume-66) | Analysis on fractals | [EE-261 to EE-264](data/carpets.jsonl) |
+| [67. Handles](catalog.md#volume-67) | Combinatorial topology | [EE-265 to EE-268](data/handles.jsonl) |
+| [68. Deals](catalog.md#volume-68) | Nontransitive probability | [EE-269 to EE-272](data/deals.jsonl) |
+| [69. Avalanches](catalog.md#volume-69) | Self-organized criticality | [EE-273 to EE-276](data/avalanches.jsonl) |
 
 ## Original interactive volumes
 
@@ -339,7 +342,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1177 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1226 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -357,7 +360,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 66 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 69 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

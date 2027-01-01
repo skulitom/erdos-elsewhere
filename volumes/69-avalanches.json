@@ -1,0 +1,74 @@
+{
+  "volume": 69,
+  "library": "Avalanches",
+  "name": "Avalanches",
+  "slug": "avalanches",
+  "area": "Self-organized criticality",
+  "blurb": "Start an almost full square sandpile. Watch the boundary losses, the first escape and the effect of changing the shape of the source.",
+  "entries": [
+    {
+      "number": 273,
+      "module": "Escapes",
+      "page": "shrinking-spills",
+      "area": "Abelian sandpiles",
+      "question": "On the square {−n,…,n}² a site with at least four grains sends one to each of its four neighbors, losing grains that leave the board. Start with three grains per site, add one at the center at a time and stabilize after each addition. Count a spill whenever an addition causes a positive loss. Is the jth spill always exactly 4(2n+3−2j) grains whenever j ≥ 1 and n ≥ 2j?",
+      "first_attempt": "Do successive losses fall in an arithmetic progression?",
+      "refinement": "Distinguish an addition from a spill. Restrict attention to the early spills on a large board because the progression breaks on small ones.",
+      "bounds": "At radius 8 the first seven losses are 68, 60, 52, 44, 36, 28, 20. Lean proves uniqueness under the least-action definition and the formula for the cumulative loss if the increments hold.",
+      "targets": [
+        "spillSize"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0901.3805"
+      ]
+    },
+    {
+      "number": 274,
+      "module": "Clock",
+      "page": "sand-clock",
+      "area": "Growth processes",
+      "question": "On the square {−n,…,n}² a site with at least four grains sends one to each of its four neighbors, losing grains that leave the board. Start with three grains per site, add one at the center at a time and stabilize after each addition. Count a spill whenever an addition causes a positive loss. Are there integers T(j) giving the addition number of the jth spill simultaneously for every n ≥ 2j and j ≥ 1, with T(j)/j² converging to a positive finite limit?",
+      "first_attempt": "Do large squares agree on the early spill times?",
+      "refinement": "Use the same index threshold as for the amount lost. Separate exact independence of board size from a proposed quadratic scale for the waiting clock.",
+      "bounds": "The first 40 spills at n = 80 end on addition 4865. Smaller boards tested up to their own cutoffs agree on the common prefix. Lean checks two algebraic consequences of a quadratic scale.",
+      "targets": [
+        "commonClock"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0901.3805"
+      ]
+    },
+    {
+      "number": 275,
+      "module": "Wave",
+      "page": "thin-first-spill",
+      "area": "Chip firing",
+      "question": "On {−n,…,n}² a site with at least four grains sends one to each of its four neighbors. Grains sent outside disappear. Start with two grains per site and add one grain at the center at a time, stabilizing after each. For every n ≥ 1, does every site topple during the first avalanche that loses grains, with each boundary site toppling exactly once?",
+      "first_attempt": "Can the first escape be confined to just part of the boundary?",
+      "refinement": "Subtract consecutive odometers to isolate a single avalanche. The conjecture requires at least one toppling everywhere, with equality on the boundary.",
+      "bounds": "For radii 1 through 26 the first escaping avalanche reaches every site and loses exactly 4(2n+1) grains. Lean proves that an untouched site of initial height two can absorb at most one incoming grain.",
+      "targets": [
+        "wholeSquare"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0901.3805"
+      ]
+    },
+    {
+      "number": 276,
+      "module": "Cross",
+      "page": "cross-source",
+      "area": "Discrete potential theory",
+      "question": "On {−n,…,n}² start with three grains per site. A site with at least four sends one to each of its four neighbors, losing grains that leave the square. Add one grain to every site in the central row and stabilize. In a fresh trial add one to every site in the union of the central row and column, counting their intersection once. Are the center toppling counts n+1 and 2n+1 respectively for all n ≥ 1?",
+      "first_attempt": "Does the response to a cross equal the sum of the responses to its two arms?",
+      "refinement": "Compare the odometers at the intersection, where the cross places just one extra grain. Away from the center there is no reason for the two patterns to add.",
+      "bounds": "The two counts agree with the prediction at every radius through 35. Lean checks the two input profiles at the intersection and proves a general monotonicity lemma for odometers.",
+      "targets": [
+        "crossCount"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0901.3805"
+      ]
+    }
+  ]
+}
