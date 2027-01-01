@@ -1,0 +1,74 @@
+{
+  "volume": 51,
+  "library": "Rafts",
+  "name": "Rafts",
+  "slug": "rafts",
+  "area": "Sticky particle dynamics",
+  "blurb": "Permute the velocities of identical particles. Watch for a last collision, a missing family tree and a late change of course.",
+  "entries": [
+    {
+      "number": 201,
+      "module": "Hurry",
+      "page": "hurry-to-merge",
+      "area": "Ballistic aggregation",
+      "question": "At sites 0 through n−1 place unit masses with velocities 0 through n−1 in some order. Colliding masses stick and conserve momentum. For all sufficiently large n, can they form a single mass by time 1+C/n for an absolute C, with all n−1 mergers at distinct times?",
+      "first_attempt": "Can a sequence of separate collisions finish at time one?",
+      "refinement": "At time one every velocity is forced and all contacts coincide. Allow a vanishing delay and require a genuine succession of collisions.",
+      "bounds": "The best times from n = 4 through 9 are 3, 2, 5/3, 3/2, 15/11 and 9/7. Lean checks the nine-particle run and the one-particle speed bound behind the lower estimate.",
+      "targets": [
+        "sprint"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2109.06406"
+      ]
+    },
+    {
+      "number": 202,
+      "module": "Shapes",
+      "page": "direct-the-collisions",
+      "area": "Inverse dynamics",
+      "question": "Put n unit masses at consecutive integer sites. They stick on contact, conserving momentum. Prescribe any order in which the n−1 original gaps must disappear, one at a time. Does an absolute C suffice to realize every order with integer velocities between 0 and n²/8+Cn, allowing repetitions?",
+      "first_attempt": "Can all scripts be realized using just a linear range of speeds?",
+      "refinement": "Leaving many isolated pairs until late forces some earlier mergers to take high relative speeds over a long block. The right scale is quadratic. Ask for a leading coefficient.",
+      "bounds": "At sizes 2 through 6 the smallest universal speed caps are 1, 1, 2, 3 and 5. For n divisible by four a particular order needs more than n²/16. The note gives a construction within 2(n−1)².",
+      "targets": [
+        "direction"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2109.06406"
+      ]
+    },
+    {
+      "number": 203,
+      "module": "Snapshot",
+      "page": "one-second-polynomial",
+      "area": "Real-rooted enumeration",
+      "question": "Give n ≥ 1 unit masses at sites 0 through n−1 the velocities 0 through n−1 in a uniformly shuffled order. They stick on contact and conserve momentum. Let K be the number of clusters at time 1, after all contacts at that instant. Does the polynomial E[x^(K−1)] have only real zeros?",
+      "first_attempt": "Does the number of clusters minus one at time one have the distribution of the number of descents in a uniform permutation?",
+      "refinement": "The first five sizes agree, but at size six the two coefficient lists differ. Keep the real-rootedness question. The time cannot be arbitrary.",
+      "bounds": "The unnormalized polynomial has n−1 distinct negative roots for n = 2 through 12 by rational sign checks. At time 4 the four-particle polynomial has discriminant −1315.",
+      "targets": [
+        "realZeros"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2109.06406"
+      ]
+    },
+    {
+      "number": 204,
+      "module": "Tail",
+      "page": "the-last-impact",
+      "area": "Random coalescence",
+      "question": "Place unit masses at sites 0 through n−1 and permute the velocities 0 through n−1 uniformly. Masses stick on contact and conserve momentum. If T is the time of the last collision, or zero if there is none, is E[T] at most C √n (1+1/2+⋯+1/n) for an absolute C and every n ≥ 1?",
+      "first_attempt": "Can we bound even the latest possible collision by a constant times n²?",
+      "refinement": "A last collision between two nearly equal mean velocities can take cubic time. Ask how much the exceptional late mergers contribute to the mean.",
+      "bounds": "Every collision occurs by n³/8. A family with n = 4k+2 has last collision time k(2k+1)(4k+1). At n = 6 the exact mean is 51232633/21621600, with maximum 15.",
+      "targets": [
+        "typical"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2109.06406"
+      ]
+    }
+  ]
+}

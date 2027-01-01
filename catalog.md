@@ -658,3 +658,16 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-198 | [One flash per tick](notes/flash-on-a-loop.md) | Pursuit and incidence geometry | 4 |
 | EE-199 | [Listen to the copper](notes/copper-and-switches.md) | Reliability and conductance | 6 |
 | EE-200 | [The last empty space](notes/last-empty-space.md) | Limited independence and circular parking | 14 |
+
+## Volume 51
+
+**Rafts** · Permute the velocities of identical particles. Watch for a last collision, a missing family tree and a late change of course.
+
+[Lean](Rafts) · [Experiments](experiments/rafts.py) · [Records](data/rafts.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-201 | [No two collisions at once](notes/hurry-to-merge.md) | Ballistic aggregation | 4 |
+| EE-202 | [Direct the collisions](notes/direct-the-collisions.md) | Inverse dynamics | 4 |
+| EE-203 | [The one-second polynomial](notes/one-second-polynomial.md) | Real-rooted enumeration | 5 |
+| EE-204 | [The last impact](notes/the-last-impact.md) | Random coalescence | 4 |
