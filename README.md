@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**164 questions in 41 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**176 questions in 44 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.
 
-## Latest volume · Baskets
+## Latest volume · Fireflies
 
-Three people rank the same gifts. At every cutoff, each person wants a basket that trails each rival by at most one gift.
+A firefly changes perch in the dark. Plan the flashes in advance so that one has to find it.
 
-### [EE-161 · How many ways to share?](notes/counting-baskets.md)
+### [EE-173 · A chance to rest](notes/resting-firefly.md)
 
-Three people each rank 3m gifts strictly. Must there be at least 5^m ways to give each person m gifts so that in every prefix of each person's ranking, neither rival has more than one gift more than that person?
+A firefly walks on n ≥ 4 perches in a line, moving to a neighbor after each nightly flash except for at most r rests. Among plans lighting one perch a night for at most (r+2)(n−2) nights, are the winning plans exactly r+2 sweeps of the interior, with directions forced to alternate only for even n?
 
-### [EE-162 · Can we trade our way there?](notes/trading-baskets.md)
+### [EE-174 · A rest and a failed flash](notes/failed-flashes.md)
 
-Three people rank 3m gifts strictly. A fair division gives each m gifts and lets no rival lead a person by more than one in any prefix of that person's ranking. Can any two fair divisions be joined by at most 2m swaps of gifts, remaining fair throughout?
+On n ≥ 3 perches in a line, one perch is lit each night. The invisible firefly must move to a neighbor after each flash except for at most r rests. If up to s flashes can fail, is the shortest guaranteed search exactly (r+2s+2)(n−2) nights?
 
-### [EE-163 · Gifts on a tape](notes/cutting-baskets.md)
+### [EE-175 · A rigid ring of lamps](notes/rotating-lamps.md)
 
-Three people each rank 3m gifts laid out on a line. Can we give each person m gifts with at most 2m changes of owner along the line, while in every prefix of each person's strict ranking neither rival has more than one gift more than that person?
+On a cycle of 2m perches a firefly must move one edge after each flash. Choose k lamps, 2 ≤ k ≤ m, in a fixed pattern that can rotate by any amount each night. Does some fastest guaranteed search use lamps on consecutive perches or on every second perch in a single run?
 
-### [EE-164 · Three judges and the same gifts](notes/three-judges.md)
+### [EE-176 · Search a star](notes/four-step-arms.md)
 
-Three judges each split 3m gifts into m triples, and no pair of gifts occurs together twice. Can the gifts always be divided equally among three baskets so at least five sixths of the 3m triples have one gift in each basket?
+Join a paths of four edges at a common endpoint, with a ≥ 2. Two perches can be lit each night and an unseen firefly must move one edge after each flash. Is the shortest guaranteed search always 2a + 2 floor((a+1)/3) nights?
 
 ## Complete collection
 
@@ -71,6 +71,9 @@ Three judges each split 3m gifts into m triples, and no pair of gifts occurs tog
 | [39. Express](catalog.md#volume-39) | Graph spanners | [EE-153 to EE-156](data/express.jsonl) |
 | [40. Hooks](catalog.md#volume-40) | Integer partitions | [EE-157 to EE-160](data/hooks.jsonl) |
 | [41. Baskets](catalog.md#volume-41) | Ordinal fair division | [EE-161 to EE-164](data/baskets.jsonl) |
+| [42. Runners](catalog.md#volume-42) | Incidence geometry | [EE-165 to EE-168](data/runners.jsonl) |
+| [43. Strings](catalog.md#volume-43) | Spectral theory | [EE-169 to EE-172](data/strings.jsonl) |
+| [44. Fireflies](catalog.md#volume-44) | Pursuit games | [EE-173 to EE-176](data/fireflies.jsonl) |
 
 ## Original interactive volumes
 
@@ -314,7 +317,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 757 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 805 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -332,7 +335,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 41 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 44 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

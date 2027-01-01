@@ -1,0 +1,76 @@
+{
+  "volume": 43,
+  "library": "Strings",
+  "name": "Strings",
+  "slug": "strings",
+  "area": "Spectral theory",
+  "blurb": "A row of two kinds of sites gives a tridiagonal matrix. What can its eigenvalues tell us about the pattern?",
+  "entries": [
+    {
+      "number": 169,
+      "module": "Chorus",
+      "page": "three-strings",
+      "area": "Inverse spectral theory",
+      "question": "For every k is there a length n with k different binary diagonals, no two reversals, giving the same characteristic polynomial for the symmetric tridiagonal matrix with ones just above and below the diagonal?",
+      "first_attempt": "Does the spectrum determine a binary diagonal up to reversal?",
+      "refinement": "Two different reversal classes already coincide at length eight. Exact enumeration finds a class of three at eighteen. Ask for families of unbounded size.",
+      "bounds": "Lean verifies three full coefficient lists at length eighteen. Enumeration through eighteen finds no class of size four after reversals are removed.",
+      "targets": [
+        "largeChorus"
+      ],
+      "references": [
+        "https://link.springer.com/article/10.1007/s11785-021-01169-5"
+      ]
+    },
+    {
+      "number": 170,
+      "module": "Samples",
+      "page": "two-determinants",
+      "area": "Polynomial sampling",
+      "question": "For a binary word w let P be the characteristic polynomial of the tridiagonal matrix with diagonal w and both neighboring diagonals all ones. For words of the same length, does agreement at 3 and 4 force equality of the full polynomials?",
+      "first_attempt": "Is the value at 3 alone enough?",
+      "refinement": "Two different polynomials take the value 157 at 3 already in length seven. Keep the two sample points fixed as the degree grows.",
+      "bounds": "Exhaustive enumeration through eighteen finds no false match for the two samples. Equal spectra of different words count as genuine matches.",
+      "targets": [
+        "twoReadings"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2105.00496"
+      ]
+    },
+    {
+      "number": 171,
+      "module": "Spikes",
+      "page": "spaced-spikes",
+      "area": "Extremal eigenvalues",
+      "question": "Among binary diagonals of length 5k−1 with k ones, does placing the ones at sites 2, 7, …, 5k−3 in one-based indexing maximize the kth largest eigenvalue of the symmetric tridiagonal matrix whose neighboring diagonals are all ones, for every k ≥ 1?",
+      "first_attempt": "What placement of k spikes makes the kth largest eigenvalue as large as possible?",
+      "refinement": "At this particular length the same degree-four factor reappears for every k. It suggests a common threshold at all sizes.",
+      "bounds": "For k = 1, 2, 3, 4 the experiment traps both the proposed value and the optimum between 2.09529 and 2.09530. Lean proves that the initial four-site roots persist in every proposed word.",
+      "targets": [
+        "bestSpacing"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math-ph/0112027",
+        "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/CSD-96-904.pdf"
+      ]
+    },
+    {
+      "number": 172,
+      "module": "Gap",
+      "page": "two-wells",
+      "area": "Spectral gaps",
+      "question": "For each n ≥ 3, among symmetric tridiagonal matrices with n binary diagonal entries and all neighboring entries one, can the smallest possible gap between distinct eigenvalues be attained by r zeros, then n−2r ones, then r zeros for some 1 ≤ r < n/2?",
+      "first_attempt": "Does a single zero at either end make the closest pair of eigenvalues?",
+      "refinement": "At six sites, two zeros at each end already do better. Keep the two ends identical and allow their widths to grow.",
+      "bounds": "Exact bisection through ten sites encloses the global minimum and the best proposed gap in intervals less than one millionth wide. These bounds alone do not prove equality.",
+      "targets": [
+        "endWells"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1102.2109",
+        "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/CSD-96-904.pdf"
+      ]
+    }
+  ]
+}

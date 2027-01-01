@@ -534,3 +534,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-162 | [Can we trade our way there?](notes/trading-baskets.md) | Fair reconfiguration | 4 |
 | EE-163 | [Gifts on a tape](notes/cutting-baskets.md) | Contiguous allocation | 3 |
 | EE-164 | [Three judges and the same gifts](notes/three-judges.md) | Hypergraph coloring | 4 |
+
+## Volume 42
+
+**Runners** · Let the runners pass through one another. A camera takes one picture per second. How many meetings will it catch?
+
+[Lean](Runners) · [Experiments](experiments/runners.py) · [Records](data/runners.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-165 | [Everyone meets on camera](notes/runners-on-time.md) | Integer divided differences | 4 |
+| EE-166 | [The fewest visible dots](notes/crowded-photographs.md) | Discrete projections | 4 |
+| EE-167 | [The quietest frame](notes/quietest-frame.md) | Extremal incidence geometry | 4 |
+| EE-168 | [A film of triple meetings](notes/runners-in-threes.md) | Orchard planting | 4 |
+
+## Volume 43
+
+**Strings** · A row of two kinds of sites gives a tridiagonal matrix. What can its eigenvalues tell us about the pattern?
+
+[Lean](Strings) · [Experiments](experiments/strings.py) · [Records](data/strings.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-169 | [Three strings, one spectrum](notes/three-strings.md) | Inverse spectral theory | 4 |
+| EE-170 | [Two readings outside the spectrum](notes/two-determinants.md) | Polynomial sampling | 4 |
+| EE-171 | [A spike every fifth site](notes/spaced-spikes.md) | Extremal eigenvalues | 4 |
+| EE-172 | [The closest pair of notes](notes/two-wells.md) | Spectral gaps | 4 |
+
+## Volume 44
+
+**Fireflies** · A firefly changes perch in the dark. Plan the flashes in advance so that one has to find it.
+
+[Lean](Fireflies) · [Experiments](experiments/fireflies.py) · [Records](data/fireflies.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-173 | [A chance to rest](notes/resting-firefly.md) | Invisible pursuit | 4 |
+| EE-174 | [A rest and a failed flash](notes/failed-flashes.md) | Fault-tolerant search | 4 |
+| EE-175 | [A rigid ring of lamps](notes/rotating-lamps.md) | Pursuit on cycles | 4 |
+| EE-176 | [Search a star](notes/four-step-arms.md) | Pursuit on trees | 4 |

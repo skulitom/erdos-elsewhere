@@ -1,0 +1,74 @@
+{
+  "volume": 42,
+  "library": "Runners",
+  "name": "Runners",
+  "slug": "runners",
+  "area": "Incidence geometry",
+  "blurb": "Let the runners pass through one another. A camera takes one picture per second. How many meetings will it catch?",
+  "entries": [
+    {
+      "number": 165,
+      "module": "Clock",
+      "page": "runners-on-time",
+      "area": "Integer divided differences",
+      "question": "Runners with speeds 0 through n−1 start at integer positions on a line. Each pair meets at an integer time from 0 through 2n−4, and no three meet together. For n ≥ 3 must the initial positions of consecutive runners, slower minus faster, have differences 0,2,…,2n−4 in that order or reversed?",
+      "first_attempt": "Can a short film catch every pairwise crossing separately?",
+      "refinement": "A quadratic choice of starts fits into 2n−3 frames. At that budget ask if every film is forced, up to reversing time and translating the starts.",
+      "bounds": "Checking all contiguous block averages gives exactly the two proposed lists for n from 3 through 12. Lean verifies the quadratic meeting time formula.",
+      "targets": [
+        "rigid"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2005.08833"
+      ]
+    },
+    {
+      "number": 166,
+      "module": "Frames",
+      "page": "crowded-photographs",
+      "area": "Discrete projections",
+      "question": "Runners with speeds 0 through n−1 start at arbitrary integer positions. In each frame t = 0,…,n−1 count each occupied position once. For some fixed ε > 0 and arbitrarily large n can the total count over the n frames be at most (5/8−ε)n²?",
+      "first_attempt": "How many meetings can a camera catch in only n frames?",
+      "refinement": "Counting pairs lets one pileup dominate. Count distinct occupied positions so k runners at the same spot save k−1 dots.",
+      "bounds": "Each pair can save a dot at most once, so the total is at least n(n+1)/2. A shifted parabola uses (5/8)n² plus an error of order n.",
+      "targets": [
+        "beatQuadratic"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0812.1043"
+      ]
+    },
+    {
+      "number": 167,
+      "module": "Quiet",
+      "page": "quietest-frame",
+      "area": "Extremal incidence geometry",
+      "question": "Runners with speeds 0 through n−1 start at integer positions. Each adjacent pair of speeds must meet in the time interval [0,n−1]. For some c > 0 and arbitrarily large n can every integer frame in that interval show at most (1−c)n distinct occupied positions?",
+      "first_attempt": "Can a positive proportion of runners be hidden in every frame?",
+      "refinement": "Without the adjacent-pair condition a cropped quadratic film already works. Requiring every crossing to occur within the observation window puts pressure on its two ends.",
+      "bounds": "At seven runners each frame can save at least two dots. A construction with blocks at several scales saves a constant times n/log n dots per frame along a sequence of sizes.",
+      "targets": [
+        "alwaysCrowded"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0812.1043"
+      ]
+    },
+    {
+      "number": 168,
+      "module": "Triples",
+      "page": "runners-in-threes",
+      "area": "Orchard planting",
+      "question": "Give 2m+1 runners the integer velocities −m through m and integer starting positions on a line. Count unordered triples that coincide at some real time, positive or negative, and forbid four runners meeting together. Can more than (1/8+ε)(2m+1)² triples meet for some fixed ε > 0 and arbitrarily large m?",
+      "first_attempt": "How many triples can meet if the velocities are equally spaced?",
+      "refinement": "In the plane of velocity and starting position this is an orchard problem with prescribed consecutive horizontal coordinates. Compare with cubic starting positions.",
+      "bounds": "A cubic gives exactly the ceiling of m²/2 meetings. Each triple uses three different pairs, giving an upper bound of (2m+1)·2m/6.",
+      "targets": [
+        "beatCubic"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1208.4714"
+      ]
+    }
+  ]
+}
