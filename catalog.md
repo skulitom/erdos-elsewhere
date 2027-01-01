@@ -299,3 +299,30 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-089 | [Someone picks the first arrow](notes/forced-launch.md) | Vector balancing | 5 |
 | EE-090 | [Mean squared distance](notes/walking-energy.md) | Geometric inequalities | 4 |
 | EE-091 | [Red, blue, red, blue](notes/two-color-walk.md) | Colored vector balancing | 4 |
+
+## Volume 24
+
+**Calls** · Pair up, exchange everything you know, then change partners. How much does the order of the rounds matter?
+
+[Lean](Calls) · [Experiments](experiments/calls.py) · [Records](data/calls.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-092 | [Four callers in a loop](notes/four-friends.md) | Extremal graph theory | 4 |
+| EE-093 | [Only forward and backward](notes/round-orders.md) | Temporal graphs | 4 |
+| EE-094 | [Pay by distance](notes/call-length.md) | Geometric networks | 5 |
+| EE-095 | [Start anywhere](notes/start-anywhere.md) | Fault tolerance | 4 |
+
+## Volume 25
+
+**Reunion** · Five questions bring earlier volumes together. The final one returns to the circle where the collection began.
+
+[Lean](Reunion) · [Experiments](experiments/reunion.py) · [Records](data/reunion.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-096 | [A little more likely to cycle](notes/cyclic-ballots.md) | Social choice and order theory | 6 |
+| EE-097 | [Half of each color](notes/fair-punch.md) | Fair division and folding | 5 |
+| EE-098 | [The price of a second look](notes/second-look.md) | Optimal stopping and random walks | 5 |
+| EE-099 | [How big is the news?](notes/vector-news.md) | Vector balancing and dissemination | 7 |
+| EE-100 | [One empty arc, revisited](notes/one-empty-arc.md) | Limited independence and discrete moments | 9 |

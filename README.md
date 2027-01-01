@@ -1,30 +1,34 @@
 # Erdős Elsewhere
 
-**91 questions in 23 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**100 questions in 25 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
-Open the downloaded HTML in a browser. Search by topic or ID, try the examples and save a standalone Lean file. Supporting results are tucked away so you can try each question first.
+Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.
 
-## Latest volume · Arrows
+## Latest volume · Reunion
 
-Take a collection of arrows that sums to zero. How tightly can you pack the path by choosing the order?
+Five questions bring earlier volumes together. The final one returns to the circle where the collection began.
 
-### [EE-088 · Two points on the walk](notes/small-diameter.md)
+### [EE-096 · A little more likely to cycle](notes/cyclic-ballots.md)
 
-A finite list of planar vectors of Euclidean length at most one sums to zero. Can they be reordered so that any two vertices of the resulting closed walk are at distance at most two?
+Three voters independently draw uniform linear extensions of the same finite partial order. Fix three pairwise incomparable items. Is the probability of a strict majority cycle on these three items at most 1/16?
 
-### [EE-089 · Someone picks the first arrow](notes/forced-launch.md)
+### [EE-097 · Half of each color](notes/fair-punch.md)
 
-Take a nonempty list of vectors in the Euclidean unit disk in the plane, summing to zero. An adversary chooses which occurrence must come first. Can the remaining vectors be ordered so that every partial sum has length at most √2?
+A nonempty strip of unit panels uses at most three colors, each occurring an even number of times. A fold turns any positive number of columns at either end over the next equally many, moving all layers together. After any number of folds, can a single punch through one column pierce exactly half the panels of each color?
 
-### [EE-090 · Mean squared distance](notes/walking-energy.md)
+### [EE-098 · The price of a second look](notes/second-look.md)
 
-A nonempty finite list of planar vectors of length at most one has sum zero. Can we reorder it so that the average of the squared distances from the origin after each step, including the final return, is at most 2/3?
+Shuffle n rises of one and n falls of one uniformly, starting at zero. Choose a first interior time in advance. Seeing only its height, either take it or wait for a single later interior observation and take the larger of that height and zero. Let F be the best expected payoff if both times are fixed in advance and A the best if the second time can depend on the first height. Is 60A ≥ 61F for every n ≥ 4?
 
-### [EE-091 · Red, blue, red, blue](notes/two-color-walk.md)
+### [EE-099 · How big is the news?](notes/vector-news.md)
 
-There are equally many red and blue arrows in the closed Euclidean unit disk in the plane. Their combined sum is zero. Can we order them, starting with red and alternating colors, so that every partial sum has length at most √2?
+Let m run through powers of two. Place 2m planar vectors of Euclidean length at most one and total sum zero at the leaves of a perfect binary tree, in any order. The load is the greatest length of a sum below any node, leaves included. If B(m) is the worst possible minimum load over such lists, does m times (2 − B(m)) tend to 4?
+
+### [EE-100 · One empty arc, revisited](notes/one-empty-arc.md)
+
+Divide a circle into m equal half-open arcs. For every ε > 0 and all sufficiently large m, can we place at least √(2m³) − (5/4 + ε)m labeled random points so that any four are independent and uniform, yet exactly one of the m arcs is empty with probability one?
 
 ## Complete collection
 
@@ -53,6 +57,8 @@ There are equally many red and blue arrows in the closed Euclidean unit disk in 
 | [21. Turning points](catalog.md#volume-21) | Real polynomials | [EE-080 to EE-083](data/turning.jsonl) |
 | [22. Tiles](catalog.md#volume-22) | Domino tilings | [EE-084 to EE-087](data/tiles.jsonl) |
 | [23. Arrows](catalog.md#volume-23) | Geometric balancing | [EE-088 to EE-091](data/arrows.jsonl) |
+| [24. Calls](catalog.md#volume-24) | Information dissemination | [EE-092 to EE-095](data/calls.jsonl) |
+| [25. Reunion](catalog.md#volume-25) | Problems across fields | [EE-096 to EE-100](data/reunion.jsonl) |
 
 ## Original interactive volumes
 
@@ -296,7 +302,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 475 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 524 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -314,7 +320,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 23 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 25 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

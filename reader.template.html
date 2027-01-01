@@ -112,7 +112,11 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
         <div id="topic"></div>
         <h1 tabindex="-1" id="title"></h1>
         <p id="question"></p>
-        <div class="actions"><a class="btn" id="download">Save Lean file</a><a id="note">Read the note ↗</a></div>
+        <div class="actions">
+          <a class="btn" id="download">Save Lean file</a>
+          <a class="btn" id="save-note">Save note (.md)</a>
+          <a id="note">Read on GitHub ↗</a>
+        </div>
       </article>
       <figure>
         <div id="drawing">
@@ -121,7 +125,12 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
           <input id="slide" type="range" min="0" value="0" aria-label="Step through examples">
         </div>
         <figcaption id="caption" aria-live="polite"></figcaption>
-        <div id="legacy"><strong>How it started</strong><p id="origin"></p><a id="demo">Download the interactive volume</a></div>
+        <div id="legacy"><strong>How it started</strong><p id="origin"></p>
+          <div class="actions">
+            <a id="open-demo" class="btn" target="_blank" rel="noopener">Open demo ↗</a>
+            <a id="demo">Save volume (.html)</a>
+          </div>
+        </div>
       </figure>
     </div>
     <div>
@@ -141,6 +150,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 <script>
 "use strict";
 const rows=/*DATA*/;
+const assets=/*ASSETS*/;
 const $=id=>document.getElementById(id);
 const set=(id,text)=>{$(id).textContent=text;};
 const range=n=>Array.from({length:n},(_,i)=>i);
@@ -202,6 +212,26 @@ function scene([type,a,b,c,d]){
     if(b)b.forEach((l,i)=>s+=txt(250+(i-(b.length-1)/2)*443/b.length,302,l,19,palette[i%5]));
     return s;
   }
+  if(type==="sectors"){
+    const turn=2*Math.PI/a.length;
+    const xy=(angle,r)=>[250+r*Math.sin(angle),158-r*Math.cos(angle)];
+    const arc=(from,to,r,col,width)=>'<path d="M'+xy(from,r).join(" ")+' A'+r+' '+r+' 0 0 1 '+xy(to,r).join(" ")+'" stroke="'+col+'" stroke-width="'+width+'" fill="none"/>';
+    let s="";
+    for(const [i,count] of a.entries()){
+      const center=i*turn,start=center-turn/2,end=center+turn/2;
+      s+=arc(start+.022,end-.022,124,count?"#315ab8":"#974552",31);
+      s+=arc(start+.022,end-.022,140,count?"#819fe6":rose,2.5);
+      for(let j=0;j<count;j++){
+        const angle=start+turn*((j+.5)/count);
+        s+=dot(...xy(angle,124),6.6,teal);
+      }
+      const [x,y]=xy(center,88);
+      s+=txt(x,y+6,count,20,count?ivory:rose);
+    }
+    const empty=a.indexOf(0)*turn;
+    s+=arc(empty-turn/2+.022,empty+turn/2-.022,108,rose,2.5);
+    return s+txt(250,159,a.reduce((x,y)=>x+y,0),42,yellow)+txt(250,184,"points",18);
+  }
   if(type==="circle"){
     return graph(range(a.length).map(i=>[Math.sin(2*Math.PI*i/a.length),Math.cos(2*Math.PI*i/a.length)]),b||[],a,c);
   }
@@ -240,7 +270,24 @@ function graph(points,edges,labels,colors){
   }
   return s;
 }
-let selected,filtered=rows,downloadURL;
+let selected,filtered=rows;
+const demoLinks=new Map();
+function localFile(id,source,name,type){
+  const link=$(id);
+  if(link.protocol==="blob:")URL.revokeObjectURL(link.href);
+  link.href=URL.createObjectURL(new Blob([source],{type:type+";charset=utf-8"}));
+  link.download=name;
+}
+function volumeDemo(r){
+  if(!demoLinks.has(r.slug)){
+    demoLinks.set(r.slug,URL.createObjectURL(new Blob([assets.demos[r.slug]],{type:"text/html;charset=utf-8"})));
+  }
+  $("demo").href=demoLinks.get(r.slug);
+  $("demo").download=r.slug+".html";
+  // The first two volumes predate the hash-based tab selector.
+  const section=r.notes_url.split("/").at(-1).replace(/\.md$/,"");
+  $("open-demo").href=$("demo").href+(r.volume>2?"#"+section:"");
+}
 const volumes=new Map(rows.map(r=>[r.volume,r.name]));
 for(const [i,name] of volumes)$("volume").add(new Option(i+". "+name,i));
 function contents(){
@@ -278,12 +325,11 @@ function display(r){
     a.href=url;a.textContent="Source "+(i+1)+" · "+new URL(url).hostname;li.append(a);return li;
   }));
   for(const details of document.querySelectorAll("details"))details.open=false;
-  if(downloadURL)URL.revokeObjectURL(downloadURL);
-  downloadURL=URL.createObjectURL(new Blob([r.lean_statement],{type:"text/plain;charset=utf-8"}));
-  $("download").href=downloadURL;$("download").download=r.id.replace("-","")+".lean";
+  localFile("download",r.lean_statement,r.id.replace("-","")+".lean","text/plain");
+  localFile("save-note",assets.notes[r.id],r.notes_url.split("/").at(-1),"text/markdown");
   $("legacy").hidden=!!r.frames.length;$("drawing").hidden=$("caption").hidden=!r.frames.length;
   if(r.frames.length){$("slide").max=r.frames.length-1;draw(0);}
-  else $("demo").href="https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/"+r.slug+".html";
+  else volumeDemo(r);
   contents();
   const active=$("entries").querySelector("[aria-current]");
   if(active){
@@ -315,7 +361,7 @@ $("search").onkeydown=e=>{if(e.key==="Enter")$("entries").querySelector("a")?.cl
 $("clear").onclick=()=>{$("search").value=$("volume").value="";contents();};
 $("menu").onclick=()=>$("menu").setAttribute("aria-expanded",$("contents").classList.toggle("open"));
 function openLink(){
-  display(rows.find(r=>r.id===location.hash.slice(1))||rows.find(r=>r.volume===rows.at(-1).volume));
+  display(rows.find(r=>r.id===location.hash.slice(1))||rows.at(-1));
 }
 window.addEventListener("hashchange",openLink);
 openLink();

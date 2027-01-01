@@ -47,10 +47,20 @@ def main():
     n = len(rows)
     proofs = sum(len(x["supporting_lemmas"]) for x in rows)
     assert len({r["notes_url"] for r in rows}) == n
-    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    # Embed the original files once. The earlier interactive volumes each
+    # cover several questions, while the new diagrams are stored per row.
+    assets = {
+        "notes": {r["id"]: (ROOT / r["notes_url"].removeprefix(BASE)).read_text(encoding="utf-8")
+                  for r in rows},
+        "demos": {slug: (ROOT / f"{slug}.html").read_text(encoding="utf-8")
+                  for slug in VOLUMES[:len(OLD)]},
+    }
     template = (ROOT / "reader.template.html").read_text(encoding="utf-8")
-    assert template.count("/*DATA*/") == 1
-    save("reader.html", template.replace("/*DATA*/", data.replace("<", "\\u003c")))
+    for token, payload in (("/*DATA*/", rows), ("/*ASSETS*/", assets)):
+        assert template.count(token) == 1
+        data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        template = template.replace(token, data.replace("<", "\\u003c"))
+    save("reader.html", template)
 
     toc = ["| Volume | Subject | Problems |", "| --- | --- | --- |"]
     cat = ["# All questions", "", "Open a title for the worked note. The last column counts the supporting results checked in Lean."]
@@ -80,7 +90,7 @@ def main():
     pre = ["# Erdős Elsewhere", "",
            f"**{n} questions in {len(names)} volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.", "",
            f"[Download the offline reader]({RAW}reader.html) · [Browse the questions](catalog.md) · [Hugging Face]({HUB}) · [Reproduce the results](#reproduce-the-results)", "",
-           "Open the downloaded HTML in a browser. Search by topic or ID, try the examples and save a standalone Lean file. Supporting results are tucked away so you can try each question first.", "",
+           "Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.", "",
            f"## Latest volume · {recent['name']}", "", recent["blurb"], ""]
     for r in index[-1][-1]:
         pre += [f"### [{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})", "", r["question"], ""]
@@ -98,6 +108,7 @@ def main():
              f"{n} AI-assisted mathematical research questions in {len(names)} volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.", "",
              "**Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.", "",
              f"[Repository]({HOME}) · [All questions]({BASE}catalog.md) · [Download the offline reader]({RAW}reader.html)", "",
+             "The reader works offline. It contains the questions, Lean files, Markdown notes and interactive examples. Links to external publications need an internet connection.", "",
              "| Volume | Subject | Questions |", "| --- | --- | --- |"]
     for i, name, theme, _, group in index:
         notes = " · ".join(f"[{r['id']}]({r['notes_url']})" for r in group)

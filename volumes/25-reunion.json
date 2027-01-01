@@ -1,0 +1,91 @@
+{
+  "volume": 25,
+  "library": "Reunion",
+  "name": "Reunion",
+  "slug": "reunion",
+  "area": "Problems across fields",
+  "blurb": "Five questions bring earlier volumes together. The final one returns to the circle where the collection began.",
+  "entries": [
+    {
+      "number": 96,
+      "module": "Cycle",
+      "page": "cyclic-ballots",
+      "area": "Social choice and order theory",
+      "question": "Three voters independently draw uniform linear extensions of the same finite partial order. Fix three pairwise incomparable items. Is the probability of a strict majority cycle on these three items at most 1/16?",
+      "first_attempt": "Is the cycle most likely when all six possible rankings of the three items are equally likely?",
+      "refinement": "A partial order with nine items beats the uniform baseline of 1/18. Allow a little more room and ask how much the other items can influence the vote.",
+      "bounds": "The example gives 1406/25281, exactly 1/16854 above 1/18. Allowing arbitrary distributions on the six rankings gives a ceiling of 2/9.",
+      "targets": [
+        "cycleBound"
+      ],
+      "references": [
+        "https://homepages.math.uic.edu/~mht/papers/elections.pdf"
+      ]
+    },
+    {
+      "number": 97,
+      "module": "Ribbon",
+      "page": "fair-punch",
+      "area": "Fair division and folding",
+      "question": "A nonempty strip of unit panels uses at most three colors, each occurring an even number of times. A fold turns any positive number of columns at either end over the next equally many, moving all layers together. After any number of folds, can a single punch through one column pierce exactly half the panels of each color?",
+      "first_attempt": "Can we do this for any number of colors?",
+      "refinement": "AABCBDDC defeats every choice of folds. Keep the colors discrete and reduce their number by one.",
+      "bounds": "The three-color question passes exhaustive tests through length 18. With at most two colors and total length divisible by four, a sliding window always works.",
+      "targets": [
+        "fairPunch"
+      ],
+      "references": [
+        "https://www.jstage.jst.go.jp/article/ipsjjip/25/0/25_590/_article"
+      ]
+    },
+    {
+      "number": 98,
+      "module": "Look",
+      "page": "second-look",
+      "area": "Optimal stopping and random walks",
+      "question": "Shuffle n rises of one and n falls of one uniformly, starting at zero. Choose a first interior time in advance. Seeing only its height, either take it or wait for a single later interior observation and take the larger of that height and zero. Let F be the best expected payoff if both times are fixed in advance and A the best if the second time can depend on the first height. Is 60A ≥ 61F for every n ≥ 4?",
+      "first_attempt": "Does the freedom to schedule the second look ever help?",
+      "refinement": "The first improvement occurs at n = 4. Ask whether the relative gain stays uniformly positive, with a constant just below the smallest gain in the finite test.",
+      "bounds": "At n = 4 the optimal totals over 70 walks are 59 and 58. The inequality holds for n from 4 through 24 and at 30, 40, 60 and 80. The smallest ratio among these occurs at 17.",
+      "targets": [
+        "priceOfFlexibility"
+      ],
+      "references": [
+        "https://sites.math.rutgers.edu/~zeilberg/EM13/boyce1973.pdf"
+      ]
+    },
+    {
+      "number": 99,
+      "module": "Messages",
+      "page": "vector-news",
+      "area": "Vector balancing and dissemination",
+      "question": "Let m run through powers of two. Place 2m planar vectors of Euclidean length at most one and total sum zero at the leaves of a perfect binary tree, in any order. The load is the greatest length of a sum below any node, leaves included. If B(m) is the worst possible minimum load over such lists, does m times (2 − B(m)) tend to 4?",
+      "first_attempt": "Can the load always be kept at most two?",
+      "refinement": "Rounding a fractional bisection at every node proves this. A one-dimensional obstruction gives the same limiting load. Ask how rapidly the two bounds meet.",
+      "bounds": "For powers of two m ≥ 2 the scaled gap lies between 2 and 4m/(m+1). At m = 4 a planar example forces a larger load than the displayed collinear example.",
+      "targets": [
+        "asymptoticLoad"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1502.04027"
+      ]
+    },
+    {
+      "number": 100,
+      "module": "Arc",
+      "page": "one-empty-arc",
+      "area": "Limited independence and discrete moments",
+      "question": "Divide a circle into m equal half-open arcs. For every ε > 0 and all sufficiently large m, can we place at least √(2m³) − (5/4 + ε)m labeled random points so that any four are independent and uniform, yet exactly one of the m arcs is empty with probability one?",
+      "first_attempt": "How many points can we place if every four look independent but the circle must have a gap?",
+      "refinement": "A sparse mixture of occupancy profiles gives the leading term √(2m³). At a sequence of circle sizes, an integer-valued count forces a loss of at least (5/4 − o(1))m. Ask whether this covers the worst loss.",
+      "bounds": "The note gives a construction with √(2m³) − O(m^(5/4)) points and a lower bound of 5/4 on the limsup of the loss divided by m. With seven arcs the exact maximum is 14.",
+      "targets": [
+        "lastArc"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0801.0059",
+        "https://arxiv.org/abs/2407.18688"
+      ]
+    }
+  ]
+}
