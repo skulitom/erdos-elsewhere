@@ -1,8 +1,45 @@
 # Erdős Elsewhere
 
-Twenty-seven short mathematical questions in seven volumes. Each starts with an experiment, then asks for a sharp bound or a way to beat one. The collection borrows Paul Erdős’s taste for concrete questions. These are AI-assisted proposals, and none is attributed to Erdős.
+**31 questions in 8 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
-[Browse all twenty-seven on Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Lean proofs and checks](#what-has-been-checked) · [Dataset format](#use-the-dataset)
+[Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
+
+Open the downloaded HTML in a browser. Search by topic or ID, try the examples and save a standalone Lean file. Supporting results are tucked away so you can try each question first.
+
+## Latest volume · Shadows
+
+How different can two pictures be when they cast the same shadows in four directions?
+
+### [EE-028 · Rooks behind glass](notes/rook-shadows.md)
+
+Place n rooks on an n by n board, one in each row and column. Record the number of rooks on every diagonal in both directions, keeping the diagonals labeled. Let M(n) be the largest number of placements with identical records. Does (M(n)/n!)^(1/n) converge? Is 16^n M(n) ≥ n! for all sufficiently large n?
+
+### [EE-029 · Two paper cutouts](notes/paper-shapes.md)
+
+Two n by n pictures each have one nonempty interval of black cells in every row and column. In each picture consecutive rows share at least one black column. The pictures agree in their black counts on every row, column and diagonal of both slopes. Can they differ on more than half the board?
+
+### [EE-030 · Hidden edges](notes/hidden-edges.md)
+
+Call two binary n by n images twins when all row, column and both diagonal counts agree. Count the horizontal and vertical neighboring pairs of different colors in each image. Can the difference between these two counts reach 2n(n−1) − (14−ε)n for some fixed ε > 0 and arbitrarily large odd n?
+
+### [EE-031 · How many can you hide?](notes/hide-rooks.md)
+
+A board has n rooks, one per row and column. You know the position of every rook and choose which ones to cover. A friend sees the uncovered rooks and the original counts on every diagonal of both slopes. For every sufficiently large n, can you always hide at least n^(3/5) rooks while leaving a unique completion?
+
+## Complete collection
+
+| Volume | Subject | Problems |
+| --- | --- | --- |
+| [1. One Lap](catalog.md#volume-1) | Problems on a circle | [EE-001 to EE-003](data/one-lap.jsonl) |
+| [2. Cuts](catalog.md#volume-2) | Fair division | [EE-004 to EE-007](data/cuts.jsonl) |
+| [3. Repeat](catalog.md#volume-3) | Discrete dynamics | [EE-008 to EE-011](data/dynamics.jsonl) |
+| [4. Ballots](catalog.md#volume-4) | Social choice | [EE-012 to EE-015](data/ballots.jsonl) |
+| [5. Branches](catalog.md#volume-5) | Tree geometry | [EE-016 to EE-019](data/branches.jsonl) |
+| [6. Dice](catalog.md#volume-6) | Probability | [EE-020 to EE-023](data/dice.jsonl) |
+| [7. Words](catalog.md#volume-7) | Combinatorics on words | [EE-024 to EE-027](data/words.jsonl) |
+| [8. Shadows](catalog.md#volume-8) | Discrete tomography | [EE-028 to EE-031](data/shadows.jsonl) |
+
+## Original interactive volumes
 
 ## Volume 7 · Words
 
@@ -186,6 +223,8 @@ Estimate the mean height of a circular trail by taking 1, 2, 4, 8, … evenly sp
 
 **Candidate** means the question has a precise formulation and some preliminary analysis. Novelty, open status and difficulty have not been established. The notes link to related literature and give arguments that still need independent review.
 
+For Volume 8 onward, the [catalog](catalog.md) links each volume’s Lean files and experiments. Each worked note explains which parts are formalized.
+
 Each research target is defined as a proposition. No target is assumed as an axiom. [Words](Words), [Dice](Dice), [Branches](Branches), [Ballots](Ballots), [Repeat](Dynamics) and [Cuts](Cuts) place the supporting proofs after each question. One Lap separates its [questions](OneLap/Questions.lean) from [bounds](OneLap/Bounds.lean) and the [sampling example](OneLap/Witness.lean).
 
 | Topic | Lean 4 checks | Further arguments in the note |
@@ -228,6 +267,8 @@ Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and math
 lake exe cache get
 lake build
 python verify.py
+python collection.py --check
+python experiments/shadows.py
 python checks.py
 python cuts_checks.py
 python settings_check.py
@@ -238,7 +279,9 @@ python dice_checks.py
 python words_checks.py
 ```
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 226 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The last command runs Volume 8. Substitute any later script from [experiments](experiments) to replay that volume. `collection.py --check` verifies the offline reader and both indexes.
+
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 241 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -256,14 +299,14 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The seven UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 8 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
 from pathlib import Path
-
-rows = [json.loads(line) for name in ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice", "words") for line in
-        Path(f"data/{name}.jsonl").read_text(encoding="utf-8").splitlines()]
+from dataset import VOLUMES
+rows = [json.loads(line) for name in VOLUMES
+        for line in Path(f"data/{name}.jsonl").read_text(encoding="utf-8").splitlines()]
 print(rows[1]["question"])
 Path("Track.lean").write_text(rows[1]["lean_statement"], encoding="utf-8")
 ```
@@ -277,7 +320,7 @@ Run `lake env lean Track.lean` in this project to check the extracted statement.
 | `notes_url`, `references` | Worked note and links to related publications |
 | `lean_toolchain`, `lean_statement`, `lean_targets`, `supporting_lemmas` | Pinned version, independently compilable source, target names and proved supporting declarations |
 
-Edit [dataset.py](dataset.py) and the Lean sources, then run `python dataset.py` to regenerate the JSONL. The public entries have no hidden answers or independent test set.
+For Volumes 1–7 the English questions live in [dataset.py](dataset.py). Later volumes have [editorial files](volumes). After editing those or the Lean sources, run `python dataset.py` followed by `python collection.py` to regenerate the records, reader and indexes. The public entries have no hidden answers or independent test set.
 
 ## Corrections and reuse
 

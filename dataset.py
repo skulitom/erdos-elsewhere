@@ -1,5 +1,6 @@
 """Build the public JSONL from the questions and their Lean definitions."""
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -7,6 +8,18 @@ ROOT = Path(__file__).resolve().parent
 VOLUMES = ("one-lap", "cuts", "dynamics", "ballots", "branches", "dice", "words")
 MODULE_RANGES = ((7, "Cuts"), (11, "Dynamics"), (15, "Ballots"),
                  (19, "Branches"), (23, "Dice"), (27, "Words"))
+
+# From Volume 8 onward, each volume owns its own small editorial file.
+ADDITIONS = []
+for file in sorted((ROOT / "volumes").glob("*.json")):
+    v = json.loads(file.read_text(encoding="utf-8"))
+    assert v["volume"] == len(VOLUMES) + 1
+    start = MODULE_RANGES[-1][0] + 1
+    for i, record in enumerate(v["entries"], start):
+        assert record["number"] == i
+    ADDITIONS.append(v)
+    VOLUMES += (v["slug"],)
+    MODULE_RANGES += ((v["entries"][-1]["number"], v["library"]),)
 BASE = "https://github.com/skulitom/erdos-elsewhere/blob/main/"
 QUESTIONS = (ROOT / "OneLap/Questions.lean").read_text(encoding="utf-8")
 HEADER = QUESTIONS.split("namespace OneLap.", 1)[0]
@@ -511,8 +524,20 @@ def words():
         ["https://arxiv.org/abs/1004.1278"])
 
 
+def additional(volume):
+    for e in volume["entries"]:
+        source = (ROOT / volume["library"] / (e["module"]+".lean")).read_text(encoding="utf-8")
+        proofs = source.split("-- Supporting lemmas")[1]
+        lemmas = re.findall(r"^theorem (\w+) ", proofs, re.M)
+        assert lemmas and e["targets"] and e["references"]
+        assert not re.search(r"\b(sorry|admit|axiom|native_decide)\b", source)
+        yield row(e["number"], e["area"], e["page"], e["question"], e["first_attempt"],
+                  e["refinement"], e["bounds"], e["module"], e["targets"], lemmas, e["references"])
+
+
 if __name__ == "__main__":
-    collections = (one_lap(), cuts(), dynamics(), ballots(), branches(), dice(), words())
+    collections = (one_lap(), cuts(), dynamics(), ballots(), branches(), dice(), words(),
+                   *(additional(v) for v in ADDITIONS))
     for volume, rows in zip(VOLUMES, collections, strict=True):
         out = ROOT / "data" / f"{volume}.jsonl"
         data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)

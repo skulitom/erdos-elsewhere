@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erdős Elsewhere · A problem book</title>
+<style>
+:root{--ink:#13284d;--blue:#2045ac;--page:#fbfcff;--wash:#eaf1ff;--line:#b9c9e5;--gray:#526489;--gold:#ffd576;--sea:#16726c;font:17px/1.55 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1690px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button,a.btn{border:1px solid var(--line);padding:7px 14px;border-radius:6px;background:var(--page);font-weight:600;color:var(--blue);text-decoration:none}
+button:hover,a.btn:hover,summary:hover{background:var(--wash)}
+button:disabled{opacity:.47;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e38912;outline-offset:3px}
+a{color:var(--blue);text-underline-offset:4px}
+header{height:88px;padding:0 3vw;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:13px;align-items:center;font:700 clamp(26px,2.4vw,37px)/1 Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.045em}
+.brand svg{width:1.5em}
+.links,.row,.actions,.step{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.links{gap:26px;font-size:15px}
+.shell{display:grid;grid-template-columns:clamp(280px,23vw,345px) minmax(0,1fr)}
+aside{background:#f0f5ff;border-right:1px solid var(--line);padding:22px clamp(14px,1.6vw,28px) 0;position:sticky;top:0;max-height:100dvh;height:calc(100dvh - 88px);display:flex;flex-direction:column;font-size:15px}
+aside label{font-weight:600;margin-bottom:7px}
+aside input,aside select{padding:10px 11px;border:1px solid var(--line);border-radius:5px;width:100%;background:white;margin-bottom:10px;font-size:16px}
+aside nav{overflow:auto;margin:4px -9px 0;padding:0 9px 36px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+aside nav a{padding:10px 9px;display:flex;gap:10px;text-decoration:none;color:var(--ink);line-height:1.3;border-radius:5px}
+aside nav a:hover{background:#dce7fc}
+aside nav a[aria-current]{background:var(--blue);color:white}
+aside nav small{font-size:14px;font-variant-numeric:tabular-nums;opacity:.85}
+aside h3{font-size:15px;color:var(--gray);margin:18px 9px 5px}
+aside .row{font-size:14px;justify-content:space-between;color:var(--gray);gap:5px}
+aside .row button{border:0;text-decoration:underline;background:none;padding:4px}
+main{min-width:0;padding:clamp(20px,2.65vw,46px) clamp(24px,3.7vw,68px)}
+.step{justify-content:space-between;margin-bottom:32px;font-size:15px;color:var(--gray)}
+.step .actions{gap:7px}
+.step button{font-size:15px}
+.spread{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(312px,1fr);align-items:start;gap:clamp(26px,3vw,55px)}
+h1{font:700 clamp(38px,3.7vw,62px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:13px 0 21px;color:var(--ink);text-wrap:balance;overflow-wrap:break-word}
+#topic{font-size:16px;font-weight:600;color:var(--sea)}
+#question{font:clamp(20px,1.57vw,26px)/1.49 Cambria,Georgia,serif;margin:0 0 22px;overflow-wrap:anywhere}
+.actions{font-size:15px}
+figure{margin:0 auto;width:100%;max-width:550px}
+#drawing{background:#183a96;border-radius:10px;overflow:hidden;color:white}
+svg{display:block;width:100%}
+#drawing .row{justify-content:space-between;flex-wrap:nowrap;padding:15px 19px 8px}
+#drawing button{color:white;font-weight:700;font-size:20px;padding:0 11px 4px;background:transparent;border:1px solid #89a7ef;line-height:1.6}
+#drawing button:hover{background:#3257b6}
+#drawing strong{text-align:center;text-wrap:balance;line-height:1.2}
+#scene{display:grid;place-items:center}
+#slide{margin:10px 7% 19px;width:86%;accent-color:var(--gold);cursor:pointer;display:block}
+figcaption{font-size:15px;color:var(--gray);margin:12px 3px}
+details{border-top:1px solid var(--line)}
+details:first-child{margin-top:26px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-size:17px;padding:13px 6px 14px;font-weight:600;color:var(--blue)}
+.more{max-width:70ch;overflow-wrap:anywhere;padding:0 6px 12px}
+.more p{margin-top:4px}
+pre{font:15px/1.64 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ff;color:#162e64;padding:17px;border-radius:8px}
+#proofs{font:14px/1.7 Consolas,monospace}
+#legacy{background:var(--wash);padding:22px;border-radius:10px}
+#legacy p{font:21px/1.5 Cambria,Georgia,serif;margin:6px 0 12px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--gray);margin-top:23px}
+#menu,[hidden]{display:none!important}
+@media(max-width:1110px){
+ .spread{grid-template-columns:1fr}.shell{grid-template-columns:270px minmax(0,1fr)}.step{gap:12px;margin-bottom:16px}
+ header{height:70px}aside{height:calc(100dvh - 70px)}main{padding-top:20px}#question{margin-bottom:15px}
+}
+@media(max-width:800px){
+ .shell{display:block}aside{position:relative;height:auto;padding-bottom:12px;border:0;border-bottom:1px solid var(--line)}
+ aside nav{max-height:44vh}aside:not(.open),header .links{display:none}
+ #menu{display:block!important;font-size:15px}
+ header{padding:0 16px}.brand{gap:8px}
+ main{padding:19px clamp(16px,5vw,34px)}.step{gap:12px}.step>span{font-size:15px}
+ .step button,.actions .btn,.actions button{padding:7px 10px}.spread{gap:19px}
+ h1{font-size:clamp(33px,7.5vw,45px);margin:8px 0 15px}
+ .more{font-size:16px}.actions{gap:8px}
+}
+@media(max-width:390px){.brand{font-size:22px}.brand svg{width:31px}#menu{font-size:14px;padding:7px 9px}.step button{font-size:14px}.step .actions{gap:5px}#question{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/skulitom/erdos-elsewhere">
+    <svg aria-hidden="true" viewBox="0 0 54 50">
+      <path d="M6 9Q18 6 27 15Q36 6 48 9V41Q36 38 27 46Q18 38 6 41Z" fill="#2045ac"/>
+      <path d="M27 15V46M9 29Q26 6 44 31M14 20L39 36" stroke="white" stroke-width="1.6" fill="none"/>
+      <circle cx="14" cy="20" r="4" fill="#ffd576"/><circle cx="39" cy="36" r="4" fill="#ffd576"/>
+    </svg>Erdős Elsewhere
+  </a>
+  <div class="links"><a href="https://github.com/skulitom/erdos-elsewhere">GitHub</a><a href="https://huggingface.co/datasets/Skulitom/erdos-elsewhere">Hugging Face</a></div>
+  <button id="menu" aria-controls="contents" aria-expanded="false">Contents</button>
+</header>
+<div class="shell">
+  <aside id="contents">
+    <label for="search">Find a question</label>
+    <input type="search" placeholder="Topic, word or ID" id="search" autocomplete="off">
+    <select id="volume" aria-label="Filter by volume"><option value="">All volumes</option></select>
+    <div class="row"><span id="count" role="status"></span><button id="clear">Clear filters</button></div>
+    <nav id="entries" aria-label="Filtered questions"></nav>
+  </aside>
+  <main>
+    <div class="step">
+      <span id="issue"></span>
+      <div class="actions">
+        <button id="prev">← Previous</button><button id="random">Surprise me</button><button id="next">Next →</button>
+      </div>
+    </div>
+    <div class="spread">
+      <article>
+        <div id="topic"></div>
+        <h1 tabindex="-1" id="title"></h1>
+        <p id="question"></p>
+        <div class="actions"><a class="btn" id="download">Save Lean file</a><a id="note">Read the note ↗</a></div>
+      </article>
+      <figure>
+        <div id="drawing">
+          <div class="row"><button aria-label="Previous example" id="back">←</button><strong id="label"></strong><button aria-label="Next example" id="forward">→</button></div>
+          <div id="scene"></div>
+          <input id="slide" type="range" min="0" value="0" aria-label="Step through examples">
+        </div>
+        <figcaption id="caption" aria-live="polite"></figcaption>
+        <div id="legacy"><strong>How it started</strong><p id="origin"></p><a id="demo">Download the interactive volume</a></div>
+      </figure>
+    </div>
+    <div>
+      <details id="work"><summary>First ideas and bounds</summary>
+        <div class="more"><strong>Starting question</strong><p id="idea"></p><strong>Refinement</strong><p id="refined"></p><strong>What we know</strong><p id="bounds"></p></div>
+      </details>
+      <details><summary>Formal statement in Lean 4</summary><div class="more">
+        <div id="version"></div><pre id="lean"></pre><strong>Targets</strong><p id="targets"></p>
+      </div></details>
+      <details><summary>Supporting lemmas and related work</summary><div class="more">
+        <div id="proofs"></div><ul id="refs"></ul>
+      </div></details>
+    </div>
+    <footer>AI-assisted candidates. Novelty and open status remain unverified.<a href="https://github.com/skulitom/erdos-elsewhere/blob/main/LICENSE">MIT License</a></footer>
+  </main>
+</div>
+<script>
+"use strict";
+const rows=/*DATA*/;
+const $=id=>document.getElementById(id);
+const set=(id,text)=>{$(id).textContent=text;};
+const range=n=>Array.from({length:n},(_,i)=>i);
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const ivory="#f7fbff", teal="#7ce6d7", yellow="#ffd576", rose="#ff9f89", faint="#688bd4", dark="#12285e";
+const palette=[teal,yellow,rose,ivory,"#c2adff"];
+const rect=(x,y,w,h,c,r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const txt=(x,y,s,size=22,c=ivory,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+c+'" font-weight="600">'+esc(s)+'</text>';
+const line=(x,y,u,v,c=faint,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+function grid(g,cx,span){
+  const h=g.length,w=g[0].length,d=Math.min(span/w,298/h),left=cx-w*d/2,top=158-h*d/2;
+  const colors={"#":ivory,"+":yellow,"*":teal,"-":rose};
+  let s="";
+  for(let i=0;i<h;i++)for(let j=0;j<w;j++){
+    const x=left+j*d,y=top+i*d,c=g[i][j],pad=d<13?.45:1.25;
+    s+=rect(x+pad,y+pad,d-2*pad,d-2*pad,colors[c]||((i+j)%2?"#284da7":"#325bb6"),Math.min(3,d*.08));
+    if(c==="o"||c==="O")s+=dot(x+d/2,y+d/2,.32*d,c==="o"?ivory:yellow);
+    else if(!colors[c]&&c!==".")s+=txt(x+d/2,y+.69*d,c,.55*d);
+  }
+  return s;
+}
+
+function scene([type,a,b,c,d]){
+  if(type==="grid")return grid(a,250,458);
+  if(type==="pair")return grid(a,127,225)+grid(b,373,225);
+  if(type==="ribbon"){
+    const height=Math.min(74,290/a.length);
+    return a.map((row,i)=>{
+      const xsize=Math.min(58,450/row.length),y=158+height*(i-a.length/2);
+      return [...row].map((s,j)=>{
+        const x=250+xsize*(j-row.length/2);
+        return s===" "?"":rect(x+1,y+3,xsize-2,height-6,palette[s.charCodeAt(0)%5],4)+
+          txt(x+xsize/2,y+height/2+Math.min(xsize,height)*.19,s,Math.min(xsize,height)*.6,dark);
+      }).join("");
+    }).join("");
+  }
+  if(type==="bars"){
+    const low=Math.min(0,...a),high=Math.max(0,...a),dx=434/a.length;
+    const Y=x=>266-215*(x-low)/(high-low||1);
+    let s=line(27,Y(0),473,Y(0),ivory);
+    a.forEach((x,i)=>{
+      const pos=33+dx*(i+.5),w=Math.min(dx*.78,57);
+      s+=rect(pos-w/2,Math.min(Y(0),Y(x)),w,Math.abs(Y(x)-Y(0)),c?.includes(i)?rose:x<0?yellow:teal);
+      if(a.length<=16)s+=txt(pos,Y(x)+(x<0?21:-9),Number(x.toFixed(3)),Math.min(dx*.51,21));
+      if(b?.[i]!==undefined)s+=txt(pos,302,b[i],Math.min(dx*.52,19),yellow);
+    });return s;
+  }
+  if(type==="plot"){
+    const high=Math.max(...a.flat()),low=Math.min(...a.flat()),len=Math.max(...a.map(t=>t.length));
+    const Y=z=>259-210*(z-low)/(high-low||1), X=i=>64+i*397/Math.max(1,len-1);
+    let s="";
+    for(const val of [low,(low+high)/2,high])s+=line(65,Y(val),464,Y(val))+txt(57,Y(val)+6,Number(val.toFixed(3)),16,ivory,"end");
+    a.forEach((arr,k)=>arr.forEach((y,i)=>{
+      const col=palette[k%5];
+      if(i)s+=line(X(i-1),Y(arr[i-1]),X(i),Y(y),col,3);
+      if(len<37)s+=dot(X(i),Y(y),4,col);
+    }));
+    if(b)b.forEach((l,i)=>s+=txt(250+(i-(b.length-1)/2)*443/b.length,302,l,19,palette[i%5]));
+    return s;
+  }
+  if(type==="circle"){
+    return graph(range(a.length).map(i=>[Math.sin(2*Math.PI*i/a.length),Math.cos(2*Math.PI*i/a.length)]),b||[],a,c);
+  }
+  if(type==="path")return graph(a,range(a.length-1).map(i=>[i,i+1]),b,c);
+  if(type==="graph")return graph(a,b,c,d);
+  if(type==="segments"){
+    const high=Math.max(...a.flatMap(row=>row.map(z=>z[1]))),low=Math.min(0,...a.flatMap(row=>row.map(z=>z[0])));
+    const X=x=>64+(x-low)*396/(high-low||1),dy=Math.min(62,238/a.length);
+    let s="";
+    for(let k=0;k<=4;k++){
+      const t=low+(high-low)*k/4;
+      s+=line(X(t),23,X(t),278)+txt(X(t),302,Number(t.toFixed(2)),16);
+    }
+    for(const [i,row] of a.entries()){
+      const y=146+dy*(i-(a.length-1)/2);
+      if(b)s+=txt(54,y+6,b[i],17,ivory,"end");
+      for(const [u,v,color,label] of row){
+        s+=rect(X(u)+1,y-.36*dy,Math.max(1,X(v)-X(u)-2),dy*.72,palette[color%5],3);
+        if(label!==undefined&&X(v)-X(u)>18)s+=txt((X(u)+X(v))/2,y+5,label,Math.min(dy*.5,17),dark);
+      }
+    }
+    return s;
+  }
+  throw Error("Unknown diagram "+type);
+}
+function graph(points,edges,labels,colors){
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const u=Math.min(...xs),v=Math.min(...ys),w=Math.max(...xs)-u,h=Math.max(...ys)-v;
+  const scale=Math.min(405/(w||.001),236/(h||.001)),X=i=>250+(xs[i]-u-w/2)*scale,Y=i=>158-(ys[i]-v-h/2)*scale;
+  let s="",r=points.length>23?6:points.length>13?11:17;
+  for(const [i,j,k] of edges)s+=line(X(i),Y(i),X(j),Y(j),k===undefined?"#adc6ff":palette[k%5],3.5);
+  for(let i=0;i<points.length;i++){
+    const col=palette[(colors?.[i]??0)%5],label=labels?.[i];
+    s+=dot(X(i),Y(i),r+2,dark)+dot(X(i),Y(i),r,col);
+    if(label!==undefined)s+=txt(X(i),Y(i)+r*.37,label,Math.min(18,r*1.4/Math.max(1,String(label).length*.61)),dark);
+  }
+  return s;
+}
+let selected,filtered=rows,downloadURL;
+const volumes=new Map(rows.map(r=>[r.volume,r.name]));
+for(const [i,name] of volumes)$("volume").add(new Option(i+". "+name,i));
+function contents(){
+  const search=$("search").value.toLowerCase().trim().split(/\s+/),vol=+$("volume").value;
+  filtered=rows.filter(r=>{
+    const index=[r.id,r.name,r.title,r.area,r.question].join(" ").toLowerCase();
+    return (!vol||r.volume===vol)&&search.every(key=>index.includes(key));
+  });
+  set("count",filtered.length+" of "+rows.length+" questions");
+  const nav=$("entries");nav.replaceChildren();
+  let previous=0;
+  for(const r of filtered){
+    if(r.volume!==previous){
+      const h=document.createElement("h3");h.textContent=r.volume+". "+r.name;nav.append(h);previous=r.volume;
+    }
+    const a=document.createElement("a"),num=document.createElement("small");
+    a.href="#"+r.id;num.textContent=r.id.slice(3);a.append(num,document.createTextNode(r.title));
+    a.onclick=e=>{e.preventDefault();go(r);$("contents").classList.remove("open");$("menu").setAttribute("aria-expanded","false");};
+    if(r===selected)a.setAttribute("aria-current","page");nav.append(a);
+  }
+  if(!filtered.length)set("entries","No matches. Try a shorter search or clear the filters.");
+  for(const id of ["prev","next","random"])$(id).disabled=!filtered.length||(filtered.length===1&&filtered[0]===selected);
+}
+function display(r){
+  selected=r;document.title=r.id+" · "+r.title+" · Erdős Elsewhere";
+  set("topic",r.area);set("issue","Volume "+r.volume+" · "+r.name+" / "+r.id);
+  set("title",r.title);set("question",r.question);
+  for(const id of ["origin","idea"])set(id,r.first_attempt);
+  set("refined",r.refinement);set("bounds",r.bounds);set("lean",r.lean_statement);
+  set("version",r.lean_toolchain);set("targets",r.lean_targets.join(", "));
+  set("proofs",r.supporting_lemmas.join(" · "));
+  $("note").href=r.notes_url;
+  $("refs").replaceChildren(...r.references.map((url,i)=>{
+    const a=document.createElement("a"),li=document.createElement("li");
+    a.href=url;a.textContent="Source "+(i+1)+" · "+new URL(url).hostname;li.append(a);return li;
+  }));
+  for(const details of document.querySelectorAll("details"))details.open=false;
+  if(downloadURL)URL.revokeObjectURL(downloadURL);
+  downloadURL=URL.createObjectURL(new Blob([r.lean_statement],{type:"text/plain;charset=utf-8"}));
+  $("download").href=downloadURL;$("download").download=r.id.replace("-","")+".lean";
+  $("legacy").hidden=!!r.frames.length;$("drawing").hidden=$("caption").hidden=!r.frames.length;
+  if(r.frames.length){$("slide").max=r.frames.length-1;draw(0);}
+  else $("demo").href="https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/"+r.slug+".html";
+  contents();
+  const active=$("entries").querySelector("[aria-current]");
+  if(active){
+    const box=active.getBoundingClientRect(),nav=$("entries"),bounds=nav.getBoundingClientRect();
+    if(box.top<bounds.top||box.bottom>bounds.bottom)nav.scrollTop+=box.top-bounds.top-75;
+  }
+}
+function draw(i){
+  const [label,spec,caption]=selected.frames[i];
+  $("slide").value=i;set("label",label);set("caption",caption);
+  $("scene").innerHTML='<svg viewBox="0 0 500 316" role="img" aria-label="'+esc(label+". "+caption)+'">'+scene(spec)+'</svg>';
+  $("back").disabled=i===0;$("forward").disabled=i+1===selected.frames.length;
+}
+function go(r){
+  if(!r)return;
+  if(r!==selected)history.pushState(null,"","#"+r.id);
+  display(r);window.scrollTo(0,0);$("title").focus({preventScroll:true});
+}
+function walk(d){
+  const i=filtered.indexOf(selected),n=filtered.length;
+  go(filtered[i<0?(d>0?0:n-1):(i+n+d)%n]);
+}
+$("next").onclick=()=>walk(1);$("prev").onclick=()=>walk(-1);
+$("random").onclick=()=>{const a=filtered.filter(r=>r!==selected);go(a[Math.floor(Math.random()*a.length)]);};
+$("back").onclick=()=>draw(+$("slide").value-1);$("forward").onclick=()=>draw(+$("slide").value+1);
+$("slide").oninput=()=>draw(+$("slide").value);
+$("search").oninput=$("volume").onchange=contents;
+$("search").onkeydown=e=>{if(e.key==="Enter")$("entries").querySelector("a")?.click();};
+$("clear").onclick=()=>{$("search").value=$("volume").value="";contents();};
+$("menu").onclick=()=>$("menu").setAttribute("aria-expanded",$("contents").classList.toggle("open"));
+function openLink(){
+  display(rows.find(r=>r.id===location.hash.slice(1))||rows.find(r=>r.volume===rows.at(-1).volume));
+}
+window.addEventListener("hashchange",openLink);
+openLink();
+</script>
+</body>
+</html>

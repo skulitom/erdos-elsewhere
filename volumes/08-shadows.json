@@ -1,0 +1,75 @@
+{
+  "volume": 8,
+  "library": "Shadows",
+  "name": "Shadows",
+  "slug": "shadows",
+  "area": "Discrete tomography",
+  "blurb": "How different can two pictures be when they cast the same shadows in four directions?",
+  "entries": [
+    {
+      "number": 28,
+      "module": "Rooks",
+      "page": "rook-shadows",
+      "area": "Discrete tomography",
+      "question": "Place n rooks on an n by n board, one in each row and column. Record the number of rooks on every diagonal in both directions, keeping the diagonals labeled. Let M(n) be the largest number of placements with identical records. Does (M(n)/n!)^(1/n) converge? Is 16^n M(n) ≥ n! for all sufficiently large n?",
+      "first_attempt": "How many rook placements can look identical in diagonal X-rays?",
+      "refinement": "The leading n log n term is forced by counting the records. Divide by n! to see how much information each rook contributes.",
+      "bounds": "n!/64^n ≤ M(n) ≤ n!. Counting the possible histograms improves the lower exponential rate to 16/729. The first nine maxima are 1, 1, 1, 2, 2, 2, 2, 6, 12.",
+      "targets": [
+        "rate",
+        "frequent"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0506334"
+      ]
+    },
+    {
+      "number": 29,
+      "module": "Convex",
+      "page": "paper-shapes",
+      "area": "Convex polyominoes",
+      "question": "Two n by n pictures each have one nonempty interval of black cells in every row and column. In each picture consecutive rows share at least one black column. The pictures agree in their black counts on every row, column and diagonal of both slopes. Can they differ on more than half the board?",
+      "first_attempt": "How much of a connected shape can a scan get wrong?",
+      "refinement": "A small switch survives magnification. Requiring one interval on every horizontal and vertical line keeps the pictures geometrically simple at every scale.",
+      "bounds": "Half the area is attainable at all multiples of four. For n = 3, 4, 5, 6 the largest numbers of differing pixels are 0, 8, 8, 16.",
+      "targets": [
+        "half"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0012365X20301849"
+      ]
+    },
+    {
+      "number": 30,
+      "module": "Contrast",
+      "page": "hidden-edges",
+      "area": "Digital geometry",
+      "question": "Call two binary n by n images twins when all row, column and both diagonal counts agree. Count the horizontal and vertical neighboring pairs of different colors in each image. Can the difference between these two counts reach 2n(n−1) − (14−ε)n for some fixed ε > 0 and arbitrarily large odd n?",
+      "first_attempt": "Can a finely textured image and a nearly solid one give the same X-rays?",
+      "refinement": "Eight triangular regions give an example within a linear error of the absolute ceiling. Ask about the coefficient of that error.",
+      "bounds": "For odd n ≥ 5 a difference of 2(n−3)(n−5) is attainable. No pair exceeds 2n(n−2) for n ≥ 2.",
+      "targets": [
+        "beat"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0304397519300234"
+      ]
+    },
+    {
+      "number": 31,
+      "module": "Reveal",
+      "page": "hide-rooks",
+      "area": "Permutation reconstruction",
+      "question": "A board has n rooks, one per row and column. You know the position of every rook and choose which ones to cover. A friend sees the uncovered rooks and the original counts on every diagonal of both slopes. For every sufficiently large n, can you always hide at least n^(3/5) rooks while leaving a unique completion?",
+      "first_attempt": "How few actual positions does a scan need to pin down a board?",
+      "refinement": "Let the person choosing the clues see the entire board. The resulting guarantee lies between two different powers of n.",
+      "bounds": "At least √n can always be hidden. A counting argument limits the worst-board guarantee to e√3 n^(3/4). It is exactly six at both n = 8 and n = 9.",
+      "targets": [
+        "three_fifths"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0506334"
+      ]
+    }
+  ]
+}

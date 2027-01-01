@@ -1,4 +1,5 @@
 """Test the Lean snippets independently and audit the supporting declarations."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -19,6 +20,10 @@ def run(*args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-id", type=int, default=1,
+                        help="Only recheck standalone statements from this number on. All proofs are audited.")
+    args = parser.parse_args()
     run(sys.executable, "dataset.py", "--check")
     print(run("lake", "build").strip())
     rows = [json.loads(line) for volume in VOLUMES for line in
@@ -26,7 +31,8 @@ def main():
     assert len({r["id"] for r in rows}) == len(rows)
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as tmp:
         file = Path(tmp) / "Check.lean"
-        for row in rows:
+        assert 1 <= args.from_id <= len(rows)
+        for row in rows[args.from_id - 1:]:
             tests = "".join(f"#check {name}\n" for name in row["lean_targets"])
             file.write_text(row["lean_statement"] + tests, encoding="utf-8")
             print(row["id"], run("lake", "env", "lean", str(file)).strip(), flush=True)
