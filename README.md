@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**324 questions in 81 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**336 questions in 84 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Waiting
+## Latest volume · Radii
 
-An appointment runs early or late by a known amount. How much does it help to see the delay before choosing who goes next?
+Change the radii on the boundary of a square grid. Which changes travel farthest through the equations for orthogonal circles?
 
-### [EE-321 · Can observation beat the quietest first?](notes/quiet-appointments.md)
+### [EE-333 · Two large boundary circles](notes/two-large-circles.md)
 
-Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use each member of a finite multiset exactly once. Among all policies that may choose the next unused member after seeing the earlier outcomes, does the fixed nondecreasing order always minimize the expected sum of workloads immediately after the updates?
+On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. Give two noncorner boundary sites radius T > 1 and all other boundary sites radius one. For every n ≥ 2 is the largest possible center radius attained either at the midpoints of adjacent sides or at two neighboring sites on one side including its midpoint?
 
-### [EE-322 · What is the value of seeing one delay?](notes/closing-delay.md)
+### [EE-334 · A whole side grows](notes/large-wall.md)
 
-Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use each of 1,…,n once. For all large n can a policy that observes all past outcomes before choosing the next unused number lower the expected final workload by at least c n compared with every fixed order, for some absolute c > 0?
+On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. Give every site on the top edge radius T and the rest of the boundary radius one. If R(n,T) is the center radius, are there λ > 1 and C > 0 such that R(n,T)/λ^n approaches C for all large n and then all sufficiently large T depending on n?
 
-### [EE-323 · How costly is the largest spread first?](notes/late-overrun.md)
+### [EE-335 · A nonlinear point source](notes/circle-pulse.md)
 
-Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use a finite nonempty multiset of numbers at most M in a fixed order. Is the expected square of the final workload for the nonincreasing order at most M² above the minimum over permutations?
+On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. Set just the top midpoint to T and the rest of the boundary to one. Let h average its four neighbors inside, with boundary one at that midpoint and zero elsewhere. Does log(radius)/h approach a single constant in (2.49,2.50) uniformly on the middle square [n/2,3n/2]² for all large n and then all sufficiently large T depending on n?
 
-### [EE-324 · The chance of an empty queue](notes/clear-at-closing.md)
+### [EE-336 · A single notch in two large sides](notes/circle-notch.md)
 
-Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use each of 1,…,n once in a fixed order. Does the probability of finishing at zero in increasing order, divided by the maximum probability over all permutations, tend to one as n grows?
+On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. For n ≥ 2 set the top and left boundaries to T ≥ 1 except at (0,2n−1), and all remaining boundary sites to one, numbering from zero. Put D=4n−3. In the interior let e=0 in column 2n−1 and e=4n−2−i−j elsewhere. Is the ratio r(i,j)^D/T^e bounded above and away from zero by constants depending only on n?
 
 ## Complete collection
 
@@ -111,6 +111,9 @@ Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W�
 | [79. Stacks](catalog.md#volume-79) | Permutation dynamics | [EE-313 to EE-316](data/stacks.jsonl) |
 | [80. Slices](catalog.md#volume-80) | Convex geometry | [EE-317 to EE-320](data/slices.jsonl) |
 | [81. Waiting](catalog.md#volume-81) | Queueing theory | [EE-321 to EE-324](data/waiting.jsonl) |
+| [82. Petals](catalog.md#volume-82) | Knot theory | [EE-325 to EE-328](data/petals.jsonl) |
+| [83. Catalysts](catalog.md#volume-83) | Majorization | [EE-329 to EE-332](data/catalysts.jsonl) |
+| [84. Radii](catalog.md#volume-84) | Discrete conformal geometry | [EE-333 to EE-336](data/radii.jsonl) |
 
 ## Original interactive volumes
 
@@ -355,7 +358,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1439 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1488 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -373,7 +376,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 81 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 84 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

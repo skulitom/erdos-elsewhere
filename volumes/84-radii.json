@@ -1,0 +1,74 @@
+{
+  "volume": 84,
+  "library": "Radii",
+  "name": "Radii",
+  "slug": "radii",
+  "area": "Discrete conformal geometry",
+  "blurb": "Change the radii on the boundary of a square grid. Which changes travel farthest through the equations for orthogonal circles?",
+  "entries": [
+    {
+      "number": 333,
+      "module": "Pair",
+      "page": "two-large-circles",
+      "area": "Discrete conformal geometry",
+      "question": "On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. Give two noncorner boundary sites radius T > 1 and all other boundary sites radius one. For every n ≥ 2 is the largest possible center radius attained either at the midpoints of adjacent sides or at two neighboring sites on one side including its midpoint?",
+      "first_attempt": "Where should two large circles sit?",
+      "refinement": "Allow a choice between two competing shapes. Even on a small grid the winning arrangement can change with the radius contrast.",
+      "bounds": "Numerical searches over all placements at n = 2,3,4 and T = 2,16,10¹² find a winner of one of the two types. Lean proves local identities and uniqueness for fixed neighbors.",
+      "targets": [
+        "twoShapes"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0806.3833"
+      ]
+    },
+    {
+      "number": 334,
+      "module": "Wall",
+      "page": "large-wall",
+      "area": "Nonlinear potential theory",
+      "question": "On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. Give every site on the top edge radius T and the rest of the boundary radius one. If R(n,T) is the center radius, are there λ > 1 and C > 0 such that R(n,T)/λ^n approaches C for all large n and then all sufficiently large T depending on n?",
+      "first_attempt": "How large can one side make the center circle?",
+      "refinement": "For n = 1 the response saturates. Ask for an exponential law with a fixed prefactor across larger grids in the high-contrast regime.",
+      "bounds": "Iterating at T = 10²⁴ gives successive center-radius ratios near 1.373 at n = 10,11,12. Lean derives the one-interior-site saturation bound.",
+      "targets": [
+        "wallScale"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0806.3833"
+      ]
+    },
+    {
+      "number": 335,
+      "module": "Pulse",
+      "page": "circle-pulse",
+      "area": "Discrete conformal geometry",
+      "question": "On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. Set just the top midpoint to T and the rest of the boundary to one. Let h average its four neighbors inside, with boundary one at that midpoint and zero elsewhere. Does log(radius)/h approach a single constant in (2.49,2.50) uniformly on the middle square [n/2,3n/2]² for all large n and then all sufficiently large T depending on n?",
+      "first_attempt": "How far does the effect of one large boundary circle reach?",
+      "refinement": "Divide by the linear response to a unit pulse. Ask for the same limiting strength at all sites in a square of positive relative area.",
+      "bounds": "At T = 10³⁰ the numerical center ratios at n = 8,12,16,20 are 2.4843,2.4896,2.4915,2.4923. Lean checks the first-order equation about unit radii.",
+      "targets": [
+        "bulkPulse"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0806.3833"
+      ]
+    },
+    {
+      "number": 336,
+      "module": "Notch",
+      "page": "circle-notch",
+      "area": "Asymptotic geometry",
+      "question": "On {0,…,2n}² use positive radii. At each interior site impose x²(a+b+c+d) = ab(c+d)+cd(a+b), with x its radius and a,b,c,d the four side neighbors. For n ≥ 2 set the top and left boundaries to T ≥ 1 except at (0,2n−1), and all remaining boundary sites to one, numbering from zero. Put D=4n−3. In the interior let e=0 in column 2n−1 and e=4n−2−i−j elsewhere. Is the ratio r(i,j)^D/T^e bounded above and away from zero by constants depending only on n?",
+      "first_attempt": "Can removing one large boundary circle change the growth exponent at the center?",
+      "refinement": "Predict an entire array of exponents, including a bounded column. The multiplicative bounds are stronger than convergence of the logarithmic slopes.",
+      "bounds": "At T = 10⁶⁴ the numerical center slopes for n = 2,3,4 are 0.40043, 0.44520, 0.46246, near 2/5,4/9,6/13. Lean checks the exponent range and a local polynomial comparison.",
+      "targets": [
+        "notchedWall"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0806.3833"
+      ]
+    }
+  ]
+}

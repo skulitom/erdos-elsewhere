@@ -1068,3 +1068,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-322 | [What is the value of seeing one delay?](notes/closing-delay.md) | Adaptive scheduling | 5 |
 | EE-323 | [How costly is the largest spread first?](notes/late-overrun.md) | Reflected random walks | 5 |
 | EE-324 | [The chance of an empty queue](notes/clear-at-closing.md) | First passage | 5 |
+
+## Volume 82
+
+**Petals** · Pass through the center at a different height each time. Which orders make the Casson invariant large, and how sensitive is it to one crossing change?
+
+[Lean](Petals) · [Experiments](experiments/petals.py) · [Records](data/petals.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-325 | [Two isolated spirals](notes/petal-spirals.md) | Knot theory | 4 |
+| EE-326 | [Choosing the crossing to change](notes/petal-switch.md) | Knot diagrams | 4 |
+| EE-327 | [Missing coefficients](notes/petal-gaps.md) | Knot invariants | 4 |
+| EE-328 | [A swap the invariant cannot hear](notes/petal-silence.md) | Random knots | 4 |
+
+## Volume 83
+
+**Catalysts** · Multiply two lists by the same helper list to settle a failed comparison. How small can a helper be, and can it work for many pairs at once?
+
+[Lean](Catalysts) · [Experiments](experiments/catalysts.py) · [Records](data/catalysts.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-329 | [The price of a two-entry catalyst](notes/small-catalyst.md) | Majorization | 4 |
+| EE-330 | [How many ratios cover every comparison?](notes/catalyst-menu.md) | Extremal combinatorics | 4 |
+| EE-331 | [One helper for everyone](notes/common-catalyst.md) | Catalytic majorization | 4 |
+| EE-332 | [Three copies or four?](notes/three-or-four.md) | Tensor powers | 5 |
+
+## Volume 84
+
+**Radii** · Change the radii on the boundary of a square grid. Which changes travel farthest through the equations for orthogonal circles?
+
+[Lean](Radii) · [Experiments](experiments/radii.py) · [Records](data/radii.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-333 | [Two large boundary circles](notes/two-large-circles.md) | Discrete conformal geometry | 4 |
+| EE-334 | [A whole side grows](notes/large-wall.md) | Nonlinear potential theory | 4 |
+| EE-335 | [A nonlinear point source](notes/circle-pulse.md) | Discrete conformal geometry | 4 |
+| EE-336 | [A single notch in two large sides](notes/circle-notch.md) | Asymptotic geometry | 4 |

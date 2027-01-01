@@ -115,11 +115,14 @@ configs:
           - data/stacks.jsonl
           - data/slices.jsonl
           - data/waiting.jsonl
+          - data/petals.jsonl
+          - data/catalysts.jsonl
+          - data/radii.jsonl
 ---
 
 # Erdős Elsewhere
 
-324 AI-assisted mathematical research questions in 81 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+336 AI-assisted mathematical research questions in 84 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -210,6 +213,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [79. Stacks](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-79) | Permutation dynamics | [EE-313](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stack-circle.md) · [EE-314](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stack-compass.md) · [EE-315](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stack-thirds.md) · [EE-316](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stack-collisions.md) |
 | [80. Slices](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-80) | Convex geometry | [EE-317](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/wide-cube.md) · [EE-318](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/thin-cube.md) · [EE-319](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cube-overtakes.md) · [EE-320](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/slice-fingerprint.md) |
 | [81. Waiting](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-81) | Queueing theory | [EE-321](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/quiet-appointments.md) · [EE-322](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/closing-delay.md) · [EE-323](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/late-overrun.md) · [EE-324](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clear-at-closing.md) |
+| [82. Petals](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-82) | Knot theory | [EE-325](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/petal-spirals.md) · [EE-326](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/petal-switch.md) · [EE-327](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/petal-gaps.md) · [EE-328](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/petal-silence.md) |
+| [83. Catalysts](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-83) | Majorization | [EE-329](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/small-catalyst.md) · [EE-330](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/catalyst-menu.md) · [EE-331](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/common-catalyst.md) · [EE-332](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/three-or-four.md) |
+| [84. Radii](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-84) | Discrete conformal geometry | [EE-333](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-large-circles.md) · [EE-334](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/large-wall.md) · [EE-335](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/circle-pulse.md) · [EE-336](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/circle-notch.md) |
 
 ## Load a question
 
@@ -221,7 +227,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 324 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 336 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -235,6 +241,6 @@ The single public split contains 324 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 324 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1439 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 336 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1488 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

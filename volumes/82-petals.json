@@ -1,0 +1,76 @@
+{
+  "volume": 82,
+  "library": "Petals",
+  "name": "Petals",
+  "slug": "petals",
+  "area": "Knot theory",
+  "blurb": "Pass through the center at a different height each time. Which orders make the Casson invariant large, and how sensitive is it to one crossing change?",
+  "entries": [
+    {
+      "number": 325,
+      "module": "Spiral",
+      "page": "petal-spirals",
+      "area": "Knot theory",
+      "question": "For a permutation of the heights 0,…,2n, use them in traversal order in a (2n+1)-petal knot diagram. Let C be the coefficient of z² in its Conway polynomial. For n ≥ 2 is C equal to binomial(n+2,4) for the cyclic arithmetic orders of step n or n+1 modulo 2n+1, and at most binomial(n+2,4)−(n−1) for every other order?",
+      "first_attempt": "Which height permutations make the Casson invariant largest?",
+      "refinement": "Ask for a gap as well as the maximum. The two proposed orders differ by reversing the traversal, with arbitrary starting point.",
+      "bounds": "With the first height fixed at zero the two spirals alone win at 5,7,9,11 petals, scoring 1,5,15,35. Lean checks both seven-petal spirals and a score of three.",
+      "targets": [
+        "isolated"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1411.3308"
+      ]
+    },
+    {
+      "number": 326,
+      "module": "Descent",
+      "page": "petal-switch",
+      "area": "Knot diagrams",
+      "question": "For a permutation of the heights 0,…,2n, use them in traversal order in a (2n+1)-petal knot diagram. Let C be the coefficient of z² in its Conway polynomial. For n ≥ 2, must there be some j in 0,…,2n−1 such that exchanging heights j and j+1 decreases C by at most n−1, counting an increase as a negative decrease?",
+      "first_attempt": "What damage can one crossing change do?",
+      "refinement": "Choose the exchange after seeing the whole diagram. The labels exchanged must be consecutive heights, even if their visits are far apart.",
+      "bounds": "At 5, 7 and 9 petals the largest possible minimum drop is 1, 2 and 3 respectively. Lean checks every choice on a seven-petal spiral.",
+      "targets": [
+        "gentleChoice"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1411.3308",
+        "https://arxiv.org/abs/1706.06571"
+      ]
+    },
+    {
+      "number": 327,
+      "module": "Missing",
+      "page": "petal-gaps",
+      "area": "Knot invariants",
+      "question": "For a permutation of the heights 0,…,2n, use them in traversal order in a (2n+1)-petal knot diagram. Let C be the coefficient of z² in its Conway polynomial. Fix n ≥ 2 and arrange all attainable values of C in increasing order, without repetitions. Are consecutive entries at most n−1 apart?",
+      "first_attempt": "Do the diagrams realize every integer between their extreme values?",
+      "refinement": "Four is missing at seven petals even though three and five occur. Allow gaps and ask for a bound on the largest one.",
+      "bounds": "The largest gaps are 1,2,3,4 for 5,7,9,11 petals. Lean checks attainable values on both sides of zero and the pair bracketing four at seven petals.",
+      "targets": [
+        "noWideGap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1411.3308"
+      ]
+    },
+    {
+      "number": 328,
+      "module": "Chance",
+      "page": "petal-silence",
+      "area": "Random knots",
+      "question": "For a uniformly random permutation of the heights 0,…,2n, use them in traversal order in a (2n+1)-petal knot diagram. Let C be the coefficient of z² in its Conway polynomial. Let p_n be the probability that exchanging heights zero and one leaves C unchanged. Does n p_n tend to a finite positive limit?",
+      "first_attempt": "How often does a crossing change leave the Casson invariant fixed?",
+      "refinement": "Use a specified pair of adjacent heights. Count equality of one invariant, so a silent change need not preserve the knot.",
+      "bounds": "Exact counts give n p_n approximately 2.308 at n = 4, 2.694 at n = 8 and 2.956 at n = 18. Lean checks the five-petal count with height zero at the start.",
+      "targets": [
+        "silentLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1706.06571",
+        "https://arxiv.org/abs/1411.3308"
+      ]
+    }
+  ]
+}
