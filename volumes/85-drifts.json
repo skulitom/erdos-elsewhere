@@ -1,0 +1,75 @@
+{
+  "volume": 85,
+  "library": "Drifts",
+  "name": "Drifts",
+  "slug": "drifts",
+  "area": "Markov chains",
+  "blurb": "Give half a ring a clockwise bias and the rest a counterclockwise one. A target drawn from equilibrium can be easy to find even when one round trip takes an age.",
+  "entries": [
+    {
+      "number": 337,
+      "module": "Basin",
+      "page": "single-drift",
+      "area": "Markov chains",
+      "question": "Label m sites of a 2m-cycle + and m sites −. A walk steps clockwise with probability 2/3 at + and 1/3 at −, and otherwise steps counterclockwise. Let K be the mean number of steps to first hit a target when start and target are independent stationary draws, counting zero for a match. For every m ≥ 2 does one consecutive block of each sign minimize K?",
+      "first_attempt": "Where should the arrows point for the fastest search?",
+      "refinement": "Use a target drawn from equilibrium. A rare site can be extremely hard to reach without contributing much to this average.",
+      "bounds": "Enumeration through m = 9 favors one block per sign. At m = 4 its K is 97/10, while alternating signs give 47/4. Lean checks these values.",
+      "targets": [
+        "singleBasin"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1208.4716",
+        "https://arxiv.org/abs/1109.0832"
+      ]
+    },
+    {
+      "number": 338,
+      "module": "Peaks",
+      "page": "double-drift",
+      "area": "Extremal random walks",
+      "question": "Label m sites of a 2m-cycle + and m sites −. A walk steps clockwise with probability 2/3 at + and 1/3 at −, and otherwise steps counterclockwise. Let K be the mean number of steps to first hit a target when start and target are independent stationary draws, counting zero for a match. For m ≥ 4 is K maximized by a run of ⌊m/2⌋ pluses, as many minuses, a run of ⌈m/2⌉ pluses and as many minuses, in that cyclic order?",
+      "first_attempt": "How slowly can a stationary search run?",
+      "refinement": "A long climb followed by a long descent creates concentration. Split the climb in two so the walker may have to cross a valley to find a typical target.",
+      "bounds": "Exact enumeration agrees for m = 4,…,9. Lean checks the exception at m = 3 and the proposed value 101/8 at m = 4.",
+      "targets": [
+        "twinBasins"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1208.4716"
+      ]
+    },
+    {
+      "number": 339,
+      "module": "Range",
+      "page": "drift-range",
+      "area": "Reversible chains",
+      "question": "Label m sites of a 2m-cycle + and m sites −. A walk steps clockwise with probability 2/3 at + and 1/3 at −, and otherwise steps counterclockwise. Let K be the mean number of steps to first hit a target when start and target are independent stationary draws, counting zero for a match. If H is the maximum absolute excess of one sign over the other on any contiguous cyclic arc, is 2(H+1)K ≥ 3m²−1 for every m ≥ 2?",
+      "first_attempt": "Can search time be linear in ring size without a long net drift?",
+      "refinement": "Measure the largest imbalance over every arc. The proposed inequality would force linear imbalance whenever K grows only linearly.",
+      "bounds": "For m = 2,…,9 the minimum of 2(H+1)K equals 3m²−1, attained by alternating signs. Lean checks equality at m = 3 and a height-range example.",
+      "targets": [
+        "heightPrice"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1208.4716"
+      ]
+    },
+    {
+      "number": 340,
+      "module": "Return",
+      "page": "drift-return",
+      "area": "Heat kernels",
+      "question": "Label m sites of a 2m-cycle + and m sites −. A walk steps clockwise with probability 2/3 at + and 1/3 at −, and otherwise steps counterclockwise. Start uniformly. Let P_m be the largest possible probability of being back at the initial site after exactly 2m steps, optimizing over all placements. Does P_m log₂(m) tend to one?",
+      "first_attempt": "How much of the initial position survives after one step per site?",
+      "refinement": "Use a fixed observation time and the uniform starting law. The conjectured scale comes from many smaller attracting regions.",
+      "bounds": "The maximizing words through m = 9 include three repeats of +++--- at m = 9. Lean checks exact return counts at four and eight sites.",
+      "targets": [
+        "logReturns"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1109.0832"
+      ]
+    }
+  ]
+}

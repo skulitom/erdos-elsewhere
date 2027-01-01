@@ -1107,3 +1107,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-334 | [A whole side grows](notes/large-wall.md) | Nonlinear potential theory | 4 |
 | EE-335 | [A nonlinear point source](notes/circle-pulse.md) | Discrete conformal geometry | 4 |
 | EE-336 | [A single notch in two large sides](notes/circle-notch.md) | Asymptotic geometry | 4 |
+
+## Volume 85
+
+**Drifts** · Give half a ring a clockwise bias and the rest a counterclockwise one. A target drawn from equilibrium can be easy to find even when one round trip takes an age.
+
+[Lean](Drifts) · [Experiments](experiments/drifts.py) · [Records](data/drifts.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-337 | [A single attracting region](notes/single-drift.md) | Markov chains | 5 |
+| EE-338 | [Two peaks on a ring](notes/double-drift.md) | Extremal random walks | 4 |
+| EE-339 | [The price of a shallow landscape](notes/drift-range.md) | Reversible chains | 4 |
+| EE-340 | [Return at one circuit’s length](notes/drift-return.md) | Heat kernels | 4 |
+
+## Volume 86
+
+**Promotion** · Slide the smallest entry out of a tableau, then repeat. How long until it returns, and what can an observer at the last entry learn?
+
+[Lean](Promotion) · [Experiments](experiments/promotion.py) · [Records](data/promotion.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-341 | [A long cycle in two rows](notes/long-promotion.md) | Algebraic combinatorics | 5 |
+| EE-342 | [How often does the slide drop?](notes/promotion-exits.md) | Orbit statistics | 4 |
+| EE-343 | [A row sum that oscillates](notes/promotion-spread.md) | Dynamical combinatorics | 5 |
+| EE-344 | [Watching the largest label](notes/promotion-sensor.md) | Symbolic dynamics | 4 |
+
+## Volume 87
+
+**Snakes** · Walk through squares without letting distant steps share a side. Corner contacts can seal rooms even though the adjacency graph stays a path.
+
+[Lean](Snakes) · [Experiments](experiments/snakes.py) · [Records](data/snakes.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-345 | [A path around almost half as many holes](notes/snake-boundary.md) | Extremal geometry | 4 |
+| EE-346 | [The price of a bend](notes/snake-bends.md) | Discrete curvature | 4 |
+| EE-347 | [A hole at every step](notes/snake-burst.md) | Geometric growth | 5 |
+| EE-348 | [How long can the closing loops be?](notes/snake-span.md) | Geometric inequalities | 5 |

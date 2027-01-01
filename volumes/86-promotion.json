@@ -1,0 +1,74 @@
+{
+  "volume": 86,
+  "library": "Promotion",
+  "name": "Promotion",
+  "slug": "promotion",
+  "area": "Young tableaux",
+  "blurb": "Slide the smallest entry out of a tableau, then repeat. How long until it returns, and what can an observer at the last entry learn?",
+  "entries": [
+    {
+      "number": 341,
+      "module": "Long",
+      "page": "long-promotion",
+      "area": "Algebraic combinatorics",
+      "question": "In a word of T and B with no prefix containing more B than T, mark the first nonempty prefix with equal counts. Delete the initial T. If marked, change the B that ended that prefix to T and append B. Otherwise append T. Among words with m+2 T and m B, for m ≥ 6 is the largest least positive return time 4m²−2m−18, attained by T^(m−1) B T BB TT B^(m−3)?",
+      "first_attempt": "How slowly can a two-row tableau return under promotion?",
+      "refinement": "Hold the difference of the row lengths at two while both grow. Give a proposed longest orbit as well as a bound.",
+      "bounds": "Enumeration agrees from m = 6 through 13. The candidate word has the predicted period through m = 74. Lean checks its first return at m = 6.",
+      "targets": [
+        "longest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2510.03671"
+      ]
+    },
+    {
+      "number": 342,
+      "module": "Exits",
+      "page": "promotion-exits",
+      "area": "Orbit statistics",
+      "question": "In a word of T and B with no prefix containing more B than T, mark the first nonempty prefix with equal counts. Delete the initial T. If marked, change the B that ended that prefix to T and append B. Otherwise append T. With m+k T and m B for positive m,k, is the fraction of moves appending B in one full orbit always at most m/(m+k)?",
+      "first_attempt": "Can the largest label spend almost all its time in the bottom row?",
+      "refinement": "Measure the proportion on each orbit separately. The word consisting of every T followed by every B suggests the constant.",
+      "bounds": "Enumeration attains the bound for 1 ≤ k ≤ 5 and 2 ≤ m ≤ 8. Lean checks two different proportions at m = 3 and k = 2.",
+      "targets": [
+        "exitBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2510.03671"
+      ]
+    },
+    {
+      "number": 343,
+      "module": "Spread",
+      "page": "promotion-spread",
+      "area": "Dynamical combinatorics",
+      "question": "In a word of T and B with no prefix containing more B than T, mark the first nonempty prefix with equal counts. Delete the initial T. If marked, change the B that ended that prefix to T and append B. Otherwise append T. With m+2 T and m B, score a word by the sum of the one-based positions of B. For each m ≥ 2, is the greatest score difference between two words on the same orbit ⌈(m+1)(m+2)/3⌉?",
+      "first_attempt": "How far can the bottom row of a tableau wander?",
+      "refinement": "Distinguish the oscillation within one orbit from the unrestricted range over a fixed shape.",
+      "bounds": "The largest swings for m = 2 through 13 are 4, 7, 10, 14, 19, 24, 30, 37, 44, 52, 61, 70. Lean checks a swing of 14 at m = 5.",
+      "targets": [
+        "spread"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2510.03671"
+      ]
+    },
+    {
+      "number": 344,
+      "module": "Sensor",
+      "page": "promotion-sensor",
+      "area": "Symbolic dynamics",
+      "question": "In a word of T and B with no prefix containing more B than T, mark the first nonempty prefix with equal counts. Delete the initial T. If marked, change the B that ended that prefix to T and append B. Otherwise append T. With m+2 T and m B, record the last letter initially and after every move forever. Do constants C,d in the natural numbers bound the number of starting words giving any one record by C·m^d for all m ≥ 1?",
+      "first_attempt": "Does observing the largest label determine the tableau?",
+      "refinement": "Allow entire families of initial states, including different phases of one orbit. Ask about a polynomial bound after uniqueness fails.",
+      "bounds": "The largest multiplicities from m = 7 through 13 are 1, 2, 2, 3, 3, 4, 6. Lean proves equality of the infinite records of two distinct words.",
+      "targets": [
+        "polynomial"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2510.03671"
+      ]
+    }
+  ]
+}

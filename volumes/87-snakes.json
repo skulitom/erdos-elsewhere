@@ -1,0 +1,74 @@
+{
+  "volume": 87,
+  "library": "Snakes",
+  "name": "Snakes",
+  "slug": "snakes",
+  "area": "Planar topology",
+  "blurb": "Walk through squares without letting distant steps share a side. Corner contacts can seal rooms even though the adjacency graph stays a path.",
+  "entries": [
+    {
+      "number": 345,
+      "module": "Boundary",
+      "page": "snake-boundary",
+      "area": "Extremal geometry",
+      "question": "A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. Holes are bounded components of its planar complement. For every real ε > 0 and all sufficiently large n, can an n-square snake have h holes with (n−2h)² ≤ (6+ε)n?",
+      "first_attempt": "Can long snakes enclose many rooms?",
+      "refinement": "A perimeter count forces a loss on the square-root scale. Ask if eliminating every branch still permits the smallest leading loss.",
+      "bounds": "The perimeter inequality gives (n−2h)²+1 ≥ 2n+8h. Search finds four holes at 18 squares. Lean checks this snake and the algebraic bound.",
+      "targets": [
+        "boundaryCost"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1807.10231"
+      ]
+    },
+    {
+      "number": 346,
+      "module": "Bends",
+      "page": "snake-bends",
+      "area": "Discrete curvature",
+      "question": "A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. Holes are bounded components of its planar complement. If t is the number of direction changes and h the number of holes, is there a constant c > 0 such that t ≥ 2h + c√h for every snake with sufficiently many holes?",
+      "first_attempt": "Can we surround rooms using just a few turns?",
+      "refinement": "Charge turns rather than length. Arbitrarily long straight corridors are free, so an area estimate alone loses its force.",
+      "bounds": "Counting contact ends gives 2h ≤ t+4. Through 22 squares the minimum turns observed at h = 1, 2, 3, 4, 5 are 3, 6, 9, 12, 15. Lean checks examples and a local turning identity.",
+      "targets": [
+        "bendLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1910.10342"
+      ]
+    },
+    {
+      "number": 347,
+      "module": "Burst",
+      "page": "snake-burst",
+      "area": "Geometric growth",
+      "question": "A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. Holes are bounded components of its planar complement. Add the squares in order. For every k ≥ 3, is 3k+10 the least length in squares for which the last k additions each increase the hole count?",
+      "first_attempt": "How fast can a growing snake close rooms?",
+      "refinement": "Ask for consecutive successful moves. A final move creating two holes still counts as only one success.",
+      "bounds": "Exhaustion through length 22 gives the first three-step burst at 19 and the first four-step burst at 22. A construction works through k = 60. Lean checks the two short bursts.",
+      "targets": [
+        "shortest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1807.10231"
+      ]
+    },
+    {
+      "number": 348,
+      "module": "Span",
+      "page": "snake-span",
+      "area": "Geometric inequalities",
+      "question": "A snake is a sequence of distinct closed unit grid squares with two squares sharing an edge exactly when consecutive. For every pair of squares meeting only at a corner and more than two steps apart, add their index difference to S. Is 6S ≤ n² for every snake of n squares?",
+      "first_attempt": "How far apart in time can spatially close squares be?",
+      "refinement": "Ignore ordinary bends and weight every remaining corner contact by the path length between its endpoints. Look for a sharp universal coefficient.",
+      "bounds": "Enumeration through 21 squares respects the bound. The burst examples suggest S/n² approaching 1/6. Lean checks the two base cases and the algebra of the suggested deficits.",
+      "targets": [
+        "totalBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1910.10342"
+      ]
+    }
+  ]
+}
