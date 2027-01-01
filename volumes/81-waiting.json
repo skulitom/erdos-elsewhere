@@ -1,0 +1,74 @@
+{
+  "volume": 81,
+  "library": "Waiting",
+  "name": "Waiting",
+  "slug": "waiting",
+  "area": "Queueing theory",
+  "blurb": "An appointment runs early or late by a known amount. How much does it help to see the delay before choosing who goes next?",
+  "entries": [
+    {
+      "number": 321,
+      "module": "Schedule",
+      "page": "quiet-appointments",
+      "area": "Stochastic scheduling",
+      "question": "Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use each member of a finite multiset exactly once. Among all policies that may choose the next unused member after seeing the earlier outcomes, does the fixed nondecreasing order always minimize the expected sum of workloads immediately after the updates?",
+      "first_attempt": "Which order minimizes the total delay?",
+      "refinement": "Allow policies to branch after every coin toss. Charge the final workload as well, so the last appointment cannot absorb variation for free.",
+      "bounds": "Exact dynamic programming finds no better adaptive policy for multisets of up to nine elements in 1,…,7 or the lists 1,…,n through n = 14. Lean checks three fixed orders and validity of the fixed policy.",
+      "targets": [
+        "quietFirst"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.01467"
+      ]
+    },
+    {
+      "number": 322,
+      "module": "Closing",
+      "page": "closing-delay",
+      "area": "Adaptive scheduling",
+      "question": "Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use each of 1,…,n once. For all large n can a policy that observes all past outcomes before choosing the next unused number lower the expected final workload by at least c n compared with every fixed order, for some absolute c > 0?",
+      "first_attempt": "How much can feedback help at closing time?",
+      "refinement": "Charge only the final workload. The reference point is the best fixed permutation, which itself need not be increasing.",
+      "bounds": "At n = 6,7,8,9 the gains times 2^n are 1,6,20,57 by exact optimization. Lean verifies the contingent schedule at six and its gain over a particular order.",
+      "targets": [
+        "linearSaving"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.01467"
+      ]
+    },
+    {
+      "number": 323,
+      "module": "Overrun",
+      "page": "late-overrun",
+      "area": "Reflected random walks",
+      "question": "Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use a finite nonempty multiset of numbers at most M in a fixed order. Is the expected square of the final workload for the nonincreasing order at most M² above the minimum over permutations?",
+      "first_attempt": "Does decreasing order minimize the second moment of the closing delay?",
+      "refinement": "An exchange of types 3 and 2 in a five-step example disproves exact optimality. Seek an additive bound that does not grow with the number of appointments.",
+      "bounds": "The orders 53322 and 53232 give 1083/32 and 1081/32. Lean verifies both second moments and the one-step identity behind the comparison.",
+      "targets": [
+        "overrunLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.01467"
+      ]
+    },
+    {
+      "number": 324,
+      "module": "Empty",
+      "page": "clear-at-closing",
+      "area": "First passage",
+      "question": "Start at workload W = 0. Using a positive integer a updates W to W+a or max(0,W−a) by a fresh fair coin. Use each of 1,…,n once in a fixed order. Does the probability of finishing at zero in increasing order, divided by the maximum probability over all permutations, tend to one as n grows?",
+      "first_attempt": "How often can the queue finish completely clear?",
+      "refinement": "A small rearrangement can improve the probability. Ask whether increasing order loses only a vanishing relative fraction, allowing the probabilities themselves to vanish.",
+      "bounds": "At n = 6,…,10 the maximal numbers of successful sign words are 24,47,87,167,317. Lean checks the improvement from 23 to 24 on six appointments.",
+      "targets": [
+        "clearRatio"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.01467"
+      ]
+    }
+  ]
+}

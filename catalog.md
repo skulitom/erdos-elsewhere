@@ -1029,3 +1029,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-310 | [Where does a corner make itself felt?](notes/corner-reach.md) | Spatial correlations | 5 |
 | EE-311 | [A broken diagonal of forbidden squares](notes/rook-cracks.md) | Extremal statistical mechanics | 5 |
 | EE-312 | [Do even and odd sets almost cancel?](notes/rook-parity.md) | Signed enumeration | 4 |
+
+## Volume 79
+
+**Stacks** · Cut a deck on a circle, switch the direction of a stack or count how often two passes give the same output.
+
+[Lean](Stacks) · [Experiments](experiments/stacks.py) · [Records](data/stacks.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-313 | [The most stubborn circular deck](notes/stack-circle.md) | Permutation dynamics | 4 |
+| EE-314 | [Either end of the stack](notes/stack-compass.md) | Sorting algorithms | 5 |
+| EE-315 | [Two mistakes at the thirds](notes/stack-thirds.md) | Enumerative combinatorics | 4 |
+| EE-316 | [Agreement across directions](notes/stack-collisions.md) | Probabilistic combinatorics | 5 |
+
+## Volume 80
+
+**Slices** · Cut a cube with a plane whose normal uses distinct integers. Which cuts are widest, and how close can two different volumes get?
+
+[Lean](Slices) · [Experiments](experiments/slices.py) · [Records](data/slices.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-317 | [The thickest integer cut](notes/wide-cube.md) | Convex geometry | 4 |
+| EE-318 | [A single gap for the thinnest cut](notes/thin-cube.md) | Asymptotic convex geometry | 4 |
+| EE-319 | [Which slice overtakes the other?](notes/cube-overtakes.md) | Geometric tomography | 5 |
+| EE-320 | [Can one volume reveal the normal?](notes/slice-fingerprint.md) | Discrete geometry | 5 |
+
+## Volume 81
+
+**Waiting** · An appointment runs early or late by a known amount. How much does it help to see the delay before choosing who goes next?
+
+[Lean](Waiting) · [Experiments](experiments/waiting.py) · [Records](data/waiting.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-321 | [Can observation beat the quietest first?](notes/quiet-appointments.md) | Stochastic scheduling | 4 |
+| EE-322 | [What is the value of seeing one delay?](notes/closing-delay.md) | Adaptive scheduling | 5 |
+| EE-323 | [How costly is the largest spread first?](notes/late-overrun.md) | Reflected random walks | 5 |
+| EE-324 | [The chance of an empty queue](notes/clear-at-closing.md) | First passage | 5 |

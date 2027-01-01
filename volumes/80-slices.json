@@ -1,0 +1,74 @@
+{
+  "volume": 80,
+  "library": "Slices",
+  "name": "Slices",
+  "slug": "slices",
+  "area": "Convex geometry",
+  "blurb": "Cut a cube with a plane whose normal uses distinct integers. Which cuts are widest, and how close can two different volumes get?",
+  "entries": [
+    {
+      "number": 317,
+      "module": "Wide",
+      "page": "wide-cube",
+      "area": "Convex geometry",
+      "question": "In [−1/2,1/2]^n consider normals with n distinct integer coordinates in 1,…,2n. For every n ≥ 5, does the normal (n+1,n+2,…,2n) maximize the (n−1)-dimensional volume of the hyperplane section through the origin?",
+      "first_attempt": "Which distinct coefficients make a central section widest?",
+      "refinement": "Allow all directions representable with the stated coordinate budget and require a different coefficient on each axis. The dimension cutoff is essential.",
+      "bounds": "Exact squared volumes give the proposed winner for n = 5,…,10. Lean verifies counterexamples to the same rule in dimensions three and four.",
+      "targets": [
+        "topBlock"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2307.03792"
+      ]
+    },
+    {
+      "number": 318,
+      "module": "Thin",
+      "page": "thin-cube",
+      "area": "Asymptotic convex geometry",
+      "question": "In [−1/2,1/2]^n consider normals with n distinct integer coordinates in 1,…,2n. For n ≥ 2, is some minimum-volume central hyperplane section attained by taking the k largest available coordinates and the n−k smallest, for some 1 ≤ k ≤ n?",
+      "first_attempt": "Does one very large coefficient always minimize volume?",
+      "refinement": "Even among these two blocks, one large coefficient loses at n = 28. Allow the split point to vary but no further gaps.",
+      "bounds": "Exhaustive searches through n = 10 favor k = 1. Within the proposed family the best k changes at 28 and 38 up to n = 44. Lean checks a thin five-dimensional example.",
+      "targets": [
+        "twoEnds"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2307.03792"
+      ]
+    },
+    {
+      "number": 319,
+      "module": "Crossing",
+      "page": "cube-overtakes",
+      "area": "Geometric tomography",
+      "question": "In [−1/2,1/2]^n consider normals with n distinct integer coordinates in 1,…,2n. Choose two such normals a,b of equal coordinate sum and equal Euclidean length. For nonnegative integers t compare section volumes at a·x = t/2 and b·x = t/2. Ignoring ties, can the leader change at most n−1 times for n ≥ 2?",
+      "first_attempt": "How often can two parallel-section profiles cross?",
+      "refinement": "Match both the distance scale and the final supporting distance. Sample at half-integer levels to include exact ties.",
+      "bounds": "The largest change counts for n = 4,…,9 are 3,4,4,5,6,7 by exact enumeration. Lean checks a three-change pair in dimension four, including a tie.",
+      "targets": [
+        "crossingCount"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2002.10743"
+      ]
+    },
+    {
+      "number": 320,
+      "module": "Separation",
+      "page": "slice-fingerprint",
+      "area": "Discrete geometry",
+      "question": "In [−1/2,1/2]^n consider normals with n distinct integer coordinates in 1,…,2n. Require the coordinates to increase and have gcd one. Is there an absolute C > 1 such that for n ≥ 3 any two different allowed normals have squared central section volumes differing by at least C^(−n)?",
+      "first_attempt": "Can two different integer directions have the same central slice volume?",
+      "refinement": "Remove permutations and common scaling, then ask for quantitative separation with only exponential precision.",
+      "bounds": "There are no ties for n = 3,…,9 by exact enumeration. At nine the closest squared volumes differ by about 1.30 × 10⁻¹¹. Lean checks the four-dimensional gap 11/2116800.",
+      "targets": [
+        "separation"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2307.03792"
+      ]
+    }
+  ]
+}

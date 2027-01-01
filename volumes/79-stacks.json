@@ -1,0 +1,74 @@
+{
+  "volume": 79,
+  "library": "Stacks",
+  "name": "Stacks",
+  "slug": "stacks",
+  "area": "Permutation dynamics",
+  "blurb": "Cut a deck on a circle, switch the direction of a stack or count how often two passes give the same output.",
+  "entries": [
+    {
+      "number": 313,
+      "module": "Cutting",
+      "page": "stack-circle",
+      "area": "Permutation dynamics",
+      "question": "Put cards 0,…,n−1 around a circle. Pick one cut and make repeated stack passes until increasing. Read left to right. Before pushing a card, pop all smaller cards from the top to the output. Empty the stack to the output at the end. Let D(n) be the maximum over circles of the minimum pass count over cuts. Does (n−D(n))²/n tend to 2?",
+      "first_attempt": "How badly can a permutation resist stack sorting if we choose where to start?",
+      "refinement": "Choose the cut only once. An inversion count gives a triangular obstruction. The question asks whether actual stack trajectories can approach it.",
+      "bounds": "For n = 3,…,9 the maxima of the best-cut times are 1,1,2,2,3,4,4 by exhaustive search. Lean checks the eight cut times on a deck attaining four.",
+      "targets": [
+        "triangularSaving"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2003.05935"
+      ]
+    },
+    {
+      "number": 314,
+      "module": "Compass",
+      "page": "stack-compass",
+      "area": "Sorting algorithms",
+      "question": "A deck is a permutation of 0,…,n−1. Read left to right. Before pushing a card, pop all smaller cards from the top to the output. Empty the stack to the output at the end. A second pass type conjugates this operation by reversing the deck and replacing each x by n−1−x. Can every deck be put in increasing order in at most ⌊2n/3⌋ passes, choosing either type each time?",
+      "first_attempt": "Is it enough to choose a reading direction at the start?",
+      "refinement": "A switch can turn a long trajectory into two moves. Bound the largest shortest path with a fresh choice at every step.",
+      "bounds": "Worst optimal lengths are 1,2,2,3,4,4,5 on n = 3,…,9 by a memoized search. Lean verifies that a seven-card witness still fails after every three-pass schedule.",
+      "targets": [
+        "twoThirds"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2003.05935"
+      ]
+    },
+    {
+      "number": 315,
+      "module": "Twins",
+      "page": "stack-thirds",
+      "area": "Enumerative combinatorics",
+      "question": "On permutations of 0,…,n−1 let S be a stack pass. Read left to right. Before pushing a card, pop all smaller cards from the top to the output. Empty the stack to the output at the end. Let T be S conjugated by reversing and replacing x by n−1−x. Score a deck by the product of its numbers of preimages under S and T. Among decks with exactly two adjacent descents, is a maximum for every n ≥ 6 obtained from the identity by swapping the adjacent pairs starting at positions ⌊n/3⌋ and n−⌊(n+1)/3⌋, counted from one?",
+      "first_attempt": "Which unsorted decks are easy to obtain from both directions?",
+      "refinement": "Fix two descents and ask where the mistakes should be located. A descent means one adjacent pair in decreasing order.",
+      "bounds": "The proposed deck wins through n = 10 by exhaustive search. A separate recursion checks the restricted two-swap family through n = 60 at selected sizes. Lean checks the locations and the score at six.",
+      "targets": [
+        "thirds"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1511.05681"
+      ]
+    },
+    {
+      "number": 316,
+      "module": "Collisions",
+      "page": "stack-collisions",
+      "area": "Probabilistic combinatorics",
+      "question": "Draw two independent uniform permutations of 0,…,n−1. Read left to right. Before pushing a card, pop all smaller cards from the top to the output. Empty the stack to the output at the end. Let A_n be the probability the two outputs agree. Let B_n be the agreement probability if the second operation is conjugated by reversing and replacing each x by n−1−x. Is B_n ≤ ρ^n A_n for all large n with some fixed 0 < ρ < 1?",
+      "first_attempt": "How likely are two stack passes to produce identical outputs?",
+      "refinement": "The two marginal output distributions are reflected copies of each other. Test whether their overlap loses an exponential factor relative to the self-match probability.",
+      "bounds": "At n = 6,7,8,9,10 exact enumeration shows a decreasing ratio. Lean verifies both ordered-pair counts at n = 3 and an identity for the collision gap.",
+      "targets": [
+        "exponentialGap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2003.05935"
+      ]
+    }
+  ]
+}
