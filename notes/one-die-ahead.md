@@ -1,0 +1,44 @@
+# One die keeps winning
+
+**EE-058 · Extremal dependence**
+
+> **For n = 2^k, let q(k) be the least possible probability of X ≤ Y when X and Y are each uniform on {0,…,n−1} and X+Y is uniform on {0,…,2n−2}. Does 2^k q(k)/k tend to a finite strictly positive limit?**
+
+## Where the losses go
+
+Both dice have the same mean, but one can make many small gains and a few expensive losses. With 64 faces the first die can win strictly more than 86 percent of the time. However, totals 0 and $2n-2$ both force ties, so $q(k)\ge2/(2n-1)$ for $k\ge1$.
+
+| $n$ | Best probability of $X>Y$ | $nq(k)$ |
+| --- | --- | --- |
+| 2 | 0.166667 | 1.666667 |
+| 4 | 0.357143 | 2.571429 |
+| 8 | 0.533333 | 3.733333 |
+| 16 | 0.677419 | 5.161290 |
+| 32 | 0.788095 | 6.780952 |
+| 64 | 0.869513 | 8.351181 |
+
+The successive increases in the last column motivate testing the logarithmic scale. Six observations leave considerable room for other growth laws.
+
+## An exact certificate
+
+Use weights $w_{ij}=n(2n-1)\Pr(X=i,Y=j)$. Find numbers $a_i,b_j,c_s$ satisfying
+
+$$ a_i+b_j+c_{i+j}\le {\bf1}_{i\le j}. $$
+
+Multiply by $w_{ij}$ and sum. The normalized loss mass is at least
+
+$$ (2n-1)\left(\sum_i a_i+\sum_j b_j\right)+n\sum_s c_s. $$
+
+If a feasible table attains this bound, it is optimal, regardless of how table and certificate were found. In particular there is no need to trust floating-point tolerances in a linear programming solver. The script includes exact integer rescalings of both sides for all six rows.
+
+## Formal scope
+
+Lean phrases convergence with matching upper and lower inequalities, avoiding a choice of optimizer. It proves the single-cell multiplication step and checks the best table at side four.
+
+## Further reading
+
+[Computational Optimal Transport](https://optimaltransport.github.io/pdf/ComputationalOT.pdf) explains transport duality. The certificate here uses one additional potential for each total.
+
+[Lean statements and supporting proofs](../Couplings/Lead.lean) · [Reproduce the experiments](../experiments/couplings.py) · [Collection](../README.md)
+
+AI-assisted candidate. Novelty and open status have not been independently established.

@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**47 questions in 12 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**63 questions in 16 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the downloaded HTML in a browser. Search by topic or ID, try the examples and save a standalone Lean file. Supporting results are tucked away so you can try each question first.
 
-## Latest volume · Moves
+## Latest volume · Orders
 
-A single heap, a line of coins, a strip of tiles and a ring of prizes. Which player can force the outcome?
+Choose a complete ranking uniformly among those respecting the known comparisons. Where is the uncertainty?
 
-### [EE-044 · The last losing heap](notes/last-losing-heap.md)
+### [EE-060 · Comparisons in parallel](notes/parallel-comparisons.md)
 
-Fix an integer r ≥ 2. Players alternate splitting one heap of stones into two nonempty unequal heaps, with the larger at most r times the smaller. A player with no move loses. For each fixed r, does the first player win from every sufficiently large single heap?
+In a finite partially ordered set of width w, pick a linear extension uniformly at random. Can one choose ⌊w/2⌋ disjoint pairs of elements so that in each pair the probability of either order is at least 1/4? Width means the largest number of pairwise incomparable elements.
 
-### [EE-045 · The next tails-up trap](notes/doubling-coins.md)
+### [EE-061 · How many neighbors can trade places?](notes/adjacent-jumps.md)
 
-Coins 1 through n start tails up except coin n. On a turn choose a heads-up coin i and a positive integer d with 2d < i. Turn i tails up and flip either coin i−d alone or both i−d and i−2d. No legal move loses. Is there an absolute constant C such that after each losing size m another losing size lies in [2m, 2m+C]?
+Let a partial order on n ≥ 1 items leave I unordered pairs incomparable. In a uniformly chosen linear extension let J count consecutive pairs that can be swapped without breaking the order. Is n times the expectation of J at least 2I, with equality exactly for disjoint unions of chains?
 
-### [EE-046 · Three rows of dominoes](notes/three-rows.md)
+### [EE-062 · First or first on average?](notes/first-or-average.md)
 
-Players alternate placing a horizontal or vertical domino on two empty neighboring cells of a 3 by n board, n ≥ 1. They stop when no move remains. Max wants as many dominoes as possible and Min as few as possible. Under optimal play, is the total always ⌊(4n+1)/3⌋, whichever player starts?
+Choose uniformly from the linear extensions of an n-element partial order, with n ≥ 1. Let x be any item of smallest expected rank, counting from one. Is its probability of appearing first at least (1/2 + 1/(4√n)) times the largest first-place probability of any item?
 
-### [EE-047 · How many good first moves?](notes/safe-openings.md)
+### [EE-063 · Where do two rankings disagree?](notes/two-rankings.md)
 
-Around a circle lie 2m+1 tokens, m worth one and the rest worth zero, with m ≥ 1. Alice takes any token. Then Bob and Alice alternate taking one token from either end of the remaining arc until empty. Set t = ⌈4m/9⌉. Are there always at least 2m+3−4t distinct openings from which Alice can guarantee at least t points?
+Choose two independent, uniformly random linear extensions of an n-element partial order with at least one incomparable pair. Score the fraction of incomparable pairs that appear in opposite orders. Is the minimum expected score always attained by two unrelated chains of sizes ⌊n/2⌋ and ⌈n/2⌉?
 
 ## Complete collection
 
@@ -42,6 +42,10 @@ Around a circle lie 2m+1 tokens, m worth one and the rest worth zero, with m ≥
 | [10. Chords](catalog.md#volume-10) | Circular matchings | [EE-036 to EE-039](data/chords.jsonl) |
 | [11. Rosters](catalog.md#volume-11) | Scheduling | [EE-040 to EE-043](data/rosters.jsonl) |
 | [12. Moves](catalog.md#volume-12) | Combinatorial games | [EE-044 to EE-047](data/moves.jsonl) |
+| [13. Curves](catalog.md#volume-13) | Approximation theory | [EE-048 to EE-051](data/curves.jsonl) |
+| [14. Glow](catalog.md#volume-14) | Bootstrap percolation | [EE-052 to EE-055](data/glow.jsonl) |
+| [15. Couplings](catalog.md#volume-15) | Optimal transport | [EE-056 to EE-059](data/couplings.jsonl) |
+| [16. Orders](catalog.md#volume-16) | Order theory | [EE-060 to EE-063](data/orders.jsonl) |
 
 ## Original interactive volumes
 
@@ -283,9 +287,9 @@ python dice_checks.py
 python words_checks.py
 ```
 
-`experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. The `--large` option on `chords.py`, `rosters.py` and `moves.py` repeats the larger searches in their notes. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
+`experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 302 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 357 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -303,7 +307,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 12 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 16 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

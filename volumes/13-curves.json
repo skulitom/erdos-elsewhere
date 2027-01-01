@@ -1,0 +1,74 @@
+{
+  "volume": 13,
+  "library": "Curves",
+  "name": "Curves",
+  "slug": "curves",
+  "area": "Approximation theory",
+  "blurb": "You see only a count of heads. Which curves can a yes-or-no decision trace as the coin bias changes?",
+  "entries": [
+    {
+      "number": 48,
+      "module": "Imitation",
+      "page": "imitate-a-coin",
+      "area": "Uniform approximation",
+      "question": "Toss a coin with unknown heads probability x independently n times. You see only the number of heads and must output zero or one by a deterministic rule. Let e(n) be the smallest possible maximum, over 0 ≤ x ≤ 1, of the absolute difference between x and the probability of output one. Does 8π n e(n)³ tend to 1?",
+      "first_attempt": "Can the count alone imitate the bias of a single toss?",
+      "refinement": "The all-heads and no-heads outcomes force endpoint behavior. The first accepted count gives a candidate leading constant for uniform approximation.",
+      "bounds": "The first accepted count gives liminf 8π n e(n)³ ≥ 1 by the binomial mode estimate. Clipping and cumulative rounding give e(n) = O(n^(−1/3)). The question concerns the constant.",
+      "targets": [
+        "sharpConstant"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2112.09183"
+      ]
+    },
+    {
+      "number": 49,
+      "module": "Convex",
+      "page": "convex-coin",
+      "area": "Shape constraints",
+      "question": "For n ≥ 1 let A be a subset of {0,…,n} containing n but excluding 0. Write P(x) for the probability that n independent tosses of a coin of bias x give a heads count in A. If P is convex on [0,1], must A consist of n alone?",
+      "first_attempt": "Can the acceptance probability be convex when the decision at each possible count is a bit?",
+      "refinement": "Accepting only n always works. Fix the two endpoint values and ask whether any second accepted count can survive convexity.",
+      "bounds": "At n ≥ 2, both 1 and n−1 must be rejected by the endpoint derivatives. Exact rational tests exclude every other candidate through n = 20.",
+      "targets": [
+        "onlyUnanimity"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/BernsteinPolynomial.html"
+      ]
+    },
+    {
+      "number": 50,
+      "module": "Waves",
+      "page": "probability-swings",
+      "area": "Oscillation of polynomials",
+      "question": "Fix a yes-or-no rule based only on the number of heads in n independent tosses of a coin of bias x. At increasing biases x₀,…,xₖ in [0,1], suppose the acceptance probability is at most 1/4 at even indices and at least 3/4 at odd indices. For every sufficiently large n must k ≤ (7/5)√n, uniformly over rules and sample points?",
+      "first_attempt": "Can a high-degree acceptance polynomial cross one half many times?",
+      "refinement": "Small wiggles can create crossings. Require each full swing to travel between the one-quarter and three-quarter levels.",
+      "bounds": "A derivative bound gives k ≤ π√n. A nearest-center rule reaches ⌊√n/2⌋ swings. A local normal approximation motivates testing a coefficient below 1.5.",
+      "targets": [
+        "swingBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2112.09183"
+      ]
+    },
+    {
+      "number": 51,
+      "module": "Energy",
+      "page": "fairest-bit",
+      "area": "Quadratic approximation",
+      "question": "After n ≥ 1 independent tosses of a coin of bias x, output a deterministic bit from the total number of heads. Let P(x) be the probability of output one. Must the integral of (P(x)−1/2)² from 0 to 1 be at least 1/(4(2n+1))?",
+      "first_attempt": "Which rule keeps the bit closest to fair in the worst case?",
+      "refinement": "Endpoints make every rule tie for worst-case error. Average the squared error over a uniform bias instead and compare with testing parity.",
+      "bounds": "Parity attains the proposed bound by the binomial theorem. Exhaustive integer arithmetic confirms optimality up through 18 tosses.",
+      "targets": [
+        "parityOptimal"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2112.09183"
+      ]
+    }
+  ]
+}

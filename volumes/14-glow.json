@@ -1,0 +1,75 @@
+{
+  "volume": 14,
+  "library": "Glow",
+  "name": "Glow",
+  "slug": "glow",
+  "area": "Bootstrap percolation",
+  "blurb": "Two lit neighbors switch a cell on forever. How fast can light spread, and how much of the starting pattern can you recover?",
+  "entries": [
+    {
+      "number": 52,
+      "module": "Spare",
+      "page": "one-spare",
+      "area": "Fault-tolerant growth",
+      "question": "On an odd n by n board, n ≥ 3, choose n+1 lights. One chosen light fails to start but can turn on later. Each tick every dark cell with at least two lit edge neighbors lights up permanently. Are the only choices that fill the board after every possible failure the following pattern and its reflection? Number rows and columns from zero. Choose (0,0), (n−1,n−1) and all pairs of even coordinates differing by two.",
+      "first_attempt": "Can one spare light cover any failure?",
+      "refinement": "A count of pairs of rows rules out every even side length. On odd boards it reduces the question to placing two lights in each occupied row and column.",
+      "bounds": "Only the displayed pattern and its reflection work through side length 11. They coincide at side 3. The pattern itself survives every single failure in tests through side 37.",
+      "targets": [
+        "onlyBands"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1907.01940"
+      ]
+    },
+    {
+      "number": 53,
+      "module": "Rooks",
+      "page": "rook-clock",
+      "area": "Random permutations",
+      "question": "Place n lights on an n by n board, one per row and column. At each tick all dark cells with at least two lit edge neighbors turn on forever. Choose uniformly among the placements that eventually light the entire board. Does the expected number of ticks to completion, divided by n√n, tend to a finite positive limit?",
+      "first_attempt": "How slowly can a fillable permutation spread?",
+      "refinement": "The last few placements in the time distribution can be exceptional. Weight each fillable permutation equally and ask for a scaling law for the mean.",
+      "bounds": "At n = 10 there are 206098 fillable permutations. Their mean time is about 24.956 and the maximum is 45. For every n completion takes at most n²−n ticks.",
+      "targets": [
+        "typicalTime"
+      ],
+      "references": [
+        "https://www-lipn.univ-paris13.fr/~bassino/publications/BrownianPermutation.pdf",
+        "https://arxiv.org/abs/1310.4457"
+      ]
+    },
+    {
+      "number": 54,
+      "module": "Waiting",
+      "page": "diagonal-race",
+      "area": "Extremal growth",
+      "question": "Start with n lit cells of an n by n board in any positions that eventually fill it. At each tick every dark cell with at least two lit edge neighbors switches on permanently. At each time t from 0 to n−1, are there always at least (n−t)(n−t−1) dark cells?",
+      "first_attempt": "Which minimal starting set minimizes the total of the cells’ lighting times?",
+      "refinement": "The diagonal may minimize every time slice simultaneously. Ask for that stronger comparison before summing over time.",
+      "bounds": "The diagonal is an equality example at every time. Enumeration confirms the bound through n = 6 over all filling n-element sets. At n = 6 the largest lit counts are 6, 16, 24, 30, 34 and 36.",
+      "targets": [
+        "diagonalFastest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1907.01940"
+      ]
+    },
+    {
+      "number": 55,
+      "module": "Snapshot",
+      "page": "first-photo",
+      "area": "Inverse growth problems",
+      "question": "On a 2m by 2m board, m ≥ 2, place one light in each row and column. Every tick, all dark cells with at least two lit edge neighbors turn on permanently. Consider only placements that eventually fill the board. Is every photograph taken after exactly one tick consistent with at most 3·2^(m−2) starting placements?",
+      "first_attempt": "Can you recover a starting permutation from a photograph taken one tick late?",
+      "refinement": "Two-by-two blocks hide a binary choice. Arrange the blocks so that only one pair can give away information and ask whether this construction is optimal.",
+      "bounds": "A block construction gives 3·2^(m−2) identical photographs. The largest multiplicities at sides 4, 6, 8 and 10 are 3, 6, 12 and 24.",
+      "targets": [
+        "photoBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0702370"
+      ]
+    }
+  ]
+}

@@ -156,3 +156,55 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-045 | [The next tails-up trap](notes/doubling-coins.md) | Coin-turning games | 4 |
 | EE-046 | [Three rows of dominoes](notes/three-rows.md) | Game saturation | 4 |
 | EE-047 | [How many good first moves?](notes/safe-openings.md) | Discrete game theory | 4 |
+
+## Volume 13
+
+**Curves** · You see only a count of heads. Which curves can a yes-or-no decision trace as the coin bias changes?
+
+[Lean](Curves) · [Experiments](experiments/curves.py) · [Records](data/curves.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-048 | [Imitate a coin](notes/imitate-a-coin.md) | Uniform approximation | 4 |
+| EE-049 | [The convex coin](notes/convex-coin.md) | Shape constraints | 3 |
+| EE-050 | [How often can the odds turn?](notes/probability-swings.md) | Oscillation of polynomials | 3 |
+| EE-051 | [The fairest bit on average](notes/fairest-bit.md) | Quadratic approximation | 3 |
+
+## Volume 14
+
+**Glow** · Two lit neighbors switch a cell on forever. How fast can light spread, and how much of the starting pattern can you recover?
+
+[Lean](Glow) · [Experiments](experiments/glow.py) · [Records](data/glow.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-052 | [One spare light](notes/one-spare.md) | Fault-tolerant growth | 4 |
+| EE-053 | [The rook clock](notes/rook-clock.md) | Random permutations | 4 |
+| EE-054 | [The diagonal race](notes/diagonal-race.md) | Extremal growth | 4 |
+| EE-055 | [The first photograph](notes/first-photo.md) | Inverse growth problems | 4 |
+
+## Volume 15
+
+**Couplings** · Both dice are fair and every total is equally likely. How can the dice depend on each other?
+
+[Lean](Couplings) · [Experiments](experiments/couplings.py) · [Records](data/couplings.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-056 | [How close can two fair dice stay?](notes/dice-distance.md) | Probability couplings | 3 |
+| EE-057 | [The fewest possible outcomes](notes/thin-dice.md) | Transportation polytopes | 4 |
+| EE-058 | [One die keeps winning](notes/one-die-ahead.md) | Extremal dependence | 3 |
+| EE-059 | [Which die was chosen?](notes/hidden-die.md) | Identifiability | 3 |
+
+## Volume 16
+
+**Orders** · Choose a complete ranking uniformly among those respecting the known comparisons. Where is the uncertainty?
+
+[Lean](Orders) · [Experiments](experiments/orders.py) · [Records](data/orders.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-060 | [Comparisons in parallel](notes/parallel-comparisons.md) | Balanced pairs | 3 |
+| EE-061 | [How many neighbors can trade places?](notes/adjacent-jumps.md) | Linear extensions | 3 |
+| EE-062 | [First or first on average?](notes/first-or-average.md) | Rank probabilities | 4 |
+| EE-063 | [Where do two rankings disagree?](notes/two-rankings.md) | Distances between linear extensions | 3 |
