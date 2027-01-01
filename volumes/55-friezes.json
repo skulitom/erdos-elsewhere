@@ -1,0 +1,74 @@
+{
+  "volume": 55,
+  "library": "Friezes",
+  "name": "Friezes",
+  "slug": "friezes",
+  "area": "Conway–Coxeter friezes",
+  "blurb": "Insert vector sums along a row and count what survives when the positions of the resulting determinants are forgotten.",
+  "entries": [
+    {
+      "number": 217,
+      "module": "Twins",
+      "page": "identical-frieze-bags",
+      "area": "Inverse problems for friezes",
+      "question": "Starting from (1,0),(0,1), repeatedly insert the sum of two consecutive vectors between them. Record all pairwise absolute determinants as a multiset. Can arbitrarily many rows give exactly the same multiset while their cyclic lists of determinants between each vertex’s two neighbors are pairwise different up to rotation and reversal?",
+      "first_attempt": "Do the unordered weights determine the polygon up to symmetry?",
+      "refinement": "Two octagons with different profiles yield the same bag of 28 weights. Ask whether the size of a family sharing a bag is bounded.",
+      "bounds": "The first collision occurs at size eight. Enumeration through thirteen vertices finds no bag shared by three inequivalent profiles.",
+      "targets": [
+        "twins"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2003.14208"
+      ]
+    },
+    {
+      "number": 218,
+      "module": "Variety",
+      "page": "room-for-new-integers",
+      "area": "Distinct determinants",
+      "question": "Begin with (1,0),(0,1) and insert sums between consecutive vectors until there are n vectors. For every n ≥ 3 can one make at least n(n−1)/2 − C n log₂ n distinct absolute determinants of unordered pairs, for an absolute C?",
+      "first_attempt": "Can all the weights outside the triangulation be distinct?",
+      "refinement": "Weight one repeats on every side and every inserted triangle. Short subconfigurations can force other repeats. Allow a logarithmic factor above the linear loss.",
+      "bounds": "The exact maxima for sizes 8 through 13 are 8, 10, 13, 17, 21 and 26. At least 2n−4 repetitions are compulsory even if only ones are counted.",
+      "targets": [
+        "abundance"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2003.14208"
+      ]
+    },
+    {
+      "number": 219,
+      "module": "Strips",
+      "page": "the-second-sum",
+      "area": "Extremal frieze patterns",
+      "question": "Insert sums between consecutive vectors starting from (1,0),(0,1). When there are n ≥ 6 vectors let S be the sum of all absolute determinants of unordered pairs. With F₀ = 0, F₁ = 1, must S equal F_(n+3)−n−2 or be at most F_(n+3)−F_(n−3)−n−1?",
+      "first_attempt": "How large can a single determinant grow?",
+      "refinement": "Looking at the sum instead reveals a gap. Ask for a forbidden interval below the candidate maximum, even when the two greatest individual entries are different.",
+      "bounds": "For n = 8 the two largest totals are 79 and 75. Through thirteen vertices the two largest distinct totals differ by F_(n−3)−1 for every n ≥ 6.",
+      "targets": [
+        "gapAtTop"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2003.14208"
+      ]
+    },
+    {
+      "number": 220,
+      "module": "Greedy",
+      "page": "adding-the-cheapest-ear",
+      "area": "Greedy geometric growth",
+      "question": "Starting from (1,0),(0,1), repeatedly insert the sum of two consecutive vectors between them. Always minimize the immediate increase in the sum of absolute pairwise determinants. Is every resulting total at most 9/8 of the smallest total possible at the same size?",
+      "first_attempt": "Can cheapest-first insertion keep the total exactly optimal forever?",
+      "refinement": "At six vectors two runs following the same greedy rule already give different totals. Keep all tie choices and ask for a uniform approximation factor.",
+      "bounds": "At six vectors the totals 24 and 25 are both greedy. At twelve the largest greedy total is 217 and the unrestricted minimum is 210. All sizes through thirteen satisfy the factor.",
+      "targets": [
+        "near"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2003.14208"
+      ]
+    }
+  ]
+}

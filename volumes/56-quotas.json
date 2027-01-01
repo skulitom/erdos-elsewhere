@@ -1,0 +1,74 @@
+{
+  "volume": 56,
+  "library": "Quotas",
+  "name": "Quotas",
+  "slug": "quotas",
+  "area": "Cooperative game theory",
+  "blurb": "Track the decisive voter as a quota moves, pool two votes and sample thresholds to recover weight shares.",
+  "entries": [
+    {
+      "number": 221,
+      "module": "Prefix",
+      "page": "pivots-by-the-prefix",
+      "area": "Shapley–Shubik power",
+      "question": "Voters with positive integer weights wᵢ of sum T and maximum M arrive in uniform random order. Let pᵢ(q) be the probability voter i takes the running sum from below q to at least q. For 1 ≤ h ≤ T, is ∑ᵢ |∑_{q=1}^h pᵢ(q) − h wᵢ/T| always at most M/4?",
+      "first_attempt": "Averaging over all quotas gives exactly proportional power. How badly can a prefix of quotas miss it?",
+      "refinement": "Measure total absolute error before dividing by the number of quotas. A single large voter and many unit voters give a candidate sharp constant.",
+      "bounds": "With a voter of even weight M and M unit voters, h = M/2 gives error M²/(4(M+1)). The experiment checks all multisets of up to eight weights in 1 through 7.",
+      "targets": [
+        "quarter"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0004370212000021"
+      ]
+    },
+    {
+      "number": 222,
+      "module": "Window",
+      "page": "one-fair-threshold",
+      "area": "Power and proportionality",
+      "question": "In a uniform random order of voters with positive integer weights wᵢ, total T and largest weight M, let pᵢ(q) be the chance that voter i first brings the running sum to at least q. Must some integer quota 1 ≤ q ≤ T satisfy ∑ᵢ |pᵢ(q) − wᵢ/T| ≤ M/T?",
+      "first_attempt": "Can one fixed quota give all voters exactly proportional power?",
+      "refinement": "Even a unit voter among voters of weight two has only two possible powers. Keep a single quota but allow an absolute error on the scale of the largest weight share.",
+      "bounds": "For one unit voter among r voters of weight two, the best total absolute error is r/(r+1) times M/T. The factor one would be sharp in the limit.",
+      "targets": [
+        "oneQuota"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2108.09216"
+      ]
+    },
+    {
+      "number": 223,
+      "module": "Union",
+      "page": "joining-two-votes",
+      "area": "Coalition mergers",
+      "question": "Shuffle voters of positive integer weights uniformly. At each integer quota from 1 to the total weight let p be the chance that one of two designated voters of weights a and b first reaches the quota. Merge the two into one voter, reshuffle and let r be its pivotal probability. Is the sum over quotas of |p−r| at most min(a,b)?",
+      "first_attempt": "Is the change in power from a merger small when averaged over all quotas?",
+      "refinement": "The signed changes cancel exactly. Measure the sum of their magnitudes and charge it to the lighter voter.",
+      "bounds": "A coupling gives the upper bound 2 min(a,b). With two unit voters and m other voters all of weight two, the sum approaches 1.",
+      "targets": [
+        "totalChange"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1401.3869"
+      ]
+    },
+    {
+      "number": 224,
+      "module": "Support",
+      "page": "randomize-the-threshold",
+      "area": "Convex geometry of voting power",
+      "question": "Take n voters with weights 1,2,…,n. Draw an integer quota from 1 to the total weight independently of the uniform arrival order. Each voter must first reach the quota with probability exactly proportional to its weight. For all sufficiently large n, must the quota distribution use at least c n distinct values for some absolute c > 0?",
+      "first_attempt": "Can the uniform lottery over every quota always be compressed into just a few outcomes?",
+      "refinement": "Proportional power is a convex combination of the quota vectors, so n outcomes suffice. Consecutive weights give a specific infinite family in which to seek a matching lower bound.",
+      "bounds": "The least support sizes for n = 2 through 7 are 2, 3, 3, 2, 5, 6. Five voters need only quotas 1 and 7 with probabilities 1/5 and 4/5.",
+      "targets": [
+        "support"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0004370212000021"
+      ]
+    }
+  ]
+}

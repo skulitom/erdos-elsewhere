@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**216 questions in 54 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**228 questions in 57 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Pivots
+## Latest volume · Footprints
 
-Choose a largest entry, eliminate its row and column, then follow the consequences of a tie.
+Shuffle compass steps, count oriented area and look for regularity near the center and the edge.
 
-### [EE-213 · A costly tie](notes/a-costly-tie.md)
+### [EE-225 · A change at seven](notes/area-on-a-grid.md)
 
-For a nonsingular square matrix of signs ±1, eliminate a largest absolute entry at each step by complete pivoting, breaking ties freely. Can the ratio of the highest to the lowest achievable peak entry magnitude be arbitrarily large as the size grows?
+Let cₙ(a) count step words with n occurrences each of E, W, N, S and signed area a, calculated by adding x on upward steps and subtracting x on downward steps. For every n ≥ 7 and integer |a| < n², is cₙ(a)² ≥ cₙ(a−1)cₙ(a+1)?
 
-### [EE-214 · How many pivot traces?](notes/a-choir-of-pivots.md)
+### [EE-226 · Four corners and a correction](notes/four-corners-of-the-walk.md)
 
-Can one nonsingular n by n sign matrix have at least n^(c n) distinct sequences of absolute pivot values under complete pivoting, for an absolute c > 0 and arbitrarily large n? At each step any largest-magnitude entry is allowed.
+Take all words with n copies each of E, W, N, S. Let cₙ(a) count those of signed area a, adding x on upward steps and subtracting x on downward steps. Let P(j) count ordered quadruples of partitions of total size j. For k ≥ 0 and n ≥ k+3, is cₙ(n²−n−k) = 4n [P(n+k)+8(n P(k)−∑_{j=0}^k P(j))]?
 
-### [EE-215 · Must a fraction appear?](notes/fractional-pivots.md)
+### [EE-227 · Balancing the axes](notes/erase-the-area.md)
 
-A nonsingular n by n sign matrix has determinant of absolute value 2^(n−1). Does some sequence of largest-magnitude pivots in Gaussian elimination give only integer pivot magnitudes?
+Shuffle h east, h west, v north and v south unit steps uniformly. The signed area adds x on upward steps and subtracts x on downward steps. For positive h and v ≥ h+2, does replacing (h,v) by (h+1,v−1) strictly decrease the probability of area zero?
 
-### [EE-216 · Pivots in a circle](notes/pivots-in-a-circle.md)
+### [EE-228 · No step back](notes/no-step-back.md)
 
-Start with a nonsingular n by n matrix whose first row consists of signs ±1 and whose successive rows shift one place to the right cyclically. If each Gaussian elimination step uses an entry of largest absolute value as pivot, is every pivot magnitude at most n, regardless of tie choices?
+Uniformly choose a word with n copies of E, W, N, S each, forbidding opposite consecutive steps even across the end. For its signed area A, add x on upward steps and subtract x on downward steps. Is 4n² < 3 E[A²] ≤ 4n²+n/2 for every n ≥ 2?
 
 ## Complete collection
 
@@ -84,6 +84,9 @@ Start with a nonsingular n by n matrix whose first row consists of signs ±1 and
 | [52. Lanterns](catalog.md#volume-52) | Potential theory | [EE-205 to EE-208](data/lanterns.jsonl) |
 | [53. Tables](catalog.md#volume-53) | Nonassociative algebra | [EE-209 to EE-212](data/tables.jsonl) |
 | [54. Pivots](catalog.md#volume-54) | Numerical linear algebra | [EE-213 to EE-216](data/pivots.jsonl) |
+| [55. Friezes](catalog.md#volume-55) | Conway–Coxeter friezes | [EE-217 to EE-220](data/friezes.jsonl) |
+| [56. Quotas](catalog.md#volume-56) | Cooperative game theory | [EE-221 to EE-224](data/quotas.jsonl) |
+| [57. Footprints](catalog.md#volume-57) | Algebraic area of lattice walks | [EE-225 to EE-228](data/footprints.jsonl) |
 
 ## Original interactive volumes
 
@@ -327,7 +330,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 973 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1021 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -345,7 +348,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 54 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 57 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

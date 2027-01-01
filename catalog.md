@@ -710,3 +710,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-214 | [How many pivot traces?](notes/a-choir-of-pivots.md) | Enumeration in linear algebra | 4 |
 | EE-215 | [Must a fraction appear?](notes/fractional-pivots.md) | Integer matrices | 4 |
 | EE-216 | [Pivots in a circle](notes/pivots-in-a-circle.md) | Circulant matrices | 4 |
+
+## Volume 55
+
+**Friezes** · Insert vector sums along a row and count what survives when the positions of the resulting determinants are forgotten.
+
+[Lean](Friezes) · [Experiments](experiments/friezes.py) · [Records](data/friezes.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-217 | [Two octagons, one bag](notes/identical-frieze-bags.md) | Inverse problems for friezes | 4 |
+| EE-218 | [Room for new integers](notes/room-for-new-integers.md) | Distinct determinants | 4 |
+| EE-219 | [The missing totals](notes/the-second-sum.md) | Extremal frieze patterns | 4 |
+| EE-220 | [The cheapest insertion](notes/adding-the-cheapest-ear.md) | Greedy geometric growth | 4 |
+
+## Volume 56
+
+**Quotas** · Track the decisive voter as a quota moves, pool two votes and sample thresholds to recover weight shares.
+
+[Lean](Quotas) · [Experiments](experiments/quotas.py) · [Records](data/quotas.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-221 | [Stop partway through the quotas](notes/pivots-by-the-prefix.md) | Shapley–Shubik power | 4 |
+| EE-222 | [Can one quota be enough?](notes/one-fair-threshold.md) | Power and proportionality | 4 |
+| EE-223 | [Joining two votes](notes/joining-two-votes.md) | Coalition mergers | 4 |
+| EE-224 | [A lottery of quotas](notes/randomize-the-threshold.md) | Convex geometry of voting power | 4 |
+
+## Volume 57
+
+**Footprints** · Shuffle compass steps, count oriented area and look for regularity near the center and the edge.
+
+[Lean](Footprints) · [Experiments](experiments/footprints.py) · [Records](data/footprints.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-225 | [A change at seven](notes/area-on-a-grid.md) | Log-concavity | 4 |
+| EE-226 | [Four corners and a correction](notes/four-corners-of-the-walk.md) | Partition identities | 4 |
+| EE-227 | [Balancing the axes](notes/erase-the-area.md) | Small-ball probability | 4 |
+| EE-228 | [No step back](notes/no-step-back.md) | Nonbacktracking bridges | 4 |

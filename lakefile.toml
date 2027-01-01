@@ -1,6 +1,6 @@
 name = "one_lap"
-version = "0.54.0"
-defaultTargets = ["OneLap", "Cuts", "Dynamics", "Ballots", "Branches", "Dice", "Words", "Shadows", "Bridges", "Chords", "Rosters", "Moves", "Curves", "Glow", "Couplings", "Orders", "Folds", "Partners", "Chains", "Stopping", "Turning", "Tiles", "Arrows", "Calls", "Reunion", "Parking", "Echoes", "Scales", "Gardens", "Keys", "Meanders", "Tickets", "Gates", "Shelves", "Mosaics", "Drops", "Sweeps", "Brackets", "Express", "Hooks", "Baskets", "Runners", "Strings", "Fireflies", "Quadrature", "Bubbles", "Panels", "Pockets", "Coins", "Homecoming", "Rafts", "Lanterns", "Tables", "Pivots"]
+version = "0.57.0"
+defaultTargets = ["OneLap", "Cuts", "Dynamics", "Ballots", "Branches", "Dice", "Words", "Shadows", "Bridges", "Chords", "Rosters", "Moves", "Curves", "Glow", "Couplings", "Orders", "Folds", "Partners", "Chains", "Stopping", "Turning", "Tiles", "Arrows", "Calls", "Reunion", "Parking", "Echoes", "Scales", "Gardens", "Keys", "Meanders", "Tickets", "Gates", "Shelves", "Mosaics", "Drops", "Sweeps", "Brackets", "Express", "Hooks", "Baskets", "Runners", "Strings", "Fireflies", "Quadrature", "Bubbles", "Panels", "Pockets", "Coins", "Homecoming", "Rafts", "Lanterns", "Tables", "Pivots", "Friezes", "Quotas", "Footprints"]
 
 [[lean_lib]]
 name = "OneLap"
@@ -163,6 +163,15 @@ name = "Tables"
 
 [[lean_lib]]
 name = "Pivots"
+
+[[lean_lib]]
+name = "Friezes"
+
+[[lean_lib]]
+name = "Quotas"
+
+[[lean_lib]]
+name = "Footprints"
 
 [[require]]
 name = "mathlib"
