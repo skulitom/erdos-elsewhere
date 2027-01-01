@@ -1,0 +1,75 @@
+{
+  "volume": 78,
+  "library": "Exclusion",
+  "name": "Exclusion",
+  "slug": "exclusion",
+  "area": "Lattice gases",
+  "blurb": "Choose occupied squares with no shared side. Find the least visited site, track a corner’s influence and punch a rook pattern out of the board.",
+  "entries": [
+    {
+      "number": 309,
+      "module": "Quiet",
+      "page": "quiet-square",
+      "area": "Statistical mechanics",
+      "question": "Choose uniformly from all subsets of an n by n grid with no two cells sharing a side, including the empty set. For every n ≥ 5, are the cells least likely to be chosen exactly the images of (1,2) under symmetries of the square, numbering from zero?",
+      "first_attempt": "Where does a particle least like to sit?",
+      "refinement": "An edge can relieve crowding and also make nearby sites busier. Ask for the full set of minimizers with the finite boundary left in place.",
+      "bounds": "Row transfer verifies the proposed set for n = 5,…,14. Lean checks that a side midpoint is less likely than the center on the 3 by 3 grid.",
+      "targets": [
+        "quietest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1105.0914"
+      ]
+    },
+    {
+      "number": 310,
+      "module": "Reach",
+      "page": "corner-reach",
+      "area": "Spatial correlations",
+      "question": "Take a uniformly random subset of an n by n grid with no side neighbors, including the empty set. Number rows and columns from zero. On the last row find any column j maximizing the absolute covariance of its occupancy indicator with the occupancy of (0,0). For all large n must j lie between c√n and C√n for some fixed positive c,C?",
+      "first_attempt": "Does the largest response along the far side occur directly opposite a corner?",
+      "refinement": "Let the maximizing site move. Ask for a scale applying to every maximizer and take absolute values to remove the checkerboard sign.",
+      "bounds": "Exact calculations put the peak at 0 for n = 2,…,12, at 2 for 13,…,22, then at 3 for 23 and 24. Lean checks all three scaled magnitudes at side three.",
+      "targets": [
+        "diffusivePeak"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1105.0914"
+      ]
+    },
+    {
+      "number": 311,
+      "module": "Rooks",
+      "page": "rook-cracks",
+      "area": "Extremal statistical mechanics",
+      "question": "On an n by n grid forbid exactly one cell in every row and column. Maximize the number of subsets of remaining cells containing no side neighbors, including the empty subset. Is there an absolute C such that for each n some maximizing pattern has at most C consecutive row pairs whose forbidden columns differ by more than one?",
+      "first_attempt": "Should all the forbidden cells lie on a diagonal?",
+      "refinement": "Even small grids favor broken patterns. Ask whether the number of breaks can be bounded independently of side length.",
+      "bounds": "For n = 4,6,8 swapping adjacent pairs along a diagonal attains 496, 1508028, 117614902036 subsets respectively, maximal by enumeration. Lean checks a strict improvement over the diagonal at n = 3.",
+      "targets": [
+        "fewBreaks"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1105.0914"
+      ]
+    },
+    {
+      "number": 312,
+      "module": "Balance",
+      "page": "rook-parity",
+      "area": "Signed enumeration",
+      "question": "Forbid one cell in every row and every column of an n by n grid. Among subsets of the remaining cells with no two sharing a side, let E count even sizes including zero and O odd sizes. Is |E−O| ≤ 2^n for every forbidden pattern and every n ≥ 1?",
+      "first_attempt": "Can sparse holes destroy the cancellation between even and odd independent sets?",
+      "refinement": "Use a bound exponential in side length. The unrestricted count can already be exponential in the area on one checkerboard color.",
+      "bounds": "The maximum absolute differences for n = 2,…,8 are 0,1,2,1,2,2,3 by exhaustive search. Lean checks cancellation for a shifted pattern of length three and a nonzero imbalance on the diagonal.",
+      "targets": [
+        "boundaryBudget"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cond-mat/0408497",
+        "https://arxiv.org/abs/math/0701890"
+      ]
+    }
+  ]
+}

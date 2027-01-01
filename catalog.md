@@ -1003,3 +1003,29 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-302 | [The last rival to a single lap](notes/square-crossover.md) | Geometric dynamics | 4 |
 | EE-303 | [How often can area change sign?](notes/area-reversals.md) | Discrete heat flow | 5 |
 | EE-304 | [One turn facing the other way](notes/last-wrong-turn.md) | Random polygons | 4 |
+
+## Volume 77
+
+**Cumulants** · Can a single binary choice be extremal for every even free cumulant? Compare a fixed radius with a random one.
+
+[Lean](Cumulants) · [Experiments](experiments/cumulants.py) · [Records](data/cumulants.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-305 | [A ceiling at one third](notes/free-envelope.md) | Free probability | 4 |
+| EE-306 | [How many sign words fit in a line?](notes/cumulant-signs.md) | Algebraic combinatorics | 4 |
+| EE-307 | [How much variance can positive cumulants carry?](notes/cumulant-barrier.md) | Moment inequalities | 4 |
+| EE-308 | [A fair die for nonnegative cumulants](notes/equal-radii.md) | Quadrature and free probability | 5 |
+
+## Volume 78
+
+**Exclusion** · Choose occupied squares with no shared side. Find the least visited site, track a corner’s influence and punch a rook pattern out of the board.
+
+[Lean](Exclusion) · [Experiments](experiments/exclusion.py) · [Records](data/exclusion.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-309 | [The least visited square](notes/quiet-square.md) | Statistical mechanics | 5 |
+| EE-310 | [Where does a corner make itself felt?](notes/corner-reach.md) | Spatial correlations | 5 |
+| EE-311 | [A broken diagonal of forbidden squares](notes/rook-cracks.md) | Extremal statistical mechanics | 5 |
+| EE-312 | [Do even and odd sets almost cancel?](notes/rook-parity.md) | Signed enumeration | 4 |

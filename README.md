@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**304 questions in 76 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**312 questions in 78 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Chasing
+## Latest volume · Exclusion
 
-Replace every vertex by the midpoint of its next edge. How long does one trip around a square take to beat two?
+Choose occupied squares with no shared side. Find the least visited site, track a corner’s influence and punch a rook pattern out of the board.
 
-### [EE-301 · How much area per vertex?](notes/square-efficiency.md)
+### [EE-309 · The least visited square](notes/quiet-square.md)
 
-Choose n ≥ 3 vertices from the four corners of [−1,1]², allowing repetitions. Close the chain. In each round simultaneously move each vertex to the midpoint with its successor. For each t ≥ 0, is the maximum signed area after t rounds divided by n, over all choices including n, attained by going once counterclockwise with m copies of each corner in succession for some m ≥ 1?
+Choose uniformly from all subsets of an n by n grid with no two cells sharing a side, including the empty set. For every n ≥ 5, are the cells least likely to be chosen exactly the images of (1,2) under symmetries of the square, numbering from zero?
 
-### [EE-302 · The last rival to a single lap](notes/square-crossover.md)
+### [EE-310 · Where does a corner make itself felt?](notes/corner-reach.md)
 
-Take 8m vertices at the corners of [−1,1]², repetitions allowed, and move each to the midpoint with its cyclic successor for t rounds. Compare one counterclockwise trip with 2m consecutive copies per corner to two such trips with m copies per visit. For every m ≥ 1 and integer t ≥ 0, if the single trip has at least as much signed area as the double, does it maximize signed area over all corner lists of that length?
+Take a uniformly random subset of an n by n grid with no side neighbors, including the empty set. Number rows and columns from zero. On the last row find any column j maximizing the absolute covariance of its occupancy indicator with the occupancy of (0,0). For all large n must j lie between c√n and C√n for some fixed positive c,C?
 
-### [EE-303 · How often can area change sign?](notes/area-reversals.md)
+### [EE-311 · A broken diagonal of forbidden squares](notes/rook-cracks.md)
 
-Pick a closed list of n ≥ 3 corners of [−1,1]² with repetitions. In every round all vertices move to the midpoints with their successors. Do there exist fixed positive integers C,d such that for every k ≥ 1 some list with n ≤ C k^d has k sign changes of signed area by round n², ignoring zeros?
+On an n by n grid forbid exactly one cell in every row and column. Maximize the number of subsets of remaining cells containing no side neighbors, including the empty subset. Is there an absolute C such that for each n some maximizing pattern has at most C consecutive row pairs whose forbidden columns differ by more than one?
 
-### [EE-304 · One turn facing the other way](notes/last-wrong-turn.md)
+### [EE-312 · Do even and odd sets almost cancel?](notes/rook-parity.md)
 
-Choose n vertices independently and uniformly from the corners of [−1,1]² and close the chain. Simultaneously take midpoints with cyclic successors for ⌊q n²/8⌋ rounds. Let p(n,q) be the chance that determinants of consecutive edge pairs include both signs. Does e^(3π²q/16) p(n,q) tend to a finite positive limit as integers q grow, taking n sufficiently large depending on q?
+Forbid one cell in every row and every column of an n by n grid. Among subsets of the remaining cells with no two sharing a side, let E count even sizes including zero and O odd sizes. Is |E−O| ≤ 2^n for every forbidden pattern and every n ≥ 1?
 
 ## Complete collection
 
@@ -106,6 +106,8 @@ Choose n vertices independently and uniformly from the corners of [−1,1]² and
 | [74. Equilibria](catalog.md#volume-74) | Zero-sum games | [EE-293 to EE-296](data/equilibria.jsonl) |
 | [75. Crossroads](catalog.md#volume-75) | Problems across fields | [EE-297 to EE-300](data/crossroads.jsonl) |
 | [76. Chasing](catalog.md#volume-76) | Polygonal heat flow | [EE-301 to EE-304](data/chasing.jsonl) |
+| [77. Cumulants](catalog.md#volume-77) | Free probability | [EE-305 to EE-308](data/cumulants.jsonl) |
+| [78. Exclusion](catalog.md#volume-78) | Lattice gases | [EE-309 to EE-312](data/exclusion.jsonl) |
 
 ## Original interactive volumes
 
@@ -350,7 +352,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1348 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1384 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -368,7 +370,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 76 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 78 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
