@@ -2,9 +2,11 @@
 
 **EE-372 · Zero localization**
 
-> **Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. Score P by the largest, over its roots, of the distance to the nearest zero of P′. For n ≥ 5 is the maximum score attained by indices 0, 1, 3, 5, …, 2n−5, 2n−4 in cyclic order starting at the complex number 1?**
+> **Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. Score P by the largest, over its roots, of the distance to the nearest zero of P′. For n ≥ 5 is the maximum score attained by indices 0, 1, 3, 5, …, 2n−5, 2n−4 in cyclic order starting at 1?**
 
 ## An almost regular set
+
+Index zero denotes the complex number $1$. Increase the index by one at each counterclockwise step.
 
 Begin with all the odd indices. Delete $2n-3$ and $2n-1$, inserting $0$ and $2n-4$. At $n=8$ the result is
 

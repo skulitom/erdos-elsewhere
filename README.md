@@ -1,30 +1,34 @@
 # Erdős Elsewhere
 
-**396 questions in 99 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**400 questions in 100 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Silence
+## Latest volume · Confluence
 
-One observer sees a row, another a column and a third their sum. How much can everyone learn by repeatedly hearing that nobody knows?
+Sort petal knots, locate hidden particles and grow a branching walk on a ring. Return to the original circle with a question about the shape of a random crowd.
 
-### [EE-393 · Eleven rounds of uncertainty](notes/silence-longest.md)
+### [EE-397 · Knots that pass twice through a stack](notes/stacked-petals.md)
 
-A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. For n ≥ 4 is the largest number of rounds until the board empties, among boards that do empty, exactly 4n−9?
+Choose uniformly a permutation of heights 0,…,2n sorted by two stack passes. In each pass read left to right, popping all smaller top cards to the output before pushing the next card, then empty the stack. Use the original permutation in traversal order in a (2n+1)-petal knot diagram. If C is the coefficient of z² in its Conway polynomial, does E[C]/n^(3/2) tend to a finite strictly positive limit?
 
-### [EE-394 · How fast can a full board clear?](notes/silence-fastest.md)
+### [EE-398 · How much is the freedom to change your mind worth?](notes/particle-questions.md)
 
-A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. For n ≥ 2 is the minimum number of rounds to empty a board of 4n−4 cells exactly 2 + ⌈log₂(n−1)⌉?
+Choose uniformly from all subsets of an n by n grid with no two cells sharing a side. Identify the whole subset by asking whether individual cells belong to it. Let A be the least expected question count for adaptive play and P the least for a fixed cell order that skips forced answers. Is P−A ≥ c n² for some c > 0 and all sufficiently large n?
 
-### [EE-395 · One exclusion breaks the silence](notes/silence-fragile.md)
+### [EE-399 · Two neighborhoods or a checkerboard?](notes/branching-habitats.md)
 
-A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. Call a nonempty board fragile if no cell goes in the first round, but excluding any one cell before play makes the rest clear completely. For n ≥ 3 must a fragile board have at most 4n−6 cells, with equality for infinitely many n?
+Label a cycle of 2m sites with m twos and m threes. Start one particle at a uniformly random site. At each generation a particle at k produces k children with probability 1/k and none otherwise. Each child moves to either neighbor with equal probability. All choices are independent. For every m ≥ 2 and t ≥ 2 is the probability of a nonempty generation t greatest with two contiguous blocks and least with alternating labels?
 
-### [EE-396 · A single round costs how many cells?](notes/silence-instant.md)
+### [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md)
 
-A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. Let T(n) be the largest number of cells that can all be identified in the very first round. Does (4n−1−T(n))/√n converge to a finite limit as n grows?
+Place m−1 labelled tokens on m ≥ 3 sites of a circle. Each location is uniform and every pair is independent. From an independent uniform cut, read the counts clockwise, subtract (m−1)/m from each and form the partial sums starting at zero. Score their least concave majorant by the sum of horizontal length times squared slope over its segments. If Mₘ is the supremum of the expected score over these laws, does Mₘ/(log m)³ tend to a finite strictly positive limit, with natural logarithms?
+
+### Revisiting an earlier question
+
+The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-parking-question) gives a counterexample to the proposed bound in [EE-200](notes/last-empty-space.md). The argument is on paper. The [Lean proof](Confluence/Circle.lean) establishes the exact five-site optimum for the new question.
 
 ## Complete collection
 
@@ -129,6 +133,7 @@ A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j 
 | [97. Kicks](catalog.md#volume-97) | Geometric integration | [EE-385 to EE-388](data/kicks.jsonl) |
 | [98. Strips](catalog.md#volume-98) | Representation theory | [EE-389 to EE-392](data/strips.jsonl) |
 | [99. Silence](catalog.md#volume-99) | Epistemic logic | [EE-393 to EE-396](data/silence.jsonl) |
+| [100. Confluence](catalog.md#volume-100) | Problems across fields | [EE-397 to EE-400](data/confluence.jsonl) |
 
 ## Original interactive volumes
 
@@ -352,7 +357,7 @@ Lean checks the definitions for type correctness and the listed proofs against t
 
 ## Reproduce the results
 
-Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The default Python checks use only the standard library. The extended game tables in `experiments/moves.py --large` use NumPy for speed. For the larger voltage calculations in `experiments/crossroads.py --large`, install NumPy and SciPy. The final voltage checks use integer arithmetic.
+Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The default Python checks use only the standard library. The extended game tables in `experiments/moves.py --large` use NumPy for speed. For the larger voltage calculations in `experiments/crossroads.py --large`, install NumPy and SciPy. The final voltage checks use integer arithmetic. Volume 100 uses NumPy only for 11 or 13 petals. Run `python experiments/confluence.py --large --petals 13` to reproduce all four experiments at their largest sizes.
 
 ```sh
 lake exe cache get
@@ -361,6 +366,7 @@ python verify.py
 python collection.py --check
 python experiments/shadows.py
 python experiments/crossroads.py
+python experiments/confluence.py
 python checks.py
 python cuts_checks.py
 python settings_check.py
@@ -373,7 +379,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1745 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1767 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -391,7 +397,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 99 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 100 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

@@ -76,7 +76,7 @@ def main():
     cat = ["# All questions", "", "Open a title for the worked note. The last column counts the supporting results checked in Lean."]
     cat += ["", "## Reading paths", ""]
     for subject, route in [
-        ("One empty site on the circle", (1, 100, 101, 200, 300)),
+        ("One empty site on the circle", (1, 100, 101, 200, 300, 400)),
         ("Rankings and fair trades", (161, 181, 197)),
         ("Finding a moving target", (165, 173, 198)),
         ("What can one measurement tell you?", (132, 169, 185, 199)),
@@ -87,6 +87,11 @@ def main():
         ("Merging neighbors into a tree", (201, 202, 259, 297)),
         ("Choosing a strategy in a cycle", (269, 287, 295, 298)),
         ("Detours and currents", (186, 261, 263, 299)),
+        ("Recognizing an object by its statistics", (320, 344, 383, 387, 391)),
+        ("Sorting a knot diagram", (313, 325, 326, 397)),
+        ("Choosing the next question", (309, 349, 352, 393, 398)),
+        ("When location affects survival", (337, 365, 368, 399)),
+        ("Queues and the shape of a walk", (101, 323, 377, 380, 400)),
     ]:
         links = [f"[{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})"
                  for r in (rows[number-1] for number in route)]
@@ -121,6 +126,11 @@ def main():
            f"## Latest volume · {recent['name']}", "", recent["blurb"], ""]
     for r in index[-1][-1]:
         pre += [f"### [{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})", "", r["question"], ""]
+    pre += ["### Revisiting an earlier question", "",
+            "The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-parking-question) "
+            "gives a counterexample to the proposed bound in [EE-200](notes/last-empty-space.md). "
+            "The argument is on paper. The [Lean proof](Confluence/Circle.lean) establishes the exact "
+            "five-site optimum for the new question.", ""]
     pre += ["## Complete collection", "", *toc, "", "## Original interactive volumes", ""]
     save("README.md", "\n".join(pre)+"\n"+classic)
 
@@ -136,6 +146,7 @@ def main():
              "**Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.", "",
              f"[Repository]({HOME}) · [All questions]({BASE}catalog.md) · [Download the offline reader]({RAW}reader.html)", "",
              "The reader works offline. It contains the questions, Lean files, Markdown notes and interactive examples. Use the JSONL download button to save the whole split or just the rows matching a search. Links to external publications need an internet connection.", "",
+             f"The [EE-400 note]({BASE}notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-parking-question) revisits the parking bound in [EE-200]({BASE}notes/last-empty-space.md) and gives an informal counterexample. The original question remains in the dataset.", "",
              "| Volume | Subject | Questions |", "| --- | --- | --- |"]
     for i, name, theme, _, group in index:
         notes = " · ".join(f"[{r['id']}]({r['notes_url']})" for r in group)

@@ -1,0 +1,77 @@
+{
+  "volume": 100,
+  "library": "Confluence",
+  "name": "Confluence",
+  "slug": "confluence",
+  "area": "Problems across fields",
+  "blurb": "Sort petal knots, locate hidden particles and grow a branching walk on a ring. Return to the original circle with a question about the shape of a random crowd.",
+  "entries": [
+    {
+      "number": 397,
+      "module": "Stacks",
+      "page": "stacked-petals",
+      "area": "Random knots and permutation classes",
+      "question": "Choose uniformly a permutation of heights 0,…,2n sorted by two stack passes. In each pass read left to right, popping all smaller top cards to the output before pushing the next card, then empty the stack. Use the original permutation in traversal order in a (2n+1)-petal knot diagram. If C is the coefficient of z² in its Conway polynomial, does E[C]/n^(3/2) tend to a finite strictly positive limit?",
+      "first_attempt": "Which knots can be drawn using a sortable deck of heights?",
+      "refinement": "Keep the starting point marked and allow permutations already sorted in one pass. Measure the average signed invariant, counting diagrams with multiplicity even if they depict the same knot.",
+      "bounds": "Enumeration at 5, 7, 9, 11 and 13 petals gives normalized means 0.03108, 0.04141, 0.04619, 0.04877 and 0.05027. Lean counts the admissible five-card decks and checks examples of both signs at seven petals.",
+      "targets": [
+        "meanScale"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1411.3308",
+        "https://arxiv.org/abs/2003.05935"
+      ]
+    },
+    {
+      "number": 398,
+      "module": "Search",
+      "page": "particle-questions",
+      "area": "Adaptive search and lattice gases",
+      "question": "Choose uniformly from all subsets of an n by n grid with no two cells sharing a side. Identify the whole subset by asking whether individual cells belong to it. Let A be the least expected question count for adaptive play and P the least for a fixed cell order that skips forced answers. Is P−A ≥ c n² for some c > 0 and all sufficiently large n?",
+      "first_attempt": "Does adapting the next question save a positive fraction of a large board?",
+      "refinement": "Even a fixed order can exploit every logical deduction. Compare the optimal policies after averaging over all legal configurations, including the empty one.",
+      "bounds": "At n = 3 the exact expected counts are 398/63 and 399/63. At n = 4 they are 13457/1234 and 13486/1234. Lean checks the common optimum on a two-by-two square and the number of configurations on a three-by-three square.",
+      "targets": [
+        "extensiveSaving"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1105.0914",
+        "https://arxiv.org/abs/1709.07358"
+      ]
+    },
+    {
+      "number": 399,
+      "module": "Habitats",
+      "page": "branching-habitats",
+      "area": "Spatial branching processes",
+      "question": "Label a cycle of 2m sites with m twos and m threes. Start one particle at a uniformly random site. At each generation a particle at k produces k children with probability 1/k and none otherwise. Each child moves to either neighbor with equal probability. All choices are independent. For every m ≥ 2 and t ≥ 2 is the probability of a nonempty generation t greatest with two contiguous blocks and least with alternating labels?",
+      "first_attempt": "Does keeping similar habitats together help survival when average reproduction is identical everywhere?",
+      "refinement": "Put the two offspring laws in space and let independent random walks choose the future environment of each descendant. Optimize at every finite horizon.",
+      "bounds": "Rigorous interval comparisons support both extremes for 2 ≤ m ≤ 9 and 2 ≤ t ≤ 4m. At four sites and two generations the two probabilities are 3095/10368 and 41/144. Lean checks those fractions and the one-step identities.",
+      "targets": [
+        "twoPatterns"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1703.04499"
+      ]
+    },
+    {
+      "number": 400,
+      "module": "Circle",
+      "page": "one-cut-on-the-circle",
+      "area": "Limited independence and isotonic regression",
+      "question": "Place m−1 labelled tokens on m ≥ 3 sites of a circle. Each location is uniform and every pair is independent. From an independent uniform cut, read the counts clockwise, subtract (m−1)/m from each and form the partial sums starting at zero. Score their least concave majorant by the sum of horizontal length times squared slope over its segments. If Mₘ is the supremum of the expected score over these laws, does Mₘ/(log m)³ tend to a finite strictly positive limit, with natural logarithms?",
+      "first_attempt": "How sharply can a crowd build up near one point while every pair looks independent?",
+      "refinement": "Cut the circle at random so that large scores must occur at many starting positions. A dyadic upper bound and a construction with a cotangent profile give the same order. Ask whether the leading constant stabilizes.",
+      "bounds": "Lean proves the five-site optimum 127/100 in the count formulation. Exact certificates cover m = 3 through 13. The note gives an informal proof of order (log m)³ and a consequence for the parking bound in EE-200.",
+      "targets": [
+        "limitConstant"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.04249",
+        "https://arxiv.org/abs/1807.04910"
+      ]
+    }
+  ]
+}

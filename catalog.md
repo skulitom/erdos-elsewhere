@@ -4,7 +4,7 @@ Open a title for the worked note. The last column counts the supporting results 
 
 ## Reading paths
 
-- **One empty site on the circle** — [EE-001 · The longest empty arc](notes/empty-arc.md) → [EE-100 · One empty arc, revisited](notes/one-empty-arc.md) → [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-200 · The last empty space](notes/last-empty-space.md) → [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md)
+- **One empty site on the circle** — [EE-001 · The longest empty arc](notes/empty-arc.md) → [EE-100 · One empty arc, revisited](notes/one-empty-arc.md) → [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-200 · The last empty space](notes/last-empty-space.md) → [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md) → [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md)
 - **Rankings and fair trades** — [EE-161 · How many ways to share?](notes/counting-baskets.md) → [EE-181 · A card left waiting](notes/waiting-to-swap.md) → [EE-197 · One edit, two trades](notes/repair-a-ranking.md)
 - **Finding a moving target** — [EE-165 · Everyone meets on camera](notes/runners-on-time.md) → [EE-173 · A chance to rest](notes/resting-firefly.md) → [EE-198 · One flash per tick](notes/flash-on-a-loop.md)
 - **What can one measurement tell you?** — [EE-132 · Different ways to succeed](notes/hidden-routes.md) → [EE-169 · Three strings, one spectrum](notes/three-strings.md) → [EE-185 · One break, one reading](notes/one-broken-wire.md) → [EE-199 · Listen to the copper](notes/copper-and-switches.md)
@@ -15,6 +15,11 @@ Open a title for the worked note. The last column counts the supporting results 
 - **Merging neighbors into a tree** — [EE-201 · No two collisions at once](notes/hurry-to-merge.md) → [EE-202 · Direct the collisions](notes/direct-the-collisions.md) → [EE-259 · Between the best shapes](notes/rotate-optima.md) → [EE-297 · When must the two halves meet?](notes/balanced-mergers.md)
 - **Choosing a strategy in a cycle** — [EE-269 · How much of the advantage survives?](notes/spaced-dice.md) → [EE-287 · The weakest edge of a cycle](notes/three-way-coin-race.md) → [EE-295 · The chance of choosing alike](notes/choosing-the-same-move.md) → [EE-298 · A hidden choice of patterns](notes/secret-patterns.md)
 - **Detours and currents** — [EE-186 · A slit from the top](notes/slit-in-a-grid.md) → [EE-261 · Does one hole explain every detour?](notes/largest-hole.md) → [EE-263 · How many turns must a shortest route make?](notes/carpet-bends.md) → [EE-299 · Electricity across a carpet](notes/backward-current.md)
+- **Recognizing an object by its statistics** — [EE-320 · Can one volume reveal the normal?](notes/slice-fingerprint.md) → [EE-344 · Watching the largest label](notes/promotion-sensor.md) → [EE-383 · The information lost in reflection](notes/linkage-profiles.md) → [EE-387 · How many words share a trace?](notes/kick-traces.md) → [EE-391 · Can a histogram identify its factors?](notes/strip-twins.md)
+- **Sorting a knot diagram** — [EE-313 · The most stubborn circular deck](notes/stack-circle.md) → [EE-325 · Two isolated spirals](notes/petal-spirals.md) → [EE-326 · Choosing the crossing to change](notes/petal-switch.md) → [EE-397 · Knots that pass twice through a stack](notes/stacked-petals.md)
+- **Choosing the next question** — [EE-309 · The least visited square](notes/quiet-square.md) → [EE-349 · The value of leaving a branch unfinished](notes/probe-detour.md) → [EE-352 · A first query with influence](notes/probe-pivot.md) → [EE-393 · Eleven rounds of uncertainty](notes/silence-longest.md) → [EE-398 · How much is the freedom to change your mind worth?](notes/particle-questions.md)
+- **When location affects survival** — [EE-337 · A single attracting region](notes/single-drift.md) → [EE-365 · A logarithm from reversing the generations](notes/branch-correction.md) → [EE-368 · Randomizing the environment](notes/branch-shuffle.md) → [EE-399 · Two neighborhoods or a checkerboard?](notes/branching-habitats.md)
+- **Queues and the shape of a walk** — [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-323 · How costly is the largest spread first?](notes/late-overrun.md) → [EE-377 · Random lanes and the spread of delay](notes/ramp-variance.md) → [EE-380 · How many ramps actually carry traffic?](notes/ramp-corners.md) → [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md)
 
 ## Volume 1
 
@@ -1302,3 +1307,16 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-394 | [How fast can a full board clear?](notes/silence-fastest.md) | Reconstruction from public information | 4 |
 | EE-395 | [One exclusion breaks the silence](notes/silence-fragile.md) | Minimal obstructions to learning | 4 |
 | EE-396 | [A single round costs how many cells?](notes/silence-instant.md) | Additive combinatorics and information | 4 |
+
+## Volume 100
+
+**Confluence** · Sort petal knots, locate hidden particles and grow a branching walk on a ring. Return to the original circle with a question about the shape of a random crowd.
+
+[Lean](Confluence) · [Experiments](experiments/confluence.py) · [Records](data/confluence.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-397 | [Knots that pass twice through a stack](notes/stacked-petals.md) | Random knots and permutation classes | 5 |
+| EE-398 | [How much is the freedom to change your mind worth?](notes/particle-questions.md) | Adaptive search and lattice gases | 5 |
+| EE-399 | [Two neighborhoods or a checkerboard?](notes/branching-habitats.md) | Spatial branching processes | 4 |
+| EE-400 | [One cut on the circle](notes/one-cut-on-the-circle.md) | Limited independence and isotonic regression | 8 |
