@@ -124,11 +124,14 @@ configs:
           - data/probes.jsonl
           - data/nodes.jsonl
           - data/impacts.jsonl
+          - data/strands.jsonl
+          - data/generations.jsonl
+          - data/critical.jsonl
 ---
 
 # Erdős Elsewhere
 
-360 AI-assisted mathematical research questions in 90 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+372 AI-assisted mathematical research questions in 93 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -228,6 +231,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [88. Probes](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-88) | Decision theory | [EE-349](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/probe-detour.md) · [EE-350](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/probe-exponent.md) · [EE-351](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/probe-twins.md) · [EE-352](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/probe-pivot.md) |
 | [89. Nodes](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-89) | Approximation theory | [EE-353](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/node-drift.md) · [EE-354](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/node-ties.md) · [EE-355](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/node-loss.md) · [EE-356](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/node-descent.md) |
 | [90. Impacts](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-90) | Mathematical mechanics | [EE-357](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/impact-count.md) · [EE-358](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/impact-arrival.md) · [EE-359](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/impact-finish.md) · [EE-360](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/impact-echo.md) |
+| [91. Strands](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-91) | Fair division | [EE-361](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strand-choices.md) · [EE-362](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strand-length.md) · [EE-363](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strand-singles.md) · [EE-364](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strand-repair.md) |
+| [92. Generations](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-92) | Branching processes | [EE-365](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/branch-correction.md) · [EE-366](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/branch-singleton.md) · [EE-367](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/branch-pair.md) · [EE-368](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/branch-shuffle.md) |
+| [93. Critical](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-93) | Complex analysis | [EE-369](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/critical-edge.md) · [EE-370](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/critical-gap.md) · [EE-371](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/critical-moment.md) · [EE-372](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/critical-reach.md) |
 
 ## Load a question
 
@@ -239,7 +245,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 360 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 372 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -253,6 +259,6 @@ The single public split contains 360 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 360 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1595 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 372 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1645 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

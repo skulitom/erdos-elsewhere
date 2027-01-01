@@ -1,0 +1,74 @@
+{
+  "volume": 92,
+  "library": "Generations",
+  "name": "Generations",
+  "slug": "generations",
+  "area": "Branching processes",
+  "blurb": "Each vertex has either no children or a whole family. Rearrange the family sizes and measure what survives at the final level.",
+  "entries": [
+    {
+      "number": 365,
+      "module": "Correction",
+      "page": "branch-correction",
+      "area": "Branching processes",
+      "question": "Start with one root. A schedule has m generations of type 2 and m of type 3 in any order. In type k each current vertex independently has k children with probability 1/k and none otherwise. Let R(w) be the reciprocal probability that the final level is nonempty. Does R(2^m 3^m) − R(3^m 2^m) − (log m)/6 equal a constant plus O(log(m+1)/m) as m grows, with natural logarithms and powers meaning repeated generations?",
+      "first_attempt": "Does reversing two blocks make a difference at criticality?",
+      "refinement": "The expected population is one in every generation. Look at the reciprocal survival probability to separate the leading linear growth from the smaller order effect.",
+      "bounds": "The centered differences at m = 100, 1000, 10000, 100000 are approximately −0.04557, −0.05710, −0.05884, −0.05907. Lean checks the first schedules and two expansion identities.",
+      "targets": [
+        "correction"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1703.01960"
+      ]
+    },
+    {
+      "number": 366,
+      "module": "Singleton",
+      "page": "branch-singleton",
+      "area": "Probability generating functions",
+      "question": "Start with one root. A schedule has m generations of type 2 and m of type 3 in any order. In type k each current vertex independently has k children with probability 1/k and none otherwise. Retain each vertex of the final level independently with probability p. For every 0 < p < 1 and m ≥ 1, does placing all the type 3 generations first maximize the probability of retaining exactly one vertex?",
+      "first_attempt": "Which schedule is best for seeing a single survivor?",
+      "refinement": "Use independent retention to avoid the constraint that the unthinned final population is a multiple of the last family size.",
+      "bounds": "Enumeration with rounded arithmetic supports the proposed order at p = j/40 for 1 ≤ j < 40 through m = 7. Lean proves the exact two-generation difference for arbitrary p.",
+      "targets": [
+        "oneBest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1703.01960"
+      ]
+    },
+    {
+      "number": 367,
+      "module": "Pair",
+      "page": "branch-pair",
+      "area": "Extremal probability",
+      "question": "Start with one root. A schedule has m generations of type 2 and m of type 3 in any order. In type k each current vertex independently has k children with probability 1/k and none otherwise. Retain each vertex of the final level independently with probability p. For each m ≥ 1 and 0 < p < 1, is the probability of retaining exactly two vertices maximized by some schedule in which all type 2 generations are consecutive?",
+      "first_attempt": "Do two retained leaves favor the same order as one?",
+      "refinement": "The best end of the schedule changes with p. Allow the type 3 generations to be split into a prefix and a suffix.",
+      "bounds": "A search at 39 retention probabilities and m ≤ 7 supports this block form. Lean proves the pairwise difference as a polynomial and checks both directions of comparison.",
+      "targets": [
+        "twoBest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2005.10186"
+      ]
+    },
+    {
+      "number": 368,
+      "module": "Shuffle",
+      "page": "branch-shuffle",
+      "area": "Random environments",
+      "question": "Start with one root. A schedule has m generations of type 2 and m of type 3 in any order. In type k each current vertex independently has k children with probability 1/k and none otherwise. Choose a schedule uniformly from all such orders. For a fixed schedule let R be the reciprocal probability of a nonempty final level. Does the variance of R over schedules converge to a strictly positive finite limit as m tends to infinity?",
+      "first_attempt": "Does shuffling the generations leave a visible signature?",
+      "refinement": "Average the population process first, then measure variation between environments with the same numbers of both generation types.",
+      "bounds": "The variances for m = 1, 4, 7 and 10 are approximately 0.007347, 0.009585, 0.010378 and 0.010843. Lean checks the first variance exactly.",
+      "targets": [
+        "positiveLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1703.01960"
+      ]
+    }
+  ]
+}

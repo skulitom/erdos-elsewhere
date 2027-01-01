@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**360 questions in 90 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**372 questions in 93 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Impacts
+## Latest volume · Critical
 
-Start a row of point masses with a single push. Compare the first signal at the far end, the echoes, and the last collision anywhere.
+Choose half the vertices of a regular polygon as polynomial zeros and look inside the circle for the zeros of the derivative.
 
-### [EE-357 · One push and a triangular count](notes/impact-count.md)
+### [EE-369 · Which roots push a critical point farthest out?](notes/critical-edge.md)
 
-At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. For n ≥ 8, is the greatest possible number of collisions exactly n(n−1)/2?
+Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. For n ≥ 3, is the largest possible modulus of a zero of P′ attained by taking n consecutive vertices?
 
-### [EE-358 · How late can the front arrive?](notes/impact-arrival.md)
+### [EE-370 · A gap around the regular polygon](notes/critical-gap.md)
 
-At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. For n ≥ 2, does the first impact involving the last particle always occur by time n√n?
+Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. For n ≥ 3 must P′ have a zero z with |z|^n ≥ 1/2?
 
-### [EE-359 · A very late last collision](notes/impact-finish.md)
+### [EE-371 · A change of shape at twelve](notes/critical-moment.md)
 
-At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. Is there an absolute constant C > 1 such that every impact occurs by time C^n for all n ≥ 2?
+Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. Set n = 2m and let S sum |z|² over the n−1 zeros of P′ with multiplicity. For every m ≥ 6, must 2S^m ≥ m^m?
 
-### [EE-360 · How often can the final mass be hit?](notes/impact-echo.md)
+### [EE-372 · The root farthest from help](notes/critical-reach.md)
 
-At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves initially, rightward at speed one. Use perfectly elastic impacts. Consider runs that finish with nondecreasing velocities without any triple contact, counting simultaneous disjoint impacts separately. For every positive k, is there some n and mass order in which the last particle is struck at least k times?
+Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. Score P by the largest, over its roots, of the distance to the nearest zero of P′. For n ≥ 5 is the maximum score attained by indices 0, 1, 3, 5, …, 2n−5, 2n−4 in cyclic order starting at 1?
 
 ## Complete collection
 
@@ -120,6 +120,9 @@ At 0,…,n−1 place point masses of 1 or 3 on a line. Only the leftmost moves i
 | [88. Probes](catalog.md#volume-88) | Decision theory | [EE-349 to EE-352](data/probes.jsonl) |
 | [89. Nodes](catalog.md#volume-89) | Approximation theory | [EE-353 to EE-356](data/nodes.jsonl) |
 | [90. Impacts](catalog.md#volume-90) | Mathematical mechanics | [EE-357 to EE-360](data/impacts.jsonl) |
+| [91. Strands](catalog.md#volume-91) | Fair division | [EE-361 to EE-364](data/strands.jsonl) |
+| [92. Generations](catalog.md#volume-92) | Branching processes | [EE-365 to EE-368](data/generations.jsonl) |
+| [93. Critical](catalog.md#volume-93) | Complex analysis | [EE-369 to EE-372](data/critical.jsonl) |
 
 ## Original interactive volumes
 
@@ -364,7 +367,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1595 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1645 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -382,7 +385,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 90 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 93 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

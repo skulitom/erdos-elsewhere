@@ -1185,3 +1185,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-358 | [How late can the front arrive?](notes/impact-arrival.md) | Propagation bounds | 4 |
 | EE-359 | [A very late last collision](notes/impact-finish.md) | Billiard dynamics | 4 |
 | EE-360 | [How often can the final mass be hit?](notes/impact-echo.md) | Elastic scattering | 4 |
+
+## Volume 91
+
+**Strands** · Two people split a line of beads, with four beads of each color. A fair allocation may need long pieces or a complete rethink after one small swap.
+
+[Lean](Strands) · [Experiments](experiments/strands.py) · [Records](data/strands.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-361 | [How much choice remains after cutting?](notes/strand-choices.md) | Enumerative fair division | 4 |
+| EE-362 | [Avoiding a long piece](notes/strand-length.md) | Geometric fair division | 4 |
+| EE-363 | [A budget for loose beads](notes/strand-singles.md) | Combinatorial optimization | 4 |
+| EE-364 | [One swap undoes half the work](notes/strand-repair.md) | Reallocation | 4 |
+
+## Volume 92
+
+**Generations** · Each vertex has either no children or a whole family. Rearrange the family sizes and measure what survives at the final level.
+
+[Lean](Generations) · [Experiments](experiments/generations.py) · [Records](data/generations.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-365 | [A logarithm from reversing the generations](notes/branch-correction.md) | Branching processes | 4 |
+| EE-366 | [One retained leaf](notes/branch-singleton.md) | Probability generating functions | 4 |
+| EE-367 | [Two retained leaves change the order](notes/branch-pair.md) | Extremal probability | 4 |
+| EE-368 | [Randomizing the environment](notes/branch-shuffle.md) | Random environments | 4 |
+
+## Volume 93
+
+**Critical** · Choose half the vertices of a regular polygon as polynomial zeros and look inside the circle for the zeros of the derivative.
+
+[Lean](Critical) · [Experiments](experiments/critical.py) · [Records](data/critical.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-369 | [Which roots push a critical point farthest out?](notes/critical-edge.md) | Complex geometry | 4 |
+| EE-370 | [A gap around the regular polygon](notes/critical-gap.md) | Polynomial inequalities | 5 |
+| EE-371 | [A change of shape at twelve](notes/critical-moment.md) | Extremal polynomials | 4 |
+| EE-372 | [The root farthest from help](notes/critical-reach.md) | Zero localization | 5 |

@@ -1,0 +1,74 @@
+{
+  "volume": 91,
+  "library": "Strands",
+  "name": "Strands",
+  "slug": "strands",
+  "area": "Fair division",
+  "blurb": "Two people split a line of beads, with four beads of each color. A fair allocation may need long pieces or a complete rethink after one small swap.",
+  "entries": [
+    {
+      "number": 361,
+      "module": "Choices",
+      "page": "strand-choices",
+      "area": "Enumerative fair division",
+      "question": "A line has four beads of each of k colors. A fair assignment gives each of two people two beads of every color and changes owner at most k times along the line. Count assignments up to interchanging the people. For k ≥ 4 are there always at most 4^(k−1) fair assignments?",
+      "first_attempt": "Which necklace has the most fair divisions?",
+      "refinement": "Count distinct ownership patterns, ignoring redundant cuts. Fix the first owner to remove the twofold symmetry.",
+      "bounds": "The maxima at one through four colors are 1, 4, 17, 62. Examples with five, six and seven colors give 234, 813 and 3115. Lean checks all 17 choices for the three-color exception by counting them.",
+      "targets": [
+        "countCap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2112.14488"
+      ]
+    },
+    {
+      "number": 362,
+      "module": "Length",
+      "page": "strand-length",
+      "area": "Geometric fair division",
+      "question": "A line has four beads of each of k colors. A fair assignment gives each of two people two beads of every color and changes owner at most k times along the line. For every k ≥ 1, can one choose a fair assignment in which each maximal run of one owner has at most ⌊3k/2⌋+1 beads?",
+      "first_attempt": "Does cutting fairly also keep the pieces small?",
+      "refinement": "Use the original cut budget and measure the longest piece of either person. Each person receives 2k beads in total.",
+      "bounds": "The worst minimum longest lengths for k = 1, 2, 3, 4 are 2, 4, 5, 7. A five-color word forces eight. Lean verifies a unique three-color division and an explicit four-color split.",
+      "targets": [
+        "shortPieces"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2112.14488"
+      ]
+    },
+    {
+      "number": 363,
+      "module": "Singles",
+      "page": "strand-singles",
+      "area": "Combinatorial optimization",
+      "question": "A line has four beads of each of k colors. A fair assignment gives each of two people two beads of every color and changes owner at most k times along the line. For each k ≥ 1, is there a fair assignment with at most ⌈k/2⌉ maximal runs of length one, including any such runs at the two ends?",
+      "first_attempt": "Can fair splitting avoid isolated beads?",
+      "refinement": "Keep the same two recipients and count all singleton pieces, even at endpoints where they cost only one cut.",
+      "bounds": "The worst minimum singleton counts for k = 1, 2, 3, 4 are 0, 1, 2, 2. At k = 5 a word forces three. Lean checks the unique three-color example.",
+      "targets": [
+        "singletons"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2112.14488"
+      ]
+    },
+    {
+      "number": 364,
+      "module": "Repair",
+      "page": "strand-repair",
+      "area": "Reallocation",
+      "question": "A line has four beads of each of k colors. A fair assignment gives each of two people two beads of every color and changes owner at most k times along the line. For every k ≥ 2, is there a fair assignment and an interchange of adjacent different colors such that a fair assignment still exists but every new one changes the owners of at least 2k positions?",
+      "first_attempt": "Can we repair a fair division cheaply after moving one bead past its neighbor?",
+      "refinement": "Fix the original allocation before the swap. Measure disagreement by positions and allow both labelings of the two people after the swap.",
+      "bounds": "Exchanging the names on a new solution always gives a choice within 2k changes. The bound is attained for k = 2 through 5. Lean checks the small obstruction.",
+      "targets": [
+        "fragile"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2112.14488"
+      ]
+    }
+  ]
+}
