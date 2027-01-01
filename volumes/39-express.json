@@ -1,0 +1,74 @@
+{
+  "volume": 39,
+  "library": "Express",
+  "name": "Express",
+  "slug": "express",
+  "area": "Graph spanners",
+  "blurb": "Number the stops along a line. Every journey must go forward and use at most two links. What is the cheapest network?",
+  "entries": [
+    {
+      "number": 153,
+      "module": "Miles",
+      "page": "express-mileage",
+      "area": "Geometric graph theory",
+      "question": "Install forward links among 2^d−1 successive stops at unit spacing. Every earlier stop must reach every later one in at most two links. Must total link length be at least 2^(d−1)(2^d−1−d) for every d ≥ 1?",
+      "first_attempt": "How many miles of track are needed for one-transfer service?",
+      "refinement": "On a perfectly balanced line the recursive middle-stop plan has a simple cost. Test whether overlapping transfer neighborhoods can lower it.",
+      "bounds": "At seven stops the minimum is 16. A cut count gives ⌊n²/4⌋ for general n. The proposed cost is asymptotic to n²/2.",
+      "targets": [
+        "middleCost"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0808.1787"
+      ]
+    },
+    {
+      "number": 154,
+      "module": "Congestion",
+      "page": "express-bottleneck",
+      "area": "Extremal graph theory",
+      "question": "Forward links on n ordered stops allow every earlier stop to reach every later one in at most two links. Must some gap between consecutive stops be crossed by at least (1/2 + ε)n links for an absolute ε > 0 and all sufficiently large n?",
+      "first_attempt": "Can every mile carry only the minimum load forced at the middle cut?",
+      "refinement": "At ten stops even the best network exceeds the elementary middle bound. Test for a gap proportional to the size of the line.",
+      "bounds": "The minimum peak loads for seven through ten stops are 3, 4, 4 and 6. On 2^d−1 stops repeated median hubs give peak load at most 2·2^d/3.",
+      "targets": [
+        "strictBottleneck"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0808.1787"
+      ]
+    },
+    {
+      "number": 155,
+      "module": "Departures",
+      "page": "three-departures",
+      "area": "Extremal network design",
+      "question": "For every positive integer d can we connect d²+d+1 ordered stops by forward links so every earlier stop reaches every later one in at most two links and no stop has more than d departures?",
+      "first_attempt": "Can the elementary two-step counting bound be attained on a line?",
+      "refinement": "At equality the first stop must have a unique route to every later stop within two links. Every subsequent stop still needs its own coverage.",
+      "bounds": "The bound is attainable for d = 1, 2, 3. The thirteen-stop example gives three disjoint groups of three second destinations from stop zero.",
+      "targets": [
+        "saturated"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0808.1787"
+      ]
+    },
+    {
+      "number": 156,
+      "module": "Closed",
+      "page": "closed-stop",
+      "area": "Fault-tolerant graphs",
+      "question": "On n = 2^d ordered stops, install forward links so that after closing any one stop all remaining forward journeys still use at most two links. Require the same when all stops are open. Must every network have at least 2nd − Cn links for some absolute C?",
+      "first_attempt": "Does preparing for one closure essentially double the number of links?",
+      "refinement": "A pair of adjacent central hubs works recursively. Seek the matching leading term while allowing linear savings for links shared between levels.",
+      "bounds": "Seven stops can be served with fourteen links, one fewer than the recursive two-hub plan. The exact minima at eight, nine and ten stops are 18, 22 and 26.",
+      "targets": [
+        "twoHubs"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0808.1787"
+      ]
+    }
+  ]
+}

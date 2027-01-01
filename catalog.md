@@ -495,3 +495,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-150 | [Enough upsets for everyone](notes/anyone-can-win.md) | Extremal tournaments | 4 |
 | EE-151 | [One movable seed](notes/one-seed-swap.md) | Combinatorial design | 3 |
 | EE-152 | [A short list of draws](notes/universal-draws.md) | Extremal set systems | 3 |
+
+## Volume 39
+
+**Express** · Number the stops along a line. Every journey must go forward and use at most two links. What is the cheapest network?
+
+[Lean](Express) · [Experiments](experiments/express.py) · [Records](data/express.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-153 | [The price of one transfer](notes/express-mileage.md) | Geometric graph theory | 3 |
+| EE-154 | [The busiest mile](notes/express-bottleneck.md) | Extremal graph theory | 3 |
+| EE-155 | [How many stops fit?](notes/three-departures.md) | Extremal network design | 4 |
+| EE-156 | [One transfer stop closes](notes/closed-stop.md) | Fault-tolerant graphs | 3 |
+
+## Volume 40
+
+**Hooks** · Put a hook in every square of a Young diagram. How much of the shape can we hear in the list of lengths?
+
+[Lean](Hooks) · [Experiments](experiments/hooks.py) · [Records](data/hooks.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-157 | [Two readings of a diagram](notes/two-diagram-readings.md) | Reconstruction of partitions | 4 |
+| EE-158 | [Every length in the square](notes/unbroken-hooks.md) | Extremal partitions | 4 |
+| EE-159 | [A square with a ledge](notes/short-hooks.md) | Extremal hook moments | 4 |
+| EE-160 | [A champion changes shape](notes/moving-champions.md) | Young tableaux | 4 |
+
+## Volume 41
+
+**Baskets** · Three people rank the same gifts. At every cutoff, each person wants a basket that trails each rival by at most one gift.
+
+[Lean](Baskets) · [Experiments](experiments/baskets.py) · [Records](data/baskets.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-161 | [How many ways to share?](notes/counting-baskets.md) | Ordinal fair division | 4 |
+| EE-162 | [Can we trade our way there?](notes/trading-baskets.md) | Fair reconfiguration | 4 |
+| EE-163 | [Gifts on a tape](notes/cutting-baskets.md) | Contiguous allocation | 3 |
+| EE-164 | [Three judges and the same gifts](notes/three-judges.md) | Hypergraph coloring | 4 |

@@ -1,0 +1,74 @@
+{
+  "volume": 41,
+  "library": "Baskets",
+  "name": "Baskets",
+  "slug": "baskets",
+  "area": "Ordinal fair division",
+  "blurb": "Three people rank the same gifts. At every cutoff, each person wants a basket that trails each rival by at most one gift.",
+  "entries": [
+    {
+      "number": 161,
+      "module": "Count",
+      "page": "counting-baskets",
+      "area": "Ordinal fair division",
+      "question": "Three people each rank 3m gifts strictly. Must there be at least 5^m ways to give each person m gifts so that in every prefix of each person's ranking, neither rival has more than one gift more than that person?",
+      "first_attempt": "Is a common ranking worst for the number of fair divisions?",
+      "refinement": "With six gifts there are 36 fair divisions for a common order but only 30 for a particular triple. Lower the exponential base from six to five.",
+      "bounds": "The minimum for m = 1 is six. For m = 2 the program checks all 720² pairs of orders after fixing the first order, finding counts from 30 to 48.",
+      "targets": [
+        "exponential"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2006.00178"
+      ]
+    },
+    {
+      "number": 162,
+      "module": "Swaps",
+      "page": "trading-baskets",
+      "area": "Fair reconfiguration",
+      "question": "Three people rank 3m gifts strictly. A fair division gives each m gifts and lets no rival lead a person by more than one in any prefix of that person's ranking. Can any two fair divisions be joined by at most 2m swaps of gifts, remaining fair throughout?",
+      "first_attempt": "Can one always trade into a chosen fair division without leaving the fair ones?",
+      "refinement": "Even without fairness a rotation of all three baskets needs 2m exchanges. Ask whether the worst-case budget survives the extra restriction.",
+      "bounds": "The six-gift experiment finds 3,580 different sets of fair divisions with the first ranking fixed. Every corresponding swap graph is connected with diameter four.",
+      "targets": [
+        "shortTrades"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2609.15358"
+      ]
+    },
+    {
+      "number": 163,
+      "module": "Ribbon",
+      "page": "cutting-baskets",
+      "area": "Contiguous allocation",
+      "question": "Three people each rank 3m gifts laid out on a line. Can we give each person m gifts with at most 2m changes of owner along the line, while in every prefix of each person's strict ranking neither rival has more than one gift more than that person?",
+      "first_attempt": "Can each person receive one interval of the line?",
+      "refinement": "If everyone ranks the gifts from left to right, every consecutive group of three starting at a multiple of three in zero-based indexing must use all three owners. This forces 2m cuts.",
+      "bounds": "With six gifts, at least ten divisions meet the budget for every ranking triple and every physical order. A shared order needs exactly four cuts in the worst case.",
+      "targets": [
+        "fewCuts"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2602.20929"
+      ]
+    },
+    {
+      "number": 164,
+      "module": "Judges",
+      "page": "three-judges",
+      "area": "Hypergraph coloring",
+      "question": "Three judges each split 3m gifts into m triples, and no pair of gifts occurs together twice. Can the gifts always be divided equally among three baskets so at least five sixths of the 3m triples have one gift in each basket?",
+      "first_attempt": "Can every judge see all three baskets in every triple?",
+      "refinement": "For two judges, a bipartite matching argument works. A third judge can force at least two failures out of twelve triples even without repeated pairs.",
+      "bounds": "Two full lists give 2m good triples. At m = 4 the experiment enumerates every balanced assignment for a particular instance and the optimum is 10 out of 12.",
+      "targets": [
+        "fiveSixths"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2505.07025"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "volume": 40,
+  "library": "Hooks",
+  "name": "Hooks",
+  "slug": "hooks",
+  "area": "Integer partitions",
+  "blurb": "Put a hook in every square of a Young diagram. How much of the shape can we hear in the list of lengths?",
+  "entries": [
+    {
+      "number": 157,
+      "module": "Twins",
+      "page": "two-diagram-readings",
+      "area": "Reconstruction of partitions",
+      "question": "Can arbitrarily many distinct Young diagrams, no two related by transposition, have identical hook length multisets and identical counts on every diagonal i+j = k, if no row length or column height occurs more than twice in any diagram?",
+      "first_attempt": "Does adding diagonal counts to the hook multiset determine a diagram up to transposition?",
+      "refinement": "Even the two readings together collide. Cap the multiplicities of both rows and columns so that simply enlarging a picture is no longer an option.",
+      "bounds": "The experiment finds a pair with 37 squares without the cap. Lean verifies a pair with 63 squares satisfying the cap, giving a family of size two.",
+      "targets": [
+        "manyTwins"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1501.01522",
+        "https://arxiv.org/abs/0709.0897"
+      ]
+    },
+    {
+      "number": 158,
+      "module": "Spectrum",
+      "page": "unbroken-hooks",
+      "area": "Extremal partitions",
+      "question": "Is there a fixed ε > 0 such that for arbitrarily large m a Young diagram of width and height m has every hook length from 1 to 2m−1 and its area A satisfies A² ≤ (2−ε)m³?",
+      "first_attempt": "How few squares can produce every possible hook length?",
+      "refinement": "A family of stepped diagrams gets the squared ratio A²/m³ down to 2 in the limit. Can we improve the constant by a fixed amount?",
+      "bounds": "Long hooks force area of order at least m^(3/2). For m = 7 a 26-square diagram works, saving a square over the best construction from the note at that size.",
+      "targets": [
+        "beatStair"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2209.09973"
+      ]
+    },
+    {
+      "number": 159,
+      "module": "Shortest",
+      "page": "short-hooks",
+      "area": "Extremal hook moments",
+      "question": "Build a Young diagram of m rows of length w, where w is m or m+1, followed by one row of length r with 0 ≤ r < w, omitted if empty. Among diagrams of the same area does it minimize the sum of pth powers of hook lengths for every integer p ≥ 2?",
+      "first_attempt": "Is there a single shape that minimizes all positive integer moments of hook lengths?",
+      "refinement": "At area six the first moment favors a staircase and the second favors a rectangle. Drop the first moment and ask if the minimizer stops moving.",
+      "bounds": "The experiment checks all areas through 30 at powers 2, 3, 4, 6 and 10. Lean compares two six-square diagrams and checks the cubic cost at area ten.",
+      "targets": [
+        "allPowers"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2403.05072"
+      ]
+    },
+    {
+      "number": 160,
+      "module": "Champions",
+      "page": "moving-champions",
+      "area": "Young tableaux",
+      "question": "Call an n-square Young diagram a champion if it minimizes the product of its hook lengths. For every k does some n force the removal of at least k old squares in passing from any champion at n to any champion at n+1?",
+      "first_attempt": "Can we grow champions by adding a single square at every step?",
+      "refinement": "At 14 squares no champion grows into a 15-square champion. Take the minimum distance over all choices, including ties and both orientations.",
+      "bounds": "Exhaustive counts through 47 give first forced losses of one, two and three squares at steps ending at 15, 38 and 47. Lean checks the first example against all five listed extensions.",
+      "targets": [
+        "bigJump"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1004.1869"
+      ]
+    }
+  ]
+}

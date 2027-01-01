@@ -175,6 +175,15 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="rail"){
+    const x=i=>30+440*i/(a-1);
+    let s=line(18,158,482,158,faint);
+    for(const [i,j,k=0] of b){
+      const r=(x(j)-x(i))/2,side=(k===1||k===3)?0:1;
+      s+='<path d="M '+x(i)+' 158 A '+r+' '+Math.min(129,r*.85)+' 0 0 '+side+' '+x(j)+' 158" stroke="'+palette[k%5]+'" stroke-width="3" fill="none"/>';
+    }
+    return s+range(a).map(i=>dot(x(i),158,14,ivory)+txt(x(i),164,i,16,dark)).join("");
+  }
   if(type==="bracket"){
     const dx=402/(a.length-1),x=i=>48+i*dx,y=(i,j)=>158+292*((j+.5)/a[i].length-.5);
     let paths="",nodes="";

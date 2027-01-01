@@ -72,11 +72,14 @@ configs:
           - data/drops.jsonl
           - data/sweeps.jsonl
           - data/brackets.jsonl
+          - data/express.jsonl
+          - data/hooks.jsonl
+          - data/baskets.jsonl
 ---
 
 # Erdős Elsewhere
 
-152 AI-assisted mathematical research questions in 38 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+164 AI-assisted mathematical research questions in 41 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -124,6 +127,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [36. Drops](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-36) | Approximation and refinement | [EE-141](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/excess-gaps.md) · [EE-142](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/log-gap-rigidity.md) · [EE-143](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/integer-refinement.md) · [EE-144](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-gaps-three.md) |
 | [37. Sweeps](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-37) | Averaging on graphs | [EE-145](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/straight-sweep.md) · [EE-146](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/changing-sweeps.md) · [EE-147](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/average-to-the-right.md) · [EE-148](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/defer-the-drop.md) |
 | [38. Brackets](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-38) | Tournament theory | [EE-149](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/fair-brackets.md) · [EE-150](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/anyone-can-win.md) · [EE-151](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-seed-swap.md) · [EE-152](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/universal-draws.md) |
+| [39. Express](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-39) | Graph spanners | [EE-153](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/express-mileage.md) · [EE-154](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/express-bottleneck.md) · [EE-155](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/three-departures.md) · [EE-156](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/closed-stop.md) |
+| [40. Hooks](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-40) | Integer partitions | [EE-157](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-diagram-readings.md) · [EE-158](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/unbroken-hooks.md) · [EE-159](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/short-hooks.md) · [EE-160](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/moving-champions.md) |
+| [41. Baskets](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-41) | Ordinal fair division | [EE-161](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/counting-baskets.md) · [EE-162](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trading-baskets.md) · [EE-163](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cutting-baskets.md) · [EE-164](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/three-judges.md) |
 
 ## Load a question
 
@@ -135,7 +141,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 152 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 164 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -149,6 +155,6 @@ The single public split contains 152 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 152 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 713 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 164 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 757 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

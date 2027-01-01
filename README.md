@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**152 questions in 38 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**164 questions in 41 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.
 
-## Latest volume · Brackets
+## Latest volume · Baskets
 
-One player advances from each match. How much can we change by moving the names around a knockout bracket?
+Three people rank the same gifts. At every cutoff, each person wants a basket that trails each rival by at most one gift.
 
-### [EE-149 · Nearly level players](notes/fair-brackets.md)
+### [EE-161 · How many ways to share?](notes/counting-baskets.md)
 
-In a deterministic tournament on n = 2^d players each player beats either n/2 or n/2−1 opponents. Seed a balanced knockout bracket uniformly. If pᵢ is player i’s chance of winning, does the maximum of |n pᵢ − 1| over all such tournaments and players tend to zero as d grows?
+Three people each rank 3m gifts strictly. Must there be at least 5^m ways to give each person m gifts so that in every prefix of each person's ranking, neither rival has more than one gift more than that person?
 
-### [EE-150 · Enough upsets for everyone](notes/anyone-can-win.md)
+### [EE-162 · Can we trade our way there?](notes/trading-baskets.md)
 
-Rank 2^d players from strongest to weakest. Reverse some pairwise results from the rule that the stronger player wins. For every ε > 0 and all sufficiently large d, can at most (1/2 + ε)d² reversals make every player a possible champion of a balanced knockout tournament, allowing a different draw for each?
+Three people rank 3m gifts strictly. A fair division gives each m gifts and lets no rival lead a person by more than one in any prefix of that person's ranking. Can any two fair divisions be joined by at most 2m swaps of gifts, remaining fair throughout?
 
-### [EE-151 · One movable seed](notes/one-seed-swap.md)
+### [EE-163 · Gifts on a tape](notes/cutting-baskets.md)
 
-For arbitrarily large n = 2^d, can the results of all pairwise matches be chosen so that swapping the first seed with one chosen seed, possibly itself, gives n−1 different champions of the same balanced knockout bracket?
+Three people each rank 3m gifts laid out on a line. Can we give each person m gifts with at most 2m changes of owner along the line, while in every prefix of each person's strict ranking neither rival has more than one gift more than that person?
 
-### [EE-152 · A short list of draws](notes/universal-draws.md)
+### [EE-164 · Three judges and the same gifts](notes/three-judges.md)
 
-Can one fix at most Cn² balanced knockout draws on n = 2^d labeled players before knowing the results, so that in every tournament where each player beats n/2 or n/2−1 opponents, every possible champion wins at least one listed draw? C must be absolute.
+Three judges each split 3m gifts into m triples, and no pair of gifts occurs together twice. Can the gifts always be divided equally among three baskets so at least five sixths of the 3m triples have one gift in each basket?
 
 ## Complete collection
 
@@ -68,6 +68,9 @@ Can one fix at most Cn² balanced knockout draws on n = 2^d labeled players befo
 | [36. Drops](catalog.md#volume-36) | Approximation and refinement | [EE-141 to EE-144](data/drops.jsonl) |
 | [37. Sweeps](catalog.md#volume-37) | Averaging on graphs | [EE-145 to EE-148](data/sweeps.jsonl) |
 | [38. Brackets](catalog.md#volume-38) | Tournament theory | [EE-149 to EE-152](data/brackets.jsonl) |
+| [39. Express](catalog.md#volume-39) | Graph spanners | [EE-153 to EE-156](data/express.jsonl) |
+| [40. Hooks](catalog.md#volume-40) | Integer partitions | [EE-157 to EE-160](data/hooks.jsonl) |
+| [41. Baskets](catalog.md#volume-41) | Ordinal fair division | [EE-161 to EE-164](data/baskets.jsonl) |
 
 ## Original interactive volumes
 
@@ -311,7 +314,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 713 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 757 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -329,7 +332,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 38 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 41 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
