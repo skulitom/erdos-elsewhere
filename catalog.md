@@ -990,3 +990,16 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-298 | [A hidden choice of patterns](notes/secret-patterns.md) | Game theory and coin races | 5 |
 | EE-299 | [Electricity across a carpet](notes/backward-current.md) | Fractal potential theory | 4 |
 | EE-300 | [One last hole on the ring](notes/one-hole-on-the-ring.md) | Limited independence and chip firing | 9 |
+
+## Volume 76
+
+**Chasing** · Replace every vertex by the midpoint of its next edge. How long does one trip around a square take to beat two?
+
+[Lean](Chasing) · [Experiments](experiments/chasing.py) · [Records](data/chasing.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-301 | [How much area per vertex?](notes/square-efficiency.md) | Extremal geometry | 4 |
+| EE-302 | [The last rival to a single lap](notes/square-crossover.md) | Geometric dynamics | 4 |
+| EE-303 | [How often can area change sign?](notes/area-reversals.md) | Discrete heat flow | 5 |
+| EE-304 | [One turn facing the other way](notes/last-wrong-turn.md) | Random polygons | 4 |

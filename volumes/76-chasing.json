@@ -1,0 +1,74 @@
+{
+  "volume": 76,
+  "library": "Chasing",
+  "name": "Chasing",
+  "slug": "chasing",
+  "area": "Polygonal heat flow",
+  "blurb": "Replace every vertex by the midpoint of its next edge. How long does one trip around a square take to beat two?",
+  "entries": [
+    {
+      "number": 301,
+      "module": "Efficiency",
+      "page": "square-efficiency",
+      "area": "Extremal geometry",
+      "question": "Choose n ≥ 3 vertices from the four corners of [−1,1]², allowing repetitions. Close the chain. In each round simultaneously move each vertex to the midpoint with its successor. For each t ≥ 0, is the maximum signed area after t rounds divided by n, over all choices including n, attained by going once counterclockwise with m copies of each corner in succession for some m ≥ 1?",
+      "first_attempt": "How much area survives repeated averaging?",
+      "refinement": "Let the period vary and charge for every vertex. Traversing the square repeatedly then has the same efficiency as one lap.",
+      "bounds": "For t = 0,…,15 and every n up to 18, exhaustive optimization finds no improvement on the best uniform lap with m ≤ 12. Lean gives an upper bound for fixed horizontal coordinates.",
+      "targets": [
+        "uniformLap"
+      ],
+      "references": [
+        "https://www.math.brown.edu/reschwar/Papers/heat2.pdf"
+      ]
+    },
+    {
+      "number": 302,
+      "module": "Crossover",
+      "page": "square-crossover",
+      "area": "Geometric dynamics",
+      "question": "Take 8m vertices at the corners of [−1,1]², repetitions allowed, and move each to the midpoint with its cyclic successor for t rounds. Compare one counterclockwise trip with 2m consecutive copies per corner to two such trips with m copies per visit. For every m ≥ 1 and integer t ≥ 0, if the single trip has at least as much signed area as the double, does it maximize signed area over all corner lists of that length?",
+      "first_attempt": "At what time does a single circuit become optimal?",
+      "refinement": "Ask whether one competitor detects optimality, even when a list with still more circuits wins at early times.",
+      "bounds": "The implication holds for t ≤ 15 at lengths 8 and 16 by exhaustive search. Lean checks both sides of the crossover at length 16.",
+      "targets": [
+        "lastRival"
+      ],
+      "references": [
+        "https://www.math.brown.edu/reschwar/Papers/heat2.pdf"
+      ]
+    },
+    {
+      "number": 303,
+      "module": "Reversals",
+      "page": "area-reversals",
+      "area": "Discrete heat flow",
+      "question": "Pick a closed list of n ≥ 3 corners of [−1,1]² with repetitions. In every round all vertices move to the midpoints with their successors. Do there exist fixed positive integers C,d such that for every k ≥ 1 some list with n ≤ C k^d has k sign changes of signed area by round n², ignoring zeros?",
+      "first_attempt": "Can a shrinking polygon reverse its orientation?",
+      "refinement": "Permit crossings and use the sign of the shoelace sum. Seek arbitrarily many reversals at polynomial cost within a fixed time scale.",
+      "bounds": "Explicit lists of lengths 8, 16, 24 and 80 give at least 2, 3, 4 and 5 changes. Lean checks the three signs at length eight.",
+      "targets": [
+        "manyReversals"
+      ],
+      "references": [
+        "https://www.math.brown.edu/reschwar/Papers/heat2.pdf"
+      ]
+    },
+    {
+      "number": 304,
+      "module": "Corners",
+      "page": "last-wrong-turn",
+      "area": "Random polygons",
+      "question": "Choose n vertices independently and uniformly from the corners of [−1,1]² and close the chain. Simultaneously take midpoints with cyclic successors for ⌊q n²/8⌋ rounds. Let p(n,q) be the chance that determinants of consecutive edge pairs include both signs. Does e^(3π²q/16) p(n,q) tend to a finite positive limit as integers q grow, taking n sufficiently large depending on q?",
+      "first_attempt": "When will all turns agree?",
+      "refinement": "Measure mixed local turns at a given time. Ask for a uniform tail equivalent once the length is large enough for each observation time.",
+      "bounds": "In 2,000 seeded samples at n = 64 the mixed counts for q = 1,…,4 were 1399, 254, 47, 8. Lean checks a mixed turn list after five steps.",
+      "targets": [
+        "turnTail"
+      ],
+      "references": [
+        "https://www.math.brown.edu/reschwar/Papers/heat2.pdf"
+      ]
+    }
+  ]
+}

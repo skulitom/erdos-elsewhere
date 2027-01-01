@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**300 questions in 75 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**304 questions in 76 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Crossroads
+## Latest volume · Chasing
 
-Combine merging particles with trees, coin races with game theory and fractals with electricity. Finish with one empty site on the original circle.
+Replace every vertex by the midpoint of its next edge. How long does one trip around a square take to beat two?
 
-### [EE-297 · When must the two halves meet?](notes/balanced-mergers.md)
+### [EE-301 · How much area per vertex?](notes/square-efficiency.md)
 
-Let n = 2^r with r ≥ 1. Place unit masses at 0,…,n−1 with velocities 0,…,n−1 in some order. They stick on contact and conserve momentum. Require each aligned block of 2^j consecutive masses, starting at a multiple of 2^j, to form by merging its two halves strictly after both have formed. Disjoint mergers may coincide in time. Is a final time at most 1+C/n always attainable for one absolute C?
+Choose n ≥ 3 vertices from the four corners of [−1,1]², allowing repetitions. Close the chain. In each round simultaneously move each vertex to the midpoint with its successor. For each t ≥ 0, is the maximum signed area after t rounds divided by n, over all choices including n, attained by going once counterclockwise with m copies of each corner in succession for some m ≥ 1?
 
-### [EE-298 · A hidden choice of patterns](notes/secret-patterns.md)
+### [EE-302 · The last rival to a single lap](notes/square-crossover.md)
 
-For m ≥ 2 pair each binary word of m zeros and m ones with its bitwise complement. Two players secretly choose pairs, then independently draw one word uniformly from their chosen pair. On one fair coin stream, the first word to occur wins, with a tie for identical words. Must every distribution on pairs guaranteeing at least as many wins as losses against each fixed opposing pair use at least a third of all pairs?
+Take 8m vertices at the corners of [−1,1]², repetitions allowed, and move each to the midpoint with its cyclic successor for t rounds. Compare one counterclockwise trip with 2m consecutive copies per corner to two such trips with m copies per visit. For every m ≥ 1 and integer t ≥ 0, if the single trip has at least as much signed area as the double, does it maximize signed area over all corner lists of that length?
 
-### [EE-299 · Electricity across a carpet](notes/backward-current.md)
+### [EE-303 · How often can area change sign?](notes/area-reversals.md)
 
-In the grid 0,…,3^r−1 on both axes, r ≥ 1, keep cells whose two coordinates never both have digit 1 in the same ternary place. Wire side neighbors with unit conductance. Hold the left column at zero volts and the right at one, with each other retained cell at the mean voltage of its neighbors. For all large r, do at least c·8^r horizontal edges have higher voltage on the left than on the right, for some fixed c > 0?
+Pick a closed list of n ≥ 3 corners of [−1,1]² with repetitions. In every round all vertices move to the midpoints with their successors. Do there exist fixed positive integers C,d such that for every k ≥ 1 some list with n ≤ C k^d has k sign changes of signed area by round n², ignoring zeros?
 
-### [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md)
+### [EE-304 · One turn facing the other way](notes/last-wrong-turn.md)
 
-Place m−1 labelled grains on a cycle of m ≥ 3 sites. Each starts uniformly and every pair starts independently. While a site has at least two grains, send one to each neighbor. Count each such toppling once. If Mₘ is the supremum of the expected count over these laws, does (m^(5/2)/12 − Mₘ)/m² converge to a finite real number as m grows?
+Choose n vertices independently and uniformly from the corners of [−1,1]² and close the chain. Simultaneously take midpoints with cyclic successors for ⌊q n²/8⌋ rounds. Let p(n,q) be the chance that determinants of consecutive edge pairs include both signs. Does e^(3π²q/16) p(n,q) tend to a finite positive limit as integers q grow, taking n sufficiently large depending on q?
 
 ## Complete collection
 
@@ -105,6 +105,7 @@ Place m−1 labelled grains on a cycle of m ≥ 3 sites. Each starts uniformly a
 | [73. Frames](catalog.md#volume-73) | Convex geometry | [EE-289 to EE-292](data/frames.jsonl) |
 | [74. Equilibria](catalog.md#volume-74) | Zero-sum games | [EE-293 to EE-296](data/equilibria.jsonl) |
 | [75. Crossroads](catalog.md#volume-75) | Problems across fields | [EE-297 to EE-300](data/crossroads.jsonl) |
+| [76. Chasing](catalog.md#volume-76) | Polygonal heat flow | [EE-301 to EE-304](data/chasing.jsonl) |
 
 ## Original interactive volumes
 
@@ -349,7 +350,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1331 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1348 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -367,7 +368,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 75 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 76 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

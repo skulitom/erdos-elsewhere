@@ -11,7 +11,9 @@ MODULE_RANGES = ((7, "Cuts"), (11, "Dynamics"), (15, "Ballots"),
 
 # From Volume 8 onward, each volume owns its own small editorial file.
 ADDITIONS = []
-for file in sorted((ROOT / "volumes").glob("*.json")):
+# Volume 100 follows 99 even though its filename sorts before 11.
+for file in sorted((ROOT / "volumes").glob("*.json"),
+                   key=lambda path: int(path.stem.split("-", 1)[0])):
     v = json.loads(file.read_text(encoding="utf-8"))
     assert v["volume"] == len(VOLUMES) + 1
     start = MODULE_RANGES[-1][0] + 1
