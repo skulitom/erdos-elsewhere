@@ -1,0 +1,74 @@
+{
+  "volume": 17,
+  "library": "Folds",
+  "name": "Folds",
+  "slug": "folds",
+  "area": "Computational origami",
+  "blurb": "Fold an entire end of a strip over its neighbor. What can one punch reveal about the folds?",
+  "entries": [
+    {
+      "number": 64,
+      "module": "Work",
+      "page": "folding-work",
+      "area": "Computational origami",
+      "question": "Start with n unit panels in a straight strip. At width w, turn over all layers of the leftmost or rightmost k columns onto the next k, where 1 ≤ 2k ≤ w and k is integral. Pay one unit for each individual panel carried by the fold. Is there an absolute C such that every strip can be folded into a single stack for cost at most Cn?",
+      "first_attempt": "Can always folding in half minimize the work?",
+      "refinement": "At seven panels even the cheapest sequence of near-halvings costs nine, while a different route costs eight. Ask whether the logarithmic factor can be removed from the elementary upper bound.",
+      "bounds": "The cost lies between n−1 and n⌈log₂ n⌉/2. Dynamic programming gives minima 8, 10, 26 and 51 at n = 7, 8, 16 and 26.",
+      "targets": [
+        "linearWork"
+      ],
+      "references": [
+        "https://people.csail.mit.edu/edemaine/papers/MapFolding/paper.pdf"
+      ]
+    },
+    {
+      "number": 65,
+      "module": "Punch",
+      "page": "one-punch",
+      "area": "Combinatorics of folds",
+      "question": "A strip consists of n unit panels. Fold any positive number of columns from either end over the next equally many, moving all layers together. After any number of folds, including zero, punch through all layers of one column. Let P(n) count the different subsets of panels that can be pierced. Is P(n) < (3/2)^n for all sufficiently large n?",
+      "first_attempt": "Can every pattern of holes be made with one punch?",
+      "refinement": "Unfolding mirrors a prefix or suffix and forces parity conditions on runs. Those conditions alone overcount. Look for a sharper exponential bound.",
+      "bounds": "Direct enumeration gives P(12) = 434, P(20) = 12856 and P(26) = 151764. The run restrictions give O(1.55^n), while words built from two choices per eight panels give exponential growth.",
+      "targets": [
+        "belowThreeHalves"
+      ],
+      "references": [
+        "https://www.jstage.jst.go.jp/article/ipsjjip/25/0/25_590/_article"
+      ]
+    },
+    {
+      "number": 66,
+      "module": "Profile",
+      "page": "height-ratio",
+      "area": "Discrete geometry",
+      "question": "A row of unit panels starts one layer thick. One move turns over the first or last k columns onto the adjacent k, moving all their layers, for any positive integer k at most half the current width. Given any nonempty list of positive integers, can some strip be folded to have exactly those column heights in order, multiplied by a single positive integer?",
+      "first_attempt": "Can every list of positive heights be made by end folds?",
+      "refinement": "Odd heights must occupy a single interval. Doubling eliminates this obstruction yet fails for a five-column example. Allow the multiplier to depend on the entire list.",
+      "bounds": "Among lists of total weight at most seven, the only failure after doubling is (1,2,1,2,1). Multiplying it by four works. Every constant list is attainable even without scaling.",
+      "targets": [
+        "scalable"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1411.6371"
+      ]
+    },
+    {
+      "number": 67,
+      "module": "Stack",
+      "page": "stack-order",
+      "area": "Permutation patterns",
+      "question": "Label n ≥ 1 panels from 0 to n−1. Repeatedly turn the outer k columns at either end over the next k until one stack remains. Each turn reverses the k columns and the layers in each, placing moving layers on top. Is every strictly increasing subsequence read from top to bottom of length at most ⌊(3n+2)/4⌋?",
+      "first_attempt": "Can the final stack retain the original order?",
+      "refinement": "Three panels already force a deletion. A repeated three-fold move keeps three of every four new labels in order, suggesting a sharp bound on the longest subsequence.",
+      "bounds": "A construction achieves ⌊(3n+2)/4⌋ for all n. Exhaustive generation of ordered stacks confirms the matching upper bound through n = 15.",
+      "targets": [
+        "threeQuarters"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/StampFoldingProblem.html"
+      ]
+    }
+  ]
+}

@@ -50,11 +50,15 @@ configs:
           - data/glow.jsonl
           - data/couplings.jsonl
           - data/orders.jsonl
+          - data/folds.jsonl
+          - data/partners.jsonl
+          - data/chains.jsonl
+          - data/stopping.jsonl
 ---
 
 # Erdős Elsewhere
 
-63 AI-assisted mathematical research questions in 16 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+79 AI-assisted mathematical research questions in 20 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -78,6 +82,10 @@ configs:
 | [14. Glow](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-14) | Bootstrap percolation | [EE-052](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-spare.md) · [EE-053](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rook-clock.md) · [EE-054](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/diagonal-race.md) · [EE-055](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/first-photo.md) |
 | [15. Couplings](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-15) | Optimal transport | [EE-056](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/dice-distance.md) · [EE-057](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/thin-dice.md) · [EE-058](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-die-ahead.md) · [EE-059](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/hidden-die.md) |
 | [16. Orders](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-16) | Order theory | [EE-060](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/parallel-comparisons.md) · [EE-061](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/adjacent-jumps.md) · [EE-062](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/first-or-average.md) · [EE-063](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-rankings.md) |
+| [17. Folds](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-17) | Computational origami | [EE-064](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/folding-work.md) · [EE-065](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-punch.md) · [EE-066](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/height-ratio.md) · [EE-067](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stack-order.md) |
+| [18. Partners](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-18) | Stable matching | [EE-068](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rank-span.md) · [EE-069](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/latin-veto.md) · [EE-070](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/uniform-partners.md) · [EE-071](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/random-shifts.md) |
+| [19. Chains](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-19) | Convex lattice paths | [EE-072](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/unit-turns.md) · [EE-073](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/area-window.md) · [EE-074](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/popular-step.md) · [EE-075](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/three-steps.md) |
+| [20. Stopping](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-20) | Optimal stopping | [EE-076](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/target-blocks.md) · [EE-077](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/skip-a-rank.md) · [EE-078](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-prizes.md) · [EE-079](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/median-window.md) |
 
 ## Load a question
 
@@ -89,7 +97,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 63 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 79 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -103,6 +111,6 @@ The single public split contains 63 records in ID order. Use the `id` field to s
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 63 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 357 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 79 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 424 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

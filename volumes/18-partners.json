@@ -1,0 +1,74 @@
+{
+  "volume": 18,
+  "library": "Partners",
+  "name": "Partners",
+  "slug": "partners",
+  "area": "Stable matching",
+  "blurb": "Each row wants a low number. Each column wants a high one. Which assignments survive every proposed change of partners?",
+  "entries": [
+    {
+      "number": 68,
+      "module": "Spread",
+      "page": "rank-span",
+      "area": "Stable matching",
+      "question": "An n by n Latin square uses 0 through n−1 once per row and column. A matching selects one cell per row and column. It is stable if no entry is smaller than the selection in its row and larger than the selection in its column. For every ε > 0, do arbitrarily large such squares admit a stable matching whose largest and smallest selected numbers differ by at least (1−ε)n?",
+      "first_attempt": "Can a stable matching contain both 0 and n−1 when n > 1?",
+      "refinement": "The row with n−1 and column with 0 would block each other. Ask how close to that full span we can get.",
+      "bounds": "The span is at most n−2 for n ≥ 2. An eleven-by-eleven example and a block construction give span 6n/11 for every positive multiple of eleven.",
+      "targets": [
+        "fullSpan"
+      ],
+      "references": [
+        "https://math.hmc.edu/benjamin/wp-content/uploads/sites/5/2019/06/How-Do-I-Marry-Thee.pdf"
+      ]
+    },
+    {
+      "number": 69,
+      "module": "Veto",
+      "page": "latin-veto",
+      "area": "Matching theory",
+      "question": "An n by n Latin square uses 0 through n−1 once per row and column. A matching selects one cell per row and column. It is stable if no entry is smaller than the selection in its row and larger than the selection in its column. Can one mark one cell of each number so that every stable matching contains a mark, with at most three marks in any row or column?",
+      "first_attempt": "Can we touch every stable matching with one mark per number and at most two per row or column?",
+      "refinement": "Of 9,408 reduced boards of order six, two force a third mark in some line. Allow three and ask again, keeping the total at the minimum possible.",
+      "bounds": "Each number by itself gives a stable matching, so n marks are necessary. A whole row suffices without the load constraint. The cap of three works on all reduced boards through order six.",
+      "targets": [
+        "threeMarks"
+      ],
+      "references": [
+        "https://www.tandfonline.com/doi/full/10.1080/07468342.2023.2261183"
+      ]
+    },
+    {
+      "number": 70,
+      "module": "Uniform",
+      "page": "uniform-partners",
+      "area": "Probabilistic combinatorics",
+      "question": "An n by n Latin square uses 0 through n−1 once per row and column. A matching selects one cell per row and column. It is stable if no entry is smaller than the selection in its row and larger than the selection in its column. Suppose n ≥ 2 and under a uniformly random stable matching every cell is equally likely to be selected. Must some cut between consecutive numbers separate the matchings, so that each stable matching uses numbers entirely on one side of the cut?",
+      "first_attempt": "If all pairs have equal probabilities, are there exactly n stable matchings?",
+      "refinement": "There can be eight on a board of order four. In that example the two halves of the rank scale never occur together. Ask whether a separating cut always exists.",
+      "bounds": "Through order six every reduced square with uniform probabilities has such a cut. Exactly 430 of the 9,408 reduced squares of order six have uniform probabilities.",
+      "targets": [
+        "commonCut"
+      ],
+      "references": [
+        "https://www.tandfonline.com/doi/full/10.1080/07468342.2023.2261183"
+      ]
+    },
+    {
+      "number": 71,
+      "module": "Shifts",
+      "page": "random-shifts",
+      "area": "Random structures",
+      "question": "For n = 2^k, order the n cyclic shifts uniformly at random. Label cell (i,j) by the zero-based position of j−i mod n in this order. A stable matching selects one cell per row and column with no entry strictly below its row’s chosen value and strictly above its column’s. If M is the expected number of stable matchings, is 2^(c√(nk)) M ≤ 2^n for some absolute c > 0 and all large k?",
+      "first_attempt": "Does a random ordering make the average number polynomial?",
+      "refinement": "A rare ordered prefix already forces the mean above 2^(n−3√(nk)) for large k. Ask whether the loss in the exponent has the right order.",
+      "bounds": "Exact means for n = 2, 4, 8 and 16 are 2, 6, 652/21 and 3451216/6825. A prescribed prefix of dyadic length gives the lower bound in the note.",
+      "targets": [
+        "rootLoss"
+      ],
+      "references": [
+        "https://scholarship.claremont.edu/hmc_fac_pub/87/"
+      ]
+    }
+  ]
+}

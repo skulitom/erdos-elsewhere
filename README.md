@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**63 questions in 16 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**79 questions in 20 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the downloaded HTML in a browser. Search by topic or ID, try the examples and save a standalone Lean file. Supporting results are tucked away so you can try each question first.
 
-## Latest volume · Orders
+## Latest volume · Stopping
 
-Choose a complete ranking uniformly among those respecting the known comparisons. Where is the uncertainty?
+A sequence reveals only relative ranks. Which final ranks make the hardest targets?
 
-### [EE-060 · Comparisons in parallel](notes/parallel-comparisons.md)
+### [EE-076 · The easiest targets](notes/target-blocks.md)
 
-In a finite partially ordered set of width w, pick a linear extension uniformly at random. Can one choose ⌊w/2⌋ disjoint pairs of elements so that in each pair the probability of either order is at least 1/4? Width means the largest number of pairwise incomparable elements.
+The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. You win if the final rank you accept belongs to a known nonempty set S. Among sets of any fixed size, must every S maximizing the optimal win probability consist of consecutive ranks?
 
-### [EE-061 · How many neighbors can trade places?](notes/adjacent-jumps.md)
+### [EE-077 · Skip a rank](notes/skip-a-rank.md)
 
-Let a partial order on n ≥ 1 items leave I unordered pairs incomparable. In a uniformly chosen linear extension let J count consecutive pairs that can be swapped without breaking the order. Is n times the expectation of J at least 2I, with equality exactly for disjoint unions of chains?
+Let n = 2m+1 with m ≥ 1. The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. A known set of m final ranks wins. Is the optimal win probability minimized by taking the targets 1, 3, …, 2m−1?
 
-### [EE-062 · First or first on average?](notes/first-or-average.md)
+### [EE-078 · How far apart should two prizes be?](notes/two-prizes.md)
 
-Choose uniformly from the linear extensions of an n-element partial order, with n ≥ 1. Let x be any item of smallest expected rank, counting from one. Is its probability of appearing first at least (1/2 + 1/(4√n)) times the largest first-place probability of any item?
+The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. For each n ≥ 2, choose two different winning final ranks to minimize the optimal probability of success. Must their separation be of order n^(1/3)√(log n), with universal positive upper and lower constants for every minimizing pair?
 
-### [EE-063 · Where do two rankings disagree?](notes/two-rankings.md)
+### [EE-079 · When to take the median](notes/median-window.md)
 
-Choose two independent, uniformly random linear extensions of an n-element partial order with at least one incomparable pair. Score the fraction of incomparable pairs that appear in opposite orders. Is the minimum expected score always attained by two unrelated chains of sizes ⌊n/2⌋ and ⌈n/2⌉?
+Let n be odd. The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. Only the final median wins. For each time t before the last, count the relative ranks at which stopping is strictly better than continuing optimally. Split the counts by parity of t. Is each subsequence weakly increasing up to a peak and then weakly decreasing?
 
 ## Complete collection
 
@@ -46,6 +46,10 @@ Choose two independent, uniformly random linear extensions of an n-element parti
 | [14. Glow](catalog.md#volume-14) | Bootstrap percolation | [EE-052 to EE-055](data/glow.jsonl) |
 | [15. Couplings](catalog.md#volume-15) | Optimal transport | [EE-056 to EE-059](data/couplings.jsonl) |
 | [16. Orders](catalog.md#volume-16) | Order theory | [EE-060 to EE-063](data/orders.jsonl) |
+| [17. Folds](catalog.md#volume-17) | Computational origami | [EE-064 to EE-067](data/folds.jsonl) |
+| [18. Partners](catalog.md#volume-18) | Stable matching | [EE-068 to EE-071](data/partners.jsonl) |
+| [19. Chains](catalog.md#volume-19) | Convex lattice paths | [EE-072 to EE-075](data/chains.jsonl) |
+| [20. Stopping](catalog.md#volume-20) | Optimal stopping | [EE-076 to EE-079](data/stopping.jsonl) |
 
 ## Original interactive volumes
 
@@ -289,7 +293,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 357 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 424 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -307,7 +311,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 16 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 20 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

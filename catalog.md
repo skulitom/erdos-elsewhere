@@ -208,3 +208,55 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-061 | [How many neighbors can trade places?](notes/adjacent-jumps.md) | Linear extensions | 3 |
 | EE-062 | [First or first on average?](notes/first-or-average.md) | Rank probabilities | 4 |
 | EE-063 | [Where do two rankings disagree?](notes/two-rankings.md) | Distances between linear extensions | 3 |
+
+## Volume 17
+
+**Folds** · Fold an entire end of a strip over its neighbor. What can one punch reveal about the folds?
+
+[Lean](Folds) · [Experiments](experiments/folds.py) · [Records](data/folds.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-064 | [Moving paper](notes/folding-work.md) | Computational origami | 4 |
+| EE-065 | [One punch](notes/one-punch.md) | Combinatorics of folds | 4 |
+| EE-066 | [A skyline in paper](notes/height-ratio.md) | Discrete geometry | 5 |
+| EE-067 | [Read the stack](notes/stack-order.md) | Permutation patterns | 4 |
+
+## Volume 18
+
+**Partners** · Each row wants a low number. Each column wants a high one. Which assignments survive every proposed change of partners?
+
+[Lean](Partners) · [Experiments](experiments/partners.py) · [Records](data/partners.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-068 | [The two extremes](notes/rank-span.md) | Stable matching | 3 |
+| EE-069 | [Where to put the marks](notes/latin-veto.md) | Matching theory | 3 |
+| EE-070 | [Equal chances](notes/uniform-partners.md) | Probabilistic combinatorics | 3 |
+| EE-071 | [A random order of shifts](notes/random-shifts.md) | Random structures | 4 |
+
+## Volume 19
+
+**Chains** · Walk from the origin to the diagonal, taking a steeper step every time. How rigid are the longest routes?
+
+[Lean](Chains) · [Experiments](experiments/chains.py) · [Records](data/chains.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-072 | [Unit turns](notes/unit-turns.md) | Lattice geometry | 5 |
+| EE-073 | [How much area can change?](notes/area-window.md) | Extremal geometry | 5 |
+| EE-074 | [A popular first step](notes/popular-step.md) | Probabilistic geometry | 5 |
+| EE-075 | [Trade three steps](notes/three-steps.md) | Reconfiguration | 5 |
+
+## Volume 20
+
+**Stopping** · A sequence reveals only relative ranks. Which final ranks make the hardest targets?
+
+[Lean](Stopping) · [Experiments](experiments/stopping.py) · [Records](data/stopping.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-076 | [The easiest targets](notes/target-blocks.md) | Optimal stopping | 4 |
+| EE-077 | [Skip a rank](notes/skip-a-rank.md) | Extremal probability | 4 |
+| EE-078 | [How far apart should two prizes be?](notes/two-prizes.md) | Asymptotic probability | 4 |
+| EE-079 | [When to take the median](notes/median-window.md) | Sequential decisions | 5 |

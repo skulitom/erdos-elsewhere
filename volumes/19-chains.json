@@ -1,0 +1,74 @@
+{
+  "volume": 19,
+  "library": "Chains",
+  "name": "Chains",
+  "slug": "chains",
+  "area": "Convex lattice paths",
+  "blurb": "Walk from the origin to the diagonal, taking a steeper step every time. How rigid are the longest routes?",
+  "entries": [
+    {
+      "number": 72,
+      "module": "Corners",
+      "page": "unit-turns",
+      "area": "Lattice geometry",
+      "question": "Travel from (0,0) to (n,n) by positive integer steps (a,b) with strictly increasing slopes b/a. A longest route maximizes the number of steps. For each n ≥ 17, is there a longest route in which each two consecutive steps have determinant one, including the turns from (1,0) at the start and to (0,1) at the end?",
+      "first_attempt": "Does every longest route have determinant one at every turn?",
+      "refinement": "At n = 9 only one of five does. At n = 16 neither of the two does. Ask for existence beyond the last observed exception.",
+      "bounds": "Enumeration through 200 finds failures of existence precisely at 2, 3, 5, 6, 7, 10, 11 and 16. For n = 21 three of the 314 longest routes qualify.",
+      "targets": [
+        "unitTurns"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0925772113001077"
+      ]
+    },
+    {
+      "number": 73,
+      "module": "Area",
+      "page": "area-window",
+      "area": "Extremal geometry",
+      "question": "Travel from (0,0) to (n,n) by positive integer steps (a,b) with strictly increasing slopes b/a. A longest route maximizes the number of steps. Write A for twice the area between a route and the diagonal. For every n ≥ 1, do any two longest routes have A-values differing by at most 2n^(5/3)?",
+      "first_attempt": "Does maximizing the number of steps also determine the area?",
+      "refinement": "At n = 9 two optimizers differ by a factor of two in area. Exchanging directions of equal cost suggests the scale n^(5/3). Test a concrete constant.",
+      "bounds": "At n = 34 the extreme doubled areas are 421 and 805. The proposed bound holds through n = 52. A family built using prime coordinate sums shows why the exponent cannot be lowered.",
+      "targets": [
+        "areaWindow"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0612770"
+      ]
+    },
+    {
+      "number": 74,
+      "module": "First",
+      "page": "popular-step",
+      "area": "Probabilistic geometry",
+      "question": "Travel from (0,0) to (n,n) by positive integer steps (a,b) with strictly increasing slopes b/a. A longest route maximizes the number of steps. For each n ≥ 1, choose a longest route uniformly. Is some first step taken with probability at least 2/7?",
+      "first_attempt": "Is there always a first step used by at least half the longest routes?",
+      "refinement": "At n = 6 the largest frequency is four among fourteen. Use this sharp obstruction and keep the full step vector, even for multiples of a shorter vector.",
+      "bounds": "Enumeration for 1 ≤ n ≤ 52 gives a minimum of 2/7 at n = 6. For n = 34 the leading choice is (6,1), occurring 619 times among 1,789 routes.",
+      "targets": [
+        "popularStart"
+      ],
+      "references": [
+        "https://discreteanalysisjournal.com/article/1013-on-the-number-of-lattice-convex-chains"
+      ]
+    },
+    {
+      "number": 75,
+      "module": "Count",
+      "page": "three-steps",
+      "area": "Reconfiguration",
+      "question": "Travel from (0,0) to (n,n) by positive integer steps (a,b) with strictly increasing slopes b/a. A longest route maximizes the number of steps. For every n ≥ 1, can any longest route be turned into any other by repeatedly replacing at most three of its step vectors, then sorting the new list by slope, with a longest route after each move?",
+      "first_attempt": "Are two replacements at a time sufficient?",
+      "refinement": "The two longest routes at n = 11 share only three of their six steps. At n = 84 two replacements split four routes into two components. Try three replacements.",
+      "bounds": "Three replacements suffice for n through 52 and at n = 84. Among the first 52 sizes, two fail precisely at n = 11 and n = 16.",
+      "targets": [
+        "tripleMoves"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0925772113001077"
+      ]
+    }
+  ]
+}

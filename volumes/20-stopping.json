@@ -1,0 +1,74 @@
+{
+  "volume": 20,
+  "library": "Stopping",
+  "name": "Stopping",
+  "slug": "stopping",
+  "area": "Optimal stopping",
+  "blurb": "A sequence reveals only relative ranks. Which final ranks make the hardest targets?",
+  "entries": [
+    {
+      "number": 76,
+      "module": "Edges",
+      "page": "target-blocks",
+      "area": "Optimal stopping",
+      "question": "The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. You win if the final rank you accept belongs to a known nonempty set S. Among sets of any fixed size, must every S maximizing the optimal win probability consist of consecutive ranks?",
+      "first_attempt": "Are the best k ranks and worst k ranks always the only easiest choices?",
+      "refinement": "With n = 6 and k = 4 the middle four tie both extremes. Test whether all maximizers are intervals.",
+      "bounds": "Every nonempty set through n = 17 was checked. At n = 6 the three consecutive blocks of four ranks each give 43/45, with every other four-set strictly worse.",
+      "targets": [
+        "blockMax"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/0304414980900137"
+      ]
+    },
+    {
+      "number": 77,
+      "module": "Band",
+      "page": "skip-a-rank",
+      "area": "Extremal probability",
+      "question": "Let n = 2m+1 with m ≥ 1. The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. A known set of m final ranks wins. Is the optimal win probability minimized by taking the targets 1, 3, …, 2m−1?",
+      "first_attempt": "Should the hardest targets be packed around the median?",
+      "refinement": "A clustered set offers several likely ranks at once. Alternating targets avoid both endpoints and spread those chances across different observations. Odd n makes the spacing exact.",
+      "bounds": "For odd n from 3 through 17 the odd ranks are the unique minimizing set. For n = 7 the value is 59/105 and for n = 9 it is 223/378.",
+      "targets": [
+        "oddHardest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1701.00052"
+      ]
+    },
+    {
+      "number": 78,
+      "module": "Switch",
+      "page": "two-prizes",
+      "area": "Asymptotic probability",
+      "question": "The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. For each n ≥ 2, choose two different winning final ranks to minimize the optimal probability of success. Must their separation be of order n^(1/3)√(log n), with universal positive upper and lower constants for every minimizing pair?",
+      "first_attempt": "Should the two hardest target ranks be adjacent near the middle?",
+      "refinement": "Neighboring targets can reward the same relative rank. Separating them reduces that overlap but may move one toward an easier edge. Ask how the best spacing grows.",
+      "bounds": "One minimizing pair at each of n = 16, 32, 64 and 128 has separation 4, 5, 7 and 10 respectively. The logarithmic correction is speculative.",
+      "targets": [
+        "gapScale"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1701.00052"
+      ]
+    },
+    {
+      "number": 79,
+      "module": "Timing",
+      "page": "median-window",
+      "area": "Sequential decisions",
+      "question": "Let n be odd. The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. Only the final median wins. For each time t before the last, count the relative ranks at which stopping is strictly better than continuing optimally. Split the counts by parity of t. Is each subsequence weakly increasing up to a peak and then weakly decreasing?",
+      "first_attempt": "As more candidates arrive, does the number of relative ranks worth accepting rise and then fall?",
+      "refinement": "The unsplit counts oscillate, because the middle of an even sample lies between two positions. Compare every second arrival and exclude ties with continuation.",
+      "bounds": "Exact backward induction confirms both subsequences are unimodal for every odd n from 3 to 321. Without the parity split n = 31 already has several peaks.",
+      "targets": [
+        "twoPeaks"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1701.00052"
+      ]
+    }
+  ]
+}
