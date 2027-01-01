@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**384 questions in 96 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**396 questions in 99 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Linkages
+## Latest volume · Silence
 
-Join bars into a planar polygon. A list of subset sums encodes the Betti numbers of its possible shapes and sometimes hides the lengths that produced them.
+One observer sees a row, another a column and a third their sum. How much can everyone learn by repeatedly hearing that nobody knows?
 
-### [EE-381 · Fewest cycles with comparable bars](notes/linkage-budget.md)
+### [EE-393 · Eleven rounds of uncertainty](notes/silence-longest.md)
 
-Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. If the longest length is at most twice the shortest, is the sum of the b_j minimized by all ones except one 2 for even n or two 2s for odd n?
+A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. For n ≥ 4 is the largest number of rounds until the board empties, among boards that do empty, exactly 4n−9?
 
-### [EE-382 · Three humps and beyond](notes/linkage-peaks.md)
+### [EE-394 · How fast can a full board clear?](notes/silence-fastest.md)
 
-Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. Can the sequence b have arbitrarily many strict interior local maxima?
+A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. For n ≥ 2 is the minimum number of rounds to empty a board of 4n−4 cells exactly 2 + ⌈log₂(n−1)⌉?
 
-### [EE-383 · The information lost in reflection](notes/linkage-profiles.md)
+### [EE-395 · One exclusion breaks the silence](notes/silence-fragile.md)
 
-Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. For arbitrarily large n, can a single vector b arise from at least 2^(n/4) distinct vectors a?
+A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. Call a nonempty board fragile if no cell goes in the first round, but excluding any one cell before play makes the rest clear completely. For n ≥ 3 must a fragile board have at most 4n−6 cells, with equality for infinitely many n?
 
-### [EE-384 · Random bars and a shrinking deficit](notes/linkage-random.md)
+### [EE-396 · A single round costs how many cells?](notes/silence-instant.md)
 
-Mark one bar of length 3 and take N ≥ 4 other bars, N even, independently of length 1 or 3 with equal probability. Let B be twice the number of subsets of the other bars which, with the marked bar, total less than half the perimeter. Does N² Var(1−B/2^N) tend to 72/(125π)?
+A board lists possible cells (i,j) with 0 ≤ i,j < n. Three observers see i, j and i+j respectively. Each round, remove simultaneously every cell identified by at least one observer given the remaining board. Let T(n) be the largest number of cells that can all be identified in the very first round. Does (4n−1−T(n))/√n converge to a finite limit as n grows?
 
 ## Complete collection
 
@@ -126,6 +126,9 @@ Mark one bar of length 3 and take N ≥ 4 other bars, N even, independently of l
 | [94. Resetting](catalog.md#volume-94) | Automata theory | [EE-373 to EE-376](data/resetting.jsonl) |
 | [95. Ramps](catalog.md#volume-95) | Traffic equilibria | [EE-377 to EE-380](data/ramps.jsonl) |
 | [96. Linkages](catalog.md#volume-96) | Topology of configuration spaces | [EE-381 to EE-384](data/linkages.jsonl) |
+| [97. Kicks](catalog.md#volume-97) | Geometric integration | [EE-385 to EE-388](data/kicks.jsonl) |
+| [98. Strips](catalog.md#volume-98) | Representation theory | [EE-389 to EE-392](data/strips.jsonl) |
+| [99. Silence](catalog.md#volume-99) | Epistemic logic | [EE-393 to EE-396](data/silence.jsonl) |
 
 ## Original interactive volumes
 
@@ -370,7 +373,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1696 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1745 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -388,7 +391,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 96 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 99 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

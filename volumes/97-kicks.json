@@ -1,0 +1,74 @@
+{
+  "volume": 97,
+  "library": "Kicks",
+  "name": "Kicks",
+  "slug": "kicks",
+  "area": "Geometric integration",
+  "blurb": "Approximate a harmonic oscillator with drifts and kicks. A tiny reordering can change energy errors even when the trace polynomial stays the same.",
+  "entries": [
+    {
+      "number": 385,
+      "module": "Fourth",
+      "page": "kick-fourth",
+      "area": "Splitting integrators",
+      "question": "A word uses m drifts D and m kicks K in any order. With real step t, D sends (q,p) to (q+tp,p) and K sends it to (q,p−tq). Let k count cyclic occurrences of DD, including overlaps, and A count four-position subsequences alternating between letters. For m ≥ 1 is 12(A+k(m−k)) ≤ m²(m²−1), with equality achievable for every 0 ≤ k ≤ m/2?",
+      "first_attempt": "How close to perfect alternation can a partly grouped method come?",
+      "refinement": "Measure loss in the fourth trace coefficient at a fixed budget of consecutive drifts. Count subsequences with their positions, not just their spelling.",
+      "bounds": "Enumeration through m = 12 supports the inequality. At m = 8 the smallest losses for k = 0 through 4 are 0, 7, 12, 15, 16. Lean checks cyclic counting and a six-pair equality case.",
+      "targets": [
+        "fourth"
+      ],
+      "references": [
+        "https://www.damtp.cam.ac.uk/user/na/NA_papers/NA2006_08.pdf"
+      ]
+    },
+    {
+      "number": 386,
+      "module": "Energy",
+      "page": "kick-energy",
+      "area": "Geometric integration",
+      "question": "A word uses m drifts D and m kicks K in any order. With real step t, D sends (q,p) to (q+tp,p) and K sends it to (q,p−tq). Is there an integer C ≥ 1 such that for every r ≥ 2 one can choose 1 ≤ m ≤ r^C and a word with equally many alternating subsequences starting with D and with K at each length 1 through r−1?",
+      "first_attempt": "How long can the energy error vanish without taking backward steps?",
+      "refinement": "The two alternating counts govern the two components of a matrix energy defect. Ask whether the cost of canceling many terms can stay polynomial.",
+      "bounds": "The first m reaching r = 2, 3, 4, 5 are 1, 2, 4, 8. None through m = 12 reaches six. Lean verifies all cancellations through length four for a 16-letter example.",
+      "targets": [
+        "efficient"
+      ],
+      "references": [
+        "https://www.damtp.cam.ac.uk/user/na/NA_papers/NA2006_08.pdf"
+      ]
+    },
+    {
+      "number": 387,
+      "module": "Traces",
+      "page": "kick-traces",
+      "area": "Matrix polynomials",
+      "question": "A word uses m drifts D and m kicks K in any order. With real step t, D sends (q,p) to (q+tp,p) and K sends it to (q,p−tq). For m ≥ 1 can at most 2m² distinct words have the same matrix trace for every real t? Count rotations, reversals and letter exchanges separately whenever the strings differ.",
+      "first_attempt": "Can the full stability polynomial identify the integrator?",
+      "refinement": "Count literal ordered words. Agreement of finitely many even subsequence counts is equivalent to equality of the trace polynomials.",
+      "bounds": "Enumeration through m = 12 respects the bound. At m = 8 one trace has 128 words, meeting the bound. Lean checks matching coefficient lists for two different words.",
+      "targets": [
+        "traceBound"
+      ],
+      "references": [
+        "https://www.damtp.cam.ac.uk/user/na/NA_papers/NA2006_08.pdf"
+      ]
+    },
+    {
+      "number": 388,
+      "module": "Growth",
+      "page": "kick-growth",
+      "area": "Numerical stability",
+      "question": "A word uses m drifts D and m kicks K in any order. With real step t, D sends (q,p) to (q+tp,p) and K sends it to (q,p−tq). At t = 1 and m = 4k with k ≥ 1, is the largest absolute trace of the update matrix attained by repeating DDDDKKKK exactly k times?",
+      "first_attempt": "Which ordering amplifies an oscillator fastest when repeated?",
+      "refinement": "Fix both the step and the letter counts. Measure instability by absolute trace, which determines spectral radius for determinant-one matrices.",
+      "bounds": "The peak absolute traces at k = 1, 2, 3 are 14, 194, 2702 by exhaustive search. Lean checks the first two products and the determinant identities.",
+      "targets": [
+        "fourByFour"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2210.07048"
+      ]
+    }
+  ]
+}

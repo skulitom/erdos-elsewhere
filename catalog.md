@@ -1263,3 +1263,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-382 | [Three humps and beyond](notes/linkage-peaks.md) | Topology of configuration spaces | 4 |
 | EE-383 | [The information lost in reflection](notes/linkage-profiles.md) | Inverse topology | 4 |
 | EE-384 | [Random bars and a shrinking deficit](notes/linkage-random.md) | Probabilistic topology | 5 |
+
+## Volume 97
+
+**Kicks** · Approximate a harmonic oscillator with drifts and kicks. A tiny reordering can change energy errors even when the trace polynomial stays the same.
+
+[Lean](Kicks) · [Experiments](experiments/kicks.py) · [Records](data/kicks.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-385 | [A penalty for consecutive drifts](notes/kick-fourth.md) | Splitting integrators | 4 |
+| EE-386 | [Hiding the energy defect](notes/kick-energy.md) | Geometric integration | 4 |
+| EE-387 | [How many words share a trace?](notes/kick-traces.md) | Matrix polynomials | 4 |
+| EE-388 | [The most unstable unit step](notes/kick-growth.md) | Numerical stability | 4 |
+
+## Volume 98
+
+**Strips** · Multiply two Schur functions with at most two rows each. Which diagrams occur, which repeat and how much of the product can a histogram remember?
+
+[Lean](Strips) · [Experiments](experiments/strips.py) · [Records](data/strips.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-389 | [One more copy for every staircase](notes/strip-staircase.md) | Littlewood–Richardson coefficients | 4 |
+| EE-390 | [A single product wins at every threshold](notes/strip-layers.md) | Extremal representation theory | 4 |
+| EE-391 | [Can a histogram identify its factors?](notes/strip-twins.md) | Inverse problems for Schur functions | 5 |
+| EE-392 | [The most popular output diagram](notes/strip-output.md) | Schur support | 4 |
+
+## Volume 99
+
+**Silence** · One observer sees a row, another a column and a third their sum. How much can everyone learn by repeatedly hearing that nobody knows?
+
+[Lean](Silence) · [Experiments](experiments/silence.py) · [Records](data/silence.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-393 | [Eleven rounds of uncertainty](notes/silence-longest.md) | Public announcement logic | 4 |
+| EE-394 | [How fast can a full board clear?](notes/silence-fastest.md) | Reconstruction from public information | 4 |
+| EE-395 | [One exclusion breaks the silence](notes/silence-fragile.md) | Minimal obstructions to learning | 4 |
+| EE-396 | [A single round costs how many cells?](notes/silence-instant.md) | Additive combinatorics and information | 4 |

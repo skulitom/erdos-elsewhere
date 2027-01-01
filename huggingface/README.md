@@ -130,11 +130,14 @@ configs:
           - data/resetting.jsonl
           - data/ramps.jsonl
           - data/linkages.jsonl
+          - data/kicks.jsonl
+          - data/strips.jsonl
+          - data/silence.jsonl
 ---
 
 # Erdős Elsewhere
 
-384 AI-assisted mathematical research questions in 96 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+396 AI-assisted mathematical research questions in 99 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -240,6 +243,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [94. Resetting](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-94) | Automata theory | [EE-373](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/reset-funnel.md) · [EE-374](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/reset-choices.md) · [EE-375](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/reset-parity.md) · [EE-376](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/reset-deletion.md) |
 | [95. Ramps](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-95) | Traffic equilibria | [EE-377](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ramp-variance.md) · [EE-378](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ramp-leverage.md) · [EE-379](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ramp-greedy.md) · [EE-380](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ramp-corners.md) |
 | [96. Linkages](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-96) | Topology of configuration spaces | [EE-381](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/linkage-budget.md) · [EE-382](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/linkage-peaks.md) · [EE-383](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/linkage-profiles.md) · [EE-384](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/linkage-random.md) |
+| [97. Kicks](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-97) | Geometric integration | [EE-385](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kick-fourth.md) · [EE-386](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kick-energy.md) · [EE-387](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kick-traces.md) · [EE-388](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kick-growth.md) |
+| [98. Strips](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-98) | Representation theory | [EE-389](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strip-staircase.md) · [EE-390](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strip-layers.md) · [EE-391](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strip-twins.md) · [EE-392](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/strip-output.md) |
+| [99. Silence](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-99) | Epistemic logic | [EE-393](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-longest.md) · [EE-394](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-fastest.md) · [EE-395](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-fragile.md) · [EE-396](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-instant.md) |
 
 ## Load a question
 
@@ -251,7 +257,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 384 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 396 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -265,6 +271,6 @@ The single public split contains 384 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 384 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1696 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 396 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1745 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).
