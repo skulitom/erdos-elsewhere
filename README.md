@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**228 questions in 57 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**240 questions in 60 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Footprints
+## Latest volume · Tents
 
-Shuffle compass steps, count oriented area and look for regularity near the center and the edge.
+Test midpoint inequalities at power-of-two distances. Ask which peaks survive extra tests and which distances matter most.
 
-### [EE-225 · A change at seven](notes/area-on-a-grid.md)
+### [EE-237 · The tallest dyadic peak](notes/tent-crown.md)
 
-Let cₙ(a) count step words with n occurrences each of E, W, N, S and signed area a, calculated by adding x on upward steps and subtracting x on downward steps. For every n ≥ 7 and integer |a| < n², is cₙ(a)² ≥ cₙ(a−1)cₙ(a+1)?
+On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For N = 2^r with r ≥ 1, is the largest achievable value of any f(i) exactly (6r + 2(1−(−1/2)^r))/9?
 
-### [EE-226 · Four corners and a correction](notes/four-corners-of-the-walk.md)
+### [EE-238 · One high point under both inequalities](notes/mirror-tent.md)
 
-Take all words with n copies each of E, W, N, S. Let cₙ(a) count those of signed area a, adding x on upward steps and subtracting x on downward steps. Let P(j) count ordered quadruples of partitions of total size j. For k ≥ 0 and n ≥ k+3, is cₙ(n²−n−k) = 4n [P(n+k)+8(n P(k)−∑_{j=0}^k P(j))]?
+On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For N = 2^r and any prescribed t, can a nonnegative function satisfying the same test for both signs attain at t the largest value possible under the original one-sided tests?
 
-### [EE-227 · Balancing the axes](notes/erase-the-area.md)
+### [EE-239 · One step short of a power of two](notes/uneven-tent.md)
 
-Shuffle h east, h west, v north and v south unit steps uniformly. The signed area adds x on upward steps and subtracts x on downward steps. For positive h and v ≥ h+2, does replacing (h,v) by (h+1,v−1) strictly decrease the probability of area zero?
+On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For every r ≥ 1 and 2^(r−1) < N ≤ 2^r, is f(i) ≤ 2r/3 + 4 at every point?
 
-### [EE-228 · No step back](notes/no-step-back.md)
+### [EE-240 · The best places to test a midpoint](notes/few-radii.md)
 
-Uniformly choose a word with n copies of E, W, N, S each, forbidding opposite consecutive steps even across the end. For its signed area A, add x on upward steps and subtract x on downward steps. Is 4n² < 3 E[A²] ≤ 4n²+n/2 for every n ≥ 2?
+Let N = 2^r, r ≥ 1. Choose r distinct integer radii from 1 through N/2, other than the set of powers of two. Must there be real values f(0),…,f(N) with endpoints zero satisfying 2f(i) ≤ 2 + f(i−d) + f(i+d) at every chosen radius d wherever defined, yet exceeding (6r + 2(1−(−1/2)^r))/9 somewhere?
 
 ## Complete collection
 
@@ -87,6 +87,9 @@ Uniformly choose a word with n copies of E, W, N, S each, forbidding opposite co
 | [55. Friezes](catalog.md#volume-55) | Conway–Coxeter friezes | [EE-217 to EE-220](data/friezes.jsonl) |
 | [56. Quotas](catalog.md#volume-56) | Cooperative game theory | [EE-221 to EE-224](data/quotas.jsonl) |
 | [57. Footprints](catalog.md#volume-57) | Algebraic area of lattice walks | [EE-225 to EE-228](data/footprints.jsonl) |
+| [58. Stairs](catalog.md#volume-58) | Monomial ideals | [EE-229 to EE-232](data/stairs.jsonl) |
+| [59. Riffles](catalog.md#volume-59) | Card shuffling | [EE-233 to EE-236](data/riffles.jsonl) |
+| [60. Tents](catalog.md#volume-60) | Approximate convexity | [EE-237 to EE-240](data/tents.jsonl) |
 
 ## Original interactive volumes
 
@@ -330,7 +333,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1021 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1074 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -348,7 +351,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 57 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 60 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

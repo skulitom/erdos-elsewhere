@@ -749,3 +749,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-226 | [Four corners and a correction](notes/four-corners-of-the-walk.md) | Partition identities | 4 |
 | EE-227 | [Balancing the axes](notes/erase-the-area.md) | Small-ball probability | 4 |
 | EE-228 | [No step back](notes/no-step-back.md) | Nonbacktracking bridges | 4 |
+
+## Volume 58
+
+**Stairs** · Multiply staircases in two variables. Compare the surviving corners, the onset of linear growth and the number of possible square roots.
+
+[Lean](Stairs) · [Experiments](experiments/stairs.py) · [Records](data/stairs.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-229 | [How small can a square be with short steps?](notes/small-square.md) | Commutative algebra | 4 |
+| EE-230 | [Does a square remember the cube?](notes/square-remembers.md) | Powers of ideals | 4 |
+| EE-231 | [When do the corners settle?](notes/stair-settles.md) | Hilbert functions | 5 |
+| EE-232 | [How many staircases square to a full line?](notes/full-stairs.md) | Counting monomial ideals | 4 |
+
+## Volume 59
+
+**Riffles** · Interleave two packets with one always in the lead. Which cycles can the new deck contain, and how often do they occur?
+
+[Lean](Riffles) · [Experiments](experiments/riffles.py) · [Records](data/riffles.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-233 | [A ceiling for every cycle type](notes/packets-in-step.md) | Permutation patterns | 5 |
+| EE-234 | [When the last columns stop changing](notes/tail-of-shuffle.md) | Enumerative combinatorics | 4 |
+| EE-235 | [A single tour through the deck](notes/deck-tour.md) | Probability on permutations | 4 |
+| EE-236 | [A geometric law for card pairs?](notes/packet-pairs.md) | Random discrete structures | 5 |
+
+## Volume 60
+
+**Tents** · Test midpoint inequalities at power-of-two distances. Ask which peaks survive extra tests and which distances matter most.
+
+[Lean](Tents) · [Experiments](experiments/tents.py) · [Records](data/tents.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-237 | [The tallest dyadic peak](notes/tent-crown.md) | Real analysis | 5 |
+| EE-238 | [One high point under both inequalities](notes/mirror-tent.md) | Stability of functional inequalities | 5 |
+| EE-239 | [One step short of a power of two](notes/uneven-tent.md) | Discrete inequalities | 4 |
+| EE-240 | [The best places to test a midpoint](notes/few-radii.md) | Extremal approximation | 4 |

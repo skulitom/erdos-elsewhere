@@ -91,11 +91,14 @@ configs:
           - data/friezes.jsonl
           - data/quotas.jsonl
           - data/footprints.jsonl
+          - data/stairs.jsonl
+          - data/riffles.jsonl
+          - data/tents.jsonl
 ---
 
 # Erdős Elsewhere
 
-228 AI-assisted mathematical research questions in 57 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+240 AI-assisted mathematical research questions in 60 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -162,6 +165,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [55. Friezes](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-55) | Conway–Coxeter friezes | [EE-217](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/identical-frieze-bags.md) · [EE-218](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/room-for-new-integers.md) · [EE-219](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/the-second-sum.md) · [EE-220](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/adding-the-cheapest-ear.md) |
 | [56. Quotas](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-56) | Cooperative game theory | [EE-221](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/pivots-by-the-prefix.md) · [EE-222](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-fair-threshold.md) · [EE-223](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/joining-two-votes.md) · [EE-224](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/randomize-the-threshold.md) |
 | [57. Footprints](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-57) | Algebraic area of lattice walks | [EE-225](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/area-on-a-grid.md) · [EE-226](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/four-corners-of-the-walk.md) · [EE-227](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/erase-the-area.md) · [EE-228](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/no-step-back.md) |
+| [58. Stairs](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-58) | Monomial ideals | [EE-229](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/small-square.md) · [EE-230](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/square-remembers.md) · [EE-231](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stair-settles.md) · [EE-232](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/full-stairs.md) |
+| [59. Riffles](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-59) | Card shuffling | [EE-233](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/packets-in-step.md) · [EE-234](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tail-of-shuffle.md) · [EE-235](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/deck-tour.md) · [EE-236](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/packet-pairs.md) |
+| [60. Tents](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-60) | Approximate convexity | [EE-237](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tent-crown.md) · [EE-238](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/mirror-tent.md) · [EE-239](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/uneven-tent.md) · [EE-240](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/few-radii.md) |
 
 ## Load a question
 
@@ -173,7 +179,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 228 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 240 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -187,6 +193,6 @@ The single public split contains 228 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 228 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1021 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 240 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1074 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

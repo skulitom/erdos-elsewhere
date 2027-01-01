@@ -1,0 +1,74 @@
+{
+  "volume": 58,
+  "library": "Stairs",
+  "name": "Stairs",
+  "slug": "stairs",
+  "area": "Monomial ideals",
+  "blurb": "Multiply staircases in two variables. Compare the surviving corners, the onset of linear growth and the number of possible square roots.",
+  "entries": [
+    {
+      "number": 229,
+      "module": "Short",
+      "page": "small-square",
+      "area": "Commutative algebra",
+      "question": "In a two-variable monomial ideal, write the minimal generators as exponent pairs, starting on the y-axis and ending on the x-axis. Each step increases x by 1 or 2 and decreases y by 1 or 2. If there are n ≥ 3 generators, must the square have at least 4n/3 + 1 minimal generators?",
+      "first_attempt": "Can short steps still give very small squares?",
+      "refinement": "A common monomial factor just translates the picture. Normalize both endpoints and allow all four local steps, including those that change total degree.",
+      "bounds": "The lower bound holds through n = 9 by enumeration. The words 3(201)^k3 attain the proposed bound at every n = 3k + 3. Lean checks two cases and the arithmetic of the family.",
+      "targets": [
+        "squareFloor"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1801.07672"
+      ]
+    },
+    {
+      "number": 230,
+      "module": "Cubes",
+      "page": "square-remembers",
+      "area": "Powers of ideals",
+      "question": "In a two-variable monomial ideal, write the minimal generators as exponent pairs, starting on the y-axis and ending on the x-axis. Each step increases x by 1 or 2 and decreases y by 1 or 2. For any two such ideals I and J, even with different numbers of generators, does I² = J² imply I³ = J³?",
+      "first_attempt": "Can one reconstruct the ideal from its square?",
+      "refinement": "The original is already ambiguous for five generators. Even powers coincide automatically, leaving the cube as the first real test.",
+      "bounds": "Among 87,380 words of one to eight steps there are 78,883 distinct squares and no pair with equal squares and unequal cubes. Lean checks the six-generator and five-generator example.",
+      "targets": [
+        "cubeRigidity"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2503.21466"
+      ]
+    },
+    {
+      "number": 231,
+      "module": "Settle",
+      "page": "stair-settles",
+      "area": "Hilbert functions",
+      "question": "In a two-variable monomial ideal, write the minimal generators as exponent pairs, starting on the y-axis and ending on the x-axis. Each step increases x by 1 or 2 and decreases y by 1 or 2. Write a(k) for the number of minimal generators of the kth power and n = a(1) ≥ 3. Is a(k+2) + a(k) = 2a(k+1) for every k ≥ 2n − 5?",
+      "first_attempt": "How late can the number of generators start growing linearly?",
+      "refinement": "Two equal early increments can precede a later change. Ask for the last possible change, with the index measured from the first power.",
+      "bounds": "For n from 3 to 7 all words pass through the first 2n powers. For each n from 4 to 7 a difference changes immediately before the proposed cutoff. Lean computes the first four counts for n = 4.",
+      "targets": [
+        "settling"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2503.21466"
+      ]
+    },
+    {
+      "number": 232,
+      "module": "Roots",
+      "page": "full-stairs",
+      "area": "Counting monomial ideals",
+      "question": "In a two-variable monomial ideal, write the minimal generators as exponent pairs, starting on the y-axis and ending on the x-axis. Each step increases x by 1 or 2 and decreases y by 1 or 2. Among the 4^m step words of length m, let F(m) count those whose square is (x,y)^(2D) for some integer D. Is F(m) ≥ 4^m / 2^(C√m) for an absolute C and every sufficiently large m?",
+      "first_attempt": "How many square roots can a power of the maximal ideal have?",
+      "refinement": "Count all admissible endpoint degrees together. A staircase may wander above the degree line and still have a full square.",
+      "bounds": "For m from 2 to 8 the counts are 1, 2, 4, 8, 17, 38, 88. Lean checks a root containing a generator above the line and a contrasting near miss.",
+      "targets": [
+        "manyRoots"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1801.07672"
+      ]
+    }
+  ]
+}

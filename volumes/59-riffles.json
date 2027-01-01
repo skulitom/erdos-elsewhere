@@ -1,0 +1,75 @@
+{
+  "volume": 59,
+  "library": "Riffles",
+  "name": "Riffles",
+  "slug": "riffles",
+  "area": "Card shuffling",
+  "blurb": "Interleave two packets with one always in the lead. Which cycles can the new deck contain, and how often do they occur?",
+  "entries": [
+    {
+      "number": 233,
+      "module": "Types",
+      "page": "packets-in-step",
+      "area": "Permutation patterns",
+      "question": "Interleave A = (n+1,…,2n) and B = (1,…,n) in order, keeping the number of A cards at least that of B cards in every prefix. Regard the deck as a permutation from positions to labels. For every partition of 2n into r parts all at least two, can one realize those cycle lengths while keeping A's lead at most r+1?",
+      "first_attempt": "Can every cycle type occur in a shuffle with one packet ahead?",
+      "refinement": "A cards move to earlier positions and B cards to later ones, ruling out fixed points. Impose a ceiling as well as the floor to make the construction quantitative.",
+      "bounds": "Enumeration verifies all partitions through n = 10, including 137 types at n = 10. Lean checks a deck of type (5,3) and the obstruction to a ceiling of one for a 6-cycle.",
+      "targets": [
+        "lowCeiling"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0102176"
+      ]
+    },
+    {
+      "number": 234,
+      "module": "Tail",
+      "page": "tail-of-shuffle",
+      "area": "Enumerative combinatorics",
+      "question": "Interleave A = (n+1,…,2n) and B = (1,…,n) in order, keeping the number of A cards at least that of B cards in every prefix. Regard the deck as a permutation from positions to labels. Let T(n,j) count decks with n−j cycles. For each j ≥ 1, is T(n+1,j) = T(n,j) for all n ≥ 3j, with strict increase from 3j−1 to 3j?",
+      "first_attempt": "How many decks have almost the largest possible number of cycles?",
+      "refinement": "Index the distribution by the number of cycles lost from its maximum. Above 3j at least one transposition must be present.",
+      "bounds": "Enumeration through n = 12 sees the last increase at 3, 6, 9 and 12 for j = 1, 2, 3 and 4 respectively. Lean checks the first increase and the first plateau.",
+      "targets": [
+        "stableTail"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0102176"
+      ]
+    },
+    {
+      "number": 235,
+      "module": "Orbit",
+      "page": "deck-tour",
+      "area": "Probability on permutations",
+      "question": "Interleave A = (n+1,…,2n) and B = (1,…,n) in order, keeping the number of A cards at least that of B cards in every prefix. Regard the deck as a permutation from positions to labels. With all legal interleavings equally likely, does n times the probability of a single cycle tend to 2?",
+      "first_attempt": "How likely is a complete tour in a random shuffle?",
+      "refinement": "Condition on every prefix of the word. The endpoints already force the absence of fixed points, but the rest of the path may matter at leading order.",
+      "bounds": "At n = 12 there are 28,362 single cycles among 208,012 decks. The scaled probability is about 1.64. The proposed limiting constant is heuristic. Lean counts tours through n = 4.",
+      "targets": [
+        "tourLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0102176",
+        "https://arxiv.org/abs/math/9712240"
+      ]
+    },
+    {
+      "number": 236,
+      "module": "Pairs",
+      "page": "packet-pairs",
+      "area": "Random discrete structures",
+      "question": "Interleave A = (n+1,…,2n) and B = (1,…,n) in order, keeping the number of A cards at least that of B cards in every prefix. Regard the deck as a permutation from positions to labels. For a uniform legal deck let X count cycles of length two. For every fixed r ≥ 1, does the probability that X ≥ r tend to 4^(−r) as n grows?",
+      "first_attempt": "Does the typical deck contain many transpositions?",
+      "refinement": "A mean can hide dependence among pairs. Test the full tail at each fixed threshold.",
+      "bounds": "At n = 12 exactly 136,202 of 208,012 decks have no transpositions. Exact counts and larger seeded samples are kept separate. Lean checks the two thresholds at n = 3.",
+      "targets": [
+        "pairLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/9712240"
+      ]
+    }
+  ]
+}

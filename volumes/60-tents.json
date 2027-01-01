@@ -1,0 +1,74 @@
+{
+  "volume": 60,
+  "library": "Tents",
+  "name": "Tents",
+  "slug": "tents",
+  "area": "Approximate convexity",
+  "blurb": "Test midpoint inequalities at power-of-two distances. Ask which peaks survive extra tests and which distances matter most.",
+  "entries": [
+    {
+      "number": 237,
+      "module": "Peaks",
+      "page": "tent-crown",
+      "area": "Real analysis",
+      "question": "On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For N = 2^r with r ≥ 1, is the largest achievable value of any f(i) exactly (6r + 2(1−(−1/2)^r))/9?",
+      "first_attempt": "What does midpoint control along a sparse set of distances buy?",
+      "refinement": "Pin the two endpoints and keep all centers at each dyadic radius. Aligned bisections suggest a candidate extremal function, but it must pass the shifted tests too.",
+      "bounds": "The bisection envelope passes every test and attains the displayed value through r = 12. Lean checks a bisection bound and the first three proposed heights.",
+      "targets": [
+        "sharpPeak"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/9807107"
+      ]
+    },
+    {
+      "number": 238,
+      "module": "Mirror",
+      "page": "mirror-tent",
+      "area": "Stability of functional inequalities",
+      "question": "On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For N = 2^r and any prescribed t, can a nonnegative function satisfying the same test for both signs attain at t the largest value possible under the original one-sided tests?",
+      "first_attempt": "What changes when upward and downward bends are both controlled?",
+      "refinement": "The full one-sided envelope already fails a reverse test on eight intervals. Ask whether individual values can be retained in separate witnesses.",
+      "bounds": "Exact rational certificates cover every target through N = 32 using reflection and interpolation. Lean compares the defect at the center for two profiles on eight intervals.",
+      "targets": [
+        "keepOne"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0101262"
+      ]
+    },
+    {
+      "number": 239,
+      "module": "Width",
+      "page": "uneven-tent",
+      "area": "Discrete inequalities",
+      "question": "On the integers 0 through N, take real values f with both endpoints zero. Require 2f(i) ≤ 2 + f(i−d) + f(i+d) whenever d is a power of two and both neighbors exist. For every r ≥ 1 and 2^(r−1) < N ≤ 2^r, is f(i) ≤ 2r/3 + 4 at every point?",
+      "first_attempt": "How much does imperfect alignment cost?",
+      "refinement": "Do not pad the interval with new zeros. Added neighbors would impose tests that never existed in the original problem.",
+      "bounds": "An exact iteration of upper bounds verifies the estimate for 2 ≤ N ≤ 256. Lean proves the quadratic comparison identity, a radius-one maximum principle step and a bound for combining two estimates.",
+      "targets": [
+        "uniformSlack"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/9807107"
+      ]
+    },
+    {
+      "number": 240,
+      "module": "Design",
+      "page": "few-radii",
+      "area": "Extremal approximation",
+      "question": "Let N = 2^r, r ≥ 1. Choose r distinct integer radii from 1 through N/2, other than the set of powers of two. Must there be real values f(0),…,f(N) with endpoints zero satisfying 2f(i) ≤ 2 + f(i−d) + f(i+d) at every chosen radius d wherever defined, yet exceeding (6r + 2(1−(−1/2)^r))/9 somewhere?",
+      "first_attempt": "Which few distances control the worst possible peak?",
+      "refinement": "Keep the budget fixed at one radius per doubling of the grid. The comparison threshold is the conjectured optimum for the power-of-two choice.",
+      "bounds": "Every competing design through r = 5 admits a strictly higher peak. Lean proves that omitting radius one leaves the first point unbounded.",
+      "targets": [
+        "uniqueDesign"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0101262"
+      ]
+    }
+  ]
+}
