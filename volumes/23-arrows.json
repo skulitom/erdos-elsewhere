@@ -1,0 +1,75 @@
+{
+  "volume": 23,
+  "library": "Arrows",
+  "name": "Arrows",
+  "slug": "arrows",
+  "area": "Geometric balancing",
+  "blurb": "Take a collection of arrows that sums to zero. How tightly can you pack the path by choosing the order?",
+  "entries": [
+    {
+      "number": 88,
+      "module": "Diameter",
+      "page": "small-diameter",
+      "area": "Discrete geometry",
+      "question": "A finite list of planar vectors of Euclidean length at most one sums to zero. Can they be reordered so that any two vertices of the resulting closed walk are at distance at most two?",
+      "first_attempt": "Can a closed walk always be kept within diameter less than some universal constant below two?",
+      "refinement": "Nearly opposite collinear steps already force diameters tending to two. Ask for this limiting bound in the plane.",
+      "bounds": "Two is necessary as a uniform bound, even for steps on a line. The planar Steinitz bound and the triangle inequality give √5.",
+      "targets": [
+        "diameterTwo"
+      ],
+      "references": [
+        "https://www.renyi.hu/~barany/cikkek/steinitz.pdf"
+      ]
+    },
+    {
+      "number": 89,
+      "module": "Launch",
+      "page": "forced-launch",
+      "area": "Vector balancing",
+      "question": "Take a nonempty list of vectors in the Euclidean unit disk in the plane, summing to zero. An adversary chooses which occurrence must come first. Can the remaining vectors be ordered so that every partial sum has length at most √2?",
+      "first_attempt": "Does prescribing the first vector leave the classical radius √5/2 unchanged?",
+      "refinement": "A nearly horizontal family forces a second vertex almost √2 from the origin if the only upward arrow has to start. Try matching that lower bound.",
+      "bounds": "No uniform radius below √2 works. Cyclically rotating a classical bounded-radius order gives the upper bound √5.",
+      "targets": [
+        "forcedLaunch"
+      ],
+      "references": [
+        "https://www.renyi.hu/~barany/cikkek/steinitz.pdf"
+      ]
+    },
+    {
+      "number": 90,
+      "module": "Energy",
+      "page": "walking-energy",
+      "area": "Geometric inequalities",
+      "question": "A nonempty finite list of planar vectors of length at most one has sum zero. Can we reorder it so that the average of the squared distances from the origin after each step, including the final return, is at most 2/3?",
+      "first_attempt": "Can the average always be at most 1/2, the value achieved by alternating opposite unit arrows?",
+      "refinement": "Three unit arrows forming a triangle give 2/3 in every order. Ask if that example is extremal even among longer, unbalanced lists.",
+      "bounds": "The equilateral example forces 2/3. For opposite pairs the average can be kept at most 1/2. The finite grid experiment checks all 1,738 zero-sum multisets of lengths two through six in its alphabet.",
+      "targets": [
+        "meanCost"
+      ],
+      "references": [
+        "https://www.renyi.hu/~barany/cikkek/steinitz.pdf"
+      ]
+    },
+    {
+      "number": 91,
+      "module": "Colors",
+      "page": "two-color-walk",
+      "area": "Colored vector balancing",
+      "question": "There are equally many red and blue arrows in the closed Euclidean unit disk in the plane. Their combined sum is zero. Can we order them, starting with red and alternating colors, so that every partial sum has length at most √2?",
+      "first_attempt": "Can alternating colors keep the ordinary planar Steinitz bound?",
+      "refinement": "Take opposite horizontal red unit arrows and opposite vertical blue ones. The vertex after the first two arrows always has squared length two. Use √2 as the proposed sharp radius.",
+      "bounds": "The orthogonal example forces √2. Pairing arbitrarily and applying a planar rearrangement theorem gives 1+√5. Exact search verifies the proposal on 20,588 colored multisets with three arrows of each color on the experiment grid.",
+      "targets": [
+        "alternatingWalk"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2308.10102",
+        "https://www.renyi.hu/~barany/cikkek/steinitz.pdf"
+      ]
+    }
+  ]
+}

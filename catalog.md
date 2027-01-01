@@ -260,3 +260,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-077 | [Skip a rank](notes/skip-a-rank.md) | Extremal probability | 4 |
 | EE-078 | [How far apart should two prizes be?](notes/two-prizes.md) | Asymptotic probability | 4 |
 | EE-079 | [When to take the median](notes/median-window.md) | Sequential decisions | 5 |
+
+## Volume 21
+
+**Turning points** · Every gap between neighboring roots has a turning point. Can we prescribe which side of the midpoint it occupies?
+
+[Lean](Turning) · [Experiments](experiments/turning.py) · [Records](data/turning.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-080 | [Write a word with turning points](notes/prescribed-turns.md) | Real algebra | 3 |
+| EE-081 | [All but the outer two](notes/centered-turns.md) | Inverse problems | 4 |
+| EE-082 | [Changes of side](notes/two-gap-sizes.md) | Oscillation theory | 5 |
+| EE-083 | [A parity test for nearly centered turns](notes/nearly-centered.md) | Real analysis | 5 |
+
+## Volume 22
+
+**Tiles** · Flip pairs of dominoes, or look at one cell at a time. What can you change or learn in a single round?
+
+[Lean](Tiles) · [Experiments](experiments/tiles.py) · [Records](data/tiles.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-084 | [Turn them together](notes/parallel-flips.md) | Reconfiguration | 4 |
+| EE-085 | [Where to look](notes/fixed-windows.md) | Reconstruction | 4 |
+| EE-086 | [Choose the next window](notes/adaptive-windows.md) | Decision trees | 4 |
+| EE-087 | [The most common score](notes/typical-flips.md) | Enumerative combinatorics | 4 |
+
+## Volume 23
+
+**Arrows** · Take a collection of arrows that sums to zero. How tightly can you pack the path by choosing the order?
+
+[Lean](Arrows) · [Experiments](experiments/arrows.py) · [Records](data/arrows.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-088 | [Two points on the walk](notes/small-diameter.md) | Discrete geometry | 5 |
+| EE-089 | [Someone picks the first arrow](notes/forced-launch.md) | Vector balancing | 5 |
+| EE-090 | [Mean squared distance](notes/walking-energy.md) | Geometric inequalities | 4 |
+| EE-091 | [Red, blue, red, blue](notes/two-color-walk.md) | Colored vector balancing | 4 |

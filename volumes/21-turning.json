@@ -1,0 +1,74 @@
+{
+  "volume": 21,
+  "library": "Turning",
+  "name": "Turning points",
+  "slug": "turning",
+  "area": "Real polynomials",
+  "blurb": "Every gap between neighboring roots has a turning point. Can we prescribe which side of the midpoint it occupies?",
+  "entries": [
+    {
+      "number": 80,
+      "module": "Script",
+      "page": "prescribed-turns",
+      "area": "Real algebra",
+      "question": "For odd n ≥ 5, take n distinct integer roots in [0,n³] and form the monic polynomial with those roots. In each gap between consecutive roots, write L or R if its unique critical point lies strictly left or right of the midpoint. Can every word of length n−1 beginning with L and ending with R be realized with no ties?",
+      "first_attempt": "Can we prescribe the side of every critical point?",
+      "refinement": "The first and last directions are forced by the other roots. Allow all interior prescriptions and ask if integer roots in a cubic interval suffice.",
+      "bounds": "The experiment verifies every prescription at odd degrees 5 through 15 by evaluating rational signs on integer roots. It tests 4,096 words at degree 15 alone.",
+      "targets": [
+        "writeWord"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0509488"
+      ]
+    },
+    {
+      "number": 81,
+      "module": "Balance",
+      "page": "centered-turns",
+      "area": "Inverse problems",
+      "question": "For m ≥ 2, take 2m+1 distinct roots on the real line, symmetric about zero, with outermost gap one at each end. Is there exactly one such root set for which the monic polynomial has a critical point at the midpoint of every gap except the two outermost?",
+      "first_attempt": "Can all the turning points lie precisely at gap midpoints?",
+      "refinement": "The two end gaps prevent this. Exempt them, fix translation and scale, and ask whether reflection symmetry leaves exactly one solution.",
+      "bounds": "For m = 2 the inner gaps have common length (4 + 2√7)/3. A numerical search produces approximate configurations for every m from 2 through 16. It does not establish uniqueness.",
+      "targets": [
+        "uniqueBalance"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0509488"
+      ]
+    },
+    {
+      "number": 82,
+      "module": "Signs",
+      "page": "two-gap-sizes",
+      "area": "Oscillation theory",
+      "question": "Let a real polynomial of degree n ≥ 3 have n distinct real roots with consecutive gaps of length one or two. For each neighboring pair of gaps score one if their critical points lie strictly on opposite sides of their respective midpoints. Must twice the total score be at most n−1?",
+      "first_attempt": "With only two gap sizes, can the critical points switch sides at most once?",
+      "refinement": "The six gaps 1,1,2,2,1,1 give three switches. A longer symmetric example reaches five with ten gaps. Ask whether half the gaps is a universal ceiling.",
+      "bounds": "Checking every binary gap list through degree 20 gives maximum scores of 3, 5, 7 and 7 at degrees 7, 11, 19 and 20 respectively. Equality holds at degrees 7 and 11.",
+      "targets": [
+        "turnLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0310252"
+      ]
+    },
+    {
+      "number": 83,
+      "module": "Parity",
+      "page": "nearly-centered",
+      "area": "Real analysis",
+      "question": "For a fixed n ≥ 2, can one find, for every ε > 0, a degree-n polynomial with n distinct real roots whose critical point in every gap is within ε times that gap’s length of its midpoint, if and only if n is even?",
+      "first_attempt": "Can every degree achieve arbitrary accuracy by letting roots approach one another in pairs?",
+      "refinement": "Three roots give a quantitative obstruction. Six work by splitting two double roots in a four-location configuration. Try classifying all degrees by parity.",
+      "bounds": "Degrees 2 and 6 admit arbitrary accuracy. In degree 3 at least one relative error exceeds 1/14. Rational interval tests certify relative error below one millionth for every even degree through 22.",
+      "targets": [
+        "evenOnly"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0312404"
+      ]
+    }
+  ]
+}

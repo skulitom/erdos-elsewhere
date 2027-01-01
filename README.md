@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**79 questions in 20 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**91 questions in 23 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the downloaded HTML in a browser. Search by topic or ID, try the examples and save a standalone Lean file. Supporting results are tucked away so you can try each question first.
 
-## Latest volume · Stopping
+## Latest volume · Arrows
 
-A sequence reveals only relative ranks. Which final ranks make the hardest targets?
+Take a collection of arrows that sums to zero. How tightly can you pack the path by choosing the order?
 
-### [EE-076 · The easiest targets](notes/target-blocks.md)
+### [EE-088 · Two points on the walk](notes/small-diameter.md)
 
-The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. You win if the final rank you accept belongs to a known nonempty set S. Among sets of any fixed size, must every S maximizing the optimal win probability consist of consecutive ranks?
+A finite list of planar vectors of Euclidean length at most one sums to zero. Can they be reordered so that any two vertices of the resulting closed walk are at distance at most two?
 
-### [EE-077 · Skip a rank](notes/skip-a-rank.md)
+### [EE-089 · Someone picks the first arrow](notes/forced-launch.md)
 
-Let n = 2m+1 with m ≥ 1. The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. A known set of m final ranks wins. Is the optimal win probability minimized by taking the targets 1, 3, …, 2m−1?
+Take a nonempty list of vectors in the Euclidean unit disk in the plane, summing to zero. An adversary chooses which occurrence must come first. Can the remaining vectors be ordered so that every partial sum has length at most √2?
 
-### [EE-078 · How far apart should two prizes be?](notes/two-prizes.md)
+### [EE-090 · Mean squared distance](notes/walking-energy.md)
 
-The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. For each n ≥ 2, choose two different winning final ranks to minimize the optimal probability of success. Must their separation be of order n^(1/3)√(log n), with universal positive upper and lower constants for every minimizing pair?
+A nonempty finite list of planar vectors of length at most one has sum zero. Can we reorder it so that the average of the squared distances from the origin after each step, including the final return, is at most 2/3?
 
-### [EE-079 · When to take the median](notes/median-window.md)
+### [EE-091 · Red, blue, red, blue](notes/two-color-walk.md)
 
-Let n be odd. The n distinct ranks 0 to n−1 arrive in uniformly random order. You know n and see only relative ranks so far. At each arrival, accept it and stop or reject it forever. You must take the last if still waiting. Only the final median wins. For each time t before the last, count the relative ranks at which stopping is strictly better than continuing optimally. Split the counts by parity of t. Is each subsequence weakly increasing up to a peak and then weakly decreasing?
+There are equally many red and blue arrows in the closed Euclidean unit disk in the plane. Their combined sum is zero. Can we order them, starting with red and alternating colors, so that every partial sum has length at most √2?
 
 ## Complete collection
 
@@ -50,6 +50,9 @@ Let n be odd. The n distinct ranks 0 to n−1 arrive in uniformly random order. 
 | [18. Partners](catalog.md#volume-18) | Stable matching | [EE-068 to EE-071](data/partners.jsonl) |
 | [19. Chains](catalog.md#volume-19) | Convex lattice paths | [EE-072 to EE-075](data/chains.jsonl) |
 | [20. Stopping](catalog.md#volume-20) | Optimal stopping | [EE-076 to EE-079](data/stopping.jsonl) |
+| [21. Turning points](catalog.md#volume-21) | Real polynomials | [EE-080 to EE-083](data/turning.jsonl) |
+| [22. Tiles](catalog.md#volume-22) | Domino tilings | [EE-084 to EE-087](data/tiles.jsonl) |
+| [23. Arrows](catalog.md#volume-23) | Geometric balancing | [EE-088 to EE-091](data/arrows.jsonl) |
 
 ## Original interactive volumes
 
@@ -293,7 +296,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 424 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 475 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -311,7 +314,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 20 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 23 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

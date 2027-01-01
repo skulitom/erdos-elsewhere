@@ -1,0 +1,75 @@
+{
+  "volume": 22,
+  "library": "Tiles",
+  "name": "Tiles",
+  "slug": "tiles",
+  "area": "Domino tilings",
+  "blurb": "Flip pairs of dominoes, or look at one cell at a time. What can you change or learn in a single round?",
+  "entries": [
+    {
+      "number": 84,
+      "module": "Rounds",
+      "page": "parallel-flips",
+      "area": "Reconfiguration",
+      "question": "Tile a 2n by 2n square with dominoes, n ≥ 1. In one round choose any cell-disjoint 2 by 2 squares each covered by two dominoes and turn each chosen pair a quarter turn. Is the largest minimum number of rounds between two tilings exactly 4n−3?",
+      "first_attempt": "Is it enough to turn all incorrectly oriented dominoes once?",
+      "refinement": "The rings of a square can force several changes near its center. Count simultaneous rounds instead of the number of individual flips.",
+      "bounds": "Exhaustive graph searches give diameters 1, 5 and 9 for side lengths 2, 4 and 6. In each case a pair of concentric ring tilings attains the diameter.",
+      "targets": [
+        "diameter"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1608.07072"
+      ]
+    },
+    {
+      "number": 85,
+      "module": "Fixed",
+      "page": "fixed-windows",
+      "area": "Reconstruction",
+      "question": "Before seeing a domino tiling of the 2n by 2n square, n ≥ 1, mark some cells. At each marked cell learn only whether its domino is horizontal or vertical. If these answers always determine the entire tiling, must there be at least 2n²−1 marked cells?",
+      "first_attempt": "Can one look at one cell in each disjoint two-by-two block?",
+      "refinement": "On a four-by-four board that gives at most 16 answer strings for 36 tilings. A checkerboard gives a much better upper bound. Ask whether it is sharp.",
+      "bounds": "A checkerboard color with one cell omitted suffices, and 2n²−n probes are necessary. The exact minima at side lengths 2, 4 and 6 are 1, 7 and 17.",
+      "targets": [
+        "fixedLower"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0166218X05001289",
+        "https://mathworld.wolfram.com/PicksTheorem.html"
+      ]
+    },
+    {
+      "number": 86,
+      "module": "Adaptive",
+      "page": "adaptive-windows",
+      "area": "Decision trees",
+      "question": "A hidden domino tiling of a 2n by 2n board, n ≥ 1, is one of T possibilities. A query gives the horizontal or vertical orientation at one chosen cell. May one always identify the tiling in at most ⌈log₂ T⌉ + n − 1 queries in the worst case, if each query can depend on all previous answers?",
+      "first_attempt": "Can a decision tree always identify a rectangular tiling using only the information lower bound?",
+      "refinement": "A four-by-six rectangle needs ten queries although nine arbitrary bits would suffice. For squares allow an overhead proportional to the side length.",
+      "bounds": "The information bound is attained for sides 2 and 4. For side 6 the lower bound is 13 and the search constructs a tree of depth at most 15. Optimality at side 6 is unverified.",
+      "targets": [
+        "nearInformation"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/DominoTiling.html"
+      ]
+    },
+    {
+      "number": 87,
+      "module": "Mode",
+      "page": "typical-flips",
+      "area": "Enumerative combinatorics",
+      "question": "For a domino tiling of a 2n by 2n square, score one for each 2 by 2 subboard covered by two whole dominoes, allowing overlaps between scored subboards. For n ≥ 3, is n² the unique most frequent score among all tilings?",
+      "first_attempt": "Is one quarter of the area the most frequent score on every even square?",
+      "refinement": "On a four-by-four board three beats four. From the next size onward the computed peak returns to exactly one quarter of the area.",
+      "bounds": "Exact counts at side lengths 6, 8, 10, 12 and 14 give unique modes 9, 16, 25, 36 and 49. At side six the peak comprises 1,476 of 6,728 tilings.",
+      "targets": [
+        "flipMode"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1608.07072"
+      ]
+    }
+  ]
+}
