@@ -671,3 +671,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-202 | [Direct the collisions](notes/direct-the-collisions.md) | Inverse dynamics | 4 |
 | EE-203 | [The one-second polynomial](notes/one-second-polynomial.md) | Real-rooted enumeration | 5 |
 | EE-204 | [The last impact](notes/the-last-impact.md) | Random coalescence | 4 |
+
+## Volume 52
+
+**Lanterns** · Measure a circular light field after one failure, count its peaks and compare two possible sources.
+
+[Lean](Lanterns) · [Experiments](experiments/lanterns.py) · [Records](data/lanterns.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-205 | [Four lamps, one failure](notes/two-pairs-of-lamps.md) | Robust polarization | 4 |
+| EE-206 | [Shade the brightest lamp](notes/shade-the-glare.md) | Minimax potentials | 4 |
+| EE-207 | [How many readings identify the lamps?](notes/how-many-light-readings.md) | Inverse potential theory | 4 |
+| EE-208 | [Counting bright spots](notes/brightest-spots.md) | Modes of circular densities | 4 |
+
+## Volume 53
+
+**Tables** · How many triples notice parentheses, and how long can a single repeated letter hide a disagreement?
+
+[Lean](Tables) · [Experiments](experiments/tables.py) · [Records](data/tables.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-209 | [Four damaged cells](notes/four-damaged-cells.md) | Stability of commutative loops | 4 |
+| EE-210 | [Only the forced triples](notes/only-forced-triples.md) | Extremal loops | 4 |
+| EE-211 | [How much can parentheses hide?](notes/a-secret-triangle.md) | Partial Latin squares | 4 |
+| EE-212 | [Nine identical letters](notes/nine-identical-letters.md) | Growth in finite algebras | 4 |
+
+## Volume 54
+
+**Pivots** · Choose a largest entry, eliminate its row and column, then follow the consequences of a tie.
+
+[Lean](Pivots) · [Experiments](experiments/pivots.py) · [Records](data/pivots.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-213 | [A costly tie](notes/a-costly-tie.md) | Pivot growth | 4 |
+| EE-214 | [How many pivot traces?](notes/a-choir-of-pivots.md) | Enumeration in linear algebra | 4 |
+| EE-215 | [Must a fraction appear?](notes/fractional-pivots.md) | Integer matrices | 4 |
+| EE-216 | [Pivots in a circle](notes/pivots-in-a-circle.md) | Circulant matrices | 4 |

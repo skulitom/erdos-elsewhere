@@ -1,0 +1,74 @@
+{
+  "volume": 53,
+  "library": "Tables",
+  "name": "Tables",
+  "slug": "tables",
+  "area": "Nonassociative algebra",
+  "blurb": "How many triples notice parentheses, and how long can a single repeated letter hide a disagreement?",
+  "entries": [
+    {
+      "number": 209,
+      "module": "Repair",
+      "page": "four-damaged-cells",
+      "area": "Stability of commutative loops",
+      "question": "Take a symmetric n by n Latin square on 0 through n−1 with first row in natural order. Read its entries as a product. For all sufficiently large even n, if at most 16(n−4) ordered triples fail (xy)z=x(yz), can changing at most four entries make the product associative while preserving the square's conditions?",
+      "first_attempt": "Can a nonassociative commutative loop have just a linear number of failed triples?",
+      "refinement": "Switching the four corners of a two-symbol subsquare in an addition table gives exactly 16(n−4) failures. Ask whether every table this close in triple count admits a four-cell repair.",
+      "bounds": "At order six the minimum positive defect is 32. The experiment tests all 456 labeled tables with the given conditions. Lean checks an example and its repair.",
+      "targets": [
+        "repair"
+      ],
+      "references": [
+        "https://dml.cz/bitstream/handle/10338.dmlcz/148658/CommentatMathUnivCarolRetro_61-2020-4_5.pdf"
+      ]
+    },
+    {
+      "number": 210,
+      "module": "Exceptions",
+      "page": "only-forced-triples",
+      "area": "Extremal loops",
+      "question": "For all sufficiently large n ≡ 4 modulo 6, is there a symmetric Latin square of order n on 0 through n−1 with identity 0 and zero diagonal in which (xy)z differs from x(yz) whenever x,y,z are nonzero and x ≠ z?",
+      "first_attempt": "Can every associative triple be explained by the identity?",
+      "refinement": "Commutativity also forces equality when x=z. A midpoint construction avoids all other equalities unless 3 divides n−1. Focus on that remaining progression.",
+      "bounds": "The maximum possible defect (n−1)²(n−2) occurs at n = 6 and n = 8. At n = 4 it is impossible. The simple midpoint table fails at n = 10.",
+      "targets": [
+        "forcedOnly"
+      ],
+      "references": [
+        "https://dml.cz/bitstream/handle/10338.dmlcz/148658/CommentatMathUnivCarolRetro_61-2020-4_5.pdf"
+      ]
+    },
+    {
+      "number": 211,
+      "module": "Delay",
+      "page": "a-secret-triangle",
+      "area": "Partial Latin squares",
+      "question": "In a commutative loop on 0 through n−1 with identity 0, require 1·j = j+1 modulo n. All products of k copies of 1 must be unambiguous for 1 ≤ k < n−2, with a disagreement at k = n−2. For every ε > 0, can arbitrarily large such tables differ from addition modulo n in at least (1/2−ε)n² cells?",
+      "first_attempt": "Does agreement on almost n successive powers force the operation to be close to addition?",
+      "refinement": "All entries i·j with i+j below n−2 are forced. The opposite triangle can hide many changes. Can almost every cell in it change?",
+      "bounds": "At n = 6, 7, 8, 9 the largest numbers of changed cells under these restrictions are 14, 18, 30 and 36. The forced triangle leaves at most n²−(n−1)(n−2)/2 cells free.",
+      "targets": [
+        "triangle"
+      ],
+      "references": [
+        "https://link.springer.com/article/10.1007/s10801-020-01010-w"
+      ]
+    },
+    {
+      "number": 212,
+      "module": "Spread",
+      "page": "nine-identical-letters",
+      "area": "Growth in finite algebras",
+      "question": "For every sufficiently large odd n, is there a commutative loop of order n and an integer k ≤ C log₂ n, for an absolute C, such that for every nonidentity x, the products of k copies of x over all full parenthesizations give the entire loop?",
+      "first_attempt": "Can a fixed length of repeated input give every output for every nonidentity symbol?",
+      "refinement": "A binary bracketing count forces logarithmic length. Even orders have a nonidentity self-inverse, so restrict to odd orders and ask for a common logarithmic length.",
+      "bounds": "For n = 7 the best common length is 9. Exactly 360 of the 6,240 labeled commutative loops attain it. A full output set stays full at all greater lengths.",
+      "targets": [
+        "everything"
+      ],
+      "references": [
+        "https://link.springer.com/article/10.1007/s10801-020-01010-w"
+      ]
+    }
+  ]
+}

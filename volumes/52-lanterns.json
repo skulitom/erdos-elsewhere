@@ -1,0 +1,74 @@
+{
+  "volume": 52,
+  "library": "Lanterns",
+  "name": "Lanterns",
+  "slug": "lanterns",
+  "area": "Potential theory",
+  "blurb": "Measure a circular light field after one failure, count its peaks and compare two possible sources.",
+  "entries": [
+    {
+      "number": 205,
+      "module": "Dark",
+      "page": "two-pairs-of-lamps",
+      "area": "Robust polarization",
+      "question": "Place four lamps at unit vectors p in the plane, allowing repeats. At a unit vector z a lamp contributes 3/(5−4p·z). Can one always choose a point z and switch off one lamp so that the remaining sum is at most (9+6√2)/10?",
+      "first_attempt": "Should four equally spaced lamps give the best worst-case guarantee after a failure?",
+      "refinement": "The square leaves only 23/15 at a failed lamp. Two antipodal pairs of coincident lamps do better. Use their exact guarantee as the proposed optimum.",
+      "bounds": "Two lamps at each end of a diameter guarantee (9+6√2)/10. Averaging after a fixed failure gives the general upper bound 3.",
+      "targets": [
+        "fourLights"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1208.5261"
+      ]
+    },
+    {
+      "number": 206,
+      "module": "Glare",
+      "page": "shade-the-glare",
+      "area": "Minimax potentials",
+      "question": "Place n ≥ 2 lamps at unit vectors p in the plane. A unit observer z records the sum of 3/(5−4p·z) after subtracting the brightest term. Must some observer record at least n(2^n−1)/(2^n+1) − 3/(5−4cos(π/n))?",
+      "first_attempt": "If we ignore direct glare, should lamps be paired as in the one-failure problem?",
+      "refinement": "Coincident lamps leave a bright partner. Minimize the maximum remaining light instead. Adjacent midpoint readings on a regular polygon give the proposed lower bound.",
+      "bounds": "The two-lamp bound is 3/5 and is sharp. At three and four equally spaced lamps the midpoint readings are 4/3 and 60/17−3/(5−2√2).",
+      "targets": [
+        "midpoint"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1512.09169"
+      ]
+    },
+    {
+      "number": 207,
+      "module": "Crossings",
+      "page": "how-many-light-readings",
+      "area": "Inverse potential theory",
+      "question": "Two constellations each have n ≥ 1 lamps at unit vectors p, with repetitions allowed. Their readings are the sums of 3/(5−4p·z). If the readings agree at 2n+1 distinct unit vectors z, must the lamp multisets be the same?",
+      "first_attempt": "Do 2n point readings always suffice to recover the sources?",
+      "refinement": "Rotate a regular polygon by half a sector. The two readings agree at 2n points. Ask for one more reading, even when the observers are not equally spaced.",
+      "bounds": "The regular construction requires more than 2n readings. Clearing denominators shows that 4n−1 suffice. For one lamp the two bounds meet.",
+      "targets": [
+        "identify"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1512.09169"
+      ]
+    },
+    {
+      "number": 208,
+      "module": "Peaks",
+      "page": "brightest-spots",
+      "area": "Modes of circular densities",
+      "question": "For n ≥ 1 unit vectors p in the plane, does the sum of 3/(5−4p·z), as z runs around the unit circle, have at most n strict local maxima?",
+      "first_attempt": "Must each peak occur in the direction of a lamp?",
+      "refinement": "Two nearby lamps can have a common peak between them. Count the peaks without assigning one to a lamp.",
+      "bounds": "A regular n-gon has n peaks. The derivative after clearing denominators gives at most 2n−1. The formal target is the proposed upper bound of n.",
+      "targets": [
+        "peaks"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1512.09169"
+      ]
+    }
+  ]
+}

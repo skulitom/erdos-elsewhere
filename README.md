@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**204 questions in 51 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**216 questions in 54 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Rafts
+## Latest volume · Pivots
 
-Permute the velocities of identical particles. Watch for a last collision, a missing family tree and a late change of course.
+Choose a largest entry, eliminate its row and column, then follow the consequences of a tie.
 
-### [EE-201 · No two collisions at once](notes/hurry-to-merge.md)
+### [EE-213 · A costly tie](notes/a-costly-tie.md)
 
-At sites 0 through n−1 place unit masses with velocities 0 through n−1 in some order. Colliding masses stick and conserve momentum. For all sufficiently large n, can they form a single mass by time 1+C/n for an absolute C, with all n−1 mergers at distinct times?
+For a nonsingular square matrix of signs ±1, eliminate a largest absolute entry at each step by complete pivoting, breaking ties freely. Can the ratio of the highest to the lowest achievable peak entry magnitude be arbitrarily large as the size grows?
 
-### [EE-202 · Direct the collisions](notes/direct-the-collisions.md)
+### [EE-214 · How many pivot traces?](notes/a-choir-of-pivots.md)
 
-Put n unit masses at consecutive integer sites. They stick on contact, conserving momentum. Prescribe any order in which the n−1 original gaps must disappear, one at a time. Does an absolute C suffice to realize every order with integer velocities between 0 and n²/8+Cn, allowing repetitions?
+Can one nonsingular n by n sign matrix have at least n^(c n) distinct sequences of absolute pivot values under complete pivoting, for an absolute c > 0 and arbitrarily large n? At each step any largest-magnitude entry is allowed.
 
-### [EE-203 · The one-second polynomial](notes/one-second-polynomial.md)
+### [EE-215 · Must a fraction appear?](notes/fractional-pivots.md)
 
-Give n ≥ 1 unit masses at sites 0 through n−1 the velocities 0 through n−1 in a uniformly shuffled order. They stick on contact and conserve momentum. Let K be the number of clusters at time 1, after all contacts at that instant. Does the polynomial E[x^(K−1)] have only real zeros?
+A nonsingular n by n sign matrix has determinant of absolute value 2^(n−1). Does some sequence of largest-magnitude pivots in Gaussian elimination give only integer pivot magnitudes?
 
-### [EE-204 · The last impact](notes/the-last-impact.md)
+### [EE-216 · Pivots in a circle](notes/pivots-in-a-circle.md)
 
-Place unit masses at sites 0 through n−1 and permute the velocities 0 through n−1 uniformly. Masses stick on contact and conserve momentum. If T is the time of the last collision, or zero if there is none, is E[T] at most C √n (1+1/2+⋯+1/n) for an absolute C and every n ≥ 1?
+Start with a nonsingular n by n matrix whose first row consists of signs ±1 and whose successive rows shift one place to the right cyclically. If each Gaussian elimination step uses an entry of largest absolute value as pivot, is every pivot magnitude at most n, regardless of tie choices?
 
 ## Complete collection
 
@@ -81,6 +81,9 @@ Place unit masses at sites 0 through n−1 and permute the velocities 0 through 
 | [49. Coins](catalog.md#volume-49) | Geometric packing | [EE-193 to EE-196](data/coins.jsonl) |
 | [50. Homecoming](catalog.md#volume-50) | Problems across fields | [EE-197 to EE-200](data/homecoming.jsonl) |
 | [51. Rafts](catalog.md#volume-51) | Sticky particle dynamics | [EE-201 to EE-204](data/rafts.jsonl) |
+| [52. Lanterns](catalog.md#volume-52) | Potential theory | [EE-205 to EE-208](data/lanterns.jsonl) |
+| [53. Tables](catalog.md#volume-53) | Nonassociative algebra | [EE-209 to EE-212](data/tables.jsonl) |
+| [54. Pivots](catalog.md#volume-54) | Numerical linear algebra | [EE-213 to EE-216](data/pivots.jsonl) |
 
 ## Original interactive volumes
 
@@ -324,7 +327,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 925 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 973 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -342,7 +345,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 51 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 54 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
