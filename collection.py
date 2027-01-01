@@ -76,10 +76,17 @@ def main():
     cat = ["# All questions", "", "Open a title for the worked note. The last column counts the supporting results checked in Lean."]
     cat += ["", "## Reading paths", ""]
     for subject, route in [
-        ("Empty arcs and parking", (1, 100, 101, 200)),
+        ("One empty site on the circle", (1, 100, 101, 200, 300)),
         ("Rankings and fair trades", (161, 181, 197)),
         ("Finding a moving target", (165, 173, 198)),
         ("What can one measurement tell you?", (132, 169, 185, 199)),
+        ("How many originals fit the evidence?", (207, 217, 230, 245)),
+        ("When does a pattern settle?", (231, 253, 254, 274)),
+        ("Keeping a shape after an erasure", (205, 289, 292)),
+        ("Following a circuit", (235, 249, 265, 281)),
+        ("Merging neighbors into a tree", (201, 202, 259, 297)),
+        ("Choosing a strategy in a cycle", (269, 287, 295, 298)),
+        ("Detours and currents", (186, 261, 263, 299)),
     ]:
         links = [f"[{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})"
                  for r in (rows[number-1] for number in route)]

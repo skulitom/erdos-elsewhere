@@ -1,0 +1,75 @@
+{
+  "volume": 74,
+  "library": "Equilibria",
+  "name": "Equilibria",
+  "slug": "equilibria",
+  "area": "Zero-sum games",
+  "blurb": "Choose a move secretly and score one for a win. See what an upset does to optimal play, then choose all the winners at random.",
+  "entries": [
+    {
+      "number": 293,
+      "module": "Uniform",
+      "page": "uniform-after-an-upset",
+      "area": "Regular tournament games",
+      "question": "A tournament matrix A has diagonal zero and opposite signs ±1 in each pair of off-diagonal positions. Call a probability vector p secure when Ap ≤ 0 entrywise. Suppose n = 2m+1 with m ≥ 3 and every row sum is zero. Call an unordered pair good if negating both entries of that pair leaves a secure vector uniform on some nonempty subset. If more than m(n−4) pairs are good, must every pair be good?",
+      "first_attempt": "How many one-result changes can be absorbed by dropping some moves and still choosing uniformly?",
+      "refinement": "Start with a game in which every move wins equally often. Look for a gap just below the total number of successful reversals.",
+      "bounds": "The possible counts at orders seven and nine are respectively 0,9,21 and 0,4,8,12,20,36. Lean checks an upset at seven and proves the local column and deficit identities.",
+      "targets": [
+        "uniformGap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2104.14317"
+      ]
+    },
+    {
+      "number": 294,
+      "module": "Cyclic",
+      "page": "how-many-moves-disappear",
+      "area": "Circulant games",
+      "question": "A tournament matrix A has diagonal zero and opposite signs ±1 in each pair of off-diagonal positions. Call a probability vector p secure when Ap ≤ 0 entrywise. For odd n ≥ 5 suppose Aᵢⱼ depends only on j−i modulo n. Negate Aᵤᵥ and Aᵥᵤ for two distinct moves. Must every secure vector for the changed game have at least (2n−1)/3 positive coordinates?",
+      "first_attempt": "How far can one result push a cyclic game from playing every move?",
+      "refinement": "Retain the rotational symmetry of the original payoff table but allow arbitrary weights in the new strategy.",
+      "bounds": "Exhausting cyclic games and single reversals up to order 21 gives minimum support sizes 3,5,7,7,9,11,13,17,15 for odd orders 5 to 21. Lean checks the seven active moves, total weight and all scores at order eleven.",
+      "targets": [
+        "cyclicLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2104.14317"
+      ]
+    },
+    {
+      "number": 295,
+      "module": "Collision",
+      "page": "choosing-the-same-move",
+      "area": "Random zero-sum games",
+      "question": "A tournament matrix A has diagonal zero and opposite signs ±1 in each pair of off-diagonal positions. Call a probability vector p secure when Ap ≤ 0 entrywise. Choose signs independently and uniformly above the diagonal in order n. If both players independently draw a move from the secure distribution for this same matrix, does n times their unconditional probability of choosing the same move tend to π?",
+      "first_attempt": "How likely are two optimal players to tie?",
+      "refinement": "Draw the game once and share it. Averaging before squaring would wash out the unequal weights and give 1/n.",
+      "bounds": "With a fixed seed, exact strategy calculations give sample means for the scaled probability of about 2.808, 3.129 and 3.144 at n = 13,21,31 from 350,150,80 games. Lean checks the three-move sample space, the two possible collision rates and their mixture.",
+      "targets": [
+        "collisionLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1611.06845"
+      ]
+    },
+    {
+      "number": 296,
+      "module": "Switch",
+      "page": "turning-one-player",
+      "area": "Sensitivity of optimal play",
+      "question": "A tournament matrix A has diagonal zero and opposite signs ±1 in each pair of off-diagonal positions. Call a probability vector p secure when Ap ≤ 0 entrywise. Choose the signs above the diagonal independently and fairly. Negate every entry in row zero and column zero. Is the expected size of the symmetric difference between the old and new secure supports bounded above and below by positive constants times √n for all sufficiently large n?",
+      "first_attempt": "Does changing the results of one move tend to replace much of the optimal strategy?",
+      "refinement": "Use the same tournament on all the other moves. Count an entry once if it enters or leaves the set of moves given positive probability.",
+      "bounds": "Seeded paired experiments give mean changes 2.52, about 3.54, about 4.65 and 5.875 at orders 7,13,21,31. Lean checks the reversal involution and its effect on the opposing scores of the distinguished move and its rivals.",
+      "targets": [
+        "switchScale"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1611.06845",
+        "https://arxiv.org/abs/2104.14317"
+      ]
+    }
+  ]
+}

@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**288 questions in 72 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**300 questions in 75 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Races
+## Latest volume · Crossroads
 
-Race two balanced patterns on one stream of coin tosses. Look for a best reply, a safe opening, a cycle and a change of leader.
+Combine merging particles with trees, coin races with game theory and fractals with electricity. Finish with one empty site on the original circle.
 
-### [EE-285 · One beat ahead](notes/rightward-reply.md)
+### [EE-297 · When must the two halves meet?](notes/balanced-mergers.md)
 
-Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. For m ≥ 2, if the opening word x has two consecutive equal bits in linear order, is its unique strongest reply obtained by moving the last bit to the front?
+Let n = 2^r with r ≥ 1. Place unit masses at 0,…,n−1 with velocities 0,…,n−1 in some order. They stick on contact and conserve momentum. Require each aligned block of 2^j consecutive masses, starting at a multiple of 2^j, to form by merging its two halves strictly after both have formed. Disjoint mergers may coincide in time. Is a final time at most 1+C/n always attainable for one absolute C?
 
-### [EE-286 · Opening with pairs](notes/safe-pairs.md)
+### [EE-298 · A hidden choice of patterns](notes/secret-patterns.md)
 
-Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. The opener chooses a word and the opponent sees it before choosing a reply. For m ≥ 4, are the only openings minimizing the strongest reply’s win probability the word made of floor(m/2) copies of 0011 followed by 01 if m is odd, and its bitwise complement?
+For m ≥ 2 pair each binary word of m zeros and m ones with its bitwise complement. Two players secretly choose pairs, then independently draw one word uniformly from their chosen pair. On one fair coin stream, the first word to occur wins, with a tie for identical words. Must every distribution on pairs guaranteeing at least as many wins as losses against each fixed opposing pair use at least a third of all pairs?
 
-### [EE-287 · The weakest edge of a cycle](notes/three-way-coin-race.md)
+### [EE-299 · Electricity across a carpet](notes/backward-current.md)
 
-Race two different binary words on one stream of independent fair coin tosses. The first contiguous occurrence wins. Require both words to have m zeros and m ones. For m ≥ 3 choose three distinct words and play three separate races, second against first, third against second, first against third. Is the maximum possible minimum of those three win probabilities at most 5/9, with equality exactly when 3 divides m?
+In the grid 0,…,3^r−1 on both axes, r ≥ 1, keep cells whose two coordinates never both have digit 1 in the same ternary place. Wire side neighbors with unit conductance. Hold the left column at zero volts and the right at one, with each other retained cell at the mean voltage of its neighbors. For all large r, do at least c·8^r horizontal edges have higher voltage on the left than on the right, for some fixed c > 0?
 
-### [EE-288 · Can two patterns tie twice?](notes/tie-at-one-bias.md)
+### [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md)
 
-Two distinct binary words, each with m zeros and m ones for m ≥ 1, race to appear first as a contiguous block in the same sequence of independent tosses with probability p of a one. If they have equal chances at two distinct biases in (0,1), must they have equal chances for every bias there?
+Place m−1 labelled grains on a cycle of m ≥ 3 sites. Each starts uniformly and every pair starts independently. While a site has at least two grains, send one to each neighbor. Count each such toppling once. If Mₘ is the supremum of the expected count over these laws, does (m^(5/2)/12 − Mₘ)/m² converge to a finite real number as m grows?
 
 ## Complete collection
 
@@ -102,6 +102,9 @@ Two distinct binary words, each with m zeros and m ones for m ≥ 1, race to app
 | [70. Beams](catalog.md#volume-70) | Discrete calculus of variations | [EE-277 to EE-280](data/beams.jsonl) |
 | [71. Juggling](catalog.md#volume-71) | Enumerative dynamics | [EE-281 to EE-284](data/juggling.jsonl) |
 | [72. Races](catalog.md#volume-72) | Probability on words | [EE-285 to EE-288](data/races.jsonl) |
+| [73. Frames](catalog.md#volume-73) | Convex geometry | [EE-289 to EE-292](data/frames.jsonl) |
+| [74. Equilibria](catalog.md#volume-74) | Zero-sum games | [EE-293 to EE-296](data/equilibria.jsonl) |
+| [75. Crossroads](catalog.md#volume-75) | Problems across fields | [EE-297 to EE-300](data/crossroads.jsonl) |
 
 ## Original interactive volumes
 
@@ -325,7 +328,7 @@ Lean checks the definitions for type correctness and the listed proofs against t
 
 ## Reproduce the results
 
-Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The default Python checks use only the standard library. The extended game tables in `experiments/moves.py --large` use NumPy for speed.
+Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The default Python checks use only the standard library. The extended game tables in `experiments/moves.py --large` use NumPy for speed. For the larger voltage calculations in `experiments/crossroads.py --large`, install NumPy and SciPy. The final voltage checks use integer arithmetic.
 
 ```sh
 lake exe cache get
@@ -333,6 +336,7 @@ lake build
 python verify.py
 python collection.py --check
 python experiments/shadows.py
+python experiments/crossroads.py
 python checks.py
 python cuts_checks.py
 python settings_check.py
@@ -345,7 +349,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1275 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1331 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -363,7 +367,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 72 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 75 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

@@ -1,0 +1,75 @@
+{
+  "volume": 75,
+  "library": "Crossroads",
+  "name": "Crossroads",
+  "slug": "crossroads",
+  "area": "Problems across fields",
+  "blurb": "Combine merging particles with trees, coin races with game theory and fractals with electricity. Finish with one empty site on the original circle.",
+  "entries": [
+    {
+      "number": 297,
+      "module": "Hierarchy",
+      "page": "balanced-mergers",
+      "area": "Particle dynamics and trees",
+      "question": "Let n = 2^r with r ≥ 1. Place unit masses at 0,…,n−1 with velocities 0,…,n−1 in some order. They stick on contact and conserve momentum. Require each aligned block of 2^j consecutive masses, starting at a multiple of 2^j, to form by merging its two halves strictly after both have formed. Disjoint mergers may coincide in time. Is a final time at most 1+C/n always attainable for one absolute C?",
+      "first_attempt": "How quickly can the particles realize a perfect binary merger tree?",
+      "refinement": "Fix the tree instead of the time ordering. Velocities must be a permutation, so a choice deep in the tree can limit the final collision.",
+      "bounds": "The minimum final times for 2,4,8 and 16 masses are 1,2,8/5 and 32/27 by subset search. Lean checks the velocities, all strict time comparisons and the last collision at sixteen.",
+      "targets": [
+        "balancedDeadline"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2109.06406"
+      ]
+    },
+    {
+      "number": 298,
+      "module": "Secret",
+      "page": "secret-patterns",
+      "area": "Game theory and coin races",
+      "question": "For m ≥ 2 pair each binary word of m zeros and m ones with its bitwise complement. Two players secretly choose pairs, then independently draw one word uniformly from their chosen pair. On one fair coin stream, the first word to occur wins, with a tie for identical words. Must every distribution on pairs guaranteeing at least as many wins as losses against each fixed opposing pair use at least a third of all pairs?",
+      "first_attempt": "Can one play safely by remembering just a few patterns?",
+      "refinement": "Choose before seeing the opponent's pattern. Randomizing equally within a complementary pair removes any preference for heads or tails.",
+      "bounds": "Exact equilibrium checks for m = 2,3,4,5 give unique secure supports of 1,5,17,75 pairs out of 3,10,35,126. Lean computes both opposing advantages against the pure four-bit solution.",
+      "targets": [
+        "manyPairs"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1904.09888",
+        "https://arxiv.org/abs/1611.06845"
+      ]
+    },
+    {
+      "number": 299,
+      "module": "Backflow",
+      "page": "backward-current",
+      "area": "Fractal potential theory",
+      "question": "In the grid 0,…,3^r−1 on both axes, r ≥ 1, keep cells whose two coordinates never both have digit 1 in the same ternary place. Wire side neighbors with unit conductance. Hold the left column at zero volts and the right at one, with each other retained cell at the mean voltage of its neighbors. For all large r, do at least c·8^r horizontal edges have higher voltage on the left than on the right, for some fixed c > 0?",
+      "first_attempt": "Can voltage ever drop when taking one step toward the high-voltage side?",
+      "refinement": "The first three levels suggest monotonicity. Once a reversal appears, ask whether the number grows proportionally to the number of cells.",
+      "bounds": "Integer residual bounds certify 0,0,0,8,164,2972 reversed edges on levels 1 to 6. Lean checks the two cells of a level-four example and the scalar error inequalities in the certification argument.",
+      "targets": [
+        "backwardDensity"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2402.01949"
+      ]
+    },
+    {
+      "number": 300,
+      "module": "Ring",
+      "page": "one-hole-on-the-ring",
+      "area": "Limited independence and chip firing",
+      "question": "Place m−1 labelled grains on a cycle of m ≥ 3 sites. Each starts uniformly and every pair starts independently. While a site has at least two grains, send one to each neighbor. Count each such toppling once. If Mₘ is the supremum of the expected count over these laws, does (m^(5/2)/12 − Mₘ)/m² converge to a finite real number as m grows?",
+      "first_attempt": "How much work can the last vacant site on a circle force?",
+      "refinement": "Symmetrize over labels and rotations to replace the probabilistic constraints by moments of the pile. The leading term leaves a bounded correction on the scale m². Ask if that correction settles.",
+      "bounds": "Matching rational lower and upper certificates for m = 3,…,12 give values from 1/3 through 159979/4524, including 3 at five sites. Lean checks the four-site pointwise bound, the two five-site witnesses and the discrete Green kernel identities. The asymptotic argument is in the note.",
+      "targets": [
+        "ringCorrection"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1411.1652"
+      ]
+    }
+  ]
+}

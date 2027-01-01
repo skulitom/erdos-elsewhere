@@ -106,11 +106,14 @@ configs:
           - data/beams.jsonl
           - data/juggling.jsonl
           - data/races.jsonl
+          - data/frames.jsonl
+          - data/equilibria.jsonl
+          - data/crossroads.jsonl
 ---
 
 # Erdős Elsewhere
 
-288 AI-assisted mathematical research questions in 72 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+300 AI-assisted mathematical research questions in 75 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -192,6 +195,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [70. Beams](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-70) | Discrete calculus of variations | [EE-277](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/missing-beam-areas.md) · [EE-278](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/beam-stability.md) · [EE-279](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/floor-of-a-beam.md) · [EE-280](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rounding-a-beam.md) |
 | [71. Juggling](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-71) | Enumerative dynamics | [EE-281](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/six-beat-jumps.md) · [EE-282](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/where-to-rest.md) · [EE-283](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/density-of-rests.md) · [EE-284](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/exchanging-landings.md) |
 | [72. Races](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-72) | Probability on words | [EE-285](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rightward-reply.md) · [EE-286](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/safe-pairs.md) · [EE-287](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/three-way-coin-race.md) · [EE-288](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/tie-at-one-bias.md) |
+| [73. Frames](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-73) | Convex geometry | [EE-289](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/three-surviving-segments.md) · [EE-290](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/odd-frame-area.md) · [EE-291](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-smaller-frames.md) · [EE-292](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/seven-directions.md) |
+| [74. Equilibria](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-74) | Zero-sum games | [EE-293](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/uniform-after-an-upset.md) · [EE-294](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/how-many-moves-disappear.md) · [EE-295](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/choosing-the-same-move.md) · [EE-296](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/turning-one-player.md) |
+| [75. Crossroads](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-75) | Problems across fields | [EE-297](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/balanced-mergers.md) · [EE-298](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/secret-patterns.md) · [EE-299](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/backward-current.md) · [EE-300](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-hole-on-the-ring.md) |
 
 ## Load a question
 
@@ -203,7 +209,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 288 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 300 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -217,6 +223,6 @@ The single public split contains 288 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 288 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1275 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 300 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1331 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).
