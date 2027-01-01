@@ -1,0 +1,75 @@
+{
+  "volume": 46,
+  "library": "Bubbles",
+  "name": "Bubbles",
+  "slug": "bubbles",
+  "area": "Sorting networks",
+  "blurb": "Reverse a line of cards with the fewest adjacent swaps. The route matters just as much as the destination.",
+  "entries": [
+    {
+      "number": 181,
+      "module": "Idle",
+      "page": "waiting-to-swap",
+      "area": "Extremal sorting networks",
+      "question": "For every sufficiently large n can we reverse n cards by exactly n(n−1)/2 adjacent swaps so that every stretch of floor(2n/3)+1 swaps involves every card?",
+      "first_attempt": "Must some card sit out n−2 consecutive swaps?",
+      "refinement": "That bound is sharp for three through seven cards but fails at eight. Compare with the counting lower bound of about half the number of cards.",
+      "bounds": "At eight cards the minimum possible longest idle run is five swaps, including runs before a first move or after a last move. Lean checks the upper bound and the program rules out four.",
+      "targets": [
+        "shortWaits"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609538"
+      ]
+    },
+    {
+      "number": 182,
+      "module": "Turns",
+      "page": "turning-cards",
+      "area": "Reduced words",
+      "question": "Reverse n ≥ 3 cards in exactly n(n−1)/2 adjacent swaps. A turn occurs when a card moves in the opposite direction to its previous move, ignoring idle time. Are there at most n! different swap sequences with (n−1)(n−2)/2 turns?",
+      "first_attempt": "How many turns can there be?",
+      "refinement": "A repeated use of a gap creates at most one turn, giving a sharp elementary upper bound. Count the sequences that saturate it, distinguishing different orders of disjoint swaps.",
+      "bounds": "For n from 3 through 8 the counts attaining the bound are 2, 4, 12, 40, 188 and 920, against 48,608,795,688,960 total sequences at n = 8.",
+      "targets": [
+        "fewMaxima"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609538"
+      ]
+    },
+    {
+      "number": 183,
+      "module": "Balance",
+      "page": "same-busy-gaps",
+      "area": "Enumeration of sorting networks",
+      "question": "Choose uniformly among all shortest adjacent-swap reversals of n cards, for even n. Let p(n) be the probability that every gap is used exactly n/2 times. Does p(n)^(1/n²) tend to a limit strictly between zero and one?",
+      "first_attempt": "Is equal use of all gaps possible?",
+      "refinement": "Alternating the two parities of gaps constructs examples for every even size. Estimate the cost of imposing exact equality on the full word.",
+      "bounds": "The fractions at 4, 6 and 8 cards are 8/16, 21824/292864 and 191856948256/48608795688960. Different orderings of disjoint moves are counted separately.",
+      "targets": [
+        "squareRate"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609538",
+        "https://arxiv.org/abs/1802.08934"
+      ]
+    },
+    {
+      "number": 184,
+      "module": "Crossings",
+      "page": "old-neighbors",
+      "area": "Timing in reduced words",
+      "question": "For every odd n ≥ 3 can we reverse n cards in n(n−1)/2 adjacent swaps so that swaps between labels differing by one occur at exactly equally spaced times, including the first and last swaps?",
+      "first_attempt": "Can the original neighbors meet at regular intervals?",
+      "refinement": "The first and last swaps must involve consecutive labels. The resulting common spacing is (n+1)/2, which excludes even n greater than two.",
+      "bounds": "The counts of qualifying words at 3, 5, 7 and 9 cards are 2, 12, 31,812 and 275,094,165,800. Lean certifies a seven-card example.",
+      "targets": [
+        "steady"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609538"
+      ]
+    }
+  ]
+}

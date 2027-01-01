@@ -1,0 +1,74 @@
+{
+  "volume": 47,
+  "library": "Panels",
+  "name": "Panels",
+  "slug": "panels",
+  "area": "Electrical networks",
+  "blurb": "Remove a few wires from a square grid. Which wires matter most, and can a measurement reveal where the break is?",
+  "entries": [
+    {
+      "number": 185,
+      "module": "Meter",
+      "page": "one-broken-wire",
+      "area": "Inverse resistor problems",
+      "question": "In an n by n square grid of unit wires, n ≥ 2, clamp the left column at voltage 1 and the right at 0. After one horizontal wire is removed, does the total current identify that wire up to horizontal and vertical reflection?",
+      "first_attempt": "Does the meter identify any missing wire?",
+      "refinement": "A vertical wire normally carries zero current and can disappear without changing the reading. Restrict to horizontal wires and quotient out the two reflections.",
+      "bounds": "On a 3 by 3 grid the two readings are 21/19 and 8/7. The program tests every horizontal wire through size ten and counts readings exactly.",
+      "targets": [
+        "identify"
+      ],
+      "references": [
+        "https://epubs.siam.org/doi/abs/10.1137/0150055"
+      ]
+    },
+    {
+      "number": 186,
+      "module": "Slit",
+      "page": "slit-in-a-grid",
+      "area": "Extremal network geometry",
+      "question": "In an n by n grid of unit wires clamped at 1 on the left and 0 on the right, remove k horizontal wires, 1 ≤ k < n. Is the least total current achieved by cutting the first k rows from the top along a single division between the two central columns, choosing either central division for odd n?",
+      "first_attempt": "Do neighboring breaks always hurt more than scattered ones?",
+      "refinement": "Specify the most damaging placement completely. The slit starts at a free boundary and lies as far as possible from the voltage clamps.",
+      "bounds": "For four rows and two cuts the central slit gives 68/87 while alternating missing wires there give 80/91. The program checks every deletion set of size up to three through six rows, with k < n.",
+      "targets": [
+        "worstCut"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2411.02111"
+      ]
+    },
+    {
+      "number": 187,
+      "module": "Bridges",
+      "page": "spacing-bridges",
+      "area": "Discrete potential theory",
+      "question": "Cut a 2m by 2m unit grid between the middle columns, keeping k horizontal bridges there, 1 ≤ k < 2m. With voltage 1 on the left and 0 on the right, can total current be maximized by choosing row centers nearest the midpoints of k equal bands, breaking ties appropriately?",
+      "first_attempt": "Should the bridges be spread as far apart as possible?",
+      "refinement": "Extreme separation wastes the outer side of each bridge. Use half the typical spacing at each boundary and allow both rounding choices at a tie.",
+      "bounds": "With four rows, keeping rows 0 and 2 gives 80/91, beating the outermost pair at 6/7. Exact enumeration checks all bridge counts through twelve rows.",
+      "targets": [
+        "rounded"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2411.02111"
+      ]
+    },
+    {
+      "number": 188,
+      "module": "Tip",
+      "page": "corners-and-wires",
+      "area": "Electrical network identification",
+      "question": "In an n by n grid of unit wires with n ≥ 3, measure conductance between the upper left corner and one noncorner vertex on the right side. Can the second contact be chosen so that after one wire is removed the reading identifies it, except for the two wires incident to each of the three uncontacted corners?",
+      "first_attempt": "Can any one pair of contacts locate a missing wire exactly?",
+      "refinement": "At an uncontacted corner the two incident wires act in series. Deleting either has the same external effect. Ask whether all other ties can be avoided with one fixed pair of contacts.",
+      "bounds": "For n from 3 through 10 a suitable right-side contact gives exactly 2n(n−1)−3 distinct readings. At n = 5 the contact in row 1 fails while row 3 succeeds.",
+      "targets": [
+        "threeTies"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1601.00247"
+      ]
+    }
+  ]
+}

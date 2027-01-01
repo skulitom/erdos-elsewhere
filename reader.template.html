@@ -175,6 +175,25 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="wires"){
+    const labels=range(a),X=j=>42+416*j/b.length,Y=i=>37+236*i/(a-1);
+    const hues=palette.concat(["#a7d876","#86baff","#ffc4ea"]);
+    let s=labels.map(i=>txt(20,Y(i)+6,i,18,hues[i])).join("");
+    const points=[];
+    for(let t=0;t<b.length;t++){
+      const j=b[t],x=X(t),end=X(t+1),mid=(x+end)/2;
+      if(c==="old"&&labels[j+1]-labels[j]===1)points.push([mid,(Y(j)+Y(j+1))/2]);
+      for(let i=0;i<a;i++){
+        const to=i===j?j+1:i===j+1?j:i;
+        const color=Number.isInteger(c)&&labels[i]!==c?faint:hues[labels[i]];
+        if(i===j+1)s+=line(x,Y(i),end,Y(to),dark,7);
+        s+=line(x,Y(i),end,Y(to),color,3.5)+dot(end,Y(to),1.75,color);
+      }
+      [labels[j],labels[j+1]]=[labels[j+1],labels[j]];
+    }
+    for(const [x,y] of points)s+=dot(x,y,8,dark)+dot(x,y,5,yellow);
+    return s+labels.map((i,j)=>txt(480,Y(j)+6,i,18,hues[i])).join("");
+  }
   if(type==="rail"){
     const x=i=>30+440*i/(a-1);
     let s=line(18,158,482,158,faint);

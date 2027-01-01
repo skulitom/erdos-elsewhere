@@ -78,11 +78,14 @@ configs:
           - data/runners.jsonl
           - data/strings.jsonl
           - data/fireflies.jsonl
+          - data/quadrature.jsonl
+          - data/bubbles.jsonl
+          - data/panels.jsonl
 ---
 
 # Erdős Elsewhere
 
-176 AI-assisted mathematical research questions in 44 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+188 AI-assisted mathematical research questions in 47 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -136,6 +139,9 @@ The reader works offline. It contains the questions, Lean files, Markdown notes 
 | [42. Runners](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-42) | Incidence geometry | [EE-165](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/runners-on-time.md) · [EE-166](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/crowded-photographs.md) · [EE-167](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/quietest-frame.md) · [EE-168](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/runners-in-threes.md) |
 | [43. Strings](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-43) | Spectral theory | [EE-169](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/three-strings.md) · [EE-170](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-determinants.md) · [EE-171](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/spaced-spikes.md) · [EE-172](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/two-wells.md) |
 | [44. Fireflies](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-44) | Pursuit games | [EE-173](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/resting-firefly.md) · [EE-174](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/failed-flashes.md) · [EE-175](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rotating-lamps.md) · [EE-176](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/four-step-arms.md) |
+| [45. Quadrature](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-45) | Numerical integration | [EE-177](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/keep-the-samples.md) · [EE-178](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-more-subinterval.md) · [EE-179](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/missing-sample-sites.md) · [EE-180](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/diagonal-free-samples.md) |
+| [46. Bubbles](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-46) | Sorting networks | [EE-181](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/waiting-to-swap.md) · [EE-182](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/turning-cards.md) · [EE-183](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/same-busy-gaps.md) · [EE-184](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/old-neighbors.md) |
+| [47. Panels](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-47) | Electrical networks | [EE-185](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-broken-wire.md) · [EE-186](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/slit-in-a-grid.md) · [EE-187](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/spacing-bridges.md) · [EE-188](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/corners-and-wires.md) |
 
 ## Load a question
 
@@ -147,7 +153,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 176 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 188 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -161,6 +167,6 @@ The single public split contains 176 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 176 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 805 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 188 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 848 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

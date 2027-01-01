@@ -573,3 +573,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-174 | [A rest and a failed flash](notes/failed-flashes.md) | Fault-tolerant search | 4 |
 | EE-175 | [A rigid ring of lamps](notes/rotating-lamps.md) | Pursuit on cycles | 4 |
 | EE-176 | [Search a star](notes/four-step-arms.md) | Pursuit on trees | 4 |
+
+## Volume 45
+
+**Quadrature** · Replace an integral by a few samples. How much can we demand of the sample sites themselves?
+
+[Lean](Quadrature) · [Experiments](experiments/quadrature.py) · [Records](data/quadrature.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-177 | [Keep every old sample](notes/keep-the-samples.md) | Nested quadrature | 4 |
+| EE-178 | [One more subinterval](notes/one-more-subinterval.md) | Positive quadrature | 3 |
+| EE-179 | [Which sites hurt most?](notes/missing-sample-sites.md) | Robust quadrature | 4 |
+| EE-180 | [One sample per row and column](notes/diagonal-free-samples.md) | Cubature on a square | 4 |
+
+## Volume 46
+
+**Bubbles** · Reverse a line of cards with the fewest adjacent swaps. The route matters just as much as the destination.
+
+[Lean](Bubbles) · [Experiments](experiments/bubbles.py) · [Records](data/bubbles.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-181 | [A card left waiting](notes/waiting-to-swap.md) | Extremal sorting networks | 4 |
+| EE-182 | [About turn](notes/turning-cards.md) | Reduced words | 4 |
+| EE-183 | [Every gap equally busy](notes/same-busy-gaps.md) | Enumeration of sorting networks | 3 |
+| EE-184 | [When old neighbors meet](notes/old-neighbors.md) | Timing in reduced words | 3 |
+
+## Volume 47
+
+**Panels** · Remove a few wires from a square grid. Which wires matter most, and can a measurement reveal where the break is?
+
+[Lean](Panels) · [Experiments](experiments/panels.py) · [Records](data/panels.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-185 | [One break, one reading](notes/one-broken-wire.md) | Inverse resistor problems | 3 |
+| EE-186 | [A slit from the top](notes/slit-in-a-grid.md) | Extremal network geometry | 3 |
+| EE-187 | [Which bridges to keep?](notes/spacing-bridges.md) | Discrete potential theory | 4 |
+| EE-188 | [Three unavoidable ties](notes/corners-and-wires.md) | Electrical network identification | 4 |

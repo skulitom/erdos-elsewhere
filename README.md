@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**176 questions in 44 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**188 questions in 47 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Each question includes a downloadable Lean file and Markdown note. The examples and the seven original interactive volumes work offline. Open the hints when you want to see bounds and possible starting points.
 
-## Latest volume · Fireflies
+## Latest volume · Panels
 
-A firefly changes perch in the dark. Plan the flashes in advance so that one has to find it.
+Remove a few wires from a square grid. Which wires matter most, and can a measurement reveal where the break is?
 
-### [EE-173 · A chance to rest](notes/resting-firefly.md)
+### [EE-185 · One break, one reading](notes/one-broken-wire.md)
 
-A firefly walks on n ≥ 4 perches in a line, moving to a neighbor after each nightly flash except for at most r rests. Among plans lighting one perch a night for at most (r+2)(n−2) nights, are the winning plans exactly r+2 sweeps of the interior, with directions forced to alternate only for even n?
+In an n by n square grid of unit wires, n ≥ 2, clamp the left column at voltage 1 and the right at 0. After one horizontal wire is removed, does the total current identify that wire up to horizontal and vertical reflection?
 
-### [EE-174 · A rest and a failed flash](notes/failed-flashes.md)
+### [EE-186 · A slit from the top](notes/slit-in-a-grid.md)
 
-On n ≥ 3 perches in a line, one perch is lit each night. The invisible firefly must move to a neighbor after each flash except for at most r rests. If up to s flashes can fail, is the shortest guaranteed search exactly (r+2s+2)(n−2) nights?
+In an n by n grid of unit wires clamped at 1 on the left and 0 on the right, remove k horizontal wires, 1 ≤ k < n. Is the least total current achieved by cutting the first k rows from the top along a single division between the two central columns, choosing either central division for odd n?
 
-### [EE-175 · A rigid ring of lamps](notes/rotating-lamps.md)
+### [EE-187 · Which bridges to keep?](notes/spacing-bridges.md)
 
-On a cycle of 2m perches a firefly must move one edge after each flash. Choose k lamps, 2 ≤ k ≤ m, in a fixed pattern that can rotate by any amount each night. Does some fastest guaranteed search use lamps on consecutive perches or on every second perch in a single run?
+Cut a 2m by 2m unit grid between the middle columns, keeping k horizontal bridges there, 1 ≤ k < 2m. With voltage 1 on the left and 0 on the right, can total current be maximized by choosing row centers nearest the midpoints of k equal bands, breaking ties appropriately?
 
-### [EE-176 · Search a star](notes/four-step-arms.md)
+### [EE-188 · Three unavoidable ties](notes/corners-and-wires.md)
 
-Join a paths of four edges at a common endpoint, with a ≥ 2. Two perches can be lit each night and an unseen firefly must move one edge after each flash. Is the shortest guaranteed search always 2a + 2 floor((a+1)/3) nights?
+In an n by n grid of unit wires with n ≥ 3, measure conductance between the upper left corner and one noncorner vertex on the right side. Can the second contact be chosen so that after one wire is removed the reading identifies it, except for the two wires incident to each of the three uncontacted corners?
 
 ## Complete collection
 
@@ -74,6 +74,9 @@ Join a paths of four edges at a common endpoint, with a ≥ 2. Two perches can b
 | [42. Runners](catalog.md#volume-42) | Incidence geometry | [EE-165 to EE-168](data/runners.jsonl) |
 | [43. Strings](catalog.md#volume-43) | Spectral theory | [EE-169 to EE-172](data/strings.jsonl) |
 | [44. Fireflies](catalog.md#volume-44) | Pursuit games | [EE-173 to EE-176](data/fireflies.jsonl) |
+| [45. Quadrature](catalog.md#volume-45) | Numerical integration | [EE-177 to EE-180](data/quadrature.jsonl) |
+| [46. Bubbles](catalog.md#volume-46) | Sorting networks | [EE-181 to EE-184](data/bubbles.jsonl) |
+| [47. Panels](catalog.md#volume-47) | Electrical networks | [EE-185 to EE-188](data/panels.jsonl) |
 
 ## Original interactive volumes
 
@@ -317,7 +320,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 805 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 848 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -335,7 +338,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 44 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 47 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
