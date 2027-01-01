@@ -1,0 +1,74 @@
+{
+  "volume": 94,
+  "library": "Resetting",
+  "name": "Resetting",
+  "slug": "resetting",
+  "area": "Automata theory",
+  "blurb": "One button rotates a dial. A second button moves just two states. How quickly can a word erase uncertainty about the initial state?",
+  "entries": [
+    {
+      "number": 373,
+      "module": "Funnel",
+      "page": "reset-funnel",
+      "area": "Synchronizing automata",
+      "question": "On states 0,…,n−1, A adds 1 modulo n. For 2 ≤ d < n, B sends 0 and d to 1 and fixes all other states. A reset word sends all starting states to one common state. For n ≥ 5, is the largest shortest reset length over d equal to (n−1)(n−2)/2 plus one if n is even, attained at d = ⌊n/2⌋+1?",
+      "first_attempt": "How slowly can two states feeding a third synchronize a dial?",
+      "refinement": "Fix one arrow and vary the other. The predicted worst position lies just beyond the halfway point.",
+      "bounds": "Exact search agrees at all sizes from five through nineteen. Lean checks reset words of lengths 6, 11, 15 and 22 for the first four proposed worst positions.",
+      "targets": [
+        "farthest"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/CernyConjecture.html"
+      ]
+    },
+    {
+      "number": 374,
+      "module": "Choices",
+      "page": "reset-choices",
+      "area": "Automata enumeration",
+      "question": "On states 0,…,n−1, A adds 1 modulo n. For 2 ≤ d < n, B sends 0 and d to 1 and fixes all other states. A reset word sends all starting states to one common state. For each n ≥ 15, is there some d giving at least 2^(n/3) distinct shortest reset words?",
+      "first_attempt": "Can the number of optimal instructions grow exponentially?",
+      "refinement": "Count words without counting choices of a starting state. Optimize multiplicity over d separately for each size.",
+      "bounds": "At sizes 15 through 19 the largest counts are 75, 88, 165, 541, 616. At 14 the maximum is 25, below 2^(14/3). Lean checks two different equal-length resets at seven states.",
+      "targets": [
+        "lots"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/CernyConjecture.html"
+      ]
+    },
+    {
+      "number": 375,
+      "module": "Parity",
+      "page": "reset-parity",
+      "area": "Finite automata",
+      "question": "On states 0,…,n−1, A adds 1 modulo n. B adds 1 modulo n only at states 0 and d and fixes the rest. A reset word sends all starting states to one common state. For 1 ≤ d < n/2, is the number of shortest reset words one for odd n and n+1−2d for even n?",
+      "first_attempt": "How does moving two states in the same direction affect the fastest reset?",
+      "refinement": "Remove the diametrically opposite case and count the exact number of optimal words as a function of the smaller separation.",
+      "bounds": "Backward search agrees for all admissible pairs through n = 65. Lean checks three distinct resets of length 17 when n = 6 and d = 2.",
+      "targets": [
+        "parity"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/CernyConjecture.html"
+      ]
+    },
+    {
+      "number": 376,
+      "module": "Deletion",
+      "page": "reset-deletion",
+      "area": "Fault-tolerant automata",
+      "question": "On states 0,…,n−1, A adds 1 modulo n. For 2 ≤ d < n, B sends 0 to 1 and d to d−1 and fixes all other states. For n ≥ 4, is the shortest word sending all states to the same fixed destination even if any one letter is deleted of length 3n−5, attained by B(ABB)^(n−2)?",
+      "first_attempt": "Can the final state survive a missed button press?",
+      "refinement": "Require the destination to agree for the original word and every single deletion, even when the missed letter is unknown.",
+      "bounds": "Search confirms the length for all separations through n = 10. Lean checks the full set of deletions at several sizes and a failing shorter example.",
+      "targets": [
+        "oneLoss"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/CernyConjecture.html"
+      ]
+    }
+  ]
+}

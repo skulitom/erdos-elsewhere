@@ -1224,3 +1224,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-370 | [A gap around the regular polygon](notes/critical-gap.md) | Polynomial inequalities | 5 |
 | EE-371 | [A change of shape at twelve](notes/critical-moment.md) | Extremal polynomials | 4 |
 | EE-372 | [The root farthest from help](notes/critical-reach.md) | Zero localization | 5 |
+
+## Volume 94
+
+**Resetting** · One button rotates a dial. A second button moves just two states. How quickly can a word erase uncertainty about the initial state?
+
+[Lean](Resetting) · [Experiments](experiments/resetting.py) · [Records](data/resetting.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-373 | [Where to put the second arrow](notes/reset-funnel.md) | Synchronizing automata | 4 |
+| EE-374 | [How many fastest words?](notes/reset-choices.md) | Automata enumeration | 4 |
+| EE-375 | [One shortest word on odd dials](notes/reset-parity.md) | Finite automata | 4 |
+| EE-376 | [A button press goes missing](notes/reset-deletion.md) | Fault-tolerant automata | 5 |
+
+## Volume 95
+
+**Ramps** · Two lanes, one unit of traffic and a choice of one-way ramps. Read the delay from the upper hull of a walk.
+
+[Lean](Ramps) · [Experiments](experiments/ramps.py) · [Records](data/ramps.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-377 | [Random lanes and the spread of delay](notes/ramp-variance.md) | Traffic equilibria | 4 |
+| EE-378 | [One ramp against them all](notes/ramp-leverage.md) | Extremal isotonic regression | 4 |
+| EE-379 | [Two ramps chosen one at a time](notes/ramp-greedy.md) | Greedy approximation | 5 |
+| EE-380 | [How many ramps actually carry traffic?](notes/ramp-corners.md) | Lattice geometry | 4 |
+
+## Volume 96
+
+**Linkages** · Join bars into a planar polygon. A list of subset sums encodes the Betti numbers of its possible shapes and sometimes hides the lengths that produced them.
+
+[Lean](Linkages) · [Experiments](experiments/linkages.py) · [Records](data/linkages.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-381 | [Fewest cycles with comparable bars](notes/linkage-budget.md) | Topology of linkages | 4 |
+| EE-382 | [Three humps and beyond](notes/linkage-peaks.md) | Topology of configuration spaces | 4 |
+| EE-383 | [The information lost in reflection](notes/linkage-profiles.md) | Inverse topology | 4 |
+| EE-384 | [Random bars and a shrinking deficit](notes/linkage-random.md) | Probabilistic topology | 5 |

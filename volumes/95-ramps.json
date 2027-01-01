@@ -1,0 +1,75 @@
+{
+  "volume": 95,
+  "library": "Ramps",
+  "name": "Ramps",
+  "slug": "ramps",
+  "area": "Traffic equilibria",
+  "blurb": "Two lanes, one unit of traffic and a choice of one-way ramps. Read the delay from the upper hull of a walk.",
+  "entries": [
+    {
+      "number": 377,
+      "module": "Variance",
+      "page": "ramp-variance",
+      "area": "Traffic equilibria",
+      "question": "Take n steps of ±1, equally many of each, starting at height zero. For a set S of open interior times, take the least concave majorant of the points at S and both endpoints. Its score is the sum of horizontal length times squared slope over its segments. Choose the balanced walk uniformly for n = 2m and open every interior time. Does the variance of the score minus 3 log n converge to a finite limit as m grows, using natural logarithms?",
+      "first_attempt": "How variable is a traffic penalty on random roads?",
+      "refinement": "Center the variance of a squared-slope statistic rather than the mean delay. Fix the total number of plus and minus links.",
+      "bounds": "Exact variances at n = 4, 8, 12, 16 are about 1.840, 2.979, 3.770, 4.381. Lean checks two hulls, the lane cost identity and the four-step variance arithmetic.",
+      "targets": [
+        "varianceOffset"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2310.04256",
+        "https://arxiv.org/abs/1812.04249"
+      ]
+    },
+    {
+      "number": 378,
+      "module": "Leverage",
+      "page": "ramp-leverage",
+      "area": "Extremal isotonic regression",
+      "question": "Take n steps of ±1, equally many of each, starting at height zero. For a set S of open interior times, take the least concave majorant of the points at S and both endpoints. Its score is the sum of horizontal length times squared slope over its segments. Over balanced walks with positive best single-time score, does the largest ratio of the all-open score to the best single-time score differ from (log n)/2 by a bounded amount for all even n ≥ 2?",
+      "first_attempt": "Can one ramp account for most of the increase in traffic delay?",
+      "refinement": "Take the best single ramp for each road separately, then maximize the ratio over roads. Exclude zero denominators.",
+      "bounds": "Exact maxima for n = 4, 8, 12 and 16 are 3/2, 7/4, 11/6 and 9/4. Lean checks the decisive hulls of a sixteen-step witness and the ratio arithmetic.",
+      "targets": [
+        "logRatio"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.04249"
+      ]
+    },
+    {
+      "number": 379,
+      "module": "Greedy",
+      "page": "ramp-greedy",
+      "area": "Greedy approximation",
+      "question": "Take n steps of ±1, equally many of each, starting at height zero. For a set S of open interior times, take the least concave majorant of the points at S and both endpoints. Its score is the sum of horizontal length times squared slope over its segments. Choose the best single time, breaking ties arbitrarily, then the best distinct addition. For even n ≥ 4, does this pair always achieve at least 2(√2−1) times the maximum two-time score?",
+      "first_attempt": "Does the most harmful ramp belong to a most harmful pair?",
+      "refinement": "Allow an adversarial tie break at the first choice. Compare the final score with the joint optimum on the same walk.",
+      "bounds": "The smallest ratios at lengths 10, 12, 14 and 16 are 10/11, 19/21, 61/70 and 6/7. Lean checks a tie example and the identity suggesting the constant.",
+      "targets": [
+        "greedyBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.04249"
+      ]
+    },
+    {
+      "number": 380,
+      "module": "Corners",
+      "page": "ramp-corners",
+      "area": "Lattice geometry",
+      "question": "Take n steps of ±1, equally many of each, starting at zero, with no three consecutive steps alike. Let K(n) be the largest possible number of interior corners of the least concave majorant through the walk, ignoring collinear contacts. Does K(n)³/n² tend to 9/(4π²) through even n?",
+      "first_attempt": "Can every open ramp carry traffic?",
+      "refinement": "A ramp is used at a strict slope drop. Restrict homogeneous stretches to two links and ask for a leading constant in the maximal count.",
+      "bounds": "Exact maxima at n = 4, 8, 12, 16, 20 are 2, 3, 4, 5, 6. Lean checks a ten-step example and the algebraic scaling prediction.",
+      "targets": [
+        "cornerLaw"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.04249"
+      ]
+    }
+  ]
+}

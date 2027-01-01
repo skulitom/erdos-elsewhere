@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**372 questions in 93 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**384 questions in 96 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Critical
+## Latest volume · Linkages
 
-Choose half the vertices of a regular polygon as polynomial zeros and look inside the circle for the zeros of the derivative.
+Join bars into a planar polygon. A list of subset sums encodes the Betti numbers of its possible shapes and sometimes hides the lengths that produced them.
 
-### [EE-369 · Which roots push a critical point farthest out?](notes/critical-edge.md)
+### [EE-381 · Fewest cycles with comparable bars](notes/linkage-budget.md)
 
-Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. For n ≥ 3, is the largest possible modulus of a zero of P′ attained by taking n consecutive vertices?
+Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. If the longest length is at most twice the shortest, is the sum of the b_j minimized by all ones except one 2 for even n or two 2s for odd n?
 
-### [EE-370 · A gap around the regular polygon](notes/critical-gap.md)
+### [EE-382 · Three humps and beyond](notes/linkage-peaks.md)
 
-Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. For n ≥ 3 must P′ have a zero z with |z|^n ≥ 1/2?
+Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. Can the sequence b have arbitrarily many strict interior local maxima?
 
-### [EE-371 · A change of shape at twelve](notes/critical-moment.md)
+### [EE-383 · The information lost in reflection](notes/linkage-profiles.md)
 
-Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. Set n = 2m and let S sum |z|² over the n−1 zeros of P′ with multiplicity. For every m ≥ 6, must 2S^m ≥ m^m?
+Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. For arbitrarily large n, can a single vector b arise from at least 2^(n/4) distinct vectors a?
 
-### [EE-372 · The root farthest from help](notes/critical-reach.md)
+### [EE-384 · Random bars and a shrinking deficit](notes/linkage-random.md)
 
-Take the monic polynomial P whose roots are n distinct vertices of the regular 2n-gon of complex 2n-th roots of unity. Exclude the two choices that are themselves regular n-gons. Score P by the largest, over its roots, of the distance to the nearest zero of P′. For n ≥ 5 is the maximum score attained by indices 0, 1, 3, 5, …, 2n−5, 2n−4 in cyclic order starting at 1?
+Mark one bar of length 3 and take N ≥ 4 other bars, N even, independently of length 1 or 3 with equal probability. Let B be twice the number of subsets of the other bars which, with the marked bar, total less than half the perimeter. Does N² Var(1−B/2^N) tend to 72/(125π)?
 
 ## Complete collection
 
@@ -123,6 +123,9 @@ Take the monic polynomial P whose roots are n distinct vertices of the regular 2
 | [91. Strands](catalog.md#volume-91) | Fair division | [EE-361 to EE-364](data/strands.jsonl) |
 | [92. Generations](catalog.md#volume-92) | Branching processes | [EE-365 to EE-368](data/generations.jsonl) |
 | [93. Critical](catalog.md#volume-93) | Complex analysis | [EE-369 to EE-372](data/critical.jsonl) |
+| [94. Resetting](catalog.md#volume-94) | Automata theory | [EE-373 to EE-376](data/resetting.jsonl) |
+| [95. Ramps](catalog.md#volume-95) | Traffic equilibria | [EE-377 to EE-380](data/ramps.jsonl) |
+| [96. Linkages](catalog.md#volume-96) | Topology of configuration spaces | [EE-381 to EE-384](data/linkages.jsonl) |
 
 ## Original interactive volumes
 
@@ -367,7 +370,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1645 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1696 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -385,7 +388,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 93 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 96 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

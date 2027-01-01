@@ -1,0 +1,75 @@
+{
+  "volume": 96,
+  "library": "Linkages",
+  "name": "Linkages",
+  "slug": "linkages",
+  "area": "Topology of configuration spaces",
+  "blurb": "Join bars into a planar polygon. A list of subset sums encodes the Betti numbers of its possible shapes and sometimes hides the lengths that produced them.",
+  "entries": [
+    {
+      "number": 381,
+      "module": "Budget",
+      "page": "linkage-budget",
+      "area": "Topology of linkages",
+      "question": "Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. If the longest length is at most twice the shortest, is the sum of the b_j minimized by all ones except one 2 for even n or two 2s for odd n?",
+      "first_attempt": "How simple can the space of polygon shapes be?",
+      "refinement": "Exclude nearly rigid chains by a factor-two constraint. Use odd perimeter to rule out collinear closures and distinguish the two parities of n.",
+      "bounds": "For 5 ≤ n ≤ 12 and all lengths through eight the search agrees. At n = 5, 6, 7, 8 the minima are 8, 12, 34 and 58. Lean checks the first profiles.",
+      "targets": [
+        "leastTotal"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609140"
+      ]
+    },
+    {
+      "number": 382,
+      "module": "Peaks",
+      "page": "linkage-peaks",
+      "area": "Topology of configuration spaces",
+      "question": "Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. Can the sequence b have arbitrarily many strict interior local maxima?",
+      "first_attempt": "Are these Betti numbers unimodal?",
+      "refinement": "Even a bound of two peaks fails. Count only indices strictly larger than both neighbors, so a plateau contributes nothing.",
+      "bounds": "Bars 2, 2, 2, 2, 5, 5, 6, 15, 26 give ranks 1, 7, 6, 8, 6, 7, 1. Lean checks the entire calculation, including the three peak positions.",
+      "targets": [
+        "manyPeaks"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609140"
+      ]
+    },
+    {
+      "number": 383,
+      "module": "Profiles",
+      "page": "linkage-profiles",
+      "area": "Inverse topology",
+      "question": "Use n ≥ 5 labeled bars of positive integer lengths with odd total, marking one longest bar shorter than all others combined. Let a_j count sets of j other bars whose lengths together with the marked bar total less than half the perimeter. Write b_j = a_j + a_(n−3−j) for 0 ≤ j ≤ n−3. For arbitrarily large n, can a single vector b arise from at least 2^(n/4) distinct vectors a?",
+      "first_attempt": "Can the Betti numbers recover the short sets?",
+      "refinement": "Forget which individual subsets work. Count only distinct profiles by cardinality, which already eliminates permutations and rescaling.",
+      "bounds": "With lengths at most eight, the largest numbers of distinct profiles sharing one b at n = 6, 8, 10, 12 are 3, 13, 22 and 23. Lean checks a three-way collision.",
+      "targets": [
+        "manyProfiles"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609140"
+      ]
+    },
+    {
+      "number": 384,
+      "module": "Random",
+      "page": "linkage-random",
+      "area": "Probabilistic topology",
+      "question": "Mark one bar of length 3 and take N ≥ 4 other bars, N even, independently of length 1 or 3 with equal probability. Let B be twice the number of subsets of the other bars which, with the marked bar, total less than half the perimeter. Does N² Var(1−B/2^N) tend to 72/(125π)?",
+      "first_attempt": "Does the topology of a large random linkage fluctuate?",
+      "refinement": "Use a two-point distribution and track the variance across length choices after normalizing the total Betti number by 2^N.",
+      "bounds": "Exact scaled variances at N = 16, 64 and 256 are approximately 0.17823, 0.18176 and 0.18294. The proposed limit is about 0.18335. Lean checks the deficit at small sizes and the constant arithmetic.",
+      "targets": [
+        "limitVariance"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0609140",
+        "https://arxiv.org/abs/math/0703929"
+      ]
+    }
+  ]
+}
