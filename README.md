@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**576 questions in 144 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**588 questions in 147 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Bernstein
+## Latest volume · Trap
 
-The polynomial is nonnegative. How fast do its negative Bernstein coefficients disappear, and where do the worst ones move?
+Confine repelling particles on a line. Add one particle and watch the gaps, the edge and the vibration frequencies.
 
-### [EE-573 · Is the largest discrepancy always at zero?](notes/bernstein-quartic.md)
+### [EE-585 · Are all the gap matrices positive definite?](notes/trap-hankel.md)
 
-For n ≥ 4, let Bₙ be minus the smallest coefficient of (1−2x)⁴ in the degree n basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ. Set Tₙ = (6n + 18 − n³Bₙ)/12. For N ≥ 4 let H(z) count n from 4 through N with Tₙ ≤ z². Is |H(z) − (N−3)z| ≤ H(0) for every real 0 ≤ z ≤ 1?
+At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. For all integers k ≥ 1 and r ≥ 0 with r+2k ≤ n, is the matrix with entries gᵣ₊ᵢ₊ⱼ for 0 ≤ i,j < k positive definite?
 
-### [EE-574 · Do the two worst coefficients move together?](notes/bernstein-directions.md)
+### [EE-586 · Which gap loses the largest fraction?](notes/trap-shrink.md)
 
-Expand (1−2x)ᵏ in the basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ and let tₖ(n) = n−2i for the least index i with minimum coefficient. For n = 6 through N score +1 if t₄ and t₆ both increase or both decrease from n to n+1, and −1 otherwise. For every N ≥ 6 is the absolute total at most 3√N?
+At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. Compare the chain of n ≥ 2 particles with the equilibrium for n+1. If hᵢ are the new gaps, is h₀/g₀ < 1 with hᵢ/gᵢ strictly decreasing for 0 ≤ i ≤ n−2?
 
-### [EE-575 · When does every degree elevation help?](notes/bernstein-flat.md)
+### [EE-587 · How far apart are the first two particles?](notes/trap-edge.md)
 
-For even k ≥ 8 let B(k,n) be minus the minimum coefficient of (1−2x)ᵏ in the degree n basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ. Whenever n ≥ 3k, is B(k,n+1) strictly smaller than B(k,n)?
+At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. As n tends to infinity, does n times the sixth power of the first gap converge to a finite strictly positive limit?
 
-### [EE-576 · Five steps or six between jumps?](notes/bernstein-steps.md)
+### [EE-588 · Climbing toward the triangular numbers](notes/trap-modes.md)
 
-In the degree 6d basis binom(6d,i)xⁱ(1−x)⁶ᵈ⁻ⁱ, let j(d) be the least index with minimum coefficient in (1−2x)²ᵈ. For every d ≥ 34, do we have j(d) ≤ j(d+1) and j(d+5) ≤ j(d)+1 ≤ j(d+6)?
+For n strictly increasing real coordinates satisfying xᵢ = ∑ⱼ≠ᵢ (xᵢ−xⱼ)/|xᵢ−xⱼ|³, form the operator (Hu)ᵢ = uᵢ + 2∑ⱼ≠ᵢ (uᵢ−uⱼ)/|xᵢ−xⱼ|³. Order its eigenvalues λ(n,k) increasingly with multiplicity, starting at k = 1. For all 3 ≤ k ≤ n do we have λ(n,k) < λ(n+1,k) < k(k+1)/2?
 
 ### Revisiting an earlier question
 
@@ -178,6 +178,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [142. Kruskal](catalog.md#volume-142) | Random spanning trees | [EE-565 to EE-568](data/kruskal.jsonl) |
 | [143. Prices](catalog.md#volume-143) | Information design | [EE-569 to EE-572](data/prices.jsonl) |
 | [144. Bernstein](catalog.md#volume-144) | Polynomial approximation | [EE-573 to EE-576](data/bernstein.jsonl) |
+| [145. Bounces](catalog.md#volume-145) | Circular billiards | [EE-577 to EE-580](data/bounces.jsonl) |
+| [146. Clues](catalog.md#volume-146) | Machine teaching | [EE-581 to EE-584](data/clues.jsonl) |
+| [147. Trap](catalog.md#volume-147) | Mathematical physics | [EE-585 to EE-588](data/trap.jsonl) |
 
 ## Original interactive volumes
 
@@ -423,7 +426,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2588 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2651 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -441,7 +444,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 144 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 147 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

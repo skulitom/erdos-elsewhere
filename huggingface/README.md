@@ -178,11 +178,14 @@ configs:
           - data/kruskal.jsonl
           - data/prices.jsonl
           - data/bernstein.jsonl
+          - data/bounces.jsonl
+          - data/clues.jsonl
+          - data/trap.jsonl
 ---
 
 # Erdős Elsewhere
 
-576 AI-assisted mathematical research questions in 144 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+588 AI-assisted mathematical research questions in 147 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -338,6 +341,9 @@ The [EE-400 note](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/on
 | [142. Kruskal](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-142) | Random spanning trees | [EE-565](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kruskal-junction.md) · [EE-566](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kruskal-correction.md) · [EE-567](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kruskal-star.md) · [EE-568](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kruskal-poisson.md) |
 | [143. Prices](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-143) | Information design | [EE-569](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/prices-two.md) · [EE-570](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/prices-loss.md) · [EE-571](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/prices-even.md) · [EE-572](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/prices-odd.md) |
 | [144. Bernstein](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-144) | Polynomial approximation | [EE-573](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bernstein-quartic.md) · [EE-574](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bernstein-directions.md) · [EE-575](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bernstein-flat.md) · [EE-576](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bernstein-steps.md) |
+| [145. Bounces](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-145) | Circular billiards | [EE-577](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-blocks.md) · [EE-578](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-crowds.md) · [EE-579](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-slope.md) · [EE-580](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-period.md) |
+| [146. Clues](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-146) | Machine teaching | [EE-581](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-worst.md) · [EE-582](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-census.md) · [EE-583](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-last.md) · [EE-584](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-hidden.md) |
+| [147. Trap](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-147) | Mathematical physics | [EE-585](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-hankel.md) · [EE-586](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-shrink.md) · [EE-587](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-edge.md) · [EE-588](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-modes.md) |
 
 ## Load a question
 
@@ -349,7 +355,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 576 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 588 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -363,6 +369,6 @@ The single public split contains 576 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 576 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2588 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 588 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2651 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

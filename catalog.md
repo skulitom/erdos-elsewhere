@@ -1899,3 +1899,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-574 | [Do the two worst coefficients move together?](notes/bernstein-directions.md) | Discrepancy theory | 6 |
 | EE-575 | [When does every degree elevation help?](notes/bernstein-flat.md) | Polynomial positivity | 6 |
 | EE-576 | [Five steps or six between jumps?](notes/bernstein-steps.md) | Asymptotics of orthogonal polynomials | 6 |
+
+## Volume 145
+
+**Bounces** · Rays leave the same mark on a round table. After an equal number of reflections, count crossings and find large sets of mutually crossing chords.
+
+[Lean](Bounces) · [Experiments](experiments/bounces.py) · [Records](data/bounces.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-577 | [How far ahead is the opening block?](notes/bounces-blocks.md) | Arithmetic billiards | 5 |
+| EE-578 | [Which two frames have exceptionally large crossing families?](notes/bounces-crowds.md) | Extremal geometry | 6 |
+| EE-579 | [Can a short relation predict the crossing width?](notes/bounces-slope.md) | Geometry of numbers | 6 |
+| EE-580 | [A period with two extra chords?](notes/bounces-period.md) | Discrete billiards | 5 |
+
+## Volume 146
+
+**Clues** · Reveal a few entries to identify a permutation. How much does the learner gain by knowing one forbidden pattern?
+
+[Lean](Clues) · [Experiments](experiments/clues.py) · [Records](data/clues.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-581 | [Can the teacher always hide a quarter?](notes/clues-worst.md) | Machine teaching | 5 |
+| EE-582 | [Two counts of the hardest lessons](notes/clues-census.md) | Enumerative learning theory | 6 |
+| EE-583 | [Any one more clue](notes/clues-last.md) | Permutation completion | 5 |
+| EE-584 | [How many blanks can one clue settle?](notes/clues-hidden.md) | Extremal permutation patterns | 5 |
+
+## Volume 147
+
+**Trap** · Confine repelling particles on a line. Add one particle and watch the gaps, the edge and the vibration frequencies.
+
+[Lean](Trap) · [Experiments](experiments/trap.py) · [Records](data/trap.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-585 | [Are all the gap matrices positive definite?](notes/trap-hankel.md) | Moment problems in mathematical physics | 5 |
+| EE-586 | [Which gap loses the largest fraction?](notes/trap-shrink.md) | Comparison principles | 5 |
+| EE-587 | [How far apart are the first two particles?](notes/trap-edge.md) | Boundary asymptotics | 5 |
+| EE-588 | [Climbing toward the triangular numbers](notes/trap-modes.md) | Spectral theory | 5 |

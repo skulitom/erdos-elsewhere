@@ -1,0 +1,75 @@
+{
+  "volume": 146,
+  "library": "Clues",
+  "name": "Clues",
+  "slug": "clues",
+  "area": "Machine teaching",
+  "blurb": "Reveal a few entries to identify a permutation. How much does the learner gain by knowing one forbidden pattern?",
+  "entries": [
+    {
+      "number": 581,
+      "module": "Worst",
+      "page": "clues-worst",
+      "area": "Machine teaching",
+      "question": "The learner knows the target is a permutation of 1,…,n avoiding one specified pattern. For 321 this forbids entries a,b,c in increasing positions with c < b < a, and for 231 it forbids c < a < b. A clue reveals the value at a chosen position. For either pattern and every n ≥ 1, is the largest over targets of the minimum number of clues identifying that target uniquely equal to ⌊3n/4⌋?",
+      "first_attempt": "Does it always suffice to reveal half the positions rounded up?",
+      "refinement": "At length four, 2143 in the first class and 4123 in the second each need three clues. Repeating blocks gives the suggested lower bound.",
+      "bounds": "Both classes are tested through n = 12. Lean checks both four-letter costs, the two length-three building blocks, an easy example and the rounding identity.",
+      "targets": [
+        "threeQuarters"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0022000085710033"
+      ]
+    },
+    {
+      "number": 582,
+      "module": "Census",
+      "page": "clues-census",
+      "area": "Enumerative learning theory",
+      "question": "The learner knows the target is a permutation of 1,…,n avoiding one specified pattern. For 321 this forbids entries a,b,c in increasing positions with c < b < a, and for 231 it forbids c < a < b. For n = 4h, h ≥ 1, count targets requiring exactly 3h revealed positions to identify uniquely. Are the counts 4^(h−1) for 321 and binom(3h,h)/(2h+1) for 231?",
+      "first_attempt": "Do the classes have equally many targets at the proposed worst-case cost?",
+      "refinement": "At length eight the counts are four and three. The proposed formulas predict that their order reverses at length twenty.",
+      "bounds": "Exact counts at lengths 4, 8 and 12 are 1, 4, 16 and 1, 3, 12 respectively. Lean enumerates length four and checks the predicted comparison at length twenty. The formulas are extrapolations from a short sequence.",
+      "targets": [
+        "twoLaws"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0022000085710033",
+        "https://www.robertdickau.com/fusscatalan.html"
+      ]
+    },
+    {
+      "number": 583,
+      "module": "Last",
+      "page": "clues-last",
+      "area": "Permutation completion",
+      "question": "The learner knows the target is a permutation of 1,…,n avoiding one specified pattern. For 321 this forbids entries a,b,c in increasing positions with c < b < a, and for 231 it forbids c < a < b. Some positions of the target have been revealed. At least two permitted permutations agree with them, but revealing the true value at any one additional position would identify the target. For either pattern, must there be exactly two permitted completions?",
+      "first_attempt": "Must the remaining uncertainty be a swap of two entries?",
+      "refinement": "With 321 forbidden, the two completions of _4_2_ differ in three positions. Keep the proposed count of completions without restricting their distance.",
+      "bounds": "All targets and position sets through length ten are tested. Lean checks examples with three hidden entries for both avoidance classes.",
+      "targets": [
+        "justTwo"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0022000085710033"
+      ]
+    },
+    {
+      "number": 584,
+      "module": "Hidden",
+      "page": "clues-hidden",
+      "area": "Extremal permutation patterns",
+      "question": "Let n = 2k−1 with k ≥ 3. A teacher holds a permutation of 1,…,n with no entries a,b,c in increasing positions satisfying c < a < b. A set of revealed positions leaves multiple such completions, but adding any one hidden position with its true value identifies the target. Is it impossible to leave more than k positions hidden, with exactly 2^(k−1) pairs of target and revealed set leaving k hidden?",
+      "first_attempt": "Can two well-placed entries always leave every other position ready to settle the whole lesson?",
+      "refinement": "For 321 avoidance this happens at length eight. For 231 avoidance test a half-length bound and count the cases of equality at odd lengths.",
+      "bounds": "The experiment gives 4, 8 and 16 pairs at the proposed maximum for lengths 5, 7 and 9. Lean checks the length-three exception, two longer avoiders and a five-letter lesson.",
+      "targets": [
+        "longest"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0022000085710033"
+      ]
+    }
+  ]
+}

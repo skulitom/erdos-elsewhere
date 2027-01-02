@@ -1,0 +1,74 @@
+{
+  "volume": 145,
+  "library": "Bounces",
+  "name": "Bounces",
+  "slug": "bounces",
+  "area": "Circular billiards",
+  "blurb": "Rays leave the same mark on a round table. After an equal number of reflections, count crossings and find large sets of mutually crossing chords.",
+  "entries": [
+    {
+      "number": 577,
+      "module": "Blocks",
+      "page": "bounces-blocks",
+      "area": "Arithmetic billiards",
+      "question": "Place p equally spaced marks numbered from zero around a circle. Frame r consists of the chords from rj to (r+1)j modulo p, one for each j = 1,…,p−1. Crossing requires four distinct alternating endpoints. For prime p ≥ 7 use frames 1 through (p−3)/2. Sum the numbers of unordered crossing pairs in each of the first k frames and subtract the sum for frames i+1 through i+k. Is the minimum over positive i,k with i+k ≤ (p−3)/2 equal to (p−1)(p+5)/72 for p ≡ 1 mod 12, (p−3)/4 for p ≡ 7 mod 12 and (p−5)/6 otherwise?",
+      "first_attempt": "Do the crossing counts simply decrease from frame to frame?",
+      "refinement": "For p = 11 they are 15, 11, 10, 14. Compare blocks of the same length, allow overlap and measure the least advantage the opening block ever has.",
+      "bounds": "Every eligible block is tested for primes through 401, with direct pair counts through 37. Lean checks both seven-mark counts, their gap and a residue-class identity.",
+      "targets": [
+        "leastGap"
+      ],
+      "references": [
+        "https://num.math.uni-goettingen.de/~summer/tabachnikov_billiardsbook.pdf"
+      ]
+    },
+    {
+      "number": 578,
+      "module": "Crowds",
+      "page": "bounces-crowds",
+      "area": "Extremal geometry",
+      "question": "Place p equally spaced marks numbered from zero around a circle. Frame r consists of the chords from rj to (r+1)j modulo p, one for each j = 1,…,p−1. Crossing requires four distinct alternating endpoints. Let W be the largest number of chords that cross pairwise in one frame. For prime p ≥ 29 and 1 ≤ r ≤ (p−3)/2, is W > 2⌈(p−1)/10⌉ exactly when r = 1 or r = (p−3)/2?",
+      "first_attempt": "Can the same rule start at p = 23?",
+      "refinement": "At p = 23 the final frame has width six, exactly the threshold. Move to the next prime and keep the inequality strict.",
+      "bounds": "The experiment checks every frame for primes through 179 and cross-checks the width search by subsets on small circles. Lean verifies explicit crossing families in all three relevant frames at p = 29.",
+      "targets": [
+        "onlyTwo"
+      ],
+      "references": [
+        "https://num.math.uni-goettingen.de/~summer/tabachnikov_billiardsbook.pdf"
+      ]
+    },
+    {
+      "number": 579,
+      "module": "Slope",
+      "page": "bounces-slope",
+      "area": "Geometry of numbers",
+      "question": "Place p equally spaced marks numbered from zero around a circle. Frame r consists of the chords from rj to (r+1)j modulo p, one for each j = 1,…,p−1. Crossing requires four distinct alternating endpoints. For prime p and 1 ≤ r ≤ (p−3)/2 let s be the least a+b for positive integers a,b with ar+b(r+1) divisible by p. Is there an absolute C such that whenever p > Cs², the largest number of pairwise crossing chords in frame r equals s?",
+      "first_attempt": "Can we take C = 2?",
+      "refinement": "At p = 4621, r = 1251 the shortest sum is 48 and the width is 47. The odd-s case has a rounding argument, leaving an obstruction for even s.",
+      "bounds": "The experiment checks the upper bound for every eligible frame at primes through 179 and separately computes the 4621-mark obstruction. Lean proves the linear identity, strict increase and small witnesses.",
+      "targets": [
+        "tight"
+      ],
+      "references": [
+        "https://num.math.uni-goettingen.de/~summer/tabachnikov_billiardsbook.pdf"
+      ]
+    },
+    {
+      "number": 580,
+      "module": "Period",
+      "page": "bounces-period",
+      "area": "Discrete billiards",
+      "question": "Number n ≥ 3 equally spaced marks around a circle from zero. Fix r ≥ 1 and draw the chords from rj to (r+1)j modulo n for 1 ≤ j < n. Let W(n,r) be the largest number crossing pairwise, requiring four distinct alternating endpoints per pair. For each fixed r, is W(n+4r+2,r) = W(n,r)+2 for all sufficiently large n?",
+      "first_attempt": "Can the recurrence start as soon as n > 4r+2?",
+      "refinement": "In frame three the widths for n = 41 and 55 are seven and eight. Keep the proposed period but let the starting point depend on r.",
+      "bounds": "For r from one to five the experiment computes every width from n = 2r+2 through 319. Lean checks lower witnesses at 41 and 55 and a division identity.",
+      "targets": [
+        "eventual"
+      ],
+      "references": [
+        "https://num.math.uni-goettingen.de/~summer/tabachnikov_billiardsbook.pdf"
+      ]
+    }
+  ]
+}

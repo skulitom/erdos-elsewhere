@@ -1,0 +1,74 @@
+{
+  "volume": 147,
+  "library": "Trap",
+  "name": "Trap",
+  "slug": "trap",
+  "area": "Mathematical physics",
+  "blurb": "Confine repelling particles on a line. Add one particle and watch the gaps, the edge and the vibration frequencies.",
+  "entries": [
+    {
+      "number": 585,
+      "module": "Hankel",
+      "page": "trap-hankel",
+      "area": "Moment problems in mathematical physics",
+      "question": "At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. For all integers k ≥ 1 and r ≥ 0 with r+2k ≤ n, is the matrix with entries gᵣ₊ᵢ₊ⱼ for 0 ≤ i,j < k positive definite?",
+      "first_attempt": "Are successive gaps convex as a sequence?",
+      "refinement": "A two-by-two determinant asks for strict log convexity. Try positive definiteness of every larger Hankel matrix cut from the same gaps.",
+      "bounds": "The experiment bounds position errors from force residuals and checks positive definiteness for every eligible matrix through n = 60. Lean expands the smallest quadratic forms and proves a two-by-two identity and an error inequality.",
+      "targets": [
+        "positiveGaps"
+      ],
+      "references": [
+        "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.55.4017"
+      ]
+    },
+    {
+      "number": 586,
+      "module": "Shrink",
+      "page": "trap-shrink",
+      "area": "Comparison principles",
+      "question": "At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. Compare the chain of n ≥ 2 particles with the equilibrium for n+1. If hᵢ are the new gaps, is h₀/g₀ < 1 with hᵢ/gᵢ strictly decreasing for 0 ≤ i ≤ n−2?",
+      "first_attempt": "Does adding a particle just shrink all the old gaps?",
+      "refinement": "Align the two chains at the left by index. Ask for strict ordering of the relative contractions, which also implies shrinkage of every matched gap.",
+      "bounds": "Consecutive chains through 60 particles are compared by interval cross-products. Lean checks positivity, propagation of shrinkage, a displacement identity and basic error bounds.",
+      "targets": [
+        "graded"
+      ],
+      "references": [
+        "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.55.4017"
+      ]
+    },
+    {
+      "number": 587,
+      "module": "Edge",
+      "page": "trap-edge",
+      "area": "Boundary asymptotics",
+      "question": "At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. As n tends to infinity, does n times the sixth power of the first gap converge to a finite strictly positive limit?",
+      "first_attempt": "Can a power law read from a short chain be trusted at the edge?",
+      "refinement": "At 400 particles the rescaled value looks close to one, but it slips below 0.911 at 1600. Ask for convergence without guessing the constant.",
+      "bounds": "The experiment checks all sizes through 60 and bounds five larger cases through 1600 using the optional NumPy run. Lean proves the small-size arithmetic, telescoping and scaling identities. The finite data do not exclude a slowly varying factor.",
+      "targets": [
+        "edgeScale"
+      ],
+      "references": [
+        "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.55.4017"
+      ]
+    },
+    {
+      "number": 588,
+      "module": "Modes",
+      "page": "trap-modes",
+      "area": "Spectral theory",
+      "question": "For n strictly increasing real coordinates satisfying xᵢ = ∑ⱼ≠ᵢ (xᵢ−xⱼ)/|xᵢ−xⱼ|³, form the operator (Hu)ᵢ = uᵢ + 2∑ⱼ≠ᵢ (uᵢ−uⱼ)/|xᵢ−xⱼ|³. Order its eigenvalues λ(n,k) increasingly with multiplicity, starting at k = 1. For all 3 ≤ k ≤ n do we have λ(n,k) < λ(n+1,k) < k(k+1)/2?",
+      "first_attempt": "Does every frequency rise when the chain gets longer?",
+      "refinement": "Translation and uniform dilation give eigenvalues 1 and 3 at every size from two on. Start the strict comparison at the third eigenvalue.",
+      "bounds": "Interval certificates separate every eigenvalue through size 35 and test consecutive sizes through 34 to 35. Lean verifies the translation and dilation equations, the three-particle arithmetic and a pair energy identity.",
+      "targets": [
+        "rising"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cond-mat/0402462"
+      ]
+    }
+  ]
+}
