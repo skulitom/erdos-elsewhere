@@ -1,0 +1,74 @@
+{
+  "volume": 149,
+  "library": "Kings",
+  "name": "Kings",
+  "slug": "kings",
+  "area": "Metric geometry",
+  "blurb": "A king moves one square in any direction. How much can a function vary if each move changes its value by at most one?",
+  "entries": [
+    {
+      "number": 593,
+      "module": "Cube",
+      "page": "kings-cube",
+      "area": "Metric concentration",
+      "question": "On {0,…,n−1}ᵈ assign each site a real number. Sites differing by at most one in every coordinate must have values within one of each other. For n ≥ 2 and d ≥ 1, is the variance at a uniformly chosen site always at most (n²−1)/12?",
+      "first_attempt": "Does having more directions in which to change a function let its variance grow?",
+      "refinement": "A coordinate attains the proposed bound. A sum must account for moves that change all coordinates at once. Ask whether the same bound works in every dimension.",
+      "bounds": "The transfer search checks squares through side nine and cubes through side four. Lean verifies a coordinate inequality, symmetry, translation arithmetic and the proposed one-dimensional value.",
+      "targets": [
+        "oneCoordinate"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0902.1156"
+      ]
+    },
+    {
+      "number": 594,
+      "module": "Runner",
+      "page": "kings-runner",
+      "area": "Stability of discrete variance",
+      "question": "Put integers on an n by n chessboard, n ≥ 2, with a change of at most one along each king move. Let V be the variance at a uniform square and B = (n²−1)/12. Must V equal B or satisfy n⁴(B−V) ≥ n²(n−2)+1?",
+      "first_attempt": "If the best value is missed, does the integral score n⁴V simply lose one point?",
+      "refinement": "For side four the two best scores are 320 and 287. Lowering one corner of a ramp achieves the proposed second value for every n.",
+      "bounds": "The two largest distinct scores are checked by transfer through n = 9. Lean checks both four-by-four examples and proves the loss formula for lowering one entry.",
+      "targets": [
+        "secondBest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0902.1156"
+      ]
+    },
+    {
+      "number": 595,
+      "module": "Torus",
+      "page": "kings-torus",
+      "area": "Metric geometry of the torus",
+      "question": "Put real numbers on an n by n board with opposite sides identified. Allow changes of at most one under every king move, including diagonal moves across seams. For n ≥ 4, is the variance at a uniform square at most that of the function min(i,n−i), where i is the column numbered from zero?",
+      "first_attempt": "Can this start at side three?",
+      "refinement": "On the three by three board, put ones on four sites and zero elsewhere. The variance is 20/81, while the proposed tent gives 18/81.",
+      "bounds": "The search checks every side through nine, including the small exception. Lean checks both scores at three, feasibility of the patch and a diagonal seam crossing.",
+      "targets": [
+        "wraps"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0902.1156"
+      ]
+    },
+    {
+      "number": 596,
+      "module": "Space",
+      "page": "kings-space",
+      "area": "Euclidean embedding",
+      "question": "Assign points in any finite-dimensional Euclidean space to the squares of an n by n board, n ≥ 2. Points one king move apart must have distance at most one. Is the mean squared distance to the centroid at most (n²−1)/12 + (1 − (n mod 2)/n⁴)/8?",
+      "first_attempt": "Does the scalar coordinate bound survive in Euclidean space?",
+      "refinement": "On a two by two board a regular tetrahedron of side one gives 3/8. A checkerboard construction extends the gain to every size.",
+      "bounds": "Rational matrix certificates prove the upper bound for sides 2 through 15 in the experiment. Lean checks the scaled side and diagonal distances, the first bound and variance identities.",
+      "targets": [
+        "folded"
+      ],
+      "references": [
+        "https://web.stanford.edu/~boyd/papers/fmmp.html"
+      ]
+    }
+  ]
+}

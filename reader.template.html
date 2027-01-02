@@ -182,6 +182,49 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="flow"){
+    const n=a.length,sites=range(n),H=[0],cx=153,cy=158,R=112;
+    for(let i=1;i<n;i++)H.push(H[i-1]+n*a[i-1]-(n-1));
+    const costs=H.map(z=>H.reduce((sum,h)=>sum+Math.abs(h-z),0));
+    const best=Math.min(...costs),score=costs[b],den=n*n;
+    const pos=(i,r=R)=>[cx+r*Math.sin(2*Math.PI*i/n),cy-r*Math.cos(2*Math.PI*i/n)];
+    let s="";
+    for(const i of sites){
+      const flow=H[i]-H[b],c=flow>0?teal:rose;
+      const [x,y]=pos(i-1),[X,Y]=pos(i),len=Math.hypot(X-x,Y-y);
+      const dx=(X-x)/len,dy=(Y-y)/len,sign=Math.sign(flow);
+      const v=sign>0?X-32*dx:x+32*dx,w=sign>0?Y-32*dy:y+32*dy;
+      const [u,t]=pos(i-.5,R*Math.cos(Math.PI/n)+19);
+      s+='<g data-flow="'+flow+'" aria-hidden="true">';
+      if(flow){
+        s+=line(x+27*dx,y+27*dy,X-27*dx,Y-27*dy,c,4);
+        for(const j of [-1,1])s+=line(v,w,v-11*sign*dx-j*8*dy,w-11*sign*dy+j*8*dx,c,4);
+        s+=txt(u,t+6,Math.abs(flow),20,c);
+      }else{
+        s+=line(x,y,X,Y,faint,2);
+        const A=(x+X)/2,B=(y+Y)/2;
+        s+=dot(A,B,15,dark)+line(A-6,B-6,A+6,B+6,yellow,3)+line(A-6,B+6,A+6,B-6,yellow,3);
+      }
+      s+="</g>";
+    }
+    for(const i of sites){
+      const [x,y]=pos(i),chosen=i===b;
+      const label="Site "+(i+1)+", "+a[i]+" token"+(a[i]===1?"":"s")+
+        ". Close the preceding edge for "+costs[i]+"/"+den+" per edge"+(costs[i]===best?", minimum":"");
+      s+='<g data-start="'+i+'" tabindex="'+(chosen?0:-1)+'" role="radio" aria-checked="'+chosen+'" aria-label="'+label+'">';
+      s+='<circle class="rim" cx="'+x+'" cy="'+y+'" r="28" fill="'+(chosen?yellow:dark)+'"/>';
+      s+=dot(x,y,23,a[i]?ivory:faint)+dot(x,y,21,a[i]?ivory:dark);
+      s+=txt(x,y+9,a[i],26,a[i]?dark:ivory)+'</g>';
+    }
+    s+=txt(cx,156,score+"/"+den,32,yellow)+txt(cx,181,"per edge",19);
+    s+=txt(397,40,"Your cut",23)+line(317,56,477,56,faint,1.5);
+    s+=txt(397,89,score===best?"Optimal":"+"+(score-best)+"/"+den,25,score===best?teal:yellow);
+    s+=txt(397,119,"Best "+best+"/"+den,20);
+    s+=line(317,140,477,140,faint,1.5)+txt(397,174,"Mass moved",20);
+    s+=txt(397,202,"in "+(n===5?"fifths":"sixths"),20);
+    s+=txt(397,237,"↻  clockwise",19,teal)+txt(397,264,"↺  reverse",19,rose);
+    return s+txt(397,299,"Pick a site",19,yellow);
+  }
   if(type==="wait"){
     const n=a.length,sites=range(n),r=n>9?18:26;
     const pos=i=>[156+112*Math.sin(2*Math.PI*i/n),158-112*Math.cos(2*Math.PI*i/n)];
@@ -543,7 +586,7 @@ function display(r){
 function draw(i,start){
   const [label,spec,caption]=selected.frames[i];
   $("slide").value=i;set("label",label);set("caption",caption);
-  const interactive=spec[0]==="wait";
+  const interactive=spec[0]==="wait"||spec[0]==="flow";
   const frame=interactive && start!==undefined?[spec[0],spec[1],start]:spec;
   const role=interactive?"radiogroup":"img";
   $("scene").innerHTML='<svg viewBox="0 0 500 316" role="'+role+'" aria-label="'+esc(label+". "+caption)+'">'+scene(frame)+'</svg>';

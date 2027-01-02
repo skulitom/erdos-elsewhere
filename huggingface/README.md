@@ -181,17 +181,22 @@ configs:
           - data/bounces.jsonl
           - data/clues.jsonl
           - data/trap.jsonl
+          - data/cancellations.jsonl
+          - data/kings.jsonl
+          - data/leveling.jsonl
 ---
 
 # Erdős Elsewhere
 
-588 AI-assisted mathematical research questions in 147 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+600 AI-assisted mathematical research questions in 150 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
 [Repository](https://github.com/skulitom/erdos-elsewhere) · [All questions](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md) · [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html)
 
 The reader works offline. It contains the questions, Lean files, Markdown notes and interactive examples. Use the JSONL download button to save the whole split or just the rows matching a search. Links to external publications need an internet connection.
+
+Try [EE-600](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leveling-maximum.md) in the reader. Select a site to change how mass travels around the circle. The five-site optimum has a [Lean proof](https://github.com/skulitom/erdos-elsewhere/blob/main/Leveling/Maximum.lean). The limiting question is a candidate.
 
 The [EE-400 note](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-parking-question) revisits the parking bound in [EE-200](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/last-empty-space.md) and gives an informal counterexample. The original question remains in the dataset.
 
@@ -344,6 +349,9 @@ The [EE-400 note](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/on
 | [145. Bounces](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-145) | Circular billiards | [EE-577](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-blocks.md) · [EE-578](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-crowds.md) · [EE-579](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-slope.md) · [EE-580](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bounces-period.md) |
 | [146. Clues](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-146) | Machine teaching | [EE-581](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-worst.md) · [EE-582](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-census.md) · [EE-583](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-last.md) · [EE-584](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/clues-hidden.md) |
 | [147. Trap](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-147) | Mathematical physics | [EE-585](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-hankel.md) · [EE-586](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-shrink.md) · [EE-587](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-edge.md) · [EE-588](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trap-modes.md) |
+| [148. Cancellations](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-148) | Extremal linear algebra | [EE-589](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cancellations-density.md) · [EE-590](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cancellations-cubes.md) · [EE-591](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cancellations-signs.md) · [EE-592](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/cancellations-entropy.md) |
+| [149. Kings](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-149) | Metric geometry | [EE-593](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kings-cube.md) · [EE-594](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kings-runner.md) · [EE-595](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kings-torus.md) · [EE-596](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/kings-space.md) |
+| [150. Leveling](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-150) | Discrete optimal transport | [EE-597](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leveling-rooks.md) · [EE-598](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leveling-minimum.md) · [EE-599](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leveling-capped.md) · [EE-600](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/leveling-maximum.md) |
 
 ## Load a question
 
@@ -355,7 +363,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 588 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 600 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -369,6 +377,6 @@ The single public split contains 588 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 588 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2651 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 600 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2729 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

@@ -1,10 +1,12 @@
-# Four missing marks
+# Four missing marks on a loop
 
 **EE-504 · Inverse geometry**
 
 > **Start with all m equally spaced sites marked on a loop, where m ≥ 9 is odd. Remove four marks. For each remaining triple, cut the loop there and record the squared area of the triangle made of the three lengths, using zero for a failed cut. Does the unordered list with multiplicities always determine the surviving marks up to rotation and reflection?**
 
 ## What the instrument returns
+
+[EE-105](four-missing-marks.md) removes four marks from a straight ruler and records distances. Here the loop has no preferred start, and each observation uses three surviving marks.
 
 Use the integer statistic of [EE-502](loop-area.md). It equals $16/m$ times the squared area, taking the circumference to be $m$. Only the multiset is visible.
 

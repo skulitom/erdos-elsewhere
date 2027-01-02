@@ -1,0 +1,77 @@
+{
+  "volume": 150,
+  "library": "Leveling",
+  "name": "Leveling",
+  "slug": "leveling",
+  "area": "Discrete optimal transport",
+  "blurb": "Spread a line of rooks across a board. Return to the original circle and ask how much work it takes to give every site an equal share.",
+  "entries": [
+    {
+      "number": 597,
+      "module": "Rooks",
+      "page": "leveling-rooks",
+      "area": "Optimal assignment",
+      "question": "Place n rooks on an n by n board, one per row and column. Each rook sends out n units, one for each of n distinct destinations. Every square must receive one unit. A unit can stay put or move one king step at a time, at cost one per step. For n ≥ 4, is the minimum total cost at most n⌊n²/4⌋, with equality exactly when the rooks lie on one of the two long diagonals?",
+      "first_attempt": "Which rook placement is farthest from an even covering of the board?",
+      "refinement": "If every square simply chooses its nearest rook, some rooks can be overloaded. Give all rooks the same quota and ask about the most expensive board.",
+      "bounds": "The note gives a shipment and a matching lower bound on either diagonal for every n. Exhaustive search verifies maximality and uniqueness through side eight, with all six placements tied at side three. Lean proves the diagonal optimum at side four and a general inequality for one destination.",
+      "targets": [
+        "hardestBoard"
+      ],
+      "references": [
+        "https://doi.org/10.1002/nav.3800020109"
+      ]
+    },
+    {
+      "number": 598,
+      "module": "Minimum",
+      "page": "leveling-minimum",
+      "area": "Harmonic analysis and transport",
+      "question": "Place m−1 labelled tokens on a cycle of m ≥ 3 sites. Each location is uniform, every pair is independent and no site ever holds more than two tokens. Split their unit masses and transport them in either direction until each site holds (m−1)/m. Work is mass times edges travelled. Let Cₘ be the least possible expected optimal work divided by m. Does Cₘ/log m tend to π²/(28ζ(3)), with natural logarithms and ζ(3) = 1 + 1/2³ + 1/3³ + …?",
+      "first_attempt": "How close to equilibrium can pairwise independent tokens start?",
+      "refinement": "Without a cap a rare crowd can supply all the required collisions. Forbid triples. A triangular height profile then suggests a sharp coefficient for the logarithmic cost.",
+      "bounds": "Lean proves C₅ = 264/625. Exact certificates cover m = 3 through 14. The note gives lower and upper bounds of (1/8 + o(1)) log m and (1/(4 log 2) + o(1)) log m. The proposed coefficient is heuristic.",
+      "targets": [
+        "triangularConstant"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0906.5499",
+        "https://arxiv.org/abs/1209.6104"
+      ]
+    },
+    {
+      "number": 599,
+      "module": "Capped",
+      "page": "leveling-capped",
+      "area": "Extremal probability and optimal transport",
+      "question": "Place m−1 labelled tokens on a cycle of m ≥ 3 sites. Each location is uniform, every pair is independent and no site ever holds more than two tokens. Split their unit masses and transport them in either direction until each site holds (m−1)/m. Work is mass times edges travelled. Let Bₘ be the largest possible expected optimal work divided by m. Is liminf as m → ∞ of (√(m/12) − Bₘ) at least 1/6?",
+      "first_attempt": "Can cumulative excess stay close to two opposite heights and still look independent to every pair?",
+      "refinement": "The limit of two tokens per site bounds both slopes of the cumulative excess. Short increments and long crossings give different lower bounds on the work lost relative to the square-root estimate. Can they be combined sharply?",
+      "bounds": "Lean proves B₆ = 121/216 and an inequality for two heights. Rational certificates cover m = 3 through 14. The note gives an informal lower bound 7/48 for the liminf and a construction keeping the difference bounded above.",
+      "targets": [
+        "lossFromSlopes"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0906.5499",
+        "https://arxiv.org/abs/2006.00516"
+      ]
+    },
+    {
+      "number": 600,
+      "module": "Maximum",
+      "page": "leveling-maximum",
+      "area": "Pairwise independence and discrete transport",
+      "question": "Place m−1 labelled tokens on a cycle of m ≥ 3 sites. Each location is uniform and every pair is independent. Split their unit masses and transport them in either direction until each site holds (m−1)/m. Work is mass times edges travelled. Let Mₘ be the largest possible expected optimal work divided by m. Does √(m/12) − Mₘ tend to a finite, strictly positive constant?",
+      "first_attempt": "How uneven can a crowd look when every pair is independent?",
+      "refinement": "The variance of the count in every arc is fixed. Turning that variance into work favors two flat levels of cumulative excess. A slope restriction forces a loss when passing between them. Ask whether the loss stabilizes.",
+      "bounds": "Lean proves M₅ = 12/25. Rational witnesses and matching bounds cover m = 3 through 14. Informal arguments give liminf (√(m/12) − Mₘ) ≥ 1/24 and a finite limsup. They leave convergence unsettled.",
+      "targets": [
+        "limitingLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0906.5499",
+        "https://arxiv.org/abs/2006.00516"
+      ]
+    }
+  ]
+}

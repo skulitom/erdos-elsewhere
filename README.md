@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**588 questions in 147 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**600 questions in 150 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
-Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
+Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. In EE-600 select a site with the mouse or arrow keys to close its incoming edge and see the new cost. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Trap
+## Latest volume · Leveling
 
-Confine repelling particles on a line. Add one particle and watch the gaps, the edge and the vibration frequencies.
+Spread a line of rooks across a board. Return to the original circle and ask how much work it takes to give every site an equal share.
 
-### [EE-585 · Are all the gap matrices positive definite?](notes/trap-hankel.md)
+### [EE-597 · Which rooks are hardest to spread out?](notes/leveling-rooks.md)
 
-At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. For all integers k ≥ 1 and r ≥ 0 with r+2k ≤ n, is the matrix with entries gᵣ₊ᵢ₊ⱼ for 0 ≤ i,j < k positive definite?
+Place n rooks on an n by n board, one per row and column. Each rook sends out n units, one for each of n distinct destinations. Every square must receive one unit. A unit can stay put or move one king step at a time, at cost one per step. For n ≥ 4, is the minimum total cost at most n⌊n²/4⌋, with equality exactly when the rooks lie on one of the two long diagonals?
 
-### [EE-586 · Which gap loses the largest fraction?](notes/trap-shrink.md)
+### [EE-598 · How cheap is transport without triples?](notes/leveling-minimum.md)
 
-At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. Compare the chain of n ≥ 2 particles with the equilibrium for n+1. If hᵢ are the new gaps, is h₀/g₀ < 1 with hᵢ/gᵢ strictly decreasing for 0 ≤ i ≤ n−2?
+Place m−1 labelled tokens on a cycle of m ≥ 3 sites. Each location is uniform, every pair is independent and no site ever holds more than two tokens. Split their unit masses and transport them in either direction until each site holds (m−1)/m. Work is mass times edges travelled. Let Cₘ be the least possible expected optimal work divided by m. Does Cₘ/log m tend to π²/(28ζ(3)), with natural logarithms and ζ(3) = 1 + 1/2³ + 1/3³ + …?
 
-### [EE-587 · How far apart are the first two particles?](notes/trap-edge.md)
+### [EE-599 · What does a limit on the slope cost?](notes/leveling-capped.md)
 
-At n strictly increasing positions on a line, suppose each coordinate xᵢ equals the sum over j ≠ i of (xᵢ−xⱼ)/|xᵢ−xⱼ|³. Write gᵢ = xᵢ₊₁−xᵢ with indices starting at zero. As n tends to infinity, does n times the sixth power of the first gap converge to a finite strictly positive limit?
+Place m−1 labelled tokens on a cycle of m ≥ 3 sites. Each location is uniform, every pair is independent and no site ever holds more than two tokens. Split their unit masses and transport them in either direction until each site holds (m−1)/m. Work is mass times edges travelled. Let Bₘ be the largest possible expected optimal work divided by m. Is liminf as m → ∞ of (√(m/12) − Bₘ) at least 1/6?
 
-### [EE-588 · Climbing toward the triangular numbers](notes/trap-modes.md)
+### [EE-600 · One last lap to level the circle](notes/leveling-maximum.md)
 
-For n strictly increasing real coordinates satisfying xᵢ = ∑ⱼ≠ᵢ (xᵢ−xⱼ)/|xᵢ−xⱼ|³, form the operator (Hu)ᵢ = uᵢ + 2∑ⱼ≠ᵢ (uᵢ−uⱼ)/|xᵢ−xⱼ|³. Order its eigenvalues λ(n,k) increasingly with multiplicity, starting at k = 1. For all 3 ≤ k ≤ n do we have λ(n,k) < λ(n+1,k) < k(k+1)/2?
+Place m−1 labelled tokens on a cycle of m ≥ 3 sites. Each location is uniform and every pair is independent. Split their unit masses and transport them in either direction until each site holds (m−1)/m. Work is mass times edges travelled. Let Mₘ be the largest possible expected optimal work divided by m. Does √(m/12) − Mₘ tend to a finite, strictly positive constant?
 
 ### Revisiting an earlier question
 
@@ -181,6 +181,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [145. Bounces](catalog.md#volume-145) | Circular billiards | [EE-577 to EE-580](data/bounces.jsonl) |
 | [146. Clues](catalog.md#volume-146) | Machine teaching | [EE-581 to EE-584](data/clues.jsonl) |
 | [147. Trap](catalog.md#volume-147) | Mathematical physics | [EE-585 to EE-588](data/trap.jsonl) |
+| [148. Cancellations](catalog.md#volume-148) | Extremal linear algebra | [EE-589 to EE-592](data/cancellations.jsonl) |
+| [149. Kings](catalog.md#volume-149) | Metric geometry | [EE-593 to EE-596](data/kings.jsonl) |
+| [150. Leveling](catalog.md#volume-150) | Discrete optimal transport | [EE-597 to EE-600](data/leveling.jsonl) |
 
 ## Original interactive volumes
 
@@ -404,7 +407,7 @@ Lean checks the definitions for type correctness and the listed proofs against t
 
 ## Reproduce the results
 
-Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The default Python checks use only the standard library. The extended game tables in `experiments/moves.py --large` use NumPy for speed. For the larger voltage calculations in `experiments/crossroads.py --large`, install NumPy and SciPy. The final voltage checks use integer arithmetic. Volume 100 uses NumPy only for 11 or 13 petals. Run `python experiments/confluence.py --large --petals 13` to reproduce all four experiments at their largest sizes.
+Use Lean 4 with Lake and Python 3.10 or newer. The repository pins Lean and mathlib to v4.19.0. The default Python checks use only the standard library. The extended game tables in `experiments/moves.py --large` use NumPy for speed. For the larger voltage calculations in `experiments/crossroads.py --large`, install NumPy and SciPy. The final voltage checks use integer arithmetic. Volume 100 uses NumPy only for 11 or 13 petals. Run `python experiments/confluence.py --large --petals 13` to reproduce all four experiments at their largest sizes. The optional endpoint tests in Volume 147 use NumPy to find trial positions. Run `python experiments/trap.py --large --edge` to include them. The transport certificates in `python experiments/leveling.py --large` use only the standard library.
 
 ```sh
 lake exe cache get
@@ -414,6 +417,7 @@ python collection.py --check
 python experiments/shadows.py
 python experiments/crossroads.py
 python experiments/confluence.py
+python experiments/leveling.py
 python checks.py
 python cuts_checks.py
 python settings_check.py
@@ -426,7 +430,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2651 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2729 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -444,7 +448,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 147 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 150 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

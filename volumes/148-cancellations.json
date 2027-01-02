@@ -1,0 +1,74 @@
+{
+  "volume": 148,
+  "library": "Cancellations",
+  "name": "Cancellations",
+  "slug": "cancellations",
+  "area": "Extremal linear algebra",
+  "blurb": "Erase a few arrows from an ordered graph. Can signs on the remaining arrows cancel every path of a prescribed length?",
+  "entries": [
+    {
+      "number": 589,
+      "module": "Density",
+      "page": "cancellations-density",
+      "area": "Extremal linear algebra",
+      "question": "Start with arrows i → j for every 0 ≤ i < j < n. For integers 2 ≤ k ≤ n, is the minimum number of deletions making every ordered pair support an even number of directed paths of exactly k arrows equal to ⌈(n−k)/2⌉?",
+      "first_attempt": "Would it suffice to break each run of k nearest-neighbor arrows as cheaply as possible?",
+      "refinement": "With six vertices and k = 3 one deletion can break all such runs but two are needed for the parity condition. Blocks of size two suggest a bound for arbitrary k.",
+      "bounds": "The search tests all 2 ≤ k ≤ 7 and k ≤ n ≤ 17. Lean verifies a six-vertex example and the singleton count used in the construction.",
+      "targets": [
+        "deletionCost"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703371"
+      ]
+    },
+    {
+      "number": 590,
+      "module": "Cubes",
+      "page": "cancellations-cubes",
+      "area": "Enumerative linear algebra",
+      "question": "On n ordered vertices 0,…,n−1 start with all arrows pointing from smaller to larger. For m ≥ 2 delete exactly m−1 arrows. Is the number of deletion sets making all three-arrow path counts between prescribed endpoints even equal to (5m²−11m+8)/2 when n = 2m, and m when n = 2m+1?",
+      "first_attempt": "Are all optimal deletion sets made of disjoint nearest-neighbor arrows?",
+      "refinement": "At eight vertices deleting (2,3), (4,5) and (2,7) works. Count labeled deletion sets without identifying reversals and separate the two parities.",
+      "bounds": "Exhaustive search through n = 17 gives the proposed numbers. Lean checks the first three counts and an eight-vertex pattern with a long missing arrow.",
+      "targets": [
+        "cubeCensus"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703371"
+      ]
+    },
+    {
+      "number": 591,
+      "module": "Signs",
+      "page": "cancellations-signs",
+      "area": "Signed path enumeration",
+      "question": "From all arrows i → j with 0 ≤ i < j < n delete exactly ⌈(n−k)/2⌉ for 2 ≤ k ≤ n. Suppose every ordered pair has an even number of paths of length k. Can we assign each vertex a sign ±1, give each remaining arrow the sign of its destination and make the sum of path products zero for every pair of endpoints at length k?",
+      "first_attempt": "Can we simply alternate the signs along the vertex order?",
+      "refinement": "On six vertices delete (2,3) and (3,5) and take k = 3. Alternation fails while +++−−+ succeeds.",
+      "bounds": "The experiment constructs and independently checks signings for every eligible pattern with 2 ≤ k ≤ 6 and k ≤ n ≤ 14. Lean verifies both outcomes of the example.",
+      "targets": [
+        "columnSigns"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703371"
+      ]
+    },
+    {
+      "number": 592,
+      "module": "Entropy",
+      "page": "cancellations-entropy",
+      "area": "Asymptotic enumeration",
+      "question": "On vertices 0,…,2m−1 put an arrow i → j for every i < j except (1,2),(3,4),…,(2m−3,2m−2). Give the arrows independent choices of sign, fixing all arrows out of zero positive. Let Aₘ count assignments where products along two-arrow paths sum to zero for every ordered pair. Does log₂(Aₘ)/m² tend to 1/2?",
+      "first_attempt": "Does a new pair of vertices always have to receive two identical columns of signs?",
+      "refinement": "At m = 3 the identical-column construction gives eight signings and the full count is twelve. Ask whether the extra freedom changes the leading exponent.",
+      "bounds": "The search counts assignments through m = 7. Lean checks the first three counts, the free entry count for m = 3 and a cancellation example.",
+      "targets": [
+        "entropy"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0703371"
+      ]
+    }
+  ]
+}

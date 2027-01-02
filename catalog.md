@@ -4,7 +4,7 @@ Open a title for the worked note. The last column counts the supporting results 
 
 ## Reading paths
 
-- **One empty site on the circle** — [EE-001 · The longest empty arc](notes/empty-arc.md) → [EE-100 · One empty arc, revisited](notes/one-empty-arc.md) → [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-200 · The last empty space](notes/last-empty-space.md) → [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md) → [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md) → [EE-499 · How close is the next occupied site?](notes/shortest-wait.md) → [EE-500 · The longest walk to the next token](notes/longest-wait.md)
+- **Returning to the circle** — [EE-001 · The longest empty arc](notes/empty-arc.md) → [EE-100 · One empty arc, revisited](notes/one-empty-arc.md) → [EE-200 · The last empty space](notes/last-empty-space.md) → [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md) → [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md) → [EE-500 · The longest walk to the next token](notes/longest-wait.md) → [EE-600 · One last lap to level the circle](notes/leveling-maximum.md)
 - **Rankings and fair trades** — [EE-161 · How many ways to share?](notes/counting-baskets.md) → [EE-181 · A card left waiting](notes/waiting-to-swap.md) → [EE-197 · One edit, two trades](notes/repair-a-ranking.md)
 - **Finding a moving target** — [EE-165 · Everyone meets on camera](notes/runners-on-time.md) → [EE-173 · A chance to rest](notes/resting-firefly.md) → [EE-198 · One flash per tick](notes/flash-on-a-loop.md)
 - **What can one measurement tell you?** — [EE-132 · Different ways to succeed](notes/hidden-routes.md) → [EE-169 · Three strings, one spectrum](notes/three-strings.md) → [EE-185 · One break, one reading](notes/one-broken-wire.md) → [EE-199 · Listen to the copper](notes/copper-and-switches.md)
@@ -26,6 +26,12 @@ Open a title for the worked note. The last column counts the supporting results 
 - **Indistinguishable words** — [EE-457 · Breaking up the alternation](notes/trace-double.md) → [EE-459 · More collisions than counting predicts?](notes/trace-all.md) → [EE-489 · The shortest indistinguishable pair](notes/round-twins.md) → [EE-490 · No long runs to count](notes/round-short.md) → [EE-492 · One frame for every word](notes/round-hidden.md)
 - **Empty regions and travel distance** — [EE-433 · A little below the ceiling](notes/stop-slack.md) → [EE-436 · When every mile gets a stop](notes/stop-grid.md) → [EE-445 · Fibonacci steps on a grid](notes/rook-step.md) → [EE-448 · Three shadows of one placement](notes/rook-triple.md) → [EE-499 · How close is the next occupied site?](notes/shortest-wait.md) → [EE-500 · The longest walk to the next token](notes/longest-wait.md)
 - **Removing cells without breaking connections** — [EE-453 · One color of cavities](notes/cavity-color.md) → [EE-455 · One more cube breaks away](notes/cavity-damage.md) → [EE-456 · Stitching layers together](notes/cavity-wrap.md) → [EE-485 · Three widths of a patch](notes/contour-strips.md) → [EE-487 · How cheaply can a picture be changed?](notes/contour-bound.md)
+- **From random cuts to lattice polygons** — [EE-501 · Five bunches of marks](notes/loop-five.md) → [EE-502 · Three equal runs](notes/loop-area.md) → [EE-561 · One more column of pegs](notes/geoboard-column.md) → [EE-563 · When the square loses](notes/geoboard-divisors.md)
+- **Branching patterns in trees** — [EE-513 · Protecting the least frequent leaves](notes/quartet-bottom.md) → [EE-515 · Packing teams of four](notes/quartet-teams.md) → [EE-565 · Can one junction beat every chain?](notes/kruskal-junction.md) → [EE-568 · A cubic threshold for branching](notes/kruskal-poisson.md)
+- **Placing and moving points on a line** — [EE-525 · Where to leave the longest gap](notes/spline-gap.md) → [EE-553 · Can five designs tie?](notes/fekete-ties.md) → [EE-554 · One more sample point](notes/fekete-weave.md) → [EE-585 · Are all the gap matrices positive definite?](notes/trap-hankel.md) → [EE-587 · How far apart are the first two particles?](notes/trap-edge.md)
+- **From signed matrices to cancellation** — [EE-506 · Keep the lengths close](notes/pulse-lengths.md) → [EE-537 · What fails at order four?](notes/minus-minors.md) → [EE-589 · How many arrows must disappear?](notes/cancellations-density.md) → [EE-591 · One sign for each destination](notes/cancellations-signs.md) → [EE-592 · How many dense square-zero signings?](notes/cancellations-entropy.md)
+- **From row and column sums to a shipment** — [EE-445 · Fibonacci steps on a grid](notes/rook-step.md) → [EE-529 · One below the average](notes/trace-mode.md) → [EE-537 · What fails at order four?](notes/minus-minors.md) → [EE-593 · Can one coordinate beat the whole cube?](notes/kings-cube.md) → [EE-597 · Which rooks are hardest to spread out?](notes/leveling-rooks.md)
+- **Waiting, copying and moving mass** — [EE-500 · The longest walk to the next token](notes/longest-wait.md) → [EE-557 · A deadline that reverses the ranking](notes/copy-excess.md) → [EE-558 · A more predictable agreement time](notes/copy-variance.md) → [EE-598 · How cheap is transport without triples?](notes/leveling-minimum.md) → [EE-599 · What does a limit on the slope cost?](notes/leveling-capped.md) → [EE-600 · One last lap to level the circle](notes/leveling-maximum.md)
 - **Means and approximation on a line** — [EE-401 · How many opinions survive?](notes/voice-camps.md) → [EE-413 · Why skip every second bin count?](notes/dust-odd.md) → [EE-415 · Paying to stay on the dust](notes/dust-centers.md) → [EE-473 · A grid with two middle points](notes/projection-parity.md) → [EE-475 · How many readings are indispensable?](notes/projection-support.md)
 
 ## Volume 1
@@ -1664,7 +1670,7 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-501 | [Five bunches of marks](notes/loop-five.md) | Extremal geometric probability | 5 |
 | EE-502 | [Three equal runs](notes/loop-area.md) | Geometric inequalities | 6 |
 | EE-503 | [One grid with an extra escape](notes/loop-dodge.md) | Extremal set theory | 5 |
-| EE-504 | [Four missing marks](notes/loop-lost.md) | Inverse geometry | 5 |
+| EE-504 | [Four missing marks on a loop](notes/loop-lost.md) | Inverse geometry | 5 |
 
 ## Volume 127
 
@@ -1938,3 +1944,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-586 | [Which gap loses the largest fraction?](notes/trap-shrink.md) | Comparison principles | 5 |
 | EE-587 | [How far apart are the first two particles?](notes/trap-edge.md) | Boundary asymptotics | 5 |
 | EE-588 | [Climbing toward the triangular numbers](notes/trap-modes.md) | Spectral theory | 5 |
+
+## Volume 148
+
+**Cancellations** · Erase a few arrows from an ordered graph. Can signs on the remaining arrows cancel every path of a prescribed length?
+
+[Lean](Cancellations) · [Experiments](experiments/cancellations.py) · [Records](data/cancellations.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-589 | [How many arrows must disappear?](notes/cancellations-density.md) | Extremal linear algebra | 5 |
+| EE-590 | [Counting the patterns that kill the cube](notes/cancellations-cubes.md) | Enumerative linear algebra | 5 |
+| EE-591 | [One sign for each destination](notes/cancellations-signs.md) | Signed path enumeration | 5 |
+| EE-592 | [How many dense square-zero signings?](notes/cancellations-entropy.md) | Asymptotic enumeration | 6 |
+
+## Volume 149
+
+**Kings** · A king moves one square in any direction. How much can a function vary if each move changes its value by at most one?
+
+[Lean](Kings) · [Experiments](experiments/kings.py) · [Records](data/kings.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-593 | [Can one coordinate beat the whole cube?](notes/kings-cube.md) | Metric concentration | 5 |
+| EE-594 | [How much does the smallest slip cost?](notes/kings-runner.md) | Stability of discrete variance | 5 |
+| EE-595 | [Does a tent maximize variance on the wrapped board?](notes/kings-torus.md) | Metric geometry of the torus | 5 |
+| EE-596 | [How far can a checkerboard unfold?](notes/kings-space.md) | Euclidean embedding | 5 |
+
+## Volume 150
+
+**Leveling** · Spread a line of rooks across a board. Return to the original circle and ask how much work it takes to give every site an equal share.
+
+[Lean](Leveling) · [Experiments](experiments/leveling.py) · [Records](data/leveling.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-597 | [Which rooks are hardest to spread out?](notes/leveling-rooks.md) | Optimal assignment | 6 |
+| EE-598 | [How cheap is transport without triples?](notes/leveling-minimum.md) | Harmonic analysis and transport | 10 |
+| EE-599 | [What does a limit on the slope cost?](notes/leveling-capped.md) | Extremal probability and optimal transport | 9 |
+| EE-600 | [One last lap to level the circle](notes/leveling-maximum.md) | Pairwise independence and discrete transport | 12 |

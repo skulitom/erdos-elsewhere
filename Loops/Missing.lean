@@ -2,7 +2,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! EE-504 · Four missing marks. -/
+/-! EE-504 · Four missing marks on a loop. -/
 
 noncomputable section
 namespace Loops.Missing

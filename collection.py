@@ -76,7 +76,7 @@ def main():
     cat = ["# All questions", "", "Open a title for the worked note. The last column counts the supporting results checked in Lean."]
     cat += ["", "## Reading paths", ""]
     for subject, route in [
-        ("One empty site on the circle", (1, 100, 101, 200, 300, 400, 499, 500)),
+        ("Returning to the circle", (1, 100, 200, 300, 400, 500, 600)),
         ("Rankings and fair trades", (161, 181, 197)),
         ("Finding a moving target", (165, 173, 198)),
         ("What can one measurement tell you?", (132, 169, 185, 199)),
@@ -98,6 +98,12 @@ def main():
         ("Indistinguishable words", (457, 459, 489, 490, 492)),
         ("Empty regions and travel distance", (433, 436, 445, 448, 499, 500)),
         ("Removing cells without breaking connections", (453, 455, 456, 485, 487)),
+        ("From random cuts to lattice polygons", (501, 502, 561, 563)),
+        ("Branching patterns in trees", (513, 515, 565, 568)),
+        ("Placing and moving points on a line", (525, 553, 554, 585, 587)),
+        ("From signed matrices to cancellation", (506, 537, 589, 591, 592)),
+        ("From row and column sums to a shipment", (445, 529, 537, 593, 597)),
+        ("Waiting, copying and moving mass", (500, 557, 558, 598, 599, 600)),
         ("Means and approximation on a line", (401, 413, 415, 473, 475)),
     ]:
         links = [f"[{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})"
@@ -129,7 +135,7 @@ def main():
     pre = ["# Erdős Elsewhere", "",
            f"**{n} questions in {len(names)} volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.", "",
            f"[Download the offline reader]({RAW}reader.html) · [Browse the questions](catalog.md) · [Hugging Face]({HUB}) · [Reproduce the results](#reproduce-the-results)", "",
-           "Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.", "",
+           "Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. In EE-600 select a site with the mouse or arrow keys to close its incoming edge and see the new cost. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.", "",
            f"## Latest volume · {recent['name']}", "", recent["blurb"], ""]
     for r in index[-1][-1]:
         pre += [f"### [{r['id']} · {r['title']}]({r['notes_url'].removeprefix(BASE)})", "", r["question"], ""]
@@ -153,6 +159,7 @@ def main():
              "**Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.", "",
              f"[Repository]({HOME}) · [All questions]({BASE}catalog.md) · [Download the offline reader]({RAW}reader.html)", "",
              "The reader works offline. It contains the questions, Lean files, Markdown notes and interactive examples. Use the JSONL download button to save the whole split or just the rows matching a search. Links to external publications need an internet connection.", "",
+             f"Try [EE-600]({BASE}notes/leveling-maximum.md) in the reader. Select a site to change how mass travels around the circle. The five-site optimum has a [Lean proof]({BASE}Leveling/Maximum.lean). The limiting question is a candidate.", "",
              f"The [EE-400 note]({BASE}notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-parking-question) revisits the parking bound in [EE-200]({BASE}notes/last-empty-space.md) and gives an informal counterexample. The original question remains in the dataset.", "",
              "| Volume | Subject | Questions |", "| --- | --- | --- |"]
     for i, name, theme, _, group in index:
