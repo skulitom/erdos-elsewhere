@@ -1320,3 +1320,16 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-398 | [How much is the freedom to change your mind worth?](notes/particle-questions.md) | Adaptive search and lattice gases | 5 |
 | EE-399 | [Two neighborhoods or a checkerboard?](notes/branching-habitats.md) | Spatial branching processes | 4 |
 | EE-400 | [One cut on the circle](notes/one-cut-on-the-circle.md) | Limited independence and isotonic regression | 8 |
+
+## Volume 101
+
+**Voices** · Give every integer site one or two voices. Everyone averages the opinions within earshot. How many camps survive, and how far can a change travel?
+
+[Lean](Voices) · [Experiments](experiments/voices.py) · [Records](data/voices.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-401 | [How many opinions survive?](notes/voice-camps.md) | Bounded confidence dynamics | 4 |
+| EE-402 | [Nine sites agree](notes/voice-nine.md) | Nonlinear dynamics | 4 |
+| EE-403 | [One extra listener moves the boundaries](notes/voice-ripple.md) | Sensitivity of consensus | 4 |
+| EE-404 | [The last person to stop](notes/voice-clock.md) | Random dynamical systems | 4 |

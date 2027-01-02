@@ -1,0 +1,74 @@
+{
+  "volume": 101,
+  "library": "Voices",
+  "name": "Voices",
+  "slug": "voices",
+  "area": "Opinion dynamics",
+  "blurb": "Give every integer site one or two voices. Everyone averages the opinions within earshot. How many camps survive, and how far can a change travel?",
+  "entries": [
+    {
+      "number": 401,
+      "module": "Camps",
+      "page": "voice-camps",
+      "area": "Bounded confidence dynamics",
+      "question": "Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. Among all starts on n ≥ 3 sites, is the largest number of distinct opinions once movement stops ⌊(2n−1)/3⌋?",
+      "first_attempt": "Can a connected line of people split into nearly as many camps as there are starting opinions?",
+      "refinement": "Give every starting site the same radius of influence and at most two votes. Count final positions, ignoring how many people reach each one.",
+      "bounds": "Exact enumeration through n = 14 agrees. At eight sites the pattern 22122122 freezes after two rounds with five camps. Lean checks its first split and final count.",
+      "targets": [
+        "mostCamps"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1406.0819"
+      ]
+    },
+    {
+      "number": 402,
+      "module": "Span",
+      "page": "voice-nine",
+      "area": "Nonlinear dynamics",
+      "question": "Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. For any n and any number of rounds, must each single opinion be held by people from at most nine distinct starting sites?",
+      "first_attempt": "Is there a bound on how far a consensus can reach?",
+      "refinement": "Count the origins of a group even when other groups are still moving. People who meet never separate. A bound on terminal groups therefore suffices.",
+      "bounds": "The pattern 112222211 reaches agreement in 13 rounds. No start of length eight reaches agreement. Exhaustive search through length 14 gives a largest group of nine origins. Lean checks the nine-site witness.",
+      "targets": [
+        "nine"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2107.12906"
+      ]
+    },
+    {
+      "number": 403,
+      "module": "Ripple",
+      "page": "voice-ripple",
+      "area": "Sensitivity of consensus",
+      "question": "Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. Compare a single person everywhere with the same start plus one extra person at 3. Call an adjacent pair of sites changed if its original people finish together in exactly one of the two runs. If d(n) counts changed pairs, is d(n+6) = d(n)+2 for every n ≥ 5?",
+      "first_attempt": "How far can adding one person change the result?",
+      "refinement": "The camp count can stay the same while the assignments change along the entire line. Compare the boundaries themselves and look for exact periodic increments.",
+      "bounds": "Exact iteration gives d(5),…,d(10) = 1, 2, 4, 2, 4, 4. The recursion holds for n from 5 through 126. Lean checks the two partitions and four changed pairs at length seven.",
+      "targets": [
+        "sixMore"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1406.0819"
+      ]
+    },
+    {
+      "number": 404,
+      "module": "Time",
+      "page": "voice-clock",
+      "area": "Random dynamical systems",
+      "question": "Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. Choose each initial multiplicity independently by a fair coin. Let T be the number of rounds until the first stationary configuration. Is there a real c > 0 such that E[T] − c log n stays bounded as n grows, using natural logarithms?",
+      "first_attempt": "How many rounds does a random line need?",
+      "refinement": "Some starting configurations take a long time to settle. A permanent early gap separates two regions. Ask whether the slowest region sets a logarithmic time scale with bounded error.",
+      "bounds": "The exact means at n = 5, 10 and 14 are 130/32, 5605/1024 and 100262/16384. Lean checks the three-site time distribution and the mean.",
+      "targets": [
+        "meanTime"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1406.0819"
+      ]
+    }
+  ]
+}
