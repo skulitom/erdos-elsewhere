@@ -1411,3 +1411,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-426 | [Almost disjoint from the transpose](notes/content-overlap.md) | Asymptotic representation theory | 5 |
 | EE-427 | [The mass at exactly zero](notes/content-center.md) | Local limit theory | 5 |
 | EE-428 | [Touching the boundary](notes/content-paths.md) | Persistence probabilities | 4 |
+
+## Volume 108
+
+**Powers** · Raise every tree distance to the same power. How much branching can a quadratic inequality tolerate?
+
+[Lean](Powers) · [Experiments](experiments/powers.py) · [Records](data/powers.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-429 | [Three long arms](notes/power-tripod.md) | Metric geometry | 5 |
+| EE-430 | [A comb with unit teeth](notes/power-comb.md) | Metric embeddings | 5 |
+| EE-431 | [Branches at every level](notes/power-binary.md) | Metric trees | 4 |
+| EE-432 | [Which tree fails first?](notes/power-levels.md) | Extremal metric geometry | 5 |
+
+## Volume 109
+
+**Stops** · Add stops to a road without moving any old stop. What is the cost of being ready at every stage?
+
+[Lean](Stops) · [Experiments](experiments/stops.py) · [Records](data/stops.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-433 | [A little below the ceiling](notes/stop-slack.md) | Sequential facility location | 5 |
+| EE-434 | [Do efficient roads all look alike?](notes/stop-profile.md) | Asymptotic rigidity | 4 |
+| EE-435 | [One stop is closed](notes/stop-closure.md) | Robust facility location | 4 |
+| EE-436 | [When every mile gets a stop](notes/stop-grid.md) | Discrete optimization | 5 |
+
+## Volume 110
+
+**Hats** · Identical players on a circle see nearby hats. Can a single rule protect a fraction of the players in every coloring?
+
+[Lean](Hats) · [Experiments](experiments/hats.py) · [Records](data/hats.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-437 | [How many can one rule save?](notes/hat-fraction.md) | Local algorithms | 4 |
+| EE-438 | [No agreement on clockwise](notes/hat-mirror.md) | Distributed games | 4 |
+| EE-439 | [Help in every short arc](notes/hat-windows.md) | Symbolic dynamics | 4 |
+| EE-440 | [How long can failure hide?](notes/hat-period.md) | Extremal symbolic dynamics | 4 |

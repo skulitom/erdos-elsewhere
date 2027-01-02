@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**428 questions in 107 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**440 questions in 110 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Contents
+## Latest volume · Hats
 
-Give each square in a Young diagram its column minus its row. Study missing sums, asymmetric zeroes and paths that keep a positive balance.
+Identical players on a circle see nearby hats. Can a single rule protect a fraction of the players in every coloring?
 
-### [EE-425 · Missing sums in the spectrum](notes/content-gaps.md)
+### [EE-437 · How many can one rule save?](notes/hat-fraction.md)
 
-In a Young diagram of n squares (left-justified rows of nonincreasing lengths) add column minus row over the squares. Let Mₙ count the integers from −n(n−1)/2 to n(n−1)/2 absent from these totals. Does Mₙ/n^(3/2) tend to 4/3?
+Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. For r ≥ 1 put s = floor(r/2). Is the greatest fraction guaranteed correct on every coloring and every allowed ring exactly s/(2s+2)?
 
-### [EE-426 · Almost disjoint from the transpose](notes/content-overlap.md)
+### [EE-438 · No agreement on clockwise](notes/hat-mirror.md)
 
-Take Young diagrams with total content zero, meaning that the sum of column minus row over their n squares vanishes. Write I for the number of squares also present after reflection in the main diagonal. As the diagrams grow without bound, is the liminf of I/n^(2/3) equal to 3?
+Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. If a fraction a/b can be guaranteed with radius r ≥ 1, can the same fraction be guaranteed at radius r+1 by a rule unchanged when the whole view is reversed, for all ring sizes at least 2(r+1)+1?
 
-### [EE-427 · The mass at exactly zero](notes/content-center.md)
+### [EE-439 · Help in every short arc](notes/hat-windows.md)
 
-Choose uniformly an ordered pair of chains of Young diagrams, both starting empty, adding one square at each step and ending at the same shape of size n. Each diagram has left-justified nonincreasing row lengths. Its content is the sum of column minus row over its squares. If Pₙ is the probability the final content is zero, does nPₙ tend to 1/√π?
+Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. For every k ≥ 1 is there a radius r ≥ k and a rule guaranteeing at least k correct guesses in every arc of 2k+1 consecutive players, on every coloring?
 
-### [EE-428 · Touching the boundary](notes/content-paths.md)
+### [EE-440 · How long can failure hide?](notes/hat-period.md)
 
-Choose uniformly an ordered pair of chains of Young diagrams, both starting empty, adding one square at each step and ending at the same shape of size n. Each diagram has left-justified nonincreasing row lengths. Its content is the sum of column minus row over its squares. Let Wₙ and Sₙ count pairs in which the first chain's contents from step two onward are respectively nonnegative and strictly positive. Does Wₙ/Sₙ converge to a number strictly between 5/2 and 3?
+Repeat a nonempty binary word periodically. At every position the same deterministic rule guesses the bit from its r neighbors on each side in order. Among rules for which some periodic word makes every guess wrong, is the largest possible shortest such word length 3·4^(r−1)+1 for every r ≥ 2?
 
 ### Revisiting an earlier question
 
@@ -141,6 +141,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [105. Flips](catalog.md#volume-105) | Discrete geometry | [EE-417 to EE-420](data/flips.jsonl) |
 | [106. Rents](catalog.md#volume-106) | Mathematical economics | [EE-421 to EE-424](data/rents.jsonl) |
 | [107. Contents](catalog.md#volume-107) | Representation theory | [EE-425 to EE-428](data/contents.jsonl) |
+| [108. Powers](catalog.md#volume-108) | Metric geometry | [EE-429 to EE-432](data/powers.jsonl) |
+| [109. Stops](catalog.md#volume-109) | Facility location | [EE-433 to EE-436](data/stops.jsonl) |
+| [110. Hats](catalog.md#volume-110) | Local guessing games | [EE-437 to EE-440](data/hats.jsonl) |
 
 ## Original interactive volumes
 
@@ -386,7 +389,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1890 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1943 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -404,7 +407,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 107 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 110 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

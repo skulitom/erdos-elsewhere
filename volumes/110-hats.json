@@ -1,0 +1,74 @@
+{
+  "volume": 110,
+  "library": "Hats",
+  "name": "Hats",
+  "slug": "hats",
+  "area": "Local guessing games",
+  "blurb": "Identical players on a circle see nearby hats. Can a single rule protect a fraction of the players in every coloring?",
+  "entries": [
+    {
+      "number": 437,
+      "module": "Fractional",
+      "page": "hat-fraction",
+      "area": "Local algorithms",
+      "question": "Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. For r ≥ 1 put s = floor(r/2). Is the greatest fraction guaranteed correct on every coloring and every allowed ring exactly s/(2s+2)?",
+      "first_attempt": "Does another visible neighbor always help?",
+      "refinement": "Group the radii in consecutive pairs. The conjecture predicts a gain only at the even radius in each pair.",
+      "bounds": "Radius one gives zero. At radius two, 280 of the 65,536 rules reach the optimal quarter. The experiment also certifies particular rules at radii three and four. Lean checks sample outputs.",
+      "targets": [
+        "pairSteps"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.09752"
+      ]
+    },
+    {
+      "number": 438,
+      "module": "Mirror",
+      "page": "hat-mirror",
+      "area": "Distributed games",
+      "question": "Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. If a fraction a/b can be guaranteed with radius r ≥ 1, can the same fraction be guaranteed at radius r+1 by a rule unchanged when the whole view is reversed, for all ring sizes at least 2(r+1)+1?",
+      "first_attempt": "How expensive is it to remove a shared orientation?",
+      "refinement": "Require invariance under reflection of the whole view, preserving the distance order on each side. Allow one extra neighbor per side.",
+      "bounds": "All reflection-invariant radius-two rules admit a complete failure. A reflection-invariant radius-three table guarantees one quarter. Lean checks selected mirror pairs.",
+      "targets": [
+        "oneMore"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.09752"
+      ]
+    },
+    {
+      "number": 439,
+      "module": "Windows",
+      "page": "hat-windows",
+      "area": "Symbolic dynamics",
+      "question": "Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. For every k ≥ 1 is there a radius r ≥ k and a rule guaranteeing at least k correct guesses in every arc of 2k+1 consecutive players, on every coloring?",
+      "first_attempt": "Can the correct guesses be made evenly spaced?",
+      "refinement": "Control every overlapping arc rather than the overall fraction. A separate radius may be chosen for each k.",
+      "bounds": "For k = 1 a radius-four witness passes all 2,048 eleven-bit checks. Lean tests a particular returning window and the corresponding full ring. The experiments include the complete table.",
+      "targets": [
+        "localDensity"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.09752"
+      ]
+    },
+    {
+      "number": 440,
+      "module": "Period",
+      "page": "hat-period",
+      "area": "Extremal symbolic dynamics",
+      "question": "Repeat a nonempty binary word periodically. At every position the same deterministic rule guesses the bit from its r neighbors on each side in order. Among rules for which some periodic word makes every guess wrong, is the largest possible shortest such word length 3·4^(r−1)+1 for every r ≥ 2?",
+      "first_attempt": "How many ring sizes have to be tested before a complete failure can be ruled out?",
+      "refinement": "Measure the shortest period of a defeat and maximize it over rules admitting at least one. Short words are allowed and repeated to fill the neighborhood.",
+      "bounds": "The exact maximum for radius two is 13. At radius three the displayed rule has shortest failure length 49. Lean verifies complete failure on the two supplied words. Shortest lengths come from graph search.",
+      "targets": [
+        "hiddenFailure"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.09752"
+      ]
+    }
+  ]
+}

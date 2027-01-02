@@ -1,0 +1,78 @@
+{
+  "volume": 109,
+  "library": "Stops",
+  "name": "Stops",
+  "slug": "stops",
+  "area": "Facility location",
+  "blurb": "Add stops to a road without moving any old stop. What is the cost of being ready at every stage?",
+  "entries": [
+    {
+      "number": 433,
+      "module": "Slack",
+      "page": "stop-slack",
+      "area": "Sequential facility location",
+      "question": "Begin with the single gap 1. At each step split any gap into two positive parts in place. At n gaps gᵢ write Aₙ = n∑gᵢ² and C = 1/(2 log²2), with natural logarithms. Is 7/(288 log²2) the greatest attainable liminf of n²(C−Aₙ) over infinite splitting schedules?",
+      "first_attempt": "How close can an irrevocable sequence of road stops stay to the ideal average walking distance?",
+      "refinement": "Use the error of a logarithmic construction as a challenge down to second order. Ask for a sharp bound that is attained.",
+      "bounds": "The trial gives Aₙ approaching 1.04068 and scaled slack approaching 0.05059. Lean checks splitting invariants and the local squared-cost identity.",
+      "targets": [
+        "sharpSlack"
+      ],
+      "references": [
+        "https://www.jaist.ac.jp/~t-asano/papers/teramoto.pdf",
+        "https://arxiv.org/abs/1409.0732"
+      ]
+    },
+    {
+      "number": 434,
+      "module": "Profile",
+      "page": "stop-profile",
+      "area": "Asymptotic rigidity",
+      "question": "Begin with the single gap 1. At each step split any gap into two positive parts in place. At n gaps gᵢ write Aₙ = n∑gᵢ² and C = 1/(2 log²2), with natural logarithms. Suppose Aₙ tends to C. For every x between 1/(2 log 2) and 1/log 2, must the fraction of gaps with ngᵢ ≥ x tend to 1/(x log 2)−1?",
+      "first_attempt": "How much of the entire gap distribution can one recover from the mean walking distance?",
+      "refinement": "Use convergence at every stage as a constraint. A second moment in isolation would not specify the distribution.",
+      "bounds": "For the logarithmic schedule the predicted fraction at x = 1 is about 0.442695. Lean checks endpoint formulas and distinct layouts with the same second moment.",
+      "targets": [
+        "gapProfile"
+      ],
+      "references": [
+        "https://www.jaist.ac.jp/~t-asano/papers/teramoto.pdf",
+        "https://arxiv.org/abs/1409.0732"
+      ]
+    },
+    {
+      "number": 435,
+      "module": "Closure",
+      "page": "stop-closure",
+      "area": "Robust facility location",
+      "question": "Begin with the single gap 1. At each step split any gap into two positive parts in place. At n gaps gᵢ write Aₙ = n∑gᵢ² and C = 1/(2 log²2), with natural logarithms. For n ≥ 2 let Bₙ be the worst value of (n−1) times the new sum of squares after merging any adjacent pair. Is 3C the smallest attainable limsup of n(Bₙ−C)?",
+      "first_attempt": "How much protection can an insertion order give against the loss of an arbitrary interior stop?",
+      "refinement": "Normalize by the number of gaps left after the closure and ask for the first-order excess. The geometric order of the gaps now matters.",
+      "bounds": "In the logarithmic construction adjacent siblings force the scaled excess toward 3C on even stages. Lean checks the merger formula and the cost of a sample closure.",
+      "targets": [
+        "singleClosure"
+      ],
+      "references": [
+        "https://www.jaist.ac.jp/~t-asano/papers/teramoto.pdf",
+        "https://arxiv.org/abs/1409.0732"
+      ]
+    },
+    {
+      "number": 436,
+      "module": "Grid",
+      "page": "stop-grid",
+      "area": "Discrete optimization",
+      "question": "Begin with the integer gap N and repeatedly split one gap into two positive integers until all are ones. At each stage divide the sum of squared gaps by the minimum possible at the same gap count with total N. Does the least achievable worst ratio tend to 16/15 as N tends to infinity?",
+      "first_attempt": "What does the requirement of eventually serving every integer mile cost along the way?",
+      "refinement": "Compare with the best integer layout at each stage. Near the endpoint this benchmark has a different shape from the continuous one.",
+      "bounds": "At N = 30 the exact best worst ratio is 16/15. The experiment solves the finite minimax problem over multisets. Lean checks a parity obstruction and two costs at the competing stages.",
+      "targets": [
+        "gridLimit"
+      ],
+      "references": [
+        "https://www.jaist.ac.jp/~t-asano/papers/teramoto.pdf",
+        "https://arxiv.org/abs/1409.0732"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "volume": 108,
+  "library": "Powers",
+  "name": "Powers",
+  "slug": "powers",
+  "area": "Metric geometry",
+  "blurb": "Raise every tree distance to the same power. How much branching can a quadratic inequality tolerate?",
+  "entries": [
+    {
+      "number": 429,
+      "module": "Tripod",
+      "page": "power-tripod",
+      "area": "Metric geometry",
+      "question": "For a tree with unit edges and path distance d, let p be the supremum of q in [1,2] for which ∑ᵢⱼ xᵢxⱼ d(i,j)^q ≤ 0 for all real vertex weights of sum zero. Join three paths of m edges at one endpoint and write pₘ for this number. Does (log m)²(pₘ−4/3) tend to π³/√3, with natural logarithms?",
+      "first_attempt": "What is the critical power of a very finely divided tripod?",
+      "refinement": "Three arms give a candidate limiting power. The question asks for the much slower correction on the logarithmic length scale.",
+      "bounds": "Numerical thresholds at m = 4, 16 and 64 are about 1.52117, 1.47396 and 1.44285. The correction constant is a long-range prediction. Lean checks the distances and the sign change on the smallest tripod.",
+      "targets": [
+        "tripodCorrection"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1108.0451",
+        "https://arxiv.org/abs/0705.0411"
+      ]
+    },
+    {
+      "number": 430,
+      "module": "Comb",
+      "page": "power-comb",
+      "area": "Metric embeddings",
+      "question": "For a tree with unit edges and path distance d, let p be the supremum of q in [1,2] for which ∑ᵢⱼ xᵢxⱼ d(i,j)^q ≤ 0 for all real vertex weights of sum zero. Attach one new leaf to each vertex of a path on m vertices. For the resulting comb, does (p−1) log m tend to log 2, using natural logarithms?",
+      "first_attempt": "What does adding many short dead ends do to an almost linear space?",
+      "refinement": "Keep every tooth at length one while the base grows. Look for the constant in the decay toward one.",
+      "bounds": "The scaled excess at 8, 16 and 32 sites is about 0.755, 0.775 and 0.777. Lean verifies representative distances and the algebra of two tooth differences.",
+      "targets": [
+        "combRate"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1108.0451",
+        "https://arxiv.org/abs/0705.0411",
+        "https://arxiv.org/abs/1008.3418"
+      ]
+    },
+    {
+      "number": 431,
+      "module": "Binary",
+      "page": "power-binary",
+      "area": "Metric trees",
+      "question": "For a tree with unit edges and path distance d, let p be the supremum of q in [1,2] for which ∑ᵢⱼ xᵢxⱼ d(i,j)^q ≤ 0 for all real vertex weights of sum zero. In the complete binary tree of height h with 2ʰ leaves, is the limit of 2ʰ(p−1)/h equal to 2?",
+      "first_attempt": "Does exponential branching cost an entire exponential factor?",
+      "refinement": "Specify the height and ask for the leading constant. A small matrix indexed just by depths gives a candidate obstruction.",
+      "bounds": "Restricting the quadratic form to coefficients constant on each depth of edges gives scaled thresholds about 1.387, 1.725, 1.824 at heights 10, 20, 30. Lean checks the indexing and a finite level count.",
+      "targets": [
+        "binaryRate"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1108.0451",
+        "https://arxiv.org/abs/0705.0411",
+        "https://arxiv.org/abs/1008.3418"
+      ]
+    },
+    {
+      "number": 432,
+      "module": "Level",
+      "page": "power-levels",
+      "area": "Extremal metric geometry",
+      "question": "For a tree with unit edges and path distance d, let p be the supremum of q in [1,2] for which ∑ᵢⱼ xᵢxⱼ d(i,j)^q ≤ 0 for all real vertex weights of sum zero. Among trees on n ≥ 4 vertices of maximum degree at most three, is p minimized by filling vertices in breadth-first order, giving the root three children and later vertices two each until the supply runs out?",
+      "first_attempt": "How can a small tree put the greatest strain on the distance inequality?",
+      "refinement": "Bound the degree to rule out an arbitrarily large star. Stop at any size, including a partially filled last level.",
+      "bounds": "The breadth-first candidate minimizes numerically through 15 vertices. At 15 there are 1,131 tree shapes of maximum degree exactly three, plus the path. Lean checks the parent rule and selected distances.",
+      "targets": [
+        "breadthFirst"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1108.0451",
+        "https://arxiv.org/abs/0705.0411"
+      ]
+    }
+  ]
+}
