@@ -1606,3 +1606,29 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-486 | [Stagger the teeth](notes/contour-combs.md) | Combinatorial topology | 5 |
 | EE-487 | [How cheaply can a picture be changed?](notes/contour-bound.md) | Discrete isoperimetry | 5 |
 | EE-488 | [Random erasures on a torus](notes/contour-torus.md) | Site percolation | 4 |
+
+## Volume 123
+
+**Rounds** · Two words face an observer who can point at just a few positions. How much can a short game fail to distinguish?
+
+[Lean](Rounds) · [Experiments](experiments/rounds.py) · [Records](data/rounds.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-489 | [The shortest indistinguishable pair](notes/round-twins.md) | Finite model theory | 4 |
+| EE-490 | [No long runs to count](notes/round-short.md) | Logic on words | 5 |
+| EE-491 | [How far apart can twins be?](notes/round-runs.md) | Combinatorics on words | 4 |
+| EE-492 | [One frame for every word](notes/round-hidden.md) | Finite semigroups and logic | 4 |
+
+## Volume 124
+
+**Snapshots** · An unlabeled camera sees particles traveling at constant speeds. How many pictures can two different assignments share?
+
+[Lean](Snapshots) · [Experiments](experiments/snapshots.py) · [Records](data/snapshots.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-493 | [A fifth picture for free](notes/snapshot-bonus.md) | Rigidity in tomography | 5 |
+| EE-494 | [Five clean frames](notes/snapshot-five.md) | Discrete tomography | 4 |
+| EE-495 | [A polynomial cast](notes/snapshot-growth.md) | Extremal geometry | 4 |
+| EE-496 | [Move every start one step](notes/snapshot-unit.md) | Additive combinatorics | 5 |

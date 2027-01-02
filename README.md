@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**488 questions in 122 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**496 questions in 124 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Contours
+## Latest volume · Snapshots
 
-Reverse signs on a triangular lattice and track how many regions disappear across four related pictures.
+An unlabeled camera sees particles traveling at constant speeds. How many pictures can two different assignments share?
 
-### [EE-485 · Three widths of a patch](notes/contour-strips.md)
+### [EE-493 · A fifth picture for free](notes/snapshot-bonus.md)
 
-On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. Take S to be a translate of 0 ≤ x ≤ a, 0 ≤ y ≤ b, u ≤ x+y ≤ a+b−v, with integer a,b ≥ 1, 0 ≤ u,v ≤ min(a,b) and u+v < a+b. Is L = 2(2a+2b−u−v)+2?
+Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. If n = 6 and there are clean matches at four distinct integer times, must the position multisets also agree at some other rational time?
 
-### [EE-486 · Stagger the teeth](notes/contour-combs.md)
+### [EE-494 · Five clean frames](notes/snapshot-five.md)
 
-On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. Put one nonempty vertical run of hᵢ sites starting at height yᵢ on each column x₀+2i for i = 0,…,m−1. Set Iᵢ = {yᵢ+i,…,yᵢ+i+hᵢ−1}. Is L equal to Σᵢ (2hᵢ+2) minus 2 Σᵢ max(0, |Iᵢ ∩ Iᵢ₊₁|−1) over adjacent runs?
+Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. If n ≥ 1 and times 0,1,2,3,4 are all clean matches, must n ≥ 12?
 
-### [EE-487 · How cheaply can a picture be changed?](notes/contour-bound.md)
+### [EE-495 · A polynomial cast](notes/snapshot-growth.md)
 
-On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. For every nonempty S, must L be nonnegative with (L+2)² ≥ 32|S|?
+Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. Is there an absolute positive integer C such that for every k ≥ 2 some 1 ≤ n ≤ k^C permits clean matches at all times 0,…,k−1?
 
-### [EE-488 · Random erasures on a torus](notes/contour-torus.md)
+### [EE-496 · Move every start one step](notes/snapshot-unit.md)
 
-On an even n by n torus, n ≥ 4, join sites differing modulo n by ±(1,0), ±(0,1) or ±(1,−1). Initially mark even-even sites negative and the rest positive. Independently flip each sign with probability p. Is the expected number of connected same-sign regions, counting both signs, strictly decreasing for 0 ≤ p ≤ 1/2?
+For each velocity v = 0,…,n−1 choose two integer starts xᵥ and yᵥ with |xᵥ−yᵥ| = 1. Within each list the starts are distinct. If the position multisets {xᵥ+tv} and {yᵥ+tv} agree at all integer times t = 0,…,k−1, allowing collisions after time zero, must n ≥ 2^k for all n,k ≥ 1?
 
 ### Revisiting an earlier question
 
@@ -156,6 +156,8 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [120. Mergers](catalog.md#volume-120) | Random partitions | [EE-477 to EE-480](data/mergers.jsonl) |
 | [121. Calendars](catalog.md#volume-121) | Combinatorial optimization | [EE-481 to EE-484](data/calendars.jsonl) |
 | [122. Contours](catalog.md#volume-122) | Combinatorial patchworking | [EE-485 to EE-488](data/contours.jsonl) |
+| [123. Rounds](catalog.md#volume-123) | Finite model theory | [EE-489 to EE-492](data/rounds.jsonl) |
+| [124. Snapshots](catalog.md#volume-124) | Dynamic tomography | [EE-493 to EE-496](data/snapshots.jsonl) |
 
 ## Original interactive volumes
 
@@ -401,7 +403,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2156 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2191 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -419,7 +421,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 122 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 124 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

@@ -1,0 +1,77 @@
+{
+  "volume": 124,
+  "library": "Snapshots",
+  "name": "Snapshots",
+  "slug": "snapshots",
+  "area": "Dynamic tomography",
+  "blurb": "An unlabeled camera sees particles traveling at constant speeds. How many pictures can two different assignments share?",
+  "entries": [
+    {
+      "number": 493,
+      "module": "Bonus",
+      "page": "snapshot-bonus",
+      "area": "Rigidity in tomography",
+      "question": "Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. If n = 6 and there are clean matches at four distinct integer times, must the position multisets also agree at some other rational time?",
+      "first_attempt": "Can a few identical pictures force one the camera never took?",
+      "refinement": "At times 0,1,2,3 a matching-pattern enumeration forces the picture at 3/2. Let the camera choose four arbitrary integer times. Allow multiplicities in the predicted picture.",
+      "bounds": "The example in the note has six distinct positions at all five times. Lean checks sorted views for that example. The optional larger search treats the equally spaced case by exact elimination.",
+      "targets": [
+        "extraView"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1712.04217",
+        "https://arxiv.org/abs/1406.0781"
+      ]
+    },
+    {
+      "number": 494,
+      "module": "Five",
+      "page": "snapshot-five",
+      "area": "Discrete tomography",
+      "question": "Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. If n ≥ 1 and times 0,1,2,3,4 are all clean matches, must n ≥ 12?",
+      "first_attempt": "How few particles can disguise a change of speed assignments for five pictures?",
+      "refinement": "Require that every recorded position be occupied just once per picture, so no collision can explain the ambiguity. Double a six-particle example to get a target.",
+      "bounds": "There is a twelve-particle example. The optional experiment rules out six or fewer. Lean checks the separation of the two layers and the five sorted views for the construction.",
+      "targets": [
+        "twelve"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1712.04217",
+        "https://arxiv.org/abs/1406.0781"
+      ]
+    },
+    {
+      "number": 495,
+      "module": "Growth",
+      "page": "snapshot-growth",
+      "area": "Extremal geometry",
+      "question": "Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. Is there an absolute positive integer C such that for every k ≥ 2 some 1 ≤ n ≤ k^C permits clean matches at all times 0,…,k−1?",
+      "first_attempt": "How expensive is each extra frame?",
+      "refinement": "A repeated doubling trick works. Ask whether a more economical family can replace exponential size by polynomial size while keeping every frame free of collisions.",
+      "bounds": "Doubling gives 2^k particles per list. Counting possible partners gives n ≥ k+1. Lean verifies the shift identities that create one new view.",
+      "targets": [
+        "polynomialCast"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1406.0781"
+      ]
+    },
+    {
+      "number": 496,
+      "module": "Shifts",
+      "page": "snapshot-unit",
+      "area": "Additive combinatorics",
+      "question": "For each velocity v = 0,…,n−1 choose two integer starts xᵥ and yᵥ with |xᵥ−yᵥ| = 1. Within each list the starts are distinct. If the position multisets {xᵥ+tv} and {yᵥ+tv} agree at all integer times t = 0,…,k−1, allowing collisions after time zero, must n ≥ 2^k for all n,k ≥ 1?",
+      "first_attempt": "Can a very small perturbation go unseen for a long time?",
+      "refinement": "Constrain both the speed list and the displacement of every start. Unlike the clean-frame questions, count later collisions with multiplicity.",
+      "bounds": "A binary construction uses exactly 2^k particles. Lean checks a four-particle example and the algebra behind the matching by a single bit change.",
+      "targets": [
+        "binaryCost"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1712.04217",
+        "https://arxiv.org/abs/1912.03491"
+      ]
+    }
+  ]
+}

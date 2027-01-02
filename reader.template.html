@@ -180,6 +180,24 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="tracks"){
+    const series=a.map(row=>row.map(([x,v])=>[x+b*v,v]).sort((p,q)=>p[0]-q[0]));
+    const xs=series.flat().map(p=>p[0]),lo=Math.min(...xs),hi=Math.max(...xs);
+    const X=u=>37+(u-lo)*426/Math.max(1,hi-lo);
+    const dx=Math.min(...series.flatMap(row=>row.slice(1).map((p,i)=>X(p[0])-X(row[i][0]))),43);
+    const r=Math.min(16,.42*dx);
+    let svg=txt(250,30,"t = "+b,20,yellow);
+    for(const v of new Set(xs))svg+=line(X(v),95,X(v),225,faint,1.4);
+    for(let h=0;h<2;h++){
+      const y=h?225:95,col=h?rose:teal;
+      svg+=line(17,y,483,y,ivory,1.5);
+      for(const [x,v] of series[h]){
+        svg+=dot(X(x),y,r+1.3,dark)+dot(X(x),y,r,col)+txt(X(x),y+.34*r,v,Math.min(r*1.12,1.52*r/String(v).length),dark);
+        svg+=txt(X(x),y+(h?1:-1)*(r+15)+4,x,Math.min(16,.46*dx,dx*1.35/String(x).length));
+      }
+    }
+    return svg+txt(250,297,"speed inside each dot",16,ivory);
+  }
   if(type==="contours"){
     const h=a.length,w=a[0].length,u=Math.min(433/(w-1+(h-1)/2),273/((h-1)*Math.sqrt(3)/2));
     const point=(i,j)=>[250+u*(i-(w-1)/2+(j-(h-1)/2)/2),158-u*(j-(h-1)/2)*Math.sqrt(3)/2];
