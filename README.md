@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**540 questions in 135 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**552 questions in 138 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Minuses
+## Latest volume · Intervals
 
-Hide every positive entry. How many matrices have the same minus signs, and which marks could you erase?
+Follow a gap under the piecewise linear map of a cycle. How long until every starting gap covers the whole interval?
 
-### [EE-537 · What fails at order four?](notes/minus-minors.md)
+### [EE-549 · The slowest cycle at every rank](notes/interval-delay.md)
 
-In an n by n matrix with entries 0, 1 and −1, suppose the nonzero entries in every row and column alternate, starting and ending with 1. Let F(i,k) count such matrices with their top 1 in column i (from 0) and exactly k minus signs. For n ≥ 1, keep rows 0 ≤ i < n/2 of this array and columns k ≥ 0 in increasing order. Are all its minors of orders two and three nonnegative?
+For a single-cycle permutation p of 0,…,n−1 join the points (i,p(i)) by straight lines. Time each unit interval until its iterated image first fills [0,n−1], retaining permutations where all times are finite. For n ≥ 5 is the coordinatewise greatest sorted list of times n−2 through 2n−4 for odd n, and for even n one n−3, three copies of n−2, then n−1 through 2n−7, all in ascending order?
 
-### [EE-538 · The fewest ways to fill in the pluses](notes/minus-few.md)
+### [EE-550 · How many gaps still fall short?](notes/interval-mean.md)
 
-In an n by n matrix with entries 0, 1 and −1, require the nonzero entries in each row and column to alternate, beginning and ending with 1. Prescribe exactly k negative cells, with 2 ≤ k ≤ n−2. Among prescriptions admitting a completion, is the fewest possible number of completions (m²+m+1)m! for m = n−k−2?
+Choose uniformly among the single-cycle permutations p of 0,…,n−1 and join consecutive points (i,p(i)) by straight lines to obtain f. Let U count the integer unit intervals whose image under three iterations of f is smaller than [0,n−1]. Does E[U] − 8 log n approach a finite constant as n tends to infinity, with natural logarithms?
 
-### [EE-539 · Which minus signs must stay?](notes/minus-erase.md)
+### [EE-551 · A Poisson law from two fixed images](notes/interval-thirds.md)
 
-In an n by n matrix with entries 0, 1 and −1, the nonzero entries of each row and column alternate, beginning and ending with 1. Retain only the set S of negative cells. Say a mark x in S is erasable if another such matrix has negative set exactly S without x. If b marks are erasable and t > 0 are not, must b ≥ 2 and 8t ≤ (b−2)²+4?
+For m ≥ 2 choose a uniform single-cycle permutation p of 0,…,3m−1 conditional on p(m) = 0 and p(2m) = 3m−1. Interpolate linearly between consecutive sites. Does the number of integer unit intervals whose third image is still a proper subinterval converge in law to a Poisson variable of mean five?
 
-### [EE-540 · Where to put two minus signs](notes/minus-center.md)
+### [EE-552 · Who needs a fifth step?](notes/interval-tail.md)
 
-In an n by n matrix with entries 0, 1 and −1, the nonzero entries in each row and column alternate, beginning and ending with 1. For n ≥ 4 put j = floor(n/2) and use indices from 0. Among all choices for the exact set of two negative cells, is a positive maximum number of completions always attained at (j−1,j) and (j,j−1)?
+For a uniform single-cycle permutation p of 0,…,n−1 let f be its linear interpolation. Let q(n) be the probability that some integer unit interval has yet to fill [0,n−1] after four applications of f, including cycles where it never fills. Does n q(n) / log n tend to 16 as n tends to infinity, with natural logarithms?
 
 ### Revisiting an earlier question
 
@@ -169,6 +169,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [133. Tablesums](catalog.md#volume-133) | Algebraic statistics | [EE-529 to EE-532](data/tablesums.jsonl) |
 | [134. Skyline](catalog.md#volume-134) | Terrain visibility | [EE-533 to EE-536](data/skyline.jsonl) |
 | [135. Minuses](catalog.md#volume-135) | Alternating sign matrices | [EE-537 to EE-540](data/minuses.jsonl) |
+| [136. Torsion](catalog.md#volume-136) | Discrete potential theory | [EE-541 to EE-544](data/torsion.jsonl) |
+| [137. Parses](catalog.md#volume-137) | Formal language theory | [EE-545 to EE-548](data/parses.jsonl) |
+| [138. Intervals](catalog.md#volume-138) | One-dimensional dynamics | [EE-549 to EE-552](data/intervals.jsonl) |
 
 ## Original interactive volumes
 
@@ -414,7 +417,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2408 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2465 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -432,7 +435,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 135 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 138 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

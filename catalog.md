@@ -1782,3 +1782,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-538 | [The fewest ways to fill in the pluses](notes/minus-few.md) | Matrix completion | 5 |
 | EE-539 | [Which minus signs must stay?](notes/minus-erase.md) | Extremal matrix theory | 4 |
 | EE-540 | [Where to put two minus signs](notes/minus-center.md) | Extremal enumeration | 5 |
+
+## Volume 136
+
+**Torsion** · Move four corners, count surviving walks and place two traps inside a square.
+
+[Lean](Torsion) · [Experiments](experiments/torsion.py) · [Records](data/torsion.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-541 | [The last winning square](notes/torsion-square.md) | Discrete shape optimization | 4 |
+| EE-542 | [A lost edge and a longer walk](notes/torsion-survival.md) | Walk enumeration | 5 |
+| EE-543 | [Are the best traps opposite?](notes/torsion-opposite.md) | Optimization of hitting times | 5 |
+| EE-544 | [The spacing between two traps](notes/torsion-distance.md) | Asymptotic potential theory | 4 |
+
+## Volume 137
+
+**Parses** · Write leaf depths around a binary tree, keeping only their residues. Which words leave the most choices for the tree?
+
+[Lean](Parses) · [Experiments](experiments/parses.py) · [Records](data/parses.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-545 | [Put the even leaves first](notes/parse-blocks.md) | Formal grammars | 5 |
+| EE-546 | [Three breaks in the alternating pattern](notes/parse-breaks.md) | Extremal combinatorics on words | 5 |
+| EE-547 | [Two trees tell the same story](notes/parse-pairs.md) | Enumerative combinatorics | 5 |
+| EE-548 | [The seven-residue test](notes/parse-thirds.md) | Probabilistic formal languages | 5 |
+
+## Volume 138
+
+**Intervals** · Follow a gap under the piecewise linear map of a cycle. How long until every starting gap covers the whole interval?
+
+[Lean](Intervals) · [Experiments](experiments/intervals.py) · [Records](data/intervals.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-549 | [The slowest cycle at every rank](notes/interval-delay.md) | Interval dynamics | 5 |
+| EE-550 | [How many gaps still fall short?](notes/interval-mean.md) | Random permutations | 4 |
+| EE-551 | [A Poisson law from two fixed images](notes/interval-thirds.md) | Probabilistic dynamics | 5 |
+| EE-552 | [Who needs a fifth step?](notes/interval-tail.md) | Tail probabilities | 5 |

@@ -1,0 +1,75 @@
+{
+  "volume": 138,
+  "library": "Intervals",
+  "name": "Intervals",
+  "slug": "intervals",
+  "area": "One-dimensional dynamics",
+  "blurb": "Follow a gap under the piecewise linear map of a cycle. How long until every starting gap covers the whole interval?",
+  "entries": [
+    {
+      "number": 549,
+      "module": "Profile",
+      "page": "interval-delay",
+      "area": "Interval dynamics",
+      "question": "For a single-cycle permutation p of 0,…,n−1 join the points (i,p(i)) by straight lines. Time each unit interval until its iterated image first fills [0,n−1], retaining permutations where all times are finite. For n ≥ 5 is the coordinatewise greatest sorted list of times n−2 through 2n−4 for odd n, and for even n one n−3, three copies of n−2, then n−1 through 2n−7, all in ascending order?",
+      "first_attempt": "How long can the single slowest unit interval take?",
+      "refinement": "A bound at every rank is stronger. Require one cycle to attain the entire proposed list, including the three-way tie at even sizes.",
+      "bounds": "Exhaustive enumeration through n = 10 gives the bound and simultaneous attainment. A specific cycle attains the list through n = 201. Lean checks profile sizes and the complete countdown for a five-cycle.",
+      "targets": [
+        "lastTimes"
+      ],
+      "references": [
+        "https://www.scholarpedia.org/article/Combinatorial_dynamics"
+      ]
+    },
+    {
+      "number": 550,
+      "module": "Mean",
+      "page": "interval-mean",
+      "area": "Random permutations",
+      "question": "Choose uniformly among the single-cycle permutations p of 0,…,n−1 and join consecutive points (i,p(i)) by straight lines to obtain f. Let U count the integer unit intervals whose image under three iterations of f is smaller than [0,n−1]. Does E[U] − 8 log n approach a finite constant as n tends to infinity, with natural logarithms?",
+      "first_attempt": "Is the mean number still short after three steps bounded?",
+      "refinement": "A gap with an unusually small first image can remain uncovered. Summing over these lengths suggests a harmonic term. Ask whether even the additive correction stabilizes.",
+      "bounds": "Exact counts through n = 10 and seeded trials through 12,288 probe the scale. Lean checks two small cases and an algebraic expansion. The samples do not determine an additive limit.",
+      "targets": [
+        "correction"
+      ],
+      "references": [
+        "https://www.scholarpedia.org/article/Combinatorial_dynamics"
+      ]
+    },
+    {
+      "number": 551,
+      "module": "Thirds",
+      "page": "interval-thirds",
+      "area": "Probabilistic dynamics",
+      "question": "For m ≥ 2 choose a uniform single-cycle permutation p of 0,…,3m−1 conditional on p(m) = 0 and p(2m) = 3m−1. Interpolate linearly between consecutive sites. Does the number of integer unit intervals whose third image is still a proper subinterval converge in law to a Poisson variable of mean five?",
+      "first_attempt": "What happens to the logarithmic growth if both endpoint preimages are fixed well inside the interval?",
+      "refinement": "Pin them at m and 2m. Short first images suggest a specific limiting law for the entire count.",
+      "bounds": "Exact conditional histograms at m = 2 and 3 and seeded samples reaching m = 4,096 accompany the question. Lean checks the geometric-series value and a six-cycle.",
+      "targets": [
+        "poisson"
+      ],
+      "references": [
+        "https://www.scholarpedia.org/article/Combinatorial_dynamics",
+        "https://arxiv.org/abs/2408.06611"
+      ]
+    },
+    {
+      "number": 552,
+      "module": "Tail",
+      "page": "interval-tail",
+      "area": "Tail probabilities",
+      "question": "For a uniform single-cycle permutation p of 0,…,n−1 let f be its linear interpolation. Let q(n) be the probability that some integer unit interval has yet to fill [0,n−1] after four applications of f, including cycles where it never fills. Does n q(n) / log n tend to 16 as n tends to infinity, with natural logarithms?",
+      "first_attempt": "How quickly does the chance of needing more than four steps disappear?",
+      "refinement": "A first image of length one can leave a fresh slow gap. Combine its frequency with the three-step estimate to propose the constant.",
+      "bounds": "Exact fractions through n = 10 and seeded samples up to 12,288 leave a substantial gap to the predicted constant. Lean checks a permanently trapped pair, a finite example and a small census.",
+      "targets": [
+        "slowTail"
+      ],
+      "references": [
+        "https://www.scholarpedia.org/article/Combinatorial_dynamics"
+      ]
+    }
+  ]
+}

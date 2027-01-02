@@ -1,0 +1,75 @@
+{
+  "volume": 137,
+  "library": "Parses",
+  "name": "Parses",
+  "slug": "parses",
+  "area": "Formal language theory",
+  "blurb": "Write leaf depths around a binary tree, keeping only their residues. Which words leave the most choices for the tree?",
+  "entries": [
+    {
+      "number": 545,
+      "module": "Blocks",
+      "page": "parse-blocks",
+      "area": "Formal grammars",
+      "question": "Read the leaves of an ordered full binary tree from left to right. Write a at even depth and b at odd depth, with the root at depth zero. Let P(w) count trees giving the word w. Among all words with i copies of a and j copies of b, is P always maximized by the word consisting of all i copies of a followed by all j copies of b?",
+      "first_attempt": "Which words have the most parses if only length is fixed?",
+      "refinement": "Fix the two letter counts separately. Sorting might then be optimal in every class, including ones with ties.",
+      "bounds": "Counting every tree word through length 19 by root splits gives the proposed inequality. Lean verifies an example of strict improvement, impossible empty input and the fixed points of sorting.",
+      "targets": [
+        "blocks"
+      ],
+      "references": [
+        "https://cs.uwaterloo.ca/journals/JIS/VOL20/Huang/huang3.pdf"
+      ]
+    },
+    {
+      "number": 546,
+      "module": "Balance",
+      "page": "parse-breaks",
+      "area": "Extremal combinatorics on words",
+      "question": "Read an ordered full binary tree left to right, writing a for each even-depth leaf and b for each odd-depth leaf, starting at depth zero. Let R(i) be b followed by i copies of ab. Let F(i,j,k) count trees spelling R(i)R(j)R(k) with the final letter deleted. For nonnegative integers i,j,k with i ≥ j+2, is F(i−1,j+1,k) strictly larger than F(i,j,k)?",
+      "first_attempt": "Can spacing alone control ambiguity among almost alternating words?",
+      "refinement": "Close the word with one extra b. Exactly three pairs of cyclic neighbors now agree. Compare a single transfer from a longer gap to a shorter one.",
+      "bounds": "All ordered triples with sum at most 40 pass the applicable comparisons. Lean checks the length conservation and a transfer that doubles the count.",
+      "targets": [
+        "evenOut"
+      ],
+      "references": [
+        "https://cs.uwaterloo.ca/journals/JIS/VOL20/Huang/huang3.pdf"
+      ]
+    },
+    {
+      "number": 547,
+      "module": "Moments",
+      "page": "parse-pairs",
+      "area": "Enumerative combinatorics",
+      "question": "Let C(n) count ordered pairs of ordered full binary trees with n leaves each, allowing the same tree twice. Require corresponding leaves, read from left to right, to have the same depth parity in both trees. Is C(n+1)² strictly smaller than C(n)C(n+2) for every n ≥ 1?",
+      "first_attempt": "Is the sequence a moment sequence of a positive measure on the nonnegative real line?",
+      "refinement": "A three by three shifted Hankel determinant is −71. Ask for strict log-convexity instead.",
+      "bounds": "All neighboring comparisons using counts through 19 leaves pass. Lean verifies the first four counts, a close inequality and the negative determinant arithmetic.",
+      "targets": [
+        "logConvex"
+      ],
+      "references": [
+        "https://cs.uwaterloo.ca/journals/JIS/VOL20/Huang/huang3.pdf",
+        "https://arxiv.org/abs/1006.1324"
+      ]
+    },
+    {
+      "number": 548,
+      "module": "Thirds",
+      "page": "parse-thirds",
+      "area": "Probabilistic formal languages",
+      "question": "In an ordered full binary tree, record leaf depths from left to right modulo three as a, b, c for 0, 1, 2, starting with root depth zero. Give the letters weights 1, 4, 2 respectively. Is there a real 0 < r < 3 such that for every sufficiently large n at most rⁿ words of length n have weight sum 1 modulo 7 yet occur for no tree?",
+      "first_attempt": "Does total weight 1 modulo 7 characterize realizable words?",
+      "refinement": "The word abca passes but has no adjacent equal letters. Ask if the failures have strictly smaller exponential growth than all ternary words.",
+      "bounds": "Lean proves the modular necessity by induction on parses. Exact counts run through length 13. A separate seeded sample at lengths up to 256 tests the proposed trend, with no inference of an exponential rate.",
+      "targets": [
+        "exponential"
+      ],
+      "references": [
+        "https://cs.uwaterloo.ca/journals/JIS/VOL20/Huang/huang3.pdf"
+      ]
+    }
+  ]
+}

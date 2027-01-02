@@ -169,11 +169,14 @@ configs:
           - data/tablesums.jsonl
           - data/skyline.jsonl
           - data/minuses.jsonl
+          - data/torsion.jsonl
+          - data/parses.jsonl
+          - data/intervals.jsonl
 ---
 
 # Erdős Elsewhere
 
-540 AI-assisted mathematical research questions in 135 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+552 AI-assisted mathematical research questions in 138 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -320,6 +323,9 @@ The [EE-400 note](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/on
 | [133. Tablesums](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-133) | Algebraic statistics | [EE-529](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trace-mode.md) · [EE-530](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trace-dips.md) · [EE-531](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trace-cutoff.md) · [EE-532](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/trace-pool.md) |
 | [134. Skyline](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-134) | Terrain visibility | [EE-533](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/skyline-valley.md) · [EE-534](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/skyline-levels.md) · [EE-535](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/skyline-alternation.md) · [EE-536](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/skyline-clusters.md) |
 | [135. Minuses](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-135) | Alternating sign matrices | [EE-537](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/minus-minors.md) · [EE-538](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/minus-few.md) · [EE-539](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/minus-erase.md) · [EE-540](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/minus-center.md) |
+| [136. Torsion](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-136) | Discrete potential theory | [EE-541](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/torsion-square.md) · [EE-542](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/torsion-survival.md) · [EE-543](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/torsion-opposite.md) · [EE-544](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/torsion-distance.md) |
+| [137. Parses](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-137) | Formal language theory | [EE-545](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/parse-blocks.md) · [EE-546](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/parse-breaks.md) · [EE-547](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/parse-pairs.md) · [EE-548](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/parse-thirds.md) |
+| [138. Intervals](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-138) | One-dimensional dynamics | [EE-549](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/interval-delay.md) · [EE-550](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/interval-mean.md) · [EE-551](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/interval-thirds.md) · [EE-552](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/interval-tail.md) |
 
 ## Load a question
 
@@ -331,7 +337,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 540 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 552 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -345,6 +351,6 @@ The single public split contains 540 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 540 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2408 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 552 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2465 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).
