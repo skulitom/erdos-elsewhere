@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**500 questions in 125 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**504 questions in 126 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Intersections
+## Latest volume · Loops
 
-Balance a calendar of room choices, erase a neighbor’s hat and compare the shortest and longest waits on a circle.
+Cut a marked loop at three places. Compare the number of acute triangles, their total squared area and what the areas reveal about the missing marks.
 
-### [EE-497 · The first half of the list](notes/rent-halves.md)
+### [EE-501 · Five bunches of marks](notes/loop-five.md)
 
-There are 2h roommates. Person i gets room i and ranks all the other rooms from 1 to 2h−1 without ties. At each rank every room must appear exactly once across the lists. Count the nonnegative integer rent vectors with minimum zero such that pᵢ−pⱼ never exceeds the rank of room j for i, for i ≠ j. For h ≥ 2, must every ranking profile maximizing this count admit a split into two groups of size h, with each person's first h−1 choices all in their own group?
+Put n ≥ 3 distinct marks at integer sites on a loop of any integer circumference m ≥ n. A triple scores if cutting at its three marks gives lengths forming an acute triangle. Is the largest score over all such loops attained by five tight bunches at equal intervals, with sizes as equal as possible? More precisely, for n = 5q+r, 0 ≤ r < 5, is it 5q³ + 3rq² + uᵣq + vᵣ with u = (0,0,2,5,9) and v = (0,0,0,1,2)?
 
-### [EE-498 · A missing neighbor](notes/hat-erasure.md)
+### [EE-502 · Three equal runs](notes/loop-area.md)
 
-For every d ≥ 1, does some finite radius r ≥ d admit the following guarantee on every binary hat ring of size at least 2r+1? Each player sees the r hats on either side in clockwise order, omitting their own. An adversary deletes exactly d entries separately from each view and closes the gaps without marking them. All players simultaneously apply one fixed deterministic rule to their surviving strings. At least one player must guess their own hat correctly, for every coloring and every choice of deletions.
+A loop has 3L sites one unit apart. Put marks on 3k distinct sites, where 1 ≤ k ≤ L/2. For each triple cut the loop at the marks and give the three pieces of lengths a,b,c a score (b+c−a)(a+c−b)(a+b−c) if they form a triangle and zero otherwise. Is the maximum total k³L(L²+1−k²), achieved by runs of k consecutive marks starting at 0, L and 2L?
 
-### [EE-499 · How close is the next occupied site?](notes/shortest-wait.md)
+### [EE-503 · One grid with an extra escape](notes/loop-dodge.md)
 
-Place m−1 labelled tokens on a circle of m sites. Each location is uniform and every set of at most three labels has independent locations. From an independent uniform site walk clockwise to the first occupied site, taking zero steps if already there. For m ≥ 12, is the minimum expected number of steps equal to 1/3 + 3/(2m) − 29/(6m²) + 5/m³ exactly when m is not congruent to 3 modulo 6?
+On the m equally spaced sites of a loop, call a set safe if no three of its marks cut the loop into the sides of an acute triangle. For every m ≥ 5 is its maximum size floor(m/2)+1, with exactly one exception at m = 12 where the maximum is eight?
 
-### [EE-500 · The longest walk to the next token](notes/longest-wait.md)
+### [EE-504 · Four missing marks](notes/loop-lost.md)
 
-Place m−1 labelled tokens on a circle of m ≥ 3 sites. Each location is uniform and every pair is independent. Start at an independent uniform site and walk clockwise until reaching an occupied site, taking zero steps if already there. Let Mₘ be the largest expected number of steps over all such laws. Does Mₘ − (4/π²) log m tend to a finite real limit, with natural logarithms?
+Start with all m equally spaced sites marked on a loop, where m ≥ 9 is odd. Remove four marks. For each remaining triple, cut the loop there and record the squared area of the triangle made of the three lengths, using zero for a failed cut. Does the unordered list with multiplicities always determine the surviving marks up to rotation and reflection?
 
 ### Revisiting an earlier question
 
@@ -159,6 +159,7 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [123. Rounds](catalog.md#volume-123) | Finite model theory | [EE-489 to EE-492](data/rounds.jsonl) |
 | [124. Snapshots](catalog.md#volume-124) | Dynamic tomography | [EE-493 to EE-496](data/snapshots.jsonl) |
 | [125. Intersections](catalog.md#volume-125) | Problems across fields | [EE-497 to EE-500](data/intersections.jsonl) |
+| [126. Loops](catalog.md#volume-126) | Geometric probability | [EE-501 to EE-504](data/loops.jsonl) |
 
 ## Original interactive volumes
 
@@ -404,7 +405,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2220 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2241 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -422,7 +423,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 125 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 126 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

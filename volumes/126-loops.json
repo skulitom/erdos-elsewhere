@@ -1,0 +1,75 @@
+{
+  "volume": 126,
+  "library": "Loops",
+  "name": "Loops",
+  "slug": "loops",
+  "area": "Geometric probability",
+  "blurb": "Cut a marked loop at three places. Compare the number of acute triangles, their total squared area and what the areas reveal about the missing marks.",
+  "entries": [
+    {
+      "number": 501,
+      "module": "Five",
+      "page": "loop-five",
+      "area": "Extremal geometric probability",
+      "question": "Put n ≥ 3 distinct marks at integer sites on a loop of any integer circumference m ≥ n. A triple scores if cutting at its three marks gives lengths forming an acute triangle. Is the largest score over all such loops attained by five tight bunches at equal intervals, with sizes as equal as possible? More precisely, for n = 5q+r, 0 ≤ r < 5, is it 5q³ + 3rq² + uᵣq + vᵣ with u = (0,0,2,5,9) and v = (0,0,0,1,2)?",
+      "first_attempt": "Where would you mark a loop to get the most acute triangles?",
+      "refinement": "Three bunches near thirds give many nearly equilateral triangles. A pentagon allows five different choices of three bunches. Optimize their sizes and ask for a sharp bound even when the circumference can grow.",
+      "bounds": "The five-bunch construction gives 40 successes for ten marks, compared with 36 for three balanced bunches. A compression search verifies the upper bound for circumferences through 80 and at most 40 marks. Lean checks both ten-mark counts and the polynomial for equal bunches.",
+      "targets": [
+        "fiveBunches"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1009.0890"
+      ]
+    },
+    {
+      "number": 502,
+      "module": "Area",
+      "page": "loop-area",
+      "area": "Geometric inequalities",
+      "question": "A loop has 3L sites one unit apart. Put marks on 3k distinct sites, where 1 ≤ k ≤ L/2. For each triple cut the loop at the marks and give the three pieces of lengths a,b,c a score (b+c−a)(a+c−b)(a+b−c) if they form a triangle and zero otherwise. Is the maximum total k³L(L²+1−k²), achieved by runs of k consecutive marks starting at 0, L and 2L?",
+      "first_attempt": "How much area can three cuts create on average?",
+      "refinement": "Give a failed cut zero area. Squaring the area turns the problem into an integer sum, with a simple formula for the proposed extremizer.",
+      "bounds": "Up to L = 9 all the maxima agree, and the proposed arrangement is the only one up to rotation. For L = 4 and k = 2 Lean checks scores 416 for three runs and 128 for alternate marks.",
+      "targets": [
+        "threeBlocks"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1009.0890"
+      ]
+    },
+    {
+      "number": 503,
+      "module": "Avoid",
+      "page": "loop-dodge",
+      "area": "Extremal set theory",
+      "question": "On the m equally spaced sites of a loop, call a set safe if no three of its marks cut the loop into the sides of an acute triangle. For every m ≥ 5 is its maximum size floor(m/2)+1, with exactly one exception at m = 12 where the maximum is eight?",
+      "first_attempt": "How many marks can avoid all acute cuts?",
+      "refinement": "A closed semicircle always works. Test whether a scattered set can ever beat it. A repeated pattern on twelve sites prevents a uniform answer.",
+      "bounds": "An exact branching search agrees from 5 through 42. Lean checks the eight-site exception and its failure after adding a ninth site. The obstruction on an odd grid gives a general upper bound of floor(2m/3).",
+      "targets": [
+        "canHide"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1009.0890"
+      ]
+    },
+    {
+      "number": 504,
+      "module": "Missing",
+      "page": "loop-lost",
+      "area": "Inverse geometry",
+      "question": "Start with all m equally spaced sites marked on a loop, where m ≥ 9 is odd. Remove four marks. For each remaining triple, cut the loop there and record the squared area of the triangle made of the three lengths, using zero for a failed cut. Does the unordered list with multiplicities always determine the surviving marks up to rotation and reflection?",
+      "first_attempt": "Can one reconstruct a set of cuts after losing the labels on all the areas?",
+      "refinement": "Odd length rules out antipodes. Four missing sites is the last plausible case since there are two inequivalent ways of losing five sites with identical data on every odd loop from 11 onward.",
+      "bounds": "No ambiguity appeared among 101,265 patterns with four deletions across the odd sizes 9 through 79. Lean checks an eleven-site ambiguity at five deletions including its inequivalence.",
+      "targets": [
+        "recover"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0603415",
+        "https://arxiv.org/abs/1009.0890"
+      ]
+    }
+  ]
+}

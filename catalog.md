@@ -1652,3 +1652,16 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-498 | [A missing neighbor](notes/hat-erasure.md) | Hat guessing and deletion channels | 5 |
 | EE-499 | [How close is the next occupied site?](notes/shortest-wait.md) | Limited independence and discrete geometry | 10 |
 | EE-500 | [The longest walk to the next token](notes/longest-wait.md) | Limited independence and harmonic analysis | 10 |
+
+## Volume 126
+
+**Loops** · Cut a marked loop at three places. Compare the number of acute triangles, their total squared area and what the areas reveal about the missing marks.
+
+[Lean](Loops) · [Experiments](experiments/loops.py) · [Records](data/loops.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-501 | [Five bunches of marks](notes/loop-five.md) | Extremal geometric probability | 5 |
+| EE-502 | [Three equal runs](notes/loop-area.md) | Geometric inequalities | 6 |
+| EE-503 | [One grid with an extra escape](notes/loop-dodge.md) | Extremal set theory | 5 |
+| EE-504 | [Four missing marks](notes/loop-lost.md) | Inverse geometry | 5 |
