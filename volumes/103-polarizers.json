@@ -1,0 +1,74 @@
+{
+  "volume": 103,
+  "library": "Polarizers",
+  "name": "Polarizers",
+  "slug": "polarizers",
+  "area": "Mathematical optics",
+  "blurb": "A beam turns a right angle through a stack of filters. Which angles survive missing sheets?",
+  "entries": [
+    {
+      "number": 409,
+      "module": "Block",
+      "page": "polarizer-block",
+      "area": "Extremal optics",
+      "question": "Split a quarter turn into n nonnegative gaps summing to 1. A gap x transmits C(x) = cos²(πx/2) and transmissions multiply. An adversary merges any k consecutive gaps into one of their sum, where 2 ≤ k < n. Is the greatest guaranteed transmission attained by repeating a period of k gaps, the first n mod k of size a and the rest of size b, with a ≥ b, stopping at n?",
+      "first_attempt": "Does a regular spacing protect a beam from losing a consecutive strip of filters?",
+      "refinement": "Treat the remainder of the division as part of the geometry. In the proposed pattern every damaged window contains the same multiset of angles.",
+      "bounds": "For seven gaps and k = 3 the period (0.191663, 0.106253, 0.106253) approximately guarantees 0.509916. Equal spacing gives 0.498892. Lean checks the equal-window mechanism.",
+      "targets": [
+        "periodicDesign"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2409.16520"
+      ]
+    },
+    {
+      "number": 410,
+      "module": "Strays",
+      "page": "polarizer-strays",
+      "area": "Robust optimization",
+      "question": "Split a quarter turn into 5m nonnegative gaps summing to 1. An adversary removes any 2m−1 internal boundaries. Add the angles in each surviving block and multiply C(x) = cos²(πx/2) over its block angles. Does the best guaranteed product tend to C(a)², where 1/5 < a < 1/3 and C(a)² = C((1−a)/2)?",
+      "first_attempt": "How costly is it to allow missing sheets anywhere?",
+      "refinement": "Fix a loss fraction that forces a competition between one burst and two. Seek the limiting value over all initial spacings.",
+      "bounds": "The proposed limit is about 0.701516. The five equal-length zones in the note give a computable lower bound. Lean verifies the mass balance and a key five-zone implication.",
+      "targets": [
+        "twoFifths"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2409.16520"
+      ]
+    },
+    {
+      "number": 411,
+      "module": "Pair",
+      "page": "polarizer-pair",
+      "area": "Variational problems",
+      "question": "Put m ≥ 2 internal sheets at 0 ≤ x₁ ≤ ⋯ ≤ xₘ ≤ 1 in quarter turns. Exactly two survive, chosen uniformly. For survivors x ≤ y the light is C(x)C(y−x)C(1−y) with C(t) = cos²(πt/2). Do any maximizing lists x for m sheets and y for m+1 sheets strictly interlace, yᵢ < xᵢ < yᵢ₊₁ for every i?",
+      "first_attempt": "How should we spread the angles when only two sheets remain?",
+      "refinement": "Look for an order relation between optimizers of successive dimensions. Ties would already be informative.",
+      "bounds": "Local optimization gives angles near (0.30585, 0.5, 0.69415) for three sheets. They straddle the pair (1/3, 2/3). Lean checks the small objective and its reflection symmetry for a pair.",
+      "targets": [
+        "interlace"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2409.16520"
+      ]
+    },
+    {
+      "number": 412,
+      "module": "Coin",
+      "page": "polarizer-coin",
+      "area": "Asymptotic analysis",
+      "question": "Divide a quarter turn into n nonnegative gaps summing to 1. Independently erase each interior boundary with probability 1/2. Within each resulting block add the gaps to get x, then multiply cos²(πx/2) over blocks. For the maximum mean product Mₙ over all divisions and d = π/2, does n²(Mₙ−1+3d²/n) tend to 6d²+9d⁴/2?",
+      "first_attempt": "What is the price of randomly missing half the filters?",
+      "refinement": "Isolate a second term sensitive to the treatment of the two ends. An equal-spacing trial gets the leading term while missing some of the proposed correction.",
+      "bounds": "The proposed limit is approximately 42.20. Lean checks the recursion at two and three gaps and two identities for the proposed trial angles.",
+      "targets": [
+        "secondOrder"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2409.16520"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "volume": 102,
+  "library": "Ladders",
+  "name": "Ladders",
+  "slug": "ladders",
+  "area": "Spanning trees",
+  "blurb": "Move the rungs of a ladder. How do the gaps affect a uniform spanning tree, and can two different ladders give the same counts at every number of rungs used?",
+  "entries": [
+    {
+      "number": 405,
+      "module": "Ends",
+      "page": "ladder-ends",
+      "area": "Spanning tree enumeration",
+      "question": "A ladder has two parallel paths starting and ending at rungs. Consecutive rungs have gaps 1 or 2, measured in edges along each path. Write cⱼ for the number of spanning trees using exactly j rungs. Given p long gaps and q short ones, does placing ⌊p/2⌋ long gaps first, then all short gaps, then the remaining long gaps minimize every cⱼ simultaneously?",
+      "first_attempt": "Which order leaves the fewest ways to connect the ladder?",
+      "refinement": "A minimum for the sum need not explain what happens at a fixed number of rungs. Compare every coefficient separately, including those near the two extremes.",
+      "bounds": "Exhaustive search agrees for all p+q ≤ 17. With two gaps of each size, 2112 has 493 spanning trees. Lean checks its full coefficient list and three other arrangements.",
+      "targets": [
+        "endMinimum"
+      ],
+      "references": [
+        "https://rdlyons.pages.iu.edu/prbtree/book_corr.pdf"
+      ]
+    },
+    {
+      "number": 406,
+      "module": "Balanced",
+      "page": "ladder-seam",
+      "area": "Extremal graph theory",
+      "question": "A ladder has two parallel paths starting and ending at rungs. Consecutive rungs have gaps 1 or 2, measured in edges along each path. Write cⱼ for the number of spanning trees using exactly j rungs. With m ≥ 1 gaps of each length, is the total number of spanning trees maximized only by (12)^⌈m/2⌉ (21)^⌊m/2⌋ and its reversal, with powers denoting repetition?",
+      "first_attempt": "Does perfect alternation maximize the number of spanning trees?",
+      "refinement": "Force equal numbers of short and long gaps. Alternation interrupted by a central pair of long gaps keeps a short gap at both ends once m ≥ 2.",
+      "bounds": "The proposed winners are the only maximizers through m = 8. For m = 4 the winning word 12122121 has 247281 trees. Lean checks four totals.",
+      "targets": [
+        "bestSeam"
+      ],
+      "references": [
+        "https://rdlyons.pages.iu.edu/prbtree/book_corr.pdf"
+      ]
+    },
+    {
+      "number": 407,
+      "module": "Echo",
+      "page": "ladder-echo",
+      "area": "Inverse enumeration",
+      "question": "A ladder has two parallel paths starting and ending at rungs. Consecutive rungs have gaps 1 or 2, measured in edges along each path. Write cⱼ for the number of spanning trees using exactly j rungs. For k ≥ 1 and 3^k−1 gaps, is the largest number of different gap words with the same full coefficient list (cⱼ) exactly 2^k? Count reversals separately when they differ.",
+      "first_attempt": "Can the entire distribution of rung counts identify the ladder?",
+      "refinement": "A repeated block admits a hidden choice of order at a larger scale. Ask how far this ambiguity can grow at the lengths produced by iteration.",
+      "bounds": "The exact maxima at two and eight gaps are two and four. A recursive construction gives families of 8, 16 and 32 at 26, 80 and 242 gaps by direct polynomial comparison. Lean checks the eight-gap coincidence.",
+      "targets": [
+        "echoLimit"
+      ],
+      "references": [
+        "https://rdlyons.pages.iu.edu/prbtree/book_corr.pdf"
+      ]
+    },
+    {
+      "number": 408,
+      "module": "Winners",
+      "page": "ladder-weight",
+      "area": "Weighted enumeration",
+      "question": "A ladder has two parallel paths starting and ending at rungs. Consecutive rungs have gaps 1 or 2, measured in edges along each path. Write cⱼ for the number of spanning trees using exactly j rungs. For m gaps of each size, score a ladder by ∑ⱼ cⱼ zʲ. Call a coefficient list a winner if it strictly beats every different list at some real z > 0. Are there at least c·m winners for some constant c > 0 and all sufficiently large m?",
+      "first_attempt": "How often can the best ladder design change as one varies the price of a rung?",
+      "refinement": "Count coefficient lists instead of designs so that reversals and hidden coincidences do not create artificial ties. Require strict wins at positive weight.",
+      "bounds": "At m = 3 a change occurs between z = 1/10 and z = 1. Sampling rational weights certifies at least 1, 2, 2, 4, 5, 8, 7 winners at m = 2 through 8. Lean checks exact scores on each side of a change.",
+      "targets": [
+        "manyWinners"
+      ],
+      "references": [
+        "https://rdlyons.pages.iu.edu/prbtree/book_corr.pdf"
+      ]
+    }
+  ]
+}

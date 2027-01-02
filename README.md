@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**404 questions in 101 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**416 questions in 104 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Voices
+## Latest volume · Dust
 
-Give every integer site one or two voices. Everyone averages the opinions within earshot. How many camps survive, and how far can a change travel?
+Approximate a Cantor distribution with equal shares of mass. Odd group counts reveal a second scale.
 
-### [EE-401 · How many opinions survive?](notes/voice-camps.md)
+### [EE-413 · Why skip every second bin count?](notes/dust-odd.md)
 
-Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. Among all starts on n ≥ 3 sites, is the largest number of distinct opinions once movement stops ⌊(2n−1)/3⌋?
+Let X have independent fair ternary digits 0 or 2 after the point. Divide its distribution into n consecutive equal masses and replace each by its own mean. Write Aₙ for n times the mean squared error. Is Aₙ₊₂ < Aₙ for every odd n ≥ 1?
 
-### [EE-402 · Nine sites agree](notes/voice-nine.md)
+### [EE-414 · A corner at every rational?](notes/dust-corners.md)
 
-Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. For any n and any number of rounds, must each single opinion be held by people from at most nine distinct starting sites?
+For a number with independent fair ternary digits 0 or 2 after the point, let Aₙ be n times the mean squared error of using the mean in each of n consecutive equal-mass bins. For 1 < t < 2 let n be the largest odd integer at most 2ᵏt. Does 3ᵏ(Aₙ−4/119) converge as k grows to a continuous function of t differentiable exactly at irrational t?
 
-### [EE-403 · One extra listener moves the boundaries](notes/voice-ripple.md)
+### [EE-415 · Paying to stay on the dust](notes/dust-centers.md)
 
-Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. Compare a single person everywhere with the same start plus one extra person at 3. Call an adjacent pair of sites changed if its original people finish together in exactly one of the two runs. If d(n) counts changed pairs, is d(n+6) = d(n)+2 for every n ≥ 5?
+A number has independent fair ternary digits 0 or 2 after the point. Divide its law into n consecutive equal masses. Compare the least mean squared error using one representative per bin from the middle-thirds Cantor set with the error using unrestricted bin means. Is 17/9 the sharp uniform upper bound on their ratio over all n ≥ 1?
 
-### [EE-404 · The last person to stop](notes/voice-clock.md)
+### [EE-416 · A quarter turn in the residues](notes/dust-unequal.md)
 
-Start with one or two people at each integer opinion 0,…,n−1. Each round, everyone simultaneously takes the mean of all opinions within distance one of their own, counting people separately and including themselves. Choose each initial multiplicity independently by a fair coin. Let T be the number of rounds until the first stationary configuration. Is there a real c > 0 such that E[T] − c log n stays bounded as n grows, using natural logarithms?
+Start with a unit mass interval. At every depth j split every interval into a left third and the remaining two thirds. At each new cut u put a jump of height 3⁻ʲ. Through depth d let D(n) be the sum of 9⁻ʲ{nu}(1−{nu}) over those cuts, where braces mean fractional part. Among 1 ≤ n < 3ᵈ coprime to 3, are the minimizers precisely 4n ≡ ±1 and the maximizers precisely 2n ≡ ±1 modulo 3ᵈ for every d ≥ 1?
 
 ### Revisiting an earlier question
 
@@ -135,6 +135,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [99. Silence](catalog.md#volume-99) | Epistemic logic | [EE-393 to EE-396](data/silence.jsonl) |
 | [100. Confluence](catalog.md#volume-100) | Problems across fields | [EE-397 to EE-400](data/confluence.jsonl) |
 | [101. Voices](catalog.md#volume-101) | Opinion dynamics | [EE-401 to EE-404](data/voices.jsonl) |
+| [102. Ladders](catalog.md#volume-102) | Spanning trees | [EE-405 to EE-408](data/ladders.jsonl) |
+| [103. Polarizers](catalog.md#volume-103) | Mathematical optics | [EE-409 to EE-412](data/polarizers.jsonl) |
+| [104. Dust](catalog.md#volume-104) | Fractal approximation | [EE-413 to EE-416](data/dust.jsonl) |
 
 ## Original interactive volumes
 
@@ -380,7 +383,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1783 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1837 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -398,7 +401,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 101 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 104 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

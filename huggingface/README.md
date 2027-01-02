@@ -135,11 +135,14 @@ configs:
           - data/silence.jsonl
           - data/confluence.jsonl
           - data/voices.jsonl
+          - data/ladders.jsonl
+          - data/polarizers.jsonl
+          - data/dust.jsonl
 ---
 
 # Erdős Elsewhere
 
-404 AI-assisted mathematical research questions in 101 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+416 AI-assisted mathematical research questions in 104 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -252,6 +255,9 @@ The [EE-400 note](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/on
 | [99. Silence](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-99) | Epistemic logic | [EE-393](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-longest.md) · [EE-394](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-fastest.md) · [EE-395](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-fragile.md) · [EE-396](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/silence-instant.md) |
 | [100. Confluence](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-100) | Problems across fields | [EE-397](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stacked-petals.md) · [EE-398](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/particle-questions.md) · [EE-399](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/branching-habitats.md) · [EE-400](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/one-cut-on-the-circle.md) |
 | [101. Voices](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-101) | Opinion dynamics | [EE-401](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/voice-camps.md) · [EE-402](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/voice-nine.md) · [EE-403](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/voice-ripple.md) · [EE-404](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/voice-clock.md) |
+| [102. Ladders](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-102) | Spanning trees | [EE-405](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ladder-ends.md) · [EE-406](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ladder-seam.md) · [EE-407](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ladder-echo.md) · [EE-408](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/ladder-weight.md) |
+| [103. Polarizers](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-103) | Mathematical optics | [EE-409](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/polarizer-block.md) · [EE-410](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/polarizer-strays.md) · [EE-411](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/polarizer-pair.md) · [EE-412](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/polarizer-coin.md) |
+| [104. Dust](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-104) | Fractal approximation | [EE-413](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/dust-odd.md) · [EE-414](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/dust-corners.md) · [EE-415](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/dust-centers.md) · [EE-416](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/dust-unequal.md) |
 
 ## Load a question
 
@@ -263,7 +269,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 404 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 416 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -277,6 +283,6 @@ The single public split contains 404 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 404 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1783 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 416 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1837 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

@@ -1333,3 +1333,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-402 | [Nine sites agree](notes/voice-nine.md) | Nonlinear dynamics | 4 |
 | EE-403 | [One extra listener moves the boundaries](notes/voice-ripple.md) | Sensitivity of consensus | 4 |
 | EE-404 | [The last person to stop](notes/voice-clock.md) | Random dynamical systems | 4 |
+
+## Volume 102
+
+**Ladders** · Move the rungs of a ladder. How do the gaps affect a uniform spanning tree, and can two different ladders give the same counts at every number of rungs used?
+
+[Lean](Ladders) · [Experiments](experiments/ladders.py) · [Records](data/ladders.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-405 | [Put the long gaps at the ends](notes/ladder-ends.md) | Spanning tree enumeration | 4 |
+| EE-406 | [A pair of long gaps in the middle](notes/ladder-seam.md) | Extremal graph theory | 4 |
+| EE-407 | [How many ladders sound alike?](notes/ladder-echo.md) | Inverse enumeration | 5 |
+| EE-408 | [When using rungs becomes expensive](notes/ladder-weight.md) | Weighted enumeration | 5 |
+
+## Volume 103
+
+**Polarizers** · A beam turns a right angle through a stack of filters. Which angles survive missing sheets?
+
+[Lean](Polarizers) · [Experiments](experiments/polarizers.py) · [Records](data/polarizers.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-409 | [A strip falls out](notes/polarizer-block.md) | Extremal optics | 5 |
+| EE-410 | [One long gap or two short ones?](notes/polarizer-strays.md) | Robust optimization | 4 |
+| EE-411 | [Where does the next sheet go?](notes/polarizer-pair.md) | Variational problems | 5 |
+| EE-412 | [The price of a fair coin](notes/polarizer-coin.md) | Asymptotic analysis | 4 |
+
+## Volume 104
+
+**Dust** · Approximate a Cantor distribution with equal shares of mass. Odd group counts reveal a second scale.
+
+[Lean](Dust) · [Experiments](experiments/dust.py) · [Records](data/dust.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-413 | [Why skip every second bin count?](notes/dust-odd.md) | Fractal approximation | 4 |
+| EE-414 | [A corner at every rational?](notes/dust-corners.md) | Real analysis | 4 |
+| EE-415 | [Paying to stay on the dust](notes/dust-centers.md) | Constrained approximation | 5 |
+| EE-416 | [A quarter turn in the residues](notes/dust-unequal.md) | Self-similar measures | 5 |

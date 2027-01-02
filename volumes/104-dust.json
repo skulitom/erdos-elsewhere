@@ -1,0 +1,77 @@
+{
+  "volume": 104,
+  "library": "Dust",
+  "name": "Dust",
+  "slug": "dust",
+  "area": "Fractal approximation",
+  "blurb": "Approximate a Cantor distribution with equal shares of mass. Odd group counts reveal a second scale.",
+  "entries": [
+    {
+      "number": 413,
+      "module": "Odd",
+      "page": "dust-odd",
+      "area": "Fractal approximation",
+      "question": "Let X have independent fair ternary digits 0 or 2 after the point. Divide its distribution into n consecutive equal masses and replace each by its own mean. Write Aₙ for n times the mean squared error. Is Aₙ₊₂ < Aₙ for every odd n ≥ 1?",
+      "first_attempt": "Does using more equally weighted centers always improve the approximation?",
+      "refinement": "Even counts align with a large gap and behave very differently. Compare just odd counts and include the factor n, which makes strict improvement harder.",
+      "bounds": "A₁ = 1/8, A₂ = 1/36, A₃ = 11/200. The experiment compares successive odd values exactly. Lean verifies A₁ and A₃ from the integral equations.",
+      "targets": [
+        "oddDescent"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0021904519300280",
+        "https://arxiv.org/abs/1606.04134"
+      ]
+    },
+    {
+      "number": 414,
+      "module": "Corners",
+      "page": "dust-corners",
+      "area": "Real analysis",
+      "question": "For a number with independent fair ternary digits 0 or 2 after the point, let Aₙ be n times the mean squared error of using the mean in each of n consecutive equal-mass bins. For 1 < t < 2 let n be the largest odd integer at most 2ᵏt. Does 3ᵏ(Aₙ−4/119) converge as k grows to a continuous function of t differentiable exactly at irrational t?",
+      "first_attempt": "What survives after the leading term is removed from the odd-bin error?",
+      "refinement": "Look inside a single octave of bin counts. Ask for the exact exceptional set of the limiting curve, without assuming differentiability passes through the limit.",
+      "bounds": "The diagonal jump contribution is 4/119. The script samples the correction at several scales. Lean checks the series constant and the slope change in a single interaction.",
+      "targets": [
+        "rationalCorners"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0021904519300280",
+        "https://arxiv.org/abs/1606.04134"
+      ]
+    },
+    {
+      "number": 415,
+      "module": "Centers",
+      "page": "dust-centers",
+      "area": "Constrained approximation",
+      "question": "A number has independent fair ternary digits 0 or 2 after the point. Divide its law into n consecutive equal masses. Compare the least mean squared error using one representative per bin from the middle-thirds Cantor set with the error using unrestricted bin means. Is 17/9 the sharp uniform upper bound on their ratio over all n ≥ 1?",
+      "first_attempt": "How much can an empty interval cost if it is forbidden to place a center there?",
+      "refinement": "Keep the partition fixed and constrain only the representatives. Optimizing both the weights and the centers would be a different question.",
+      "bounds": "At n = 1 the ratio is 11/9. At n = 257 it is approximately 1.88802. Lean verifies the first gap obstruction and its cost at one bin.",
+      "targets": [
+        "sharpPenalty"
+      ],
+      "references": [
+        "https://www.sciencedirect.com/science/article/pii/S0021904519300280",
+        "https://arxiv.org/abs/1606.04134"
+      ]
+    },
+    {
+      "number": 416,
+      "module": "Unequal",
+      "page": "dust-unequal",
+      "area": "Self-similar measures",
+      "question": "Start with a unit mass interval. At every depth j split every interval into a left third and the remaining two thirds. At each new cut u put a jump of height 3⁻ʲ. Through depth d let D(n) be the sum of 9⁻ʲ{nu}(1−{nu}) over those cuts, where braces mean fractional part. Among 1 ≤ n < 3ᵈ coprime to 3, are the minimizers precisely 4n ≡ ±1 and the maximizers precisely 2n ≡ ±1 modulo 3ᵈ for every d ≥ 1?",
+      "first_attempt": "What changes when the two branches have different masses?",
+      "refinement": "Isolate the diagonal terms of the quantization cost. Discard the multiples of three that land on whole levels of cuts.",
+      "bounds": "The exact extrema agree through depth eight in the extended experiment. Lean checks the first reversal of preference at depth two and invariance of one summand under reflection of its residue.",
+      "targets": [
+        "extremePhases"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1512.00379"
+      ]
+    }
+  ]
+}
