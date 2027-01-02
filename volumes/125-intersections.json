@@ -1,0 +1,79 @@
+{
+  "volume": 125,
+  "library": "Intersections",
+  "name": "Intersections",
+  "slug": "intersections",
+  "area": "Problems across fields",
+  "blurb": "Balance a calendar of room choices, erase a neighbor’s hat and compare the shortest and longest waits on a circle.",
+  "entries": [
+    {
+      "number": 497,
+      "module": "Rooms",
+      "page": "rent-halves",
+      "area": "Rent division and Latin squares",
+      "question": "There are 2h roommates. Person i gets room i and ranks all the other rooms from 1 to 2h−1 without ties. At each rank every room must appear exactly once across the lists. Count the nonnegative integer rent vectors with minimum zero such that pᵢ−pⱼ never exceeds the rank of room j for i, for i ≠ j. For h ≥ 2, must every ranking profile maximizing this count admit a split into two groups of size h, with each person's first h−1 choices all in their own group?",
+      "first_attempt": "If every room is equally popular at every rank, can the roommates keep many ways to set the rents?",
+      "refinement": "Regard a rank as a day of a calendar of permutations. Look for two groups that meet only after the first h−1 days, and ask whether every maximizer has to take this form.",
+      "bounds": "At four and six rooms the maxima are 37 and 538. The best profiles without the split give 35 and 516. Lean verifies counts and the distinction between two explicit four-room calendars.",
+      "targets": [
+        "earlyGroups"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1807.04163",
+        "https://arxiv.org/abs/2011.02752"
+      ]
+    },
+    {
+      "number": 498,
+      "module": "Hats",
+      "page": "hat-erasure",
+      "area": "Hat guessing and deletion channels",
+      "question": "For every d ≥ 1, does some finite radius r ≥ d admit the following guarantee on every binary hat ring of size at least 2r+1? Each player sees the r hats on either side in clockwise order, omitting their own. An adversary deletes exactly d entries separately from each view and closes the gaps without marking them. All players simultaneously apply one fixed deterministic rule to their surviving strings. At least one player must guess their own hat correctly, for every coloring and every choice of deletions.",
+      "first_attempt": "Can an adversary who hides one visible bit defeat everyone?",
+      "refinement": "One deletion has a sharp threshold at radius five. Let the adversary hide any fixed number of neighbors and ask whether some larger viewing radius always suffices.",
+      "bounds": "For one deletion, a radius-five rule protects at least one position in every 21 consecutive positions. Lean checks the 2,048 window inequalities and the run bound. No radius below 5, 10, 15 or 20 works for one, two, three or four deletions respectively, by finite conflicts on periods through ten.",
+      "targets": [
+        "missingNeighbors"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1812.09752",
+        "https://arxiv.org/abs/2202.03024"
+      ]
+    },
+    {
+      "number": 499,
+      "module": "Near",
+      "page": "shortest-wait",
+      "area": "Limited independence and discrete geometry",
+      "question": "Place m−1 labelled tokens on a circle of m sites. Each location is uniform and every set of at most three labels has independent locations. From an independent uniform site walk clockwise to the first occupied site, taking zero steps if already there. For m ≥ 12, is the minimum expected number of steps equal to 1/3 + 3/(2m) − 29/(6m²) + 5/m³ exactly when m is not congruent to 3 modulo 6?",
+      "first_attempt": "How little walking can a visitor expect when the tokens pass independence tests?",
+      "refinement": "Pairwise independence allows a mean wait tending to zero. Ask for the exact price of adding the third moment. Equality in a local inequality suggests an arithmetic obstruction.",
+      "bounds": "The note gives the lower bound, the obstruction for m ≡ 3 modulo 6 and a pairwise comparison. Rational certificates settle all remaining sizes from 12 through 30. Lean proves the local inequality and arithmetic steps. The passage from these facts to the general bounds is an informal argument.",
+      "targets": [
+        "shortestWait"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2006.00516",
+        "https://arxiv.org/abs/1807.04910"
+      ]
+    },
+    {
+      "number": 500,
+      "module": "Far",
+      "page": "longest-wait",
+      "area": "Limited independence and harmonic analysis",
+      "question": "Place m−1 labelled tokens on a circle of m ≥ 3 sites. Each location is uniform and every pair is independent. Start at an independent uniform site and walk clockwise until reaching an occupied site, taking zero steps if already there. Let Mₘ be the largest expected number of steps over all such laws. Does Mₘ − (4/π²) log m tend to a finite real limit, with natural logarithms?",
+      "first_attempt": "When pairs look independent, how long can a visitor wait for the next occupied site?",
+      "refinement": "Score all empty stretches by what a random visitor experiences. A semicircle on each stretch gives an upper bound. A construction using the same semicircle at many scales suggests asking about the error after the leading term.",
+      "bounds": "Lean proves the exact five-site optimum 17/25 and two block identities. Rational certificates cover m = 3 through 14. The note gives an informal argument for Mₘ ∼ (4/π²) log m with a bounded additive error on the upper side. The lower argument does not control the error to constant order.",
+      "targets": [
+        "longestWait"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1103.3387",
+        "https://arxiv.org/abs/1209.6104",
+        "https://arxiv.org/abs/2006.00516"
+      ]
+    }
+  ]
+}

@@ -52,6 +52,8 @@ svg{display:block;width:100%}
 #drawing button:hover{background:#3257b6}
 #drawing strong{text-align:center;text-wrap:balance;line-height:1.2}
 #scene{display:grid;place-items:center}
+#scene [data-start]{cursor:pointer;outline:none}
+#scene [data-start]:focus-visible .rim,#scene [data-start]:hover .rim{stroke:white;stroke-width:3}
 #slide{margin:10px 7% 19px;width:86%;accent-color:var(--gold);cursor:pointer;display:block}
 figcaption{font-size:15px;color:var(--gray);margin:12px 3px}
 details{border-top:1px solid var(--line)}
@@ -180,6 +182,38 @@ function grid(g,cx,span){
 }
 
 function scene([type,a,b,c,d]){
+  if(type==="wait"){
+    const n=a.length,sites=range(n),r=n>9?18:26;
+    const pos=i=>[156+112*Math.sin(2*Math.PI*i/n),158-112*Math.cos(2*Math.PI*i/n)];
+    const waits=sites.map(i=>sites.find(j=>a[(i+j)%n]>0)),steps=waits[b];
+    const total=waits.reduce((x,y)=>x+y,0),bins=range(1+Math.max(...waits));
+    const counts=bins.map(t=>waits.filter(u=>u===t).length);
+    let s='<circle cx="156" cy="158" r="112" stroke="'+faint+'" stroke-width="4" fill="none"/>';
+    for(let k=0;k<steps;k++){
+      const i=b+k,theta=2*Math.PI*(i+.5)/n;
+      const [x,y]=pos(i+.5),[x0,y0]=pos(i),[x1,y1]=pos(i+1);
+      s+='<path d="M'+x0+' '+y0+' A112 112 0 0 1 '+x1+' '+y1+'" stroke="'+yellow+'" fill="none" stroke-width="5"/>';
+      for(const sign of [-1,1])s+=line(x+5*Math.cos(theta),y+5*Math.sin(theta),x-5*Math.cos(theta)-sign*7*Math.sin(theta),y-5*Math.sin(theta)+sign*7*Math.cos(theta),yellow,4);
+    }
+    for(const i of sites){
+      const [x,y]=pos(i),chosen=i===b;
+      const label="Site "+(i+1)+", "+a[i]+" token"+(a[i]===1?"":"s")+", "+waits[i]+" step"+(waits[i]===1?"":"s");
+      s+='<g data-start="'+i+'" tabindex="'+(chosen?0:-1)+'" role="radio" aria-checked="'+chosen+'" aria-label="'+label+'">';
+      s+='<circle class="rim" cx="'+x+'" cy="'+y+'" r="'+(r+6)+'" fill="'+(chosen?yellow:dark)+'"/>';
+      s+=dot(x,y,r+1,a[i]?teal:faint)+dot(x,y,r-1.5,a[i]?teal:dark);
+      s+=txt(x,y+r*.36,a[i],r*1.08,a[i]?dark:ivory)+'</g>';
+    }
+    s+=txt(156,162,steps,55,yellow)+txt(156,190,steps===1?"step":"steps",21);
+    s+=txt(396,48,"All starts",23)+line(320,62,472,62,faint,1.5);
+    const spacing=Math.min(33,130/bins.length),top=143-(bins.length-1)*spacing/2;
+    for(const j of bins){
+      const y=top+j*spacing,col=j===steps?yellow:teal;
+      s+=txt(320,y+6,j,17,col)+rect(337,y-6,104*counts[j]/Math.max(...counts),12,col,4);
+      s+=txt(465,y+6,counts[j],17,col);
+    }
+    s+=line(320,224,472,224,faint,1.5)+txt(396,254,"Mean "+total+"/"+n,21);
+    return s+txt(396,287,"Pick a site",18,yellow);
+  }
   if(type==="tracks"){
     const series=a.map(row=>row.map(([x,v])=>[x+b*v,v]).sort((p,q)=>p[0]-q[0]));
     const xs=series.flat().map(p=>p[0]),lo=Math.min(...xs),hi=Math.max(...xs);
@@ -506,12 +540,32 @@ function display(r){
     if(box.top<bounds.top||box.bottom>bounds.bottom)nav.scrollTop+=box.top-bounds.top-75;
   }
 }
-function draw(i){
+function draw(i,start){
   const [label,spec,caption]=selected.frames[i];
   $("slide").value=i;set("label",label);set("caption",caption);
-  $("scene").innerHTML='<svg viewBox="0 0 500 316" role="img" aria-label="'+esc(label+". "+caption)+'">'+scene(spec)+'</svg>';
+  const interactive=spec[0]==="wait";
+  const frame=interactive && start!==undefined?[spec[0],spec[1],start]:spec;
+  const role=interactive?"radiogroup":"img";
+  $("scene").innerHTML='<svg viewBox="0 0 500 316" role="'+role+'" aria-label="'+esc(label+". "+caption)+'">'+scene(frame)+'</svg>';
   $("back").disabled=i===0;$("forward").disabled=i+1===selected.frames.length;
 }
+function chooseStart(event){
+  const node=event.target.closest("[data-start]");
+  if(!node)return;
+  const count=$("scene").querySelectorAll("[data-start]").length;
+  let n=Number(node.dataset.start);
+  if(event.type==="keydown"){
+    if(["ArrowRight","ArrowDown"].includes(event.key))n=(n+1)%count;
+    else if(["ArrowLeft","ArrowUp"].includes(event.key))n=(n+count-1)%count;
+    else if(event.key==="Home")n=0;
+    else if(event.key==="End")n=count-1;
+    else if(!["Enter"," "].includes(event.key))return;
+    event.preventDefault();
+  }
+  draw(+$("slide").value,n);
+  $("scene").querySelector('[data-start="'+n+'"]').focus({preventScroll:true});
+}
+$("scene").onclick=$("scene").onkeydown=chooseStart;
 function go(r){
   if(!r)return;
   if(r!==selected)history.pushState(null,"","#"+r.id);

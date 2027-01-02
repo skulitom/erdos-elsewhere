@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**496 questions in 124 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**500 questions in 125 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Snapshots
+## Latest volume · Intersections
 
-An unlabeled camera sees particles traveling at constant speeds. How many pictures can two different assignments share?
+Balance a calendar of room choices, erase a neighbor’s hat and compare the shortest and longest waits on a circle.
 
-### [EE-493 · A fifth picture for free](notes/snapshot-bonus.md)
+### [EE-497 · The first half of the list](notes/rent-halves.md)
 
-Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. If n = 6 and there are clean matches at four distinct integer times, must the position multisets also agree at some other rational time?
+There are 2h roommates. Person i gets room i and ranks all the other rooms from 1 to 2h−1 without ties. At each rank every room must appear exactly once across the lists. Count the nonnegative integer rent vectors with minimum zero such that pᵢ−pⱼ never exceeds the rank of room j for i, for i ≠ j. For h ≥ 2, must every ranking profile maximizing this count admit a split into two groups of size h, with each person's first h−1 choices all in their own group?
 
-### [EE-494 · Five clean frames](notes/snapshot-five.md)
+### [EE-498 · A missing neighbor](notes/hat-erasure.md)
 
-Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. If n ≥ 1 and times 0,1,2,3,4 are all clean matches, must n ≥ 12?
+For every d ≥ 1, does some finite radius r ≥ d admit the following guarantee on every binary hat ring of size at least 2r+1? Each player sees the r hats on either side in clockwise order, omitting their own. An adversary deletes exactly d entries separately from each view and closes the gaps without marking them. All players simultaneously apply one fixed deterministic rule to their surviving strings. At least one player must guess their own hat correctly, for every coloring and every choice of deletions.
 
-### [EE-495 · A polynomial cast](notes/snapshot-growth.md)
+### [EE-499 · How close is the next occupied site?](notes/shortest-wait.md)
 
-Two disjoint lists of n trajectories x+vt have integer starts and velocities, with the same n distinct velocities in each list. A clean match at time t means the two position multisets agree and have no repeated value. Is there an absolute positive integer C such that for every k ≥ 2 some 1 ≤ n ≤ k^C permits clean matches at all times 0,…,k−1?
+Place m−1 labelled tokens on a circle of m sites. Each location is uniform and every set of at most three labels has independent locations. From an independent uniform site walk clockwise to the first occupied site, taking zero steps if already there. For m ≥ 12, is the minimum expected number of steps equal to 1/3 + 3/(2m) − 29/(6m²) + 5/m³ exactly when m is not congruent to 3 modulo 6?
 
-### [EE-496 · Move every start one step](notes/snapshot-unit.md)
+### [EE-500 · The longest walk to the next token](notes/longest-wait.md)
 
-For each velocity v = 0,…,n−1 choose two integer starts xᵥ and yᵥ with |xᵥ−yᵥ| = 1. Within each list the starts are distinct. If the position multisets {xᵥ+tv} and {yᵥ+tv} agree at all integer times t = 0,…,k−1, allowing collisions after time zero, must n ≥ 2^k for all n,k ≥ 1?
+Place m−1 labelled tokens on a circle of m ≥ 3 sites. Each location is uniform and every pair is independent. Start at an independent uniform site and walk clockwise until reaching an occupied site, taking zero steps if already there. Let Mₘ be the largest expected number of steps over all such laws. Does Mₘ − (4/π²) log m tend to a finite real limit, with natural logarithms?
 
 ### Revisiting an earlier question
 
@@ -158,6 +158,7 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [122. Contours](catalog.md#volume-122) | Combinatorial patchworking | [EE-485 to EE-488](data/contours.jsonl) |
 | [123. Rounds](catalog.md#volume-123) | Finite model theory | [EE-489 to EE-492](data/rounds.jsonl) |
 | [124. Snapshots](catalog.md#volume-124) | Dynamic tomography | [EE-493 to EE-496](data/snapshots.jsonl) |
+| [125. Intersections](catalog.md#volume-125) | Problems across fields | [EE-497 to EE-500](data/intersections.jsonl) |
 
 ## Original interactive volumes
 
@@ -403,7 +404,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2191 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2220 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -421,7 +422,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 124 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 125 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

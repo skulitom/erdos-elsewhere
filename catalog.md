@@ -4,7 +4,7 @@ Open a title for the worked note. The last column counts the supporting results 
 
 ## Reading paths
 
-- **One empty site on the circle** — [EE-001 · The longest empty arc](notes/empty-arc.md) → [EE-100 · One empty arc, revisited](notes/one-empty-arc.md) → [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-200 · The last empty space](notes/last-empty-space.md) → [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md) → [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md)
+- **One empty site on the circle** — [EE-001 · The longest empty arc](notes/empty-arc.md) → [EE-100 · One empty arc, revisited](notes/one-empty-arc.md) → [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-200 · The last empty space](notes/last-empty-space.md) → [EE-300 · One last hole on the ring](notes/one-hole-on-the-ring.md) → [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md) → [EE-499 · How close is the next occupied site?](notes/shortest-wait.md) → [EE-500 · The longest walk to the next token](notes/longest-wait.md)
 - **Rankings and fair trades** — [EE-161 · How many ways to share?](notes/counting-baskets.md) → [EE-181 · A card left waiting](notes/waiting-to-swap.md) → [EE-197 · One edit, two trades](notes/repair-a-ranking.md)
 - **Finding a moving target** — [EE-165 · Everyone meets on camera](notes/runners-on-time.md) → [EE-173 · A chance to rest](notes/resting-firefly.md) → [EE-198 · One flash per tick](notes/flash-on-a-loop.md)
 - **What can one measurement tell you?** — [EE-132 · Different ways to succeed](notes/hidden-routes.md) → [EE-169 · Three strings, one spectrum](notes/three-strings.md) → [EE-185 · One break, one reading](notes/one-broken-wire.md) → [EE-199 · Listen to the copper](notes/copper-and-switches.md)
@@ -20,6 +20,13 @@ Open a title for the worked note. The last column counts the supporting results 
 - **Choosing the next question** — [EE-309 · The least visited square](notes/quiet-square.md) → [EE-349 · The value of leaving a branch unfinished](notes/probe-detour.md) → [EE-352 · A first query with influence](notes/probe-pivot.md) → [EE-393 · Eleven rounds of uncertainty](notes/silence-longest.md) → [EE-398 · How much is the freedom to change your mind worth?](notes/particle-questions.md)
 - **When location affects survival** — [EE-337 · A single attracting region](notes/single-drift.md) → [EE-365 · A logarithm from reversing the generations](notes/branch-correction.md) → [EE-368 · Randomizing the environment](notes/branch-shuffle.md) → [EE-399 · Two neighborhoods or a checkerboard?](notes/branching-habitats.md)
 - **Queues and the shape of a walk** — [EE-101 · Who pays for the traffic?](notes/parking-tail.md) → [EE-323 · How costly is the largest spread first?](notes/late-overrun.md) → [EE-377 · Random lanes and the spread of delay](notes/ramp-variance.md) → [EE-380 · How many ramps actually carry traffic?](notes/ramp-corners.md) → [EE-400 · One cut on the circle](notes/one-cut-on-the-circle.md)
+- **Motion seen in snapshots** — [EE-165 · Everyone meets on camera](notes/runners-on-time.md) → [EE-166 · The fewest visible dots](notes/crowded-photographs.md) → [EE-493 · A fifth picture for free](notes/snapshot-bonus.md) → [EE-494 · Five clean frames](notes/snapshot-five.md) → [EE-496 · Move every start one step](notes/snapshot-unit.md)
+- **Who gets which room on which day?** — [EE-421 · Everyone has the same backup list](notes/rent-common.md) → [EE-423 · A rent for every remainder](notes/rent-balance.md) → [EE-481 · Never a full meeting late](notes/calendar-three.md) → [EE-483 · The price of banning a sixth pattern](notes/calendar-variety.md) → [EE-497 · The first half of the list](notes/rent-halves.md)
+- **Guessing a hidden letter** — [EE-437 · How many can one rule save?](notes/hat-fraction.md) → [EE-440 · How long can failure hide?](notes/hat-period.md) → [EE-457 · Breaking up the alternation](notes/trace-double.md) → [EE-498 · A missing neighbor](notes/hat-erasure.md)
+- **Indistinguishable words** — [EE-457 · Breaking up the alternation](notes/trace-double.md) → [EE-459 · More collisions than counting predicts?](notes/trace-all.md) → [EE-489 · The shortest indistinguishable pair](notes/round-twins.md) → [EE-490 · No long runs to count](notes/round-short.md) → [EE-492 · One frame for every word](notes/round-hidden.md)
+- **Empty regions and travel distance** — [EE-433 · A little below the ceiling](notes/stop-slack.md) → [EE-436 · When every mile gets a stop](notes/stop-grid.md) → [EE-445 · Fibonacci steps on a grid](notes/rook-step.md) → [EE-448 · Three shadows of one placement](notes/rook-triple.md) → [EE-499 · How close is the next occupied site?](notes/shortest-wait.md) → [EE-500 · The longest walk to the next token](notes/longest-wait.md)
+- **Removing cells without breaking connections** — [EE-453 · One color of cavities](notes/cavity-color.md) → [EE-455 · One more cube breaks away](notes/cavity-damage.md) → [EE-456 · Stitching layers together](notes/cavity-wrap.md) → [EE-485 · Three widths of a patch](notes/contour-strips.md) → [EE-487 · How cheaply can a picture be changed?](notes/contour-bound.md)
+- **Means and approximation on a line** — [EE-401 · How many opinions survive?](notes/voice-camps.md) → [EE-413 · Why skip every second bin count?](notes/dust-odd.md) → [EE-415 · Paying to stay on the dust](notes/dust-centers.md) → [EE-473 · A grid with two middle points](notes/projection-parity.md) → [EE-475 · How many readings are indispensable?](notes/projection-support.md)
 
 ## Volume 1
 
@@ -1632,3 +1639,16 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-494 | [Five clean frames](notes/snapshot-five.md) | Discrete tomography | 4 |
 | EE-495 | [A polynomial cast](notes/snapshot-growth.md) | Extremal geometry | 4 |
 | EE-496 | [Move every start one step](notes/snapshot-unit.md) | Additive combinatorics | 5 |
+
+## Volume 125
+
+**Intersections** · Balance a calendar of room choices, erase a neighbor’s hat and compare the shortest and longest waits on a circle.
+
+[Lean](Intersections) · [Experiments](experiments/intersections.py) · [Records](data/intersections.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-497 | [The first half of the list](notes/rent-halves.md) | Rent division and Latin squares | 4 |
+| EE-498 | [A missing neighbor](notes/hat-erasure.md) | Hat guessing and deletion channels | 5 |
+| EE-499 | [How close is the next occupied site?](notes/shortest-wait.md) | Limited independence and discrete geometry | 10 |
+| EE-500 | [The longest walk to the next token](notes/longest-wait.md) | Limited independence and harmonic analysis | 10 |
