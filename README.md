@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**528 questions in 132 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**540 questions in 135 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Splines
+## Latest volume · Minuses
 
-A smooth curve must pass through noisy readings. Where does it amplify the errors most, and how should the readings be spaced?
+Hide every positive entry. How many matrices have the same minus signs, and which marks could you erase?
 
-### [EE-525 · Where to leave the longest gap](notes/spline-gap.md)
+### [EE-537 · What fails at order four?](notes/minus-minors.md)
 
-A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Take n ≥ 4 successive gaps with lengths in [1,R], R ≥ 1, and knot values in [−1,1]. Is the largest possible absolute spline value at any gap midpoint attained at the midpoint of a central gap of length R with all other gaps one?
+In an n by n matrix with entries 0, 1 and −1, suppose the nonzero entries in every row and column alternate, starting and ending with 1. Let F(i,k) count such matrices with their top 1 in column i (from 0) and exactly k minus signs. For n ≥ 1, keep rows 0 ≤ i < n/2 of this array and columns k ≥ 0 in increasing order. Are all its minors of orders two and three nonnegative?
 
-### [EE-526 · The gap moves to the edge](notes/spline-noise.md)
+### [EE-538 · The fewest ways to fill in the pluses](notes/minus-few.md)
 
-A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Give its knots independent centered readings of variance one. Among n ≥ 5 unit gaps, stretch one to a length R ≥ 1. Consider the variance halfway along the stretched gap. Is there a threshold 2 < t < 5 depending on n such that a central placement maximizes it for R ≤ t and an end placement for R ≥ t, with their variances equal only at t?
+In an n by n matrix with entries 0, 1 and −1, require the nonzero entries in each row and column to alternate, beginning and ending with 1. Prescribe exactly k negative cells, with 2 ≤ k ≤ n−2. Among prescriptions admitting a completion, is the fewest possible number of completions (m²+m+1)m! for m = n−k−2?
 
-### [EE-527 · Put the shortest steps together](notes/spline-slope.md)
+### [EE-539 · Which minus signs must stay?](notes/minus-erase.md)
 
-A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Given a multiset of n ≥ 2 positive real gaps, permute them and prescribe knot values in [−1,1]. Is the largest possible absolute derivative at any knot attained at the left endpoint with the gaps in nondecreasing order?
+In an n by n matrix with entries 0, 1 and −1, the nonzero entries of each row and column alternate, beginning and ending with 1. Retain only the set S of negative cells. Say a mark x in S is erasable if another such matrix has negative set exactly S without x. If b marks are erasable and t > 0 are not, must b ≥ 2 and 8t ≤ (b−2)²+4?
 
-### [EE-528 · Making every midpoint equally risky](notes/spline-level.md)
+### [EE-540 · Where to put two minus signs](notes/minus-center.md)
 
-A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. For each gap take the largest absolute midpoint value over knot readings in [−1,1], optimizing the readings separately at each midpoint. Among positive meshes of n ≥ 2 gaps with first gap one, is there a unique minimizer of the largest of these n values, and are all n values equal there?
+In an n by n matrix with entries 0, 1 and −1, the nonzero entries in each row and column alternate, beginning and ending with 1. For n ≥ 4 put j = floor(n/2) and use indices from 0. Among all choices for the exact set of two negative cells, is a positive maximum number of completions always attained at (j−1,j) and (j,j−1)?
 
 ### Revisiting an earlier question
 
@@ -166,6 +166,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [130. Seams](catalog.md#volume-130) | Square-tiled surfaces | [EE-517 to EE-520](data/seams.jsonl) |
 | [131. Tosses](catalog.md#volume-131) | Exact simulation | [EE-521 to EE-524](data/tosses.jsonl) |
 | [132. Splines](catalog.md#volume-132) | Cubic interpolation | [EE-525 to EE-528](data/splines.jsonl) |
+| [133. Tablesums](catalog.md#volume-133) | Algebraic statistics | [EE-529 to EE-532](data/tablesums.jsonl) |
+| [134. Skyline](catalog.md#volume-134) | Terrain visibility | [EE-533 to EE-536](data/skyline.jsonl) |
+| [135. Minuses](catalog.md#volume-135) | Alternating sign matrices | [EE-537 to EE-540](data/minuses.jsonl) |
 
 ## Original interactive volumes
 
@@ -411,7 +414,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2353 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2408 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -429,7 +432,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 132 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 135 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

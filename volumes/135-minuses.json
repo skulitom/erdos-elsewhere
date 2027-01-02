@@ -1,0 +1,75 @@
+{
+  "volume": 135,
+  "library": "Minuses",
+  "name": "Minuses",
+  "slug": "minuses",
+  "area": "Alternating sign matrices",
+  "blurb": "Hide every positive entry. How many matrices have the same minus signs, and which marks could you erase?",
+  "entries": [
+    {
+      "number": 537,
+      "module": "Minors",
+      "page": "minus-minors",
+      "area": "Refined enumeration",
+      "question": "In an n by n matrix with entries 0, 1 and −1, suppose the nonzero entries in every row and column alternate, starting and ending with 1. Let F(i,k) count such matrices with their top 1 in column i (from 0) and exactly k minus signs. For n ≥ 1, keep rows 0 ≤ i < n/2 of this array and columns k ≥ 0 in increasing order. Are all its minors of orders two and three nonnegative?",
+      "first_attempt": "Is the half-array totally nonnegative?",
+      "refinement": "A negative determinant of order four occurs already at n = 8. Ask for the two smaller nontrivial orders.",
+      "bounds": "Interlacing row counts pass every minor of orders two and three through n = 14. Lean checks small counts and the determinant arithmetic of the order-four obstruction.",
+      "targets": [
+        "firstThree"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1203.3187"
+      ]
+    },
+    {
+      "number": 538,
+      "module": "Sparse",
+      "page": "minus-few",
+      "area": "Matrix completion",
+      "question": "In an n by n matrix with entries 0, 1 and −1, require the nonzero entries in each row and column to alternate, beginning and ending with 1. Prescribe exactly k negative cells, with 2 ≤ k ≤ n−2. Among prescriptions admitting a completion, is the fewest possible number of completions (m²+m+1)m! for m = n−k−2?",
+      "first_attempt": "Does the minimum depend only on how many rows are left over, even for k = 1?",
+      "refinement": "At order six a single minus has at least 96 completions, above the predicted 78. Start with two marks and allow arbitrary sharing of rows and columns.",
+      "bounds": "All feasible prescriptions through order eight pass. A diagonal construction attains the proposed count, also tested independently through order twelve. Lean checks small counts, positivity and strict growth in m.",
+      "targets": [
+        "sparseMin"
+      ],
+      "references": [
+        "https://doi.org/10.1007/s00373-014-1409-1"
+      ]
+    },
+    {
+      "number": 539,
+      "module": "Erase",
+      "page": "minus-erase",
+      "area": "Extremal matrix theory",
+      "question": "In an n by n matrix with entries 0, 1 and −1, the nonzero entries of each row and column alternate, beginning and ending with 1. Retain only the set S of negative cells. Say a mark x in S is erasable if another such matrix has negative set exactly S without x. If b marks are erasable and t > 0 are not, must b ≥ 2 and 8t ≤ (b−2)²+4?",
+      "first_attempt": "Must every mark be erasable when all the positive entries can be moved?",
+      "refinement": "A five-mark pattern already forces its center. Ask how many removable marks are needed to support a given number of indispensable ones.",
+      "bounds": "All 188,912 feasible sets at order eight pass, as do all smaller sizes. Matching tests give equality on six checkerboards through order 27. Lean checks a small example, a consequence of the inequality and the equality arithmetic.",
+      "targets": [
+        "edgeCost"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1104.4075",
+        "https://doi.org/10.1007/s00373-014-1409-1"
+      ]
+    },
+    {
+      "number": 540,
+      "module": "Center",
+      "page": "minus-center",
+      "area": "Extremal enumeration",
+      "question": "In an n by n matrix with entries 0, 1 and −1, the nonzero entries in each row and column alternate, beginning and ending with 1. For n ≥ 4 put j = floor(n/2) and use indices from 0. Among all choices for the exact set of two negative cells, is a positive maximum number of completions always attained at (j−1,j) and (j,j−1)?",
+      "first_attempt": "Can one maximize by moving both marks onto the main diagonal near the center?",
+      "refinement": "At order seven the nearest pair on the main diagonal has 648 completions. Switching their columns gives 720. Retain the orientation in the candidate.",
+      "bounds": "Perfect matching counts for every pair through order ten favor the proposed pair, allowing ties. Lean checks the counts 1 and 8 at orders four and five, distinctness and symmetry in the two marks.",
+      "targets": [
+        "centerTwo"
+      ],
+      "references": [
+        "https://doi.org/10.1007/s00373-014-1409-1"
+      ]
+    }
+  ]
+}

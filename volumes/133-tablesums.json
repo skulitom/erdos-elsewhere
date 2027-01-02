@@ -1,0 +1,74 @@
+{
+  "volume": 133,
+  "library": "Tablesums",
+  "name": "Tablesums",
+  "slug": "tablesums",
+  "area": "Algebraic statistics",
+  "blurb": "Give every row and every column the same total. Which sums down the diagonal are most common, and how does pooling two tables change their spread?",
+  "entries": [
+    {
+      "number": 529,
+      "module": "Mode",
+      "page": "trace-mode",
+      "area": "Algebraic statistics",
+      "question": "Consider all n by n tables of nonnegative integers with every row and column sum equal to r. The trace is the sum of the main diagonal. If n ≥ 5 and 2 ≤ r ≤ n, is the unique most frequent trace r−1?",
+      "first_attempt": "Is the most common trace also the mean?",
+      "refinement": "At margin two the peak moves from a tie in size three to the mean in size four and one below the mean in size five. Restrict the margin as well, since larger margins can move the peak farther.",
+      "bounds": "Exact counts check the full proposed range through size six and smaller margins up to size sixteen. Lean checks a row extension, the trace counts of three-by-three permutation matrices and the size-three tie.",
+      "targets": [
+        "commonSum"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0802.2603"
+      ]
+    },
+    {
+      "number": 530,
+      "module": "Dips",
+      "page": "trace-dips",
+      "area": "Log-concavity",
+      "question": "Consider all n by n tables of nonnegative integers with every row and column sum equal to r. The trace is the sum of the main diagonal. For n ≥ 3 and r ≥ 1 write aₖ for the number with trace nr−k. Among 1 ≤ k < nr, do the indices where aₖ² < aₖ₋₁aₖ₊₁ always form an initial segment of the positive odd numbers?",
+      "first_attempt": "Do the trace counts satisfy log-concavity away from the missing trace nr−1?",
+      "refinement": "At size four and margin five, the inequality fails at deficits 1,3,5,7,9. At margin ten the failures stop at 15. Ask about their arrangement without predicting a fixed cutoff.",
+      "bounds": "The tested ranges include every margin through 27 for size three, 17 for size four and 11 for size five. Lean checks deficits in small tables and a local test that rules out a dip at a weak maximum.",
+      "targets": [
+        "initialOdds"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0802.2603"
+      ]
+    },
+    {
+      "number": 531,
+      "module": "Cutoff",
+      "page": "trace-cutoff",
+      "area": "Asymptotic enumeration",
+      "question": "Let B(n,k) count loopless directed multigraphs on n labeled vertices with k indistinguishable edges and equal indegree and outdegree at each vertex. Write Dₖ for the number of derangements of k objects. For each odd k ≥ 7, does B(n,k)² < B(n,k−1)B(n,k+1) hold for integers n ≥ k exactly from some Nₖ > k onward, with (((k+1)Dₖ/(2k+4))−Nₖ)/k² tending to 1/4 along odd k?",
+      "first_attempt": "For a fixed odd deficit, how large must the table be before its count falls below the geometric mean of its neighbors?",
+      "refinement": "The leading coefficient involves derangements. Balancing it against the next term gives a location estimate that misses the observed thresholds by an amount on the scale of k squared.",
+      "bounds": "The transition is certified by integer polynomials for every odd k from 7 to 23. Lean checks the first two derangement estimates and the degree bound used in passing between tables and graphs.",
+      "targets": [
+        "changeover"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0802.2603"
+      ]
+    },
+    {
+      "number": 532,
+      "module": "Pool",
+      "page": "trace-pool",
+      "area": "Convex order",
+      "question": "Choose uniformly among n by n nonnegative integer tables with all row and column sums t and call the diagonal sum Xₜ. For n ≥ 2 and r,s ≥ 1 take Xᵣ and Xₛ independently. Is the mean of max(Xᵣ+Xₛ−a,0) at most that of max(Xᵣ₊ₛ−a,0) for every integer threshold a ≥ 0?",
+      "first_attempt": "Do uniform tables with a large margin have larger trace variance than the sum of two independent smaller ones?",
+      "refinement": "Require the comparison for every positive-part payoff. The two means agree, so these inequalities compare all convex payoffs and imply the variance comparison.",
+      "bounds": "Exact enumeration checks all margin splits up through total margin 50 at size two, 27 at size three, 17 at size four and smaller ranges through size sixteen. Lean checks the first strict example.",
+      "targets": [
+        "pooling"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0802.2603"
+      ]
+    }
+  ]
+}

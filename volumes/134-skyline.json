@@ -1,0 +1,74 @@
+{
+  "volume": 134,
+  "library": "Skyline",
+  "name": "Skyline",
+  "slug": "skyline",
+  "area": "Terrain visibility",
+  "blurb": "Draw a skyline at equally spaced sites and count the clear lines of sight. What changes when the available heights come from a finite list?",
+  "entries": [
+    {
+      "number": 533,
+      "module": "Valley",
+      "page": "skyline-valley",
+      "area": "Terrain visibility",
+      "question": "Place the heights 0 to n−1 in some order at equally spaced sites, n ≥ 2. A pair of sites sees one another when the segment joining them passes strictly above every intermediate height. Can a maximum number of visible pairs always be achieved with the heights decreasing down to zero and then increasing?",
+      "first_attempt": "Should every high point be near an end?",
+      "refinement": "Demand only that there is a single valley. The two slopes may have quite different lengths and need not be convex on their own.",
+      "bounds": "Exhaustive searches with pruning give a valley optimum through n = 13. Lean proves adjacent sites always see one another and checks counts including 29 visible pairs at n = 9.",
+      "targets": [
+        "oneValley"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0810.0920"
+      ]
+    },
+    {
+      "number": 534,
+      "module": "Levels",
+      "page": "skyline-levels",
+      "area": "Geometric probability",
+      "question": "Sample k distinct integers from 1 through n in uniform random order, 3 ≤ k ≤ n, and place them at equally spaced sites. Do the first and last sites have at least as great a probability of seeing each other when the height range grows to 1 through n+1, with k fixed? Visibility requires every intermediate point to lie strictly below the endpoint segment.",
+      "first_attempt": "Does a finer height grid always improve visibility?",
+      "refinement": "A strict increase fails for four sites going from four levels to five, and also for six sites going from six to seven to eight. Keep the non-strict comparison.",
+      "bounds": "Direct integer counts verify monotonicity for k through 114 with both height ranges at most 130. Lean checks several small probabilities, including the plateau at 41/360.",
+      "targets": [
+        "moreLevels"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1512.00297"
+      ]
+    },
+    {
+      "number": 535,
+      "module": "Alternation",
+      "page": "skyline-alternation",
+      "area": "High differences",
+      "question": "At k equally spaced sites take independent uniform heights on [0,1]. Let pₖ be the probability that the line from the first point to the last lies strictly above every intermediate point. For r ≥ 0 put Dᵣ = ∑ⱼ₌₀ʳ (−1)ʲ C(r,j)pⱼ₊₂. Is Dᵣ positive for 0 ≤ r ≤ 27 and negative for every r ≥ 28?",
+      "first_attempt": "Can the probabilities pⱼ₊₂ be the moments of a random variable in [0,1]?",
+      "refinement": "The first negative alternating difference rules that out. The first 28 differences are positive, yet the next is below zero. Can the sign change just once?",
+      "bounds": "Rational integration with certified rounding bounds checks the signs through order 410. Lean evaluates the first few probabilities and the second difference.",
+      "targets": [
+        "lastSign"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1512.00297"
+      ]
+    },
+    {
+      "number": 536,
+      "module": "Clusters",
+      "page": "skyline-clusters",
+      "area": "Asymptotic geometric probability",
+      "question": "At q+1 equally spaced sites take a uniform permutation of 1,…,q+1. Let Pq be the probability that every interior point lies strictly below the segment joining the endpoints. Write Zq = q(∑_{d=1}^q d!/dᵈ − q(q+1)Pq/2). For every ε > 0 is there a δ > 0 such that for all sufficiently large m, every interval of length δ contains at most εm of Z₂,…,Zₘ₊₁, counted with multiplicity?",
+      "first_attempt": "Does the first correction to the full-permutation probability settle down to a few values?",
+      "refinement": "The contribution from endpoint separation two already distinguishes odd and even sizes. Ask whether all separations together prevent any persistent concentration on small intervals.",
+      "bounds": "For the first 16,384 terms, rational enclosures bound the count in every interval of length 0.0001 by 12. Lean computes the second factor for q = 6 and 7 and the empty product.",
+      "targets": [
+        "diffuse"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0810.0920"
+      ]
+    }
+  ]
+}

@@ -1743,3 +1743,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-526 | [The gap moves to the edge](notes/spline-noise.md) | Propagation of uncertainty | 5 |
 | EE-527 | [Put the shortest steps together](notes/spline-slope.md) | Spline inequalities | 4 |
 | EE-528 | [Making every midpoint equally risky](notes/spline-level.md) | Optimal mesh design | 5 |
+
+## Volume 133
+
+**Tablesums** · Give every row and every column the same total. Which sums down the diagonal are most common, and how does pooling two tables change their spread?
+
+[Lean](Tablesums) · [Experiments](experiments/tablesums.py) · [Records](data/tablesums.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-529 | [One below the average](notes/trace-mode.md) | Algebraic statistics | 4 |
+| EE-530 | [Every other deficit](notes/trace-dips.md) | Log-concavity | 5 |
+| EE-531 | [A threshold at 815](notes/trace-cutoff.md) | Asymptotic enumeration | 5 |
+| EE-532 | [Do pooled tables fluctuate less?](notes/trace-pool.md) | Convex order | 5 |
+
+## Volume 134
+
+**Skyline** · Draw a skyline at equally spaced sites and count the clear lines of sight. What changes when the available heights come from a finite list?
+
+[Lean](Skyline) · [Experiments](experiments/skyline.py) · [Records](data/skyline.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-533 | [Does one valley see the most?](notes/skyline-valley.md) | Terrain visibility | 5 |
+| EE-534 | [Add one more available height](notes/skyline-levels.md) | Geometric probability | 4 |
+| EE-535 | [A sign change at order twenty-eight](notes/skyline-alternation.md) | High differences | 5 |
+| EE-536 | [Do the visibility corrections cluster?](notes/skyline-clusters.md) | Asymptotic geometric probability | 4 |
+
+## Volume 135
+
+**Minuses** · Hide every positive entry. How many matrices have the same minus signs, and which marks could you erase?
+
+[Lean](Minuses) · [Experiments](experiments/minuses.py) · [Records](data/minuses.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-537 | [What fails at order four?](notes/minus-minors.md) | Refined enumeration | 4 |
+| EE-538 | [The fewest ways to fill in the pluses](notes/minus-few.md) | Matrix completion | 5 |
+| EE-539 | [Which minus signs must stay?](notes/minus-erase.md) | Extremal matrix theory | 4 |
+| EE-540 | [Where to put two minus signs](notes/minus-center.md) | Extremal enumeration | 5 |
