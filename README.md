@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**476 questions in 119 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**488 questions in 122 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Projections
+## Latest volume · Contours
 
-Fit a quadratic without amplifying errors too much. Exact matrix certificates reveal a persistent odd–even oscillation.
+Reverse signs on a triangular lattice and track how many regions disappear across four related pictures.
 
-### [EE-473 · A grid with two middle points](notes/projection-parity.md)
+### [EE-485 · Three widths of a patch](notes/contour-strips.md)
 
-On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). Is L(n) strictly larger than both L(n−1) and L(n+1) for every odd n ≥ 3?
+On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. Take S to be a translate of 0 ≤ x ≤ a, 0 ≤ y ≤ b, u ≤ x+y ≤ a+b−v, with integer a,b ≥ 1, 0 ≤ u,v ≤ min(a,b) and u+v < a+b. Is L = 2(2a+2b−u−v)+2?
 
-### [EE-474 · Draw three points, then average](notes/projection-mixtures.md)
+### [EE-486 · Stagger the teeth](notes/contour-combs.md)
 
-On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). For each n ≥ 2, can L(n) be attained by a convex combination of the matrices that interpolate the data at just three distinct nodes and evaluate the resulting quadratic on the whole grid?
+On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. Put one nonempty vertical run of hᵢ sites starting at height yᵢ on each column x₀+2i for i = 0,…,m−1. Set Iᵢ = {yᵢ+i,…,yᵢ+i+hᵢ−1}. Is L equal to Σᵢ (2hᵢ+2) minus 2 Σᵢ max(0, |Iᵢ ∩ Iᵢ₊₁|−1) over adjacent runs?
 
-### [EE-475 · How many readings are indispensable?](notes/projection-support.md)
+### [EE-487 · How cheaply can a picture be changed?](notes/contour-bound.md)
 
-On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). Is there a constant c > 0 such that for every n ≥ 2 every optimal matrix has at least cn nonzero columns?
+On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. For every nonempty S, must L be nonnegative with (L+2)² ≥ 32|S|?
 
-### [EE-476 · Four readings for an arbitrary grid](notes/projection-sparse.md)
+### [EE-488 · Random erasures on a torus](notes/contour-torus.md)
 
-On any finite set of at least three distinct real nodes, is there a real matrix that sends every data vector to samples of a polynomial of degree at most two, fixes all such sample vectors, has at most four nonzero columns and has every row sum of absolute entries at most 3/2?
+On an even n by n torus, n ≥ 4, join sites differing modulo n by ±(1,0), ±(0,1) or ±(1,−1). Initially mark even-even sites negative and the rest positive. Independently flip each sign with probability p. Is the expected number of connected same-sign regions, counting both signs, strictly decreasing for 0 ≤ p ≤ 1/2?
 
 ### Revisiting an earlier question
 
@@ -153,6 +153,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [117. Bundles](catalog.md#volume-117) | Mathematical economics | [EE-465 to EE-468](data/bundles.jsonl) |
 | [118. Orbits](catalog.md#volume-118) | Outer billiards | [EE-469 to EE-472](data/orbits.jsonl) |
 | [119. Projections](catalog.md#volume-119) | Banach space geometry | [EE-473 to EE-476](data/projections.jsonl) |
+| [120. Mergers](catalog.md#volume-120) | Random partitions | [EE-477 to EE-480](data/mergers.jsonl) |
+| [121. Calendars](catalog.md#volume-121) | Combinatorial optimization | [EE-481 to EE-484](data/calendars.jsonl) |
+| [122. Contours](catalog.md#volume-122) | Combinatorial patchworking | [EE-485 to EE-488](data/contours.jsonl) |
 
 ## Original interactive volumes
 
@@ -398,7 +401,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2100 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2156 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -416,7 +419,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 119 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 122 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

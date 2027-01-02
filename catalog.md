@@ -1567,3 +1567,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-474 | [Draw three points, then average](notes/projection-mixtures.md) | Linear approximation | 5 |
 | EE-475 | [How many readings are indispensable?](notes/projection-support.md) | Finite dimensional analysis | 4 |
 | EE-476 | [Four readings for an arbitrary grid](notes/projection-sparse.md) | Approximation on finite sets | 5 |
+
+## Volume 120
+
+**Mergers** · Merge labels twice. How much can the observer infer about the order of two random groupings?
+
+[Lean](Mergers) · [Experiments](experiments/mergers.py) · [Records](data/mergers.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-477 | [One change of sign](notes/merger-crossing.md) | Random allocations | 5 |
+| EE-478 | [Discard the first few arrivals](notes/merger-excess.md) | Stochastic orders | 5 |
+| EE-479 | [Can four tell the whole story?](notes/merger-quartets.md) | Random partitions | 5 |
+| EE-480 | [An observer who hears only a number](notes/merger-threshold.md) | Asymptotic probability | 4 |
+
+## Volume 121
+
+**Calendars** · Realize a quota table as daily perfect matchings. How much does it cost to stay on pace, reuse matchings or limit changes?
+
+[Lean](Calendars) · [Experiments](experiments/calendars.py) · [Records](data/calendars.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-481 | [Never a full meeting late](notes/calendar-three.md) | Matrix rounding | 4 |
+| EE-482 | [One unit of slack](notes/calendar-four.md) | Polyhedral combinatorics | 5 |
+| EE-483 | [The price of banning a sixth pattern](notes/calendar-variety.md) | Sparse decompositions | 5 |
+| EE-484 | [How much rewiring?](notes/calendar-changes.md) | Transportation polytopes | 5 |
+
+## Volume 122
+
+**Contours** · Reverse signs on a triangular lattice and track how many regions disappear across four related pictures.
+
+[Lean](Contours) · [Experiments](experiments/contours.py) · [Records](data/contours.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-485 | [Three widths of a patch](notes/contour-strips.md) | Lattice geometry | 4 |
+| EE-486 | [Stagger the teeth](notes/contour-combs.md) | Combinatorial topology | 5 |
+| EE-487 | [How cheaply can a picture be changed?](notes/contour-bound.md) | Discrete isoperimetry | 5 |
+| EE-488 | [Random erasures on a torus](notes/contour-torus.md) | Site percolation | 4 |

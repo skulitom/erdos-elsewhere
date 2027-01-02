@@ -1,0 +1,74 @@
+{
+  "volume": 122,
+  "library": "Contours",
+  "name": "Contours",
+  "slug": "contours",
+  "area": "Combinatorial patchworking",
+  "blurb": "Reverse signs on a triangular lattice and track how many regions disappear across four related pictures.",
+  "entries": [
+    {
+      "number": 485,
+      "module": "Strips",
+      "page": "contour-strips",
+      "area": "Lattice geometry",
+      "question": "On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. Take S to be a translate of 0 ≤ x ≤ a, 0 ≤ y ≤ b, u ≤ x+y ≤ a+b−v, with integer a,b ≥ 1, 0 ≤ u,v ≤ min(a,b) and u+v < a+b. Is L = 2(2a+2b−u−v)+2?",
+      "first_attempt": "How many loops can one erase by reversing a polygonal patch?",
+      "refinement": "Cut a rectangle by two more parallel lines. Ask for a formula involving just the widths in the three lattice directions.",
+      "bounds": "All 513 parameter choices with a,b ≤ 6 agree in the experiment. Lean checks the triangular adjacency convention and arithmetic specializations.",
+      "targets": [
+        "stripLaw"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0611382"
+      ]
+    },
+    {
+      "number": 486,
+      "module": "Combs",
+      "page": "contour-combs",
+      "area": "Combinatorial topology",
+      "question": "On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. Put one nonempty vertical run of hᵢ sites starting at height yᵢ on each column x₀+2i for i = 0,…,m−1. Set Iᵢ = {yᵢ+i,…,yᵢ+i+hᵢ−1}. Is L equal to Σᵢ (2hᵢ+2) minus 2 Σᵢ max(0, |Iᵢ ∩ Iᵢ₊₁|−1) over adjacent runs?",
+      "first_attempt": "How do two disconnected sign changes interact?",
+      "refinement": "Offset alternate columns by a unit per tooth. Test whether the effect of an arbitrarily long comb can be read off from consecutive overlaps alone.",
+      "bounds": "Two runs of height four have loss 16 at equal heights and 14 when the second starts one lower. Lean checks the proposed overlap contributions.",
+      "targets": [
+        "overlapRule"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0611382"
+      ]
+    },
+    {
+      "number": 487,
+      "module": "Bound",
+      "page": "contour-bound",
+      "area": "Discrete isoperimetry",
+      "question": "On {0,…,n−1}² join sites differing by ±(1,0), ±(0,1) or ±(1,−1). For each of the four coordinate parity pairs separately, mark just that class negative and all other sites positive. Flip the signs on S, at least three steps from every side. Let L be the drop, summed over the four pictures, in the number of connected same-sign regions of either sign. For every nonempty S, must L be nonnegative with (L+2)² ≥ 32|S|?",
+      "first_attempt": "How many sites can be reversed for a fixed loss of loops?",
+      "refinement": "There is no connectivity constraint on the chosen sites. Calibrate the bound against staggered vertical runs, which can be more economical than solid hexagons.",
+      "bounds": "All 65536 subsets of a four-by-four window pass. Two staggered four-site runs give |S| = 8 and L = 14. Lean verifies the equality arithmetic for the proposed family.",
+      "targets": [
+        "areaLaw"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0611382"
+      ]
+    },
+    {
+      "number": 488,
+      "module": "Torus",
+      "page": "contour-torus",
+      "area": "Site percolation",
+      "question": "On an even n by n torus, n ≥ 4, join sites differing modulo n by ±(1,0), ±(0,1) or ±(1,−1). Initially mark even-even sites negative and the rest positive. Independently flip each sign with probability p. Is the expected number of connected same-sign regions, counting both signs, strictly decreasing for 0 ≤ p ≤ 1/2?",
+      "first_attempt": "Does increasing the number of changes steadily join more regions?",
+      "refinement": "Conditioning on exactly k changes fails even at n = 4. Let each site flip independently and ask whether the binomial averaging restores monotonicity.",
+      "bounds": "At n = 4 the averages conditional on seven and eight flips are 26096/11440 and 29442/12870, respectively. Lean checks their order and the symmetry of individual probability weights.",
+      "targets": [
+        "independentNoise"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0611382"
+      ]
+    }
+  ]
+}

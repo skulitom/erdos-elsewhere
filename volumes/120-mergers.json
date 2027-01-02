@@ -1,0 +1,74 @@
+{
+  "volume": 120,
+  "library": "Mergers",
+  "name": "Mergers",
+  "slug": "mergers",
+  "area": "Random partitions",
+  "blurb": "Merge labels twice. How much can the observer infer about the order of two random groupings?",
+  "entries": [
+    {
+      "number": 477,
+      "module": "Crossing",
+      "page": "merger-crossing",
+      "area": "Random allocations",
+      "question": "Each of m labels independently chooses one of a boxes uniformly. Each box then independently chooses one of b bins uniformly, carrying all its labels together. All choices are independent. Write D(j) for the probability of exactly j occupied bins minus the corresponding probability with a and b exchanged. For 2 ≤ a < b and m ≥ 4, is there a cutoff h such that D(j) ≥ 0 up to h and D(j) ≤ 0 thereafter?",
+      "first_attempt": "Does a smaller first stage leave fewer groups?",
+      "refinement": "Stochastic order controls a cumulative sum. Ask for a single crossing of the probability masses themselves, allowing ties.",
+      "bounds": "At m = 5, a = 4, b = 6 the nonzero differences are 25/6912 at one bin and −25/6912 at three. Lean checks small outcome counts and the equality for three labels in an example.",
+      "targets": [
+        "oneChange"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0604397"
+      ]
+    },
+    {
+      "number": 478,
+      "module": "Excess",
+      "page": "merger-excess",
+      "area": "Stochastic orders",
+      "question": "Each of m labels independently chooses one of a boxes uniformly. Each box then independently chooses one of b bins uniformly, carrying all its labels together. All choices are independent. From each nonempty bin discard up to r labels, then count unordered triples left together in that bin. For every m ≥ 1, 2 ≤ a < b and integer r ≥ 0, is the expected total at least as large as when b comes first?",
+      "first_attempt": "Do the two orders create the same amount of crowding?",
+      "refinement": "Pairs and triples have the same untrimmed expectation. Use a cutoff before counting triples to probe the distribution of larger groups.",
+      "bounds": "For m = 4 and r = 1 the score is the indicator that all four stay together. At a = 2, b = 3 the expectation gap is 1/108. Lean checks trimmed group scores.",
+      "targets": [
+        "excessOrder"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0604397"
+      ]
+    },
+    {
+      "number": 479,
+      "module": "Quartets",
+      "page": "merger-quartets",
+      "area": "Random partitions",
+      "question": "Each of m labels independently chooses one of a boxes uniformly. Each box then independently chooses one of b bins uniformly, carrying all its labels together. All choices are independent. Compare orders (a,b) = (n,2n) and (2n,n). Fix C > 0. Uniformly over m ≥ 1 with m⁴ ≤ Cn³, does the total variation distance between the two laws of the final unlabelled-bin partition of the labels differ by o(1) from that between the laws of the number of groups of size exactly four as n grows?",
+      "first_attempt": "How much evidence about the order does the whole partition carry?",
+      "refinement": "Separate the identities of the labels from the names of the bins. Ask whether one rare group size captures all asymptotically useful information on its natural scale.",
+      "bounds": "At n = 2, m = 4 the two distances are 3/64 and 3/256. At m = 5 both are 45/512. Lean checks examples of the relation and quartet statistics.",
+      "targets": [
+        "quartetSufficiency"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0604397"
+      ]
+    },
+    {
+      "number": 480,
+      "module": "Threshold",
+      "page": "merger-threshold",
+      "area": "Asymptotic probability",
+      "question": "Each of m labels independently chooses one of a boxes uniformly. Each box then independently chooses one of b bins uniformly, carrying all its labels together. All choices are independent. Compare (a,b) = (n,2n) and (2n,n), observing only the number of occupied final bins. As n grows and m ≥ 1 varies, does the total variation distance of the two count laws tend to zero if m⁶/n⁵ tends to zero and to one if m⁶/n⁵ tends to infinity?",
+      "first_attempt": "When can an observer reliably tell which stage came first?",
+      "refinement": "Coarsen the observation from all group sizes to one integer. Compare the order-dependent fourth-order term in the mean with pair-collision fluctuations.",
+      "bounds": "The count distance for n = 2, m = 5 is 15/512, one third of the full partition distance. Lean checks the count statistic and the scale algebra.",
+      "targets": [
+        "countThreshold"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0604397"
+      ]
+    }
+  ]
+}

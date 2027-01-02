@@ -1,0 +1,74 @@
+{
+  "volume": 121,
+  "library": "Calendars",
+  "name": "Calendars",
+  "slug": "calendars",
+  "area": "Combinatorial optimization",
+  "blurb": "Realize a quota table as daily perfect matchings. How much does it cost to stay on pace, reuse matchings or limit changes?",
+  "entries": [
+    {
+      "number": 481,
+      "module": "Three",
+      "page": "calendar-three",
+      "area": "Matrix rounding",
+      "question": "An n by n nonnegative integer table has every row and column sum equal to d ≥ 1. A calendar of d permutations must send i to j exactly Aᵢⱼ times for every table entry Aᵢⱼ. For n = 3 can one always choose the calendar so that in every prefix of t days the number of occurrences of each pair (i,j) differs from tAᵢⱼ/d by strictly less than one?",
+      "first_attempt": "Can a growing quota table be rounded one day at a time?",
+      "refinement": "One rounding at a single date is easy to arrange. Ask for a nested chain from day zero through day d and restrict the dimension after testing larger tables.",
+      "bounds": "The exact search succeeds through d = 31 for three rows. For one table at d = 4 the best error is 3/4. Lean checks the scaled error for an explicit four-day calendar.",
+      "targets": [
+        "strictThree"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2011.02752"
+      ]
+    },
+    {
+      "number": 482,
+      "module": "Four",
+      "page": "calendar-four",
+      "area": "Polyhedral combinatorics",
+      "question": "An n by n nonnegative integer table has every row and column sum equal to d ≥ 1. A calendar of d permutations must send i to j exactly Aᵢⱼ times for every table entry Aᵢⱼ. For all n ≥ 2 can one keep every cumulative pair count at every date t within one of tAᵢⱼ/d, allowing equality?",
+      "first_attempt": "Does strict rounding work in every dimension?",
+      "refinement": "A six-day table with four rows rules out the strict inequality. Retain all the prefix constraints and include the endpoints of the error interval.",
+      "bounds": "The displayed example has optimal maximum error exactly one. Lean checks an attaining schedule. The note gives an infinite family that requires at least one.",
+      "targets": [
+        "oneUnit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2011.02752"
+      ]
+    },
+    {
+      "number": 483,
+      "module": "Variety",
+      "page": "calendar-variety",
+      "area": "Sparse decompositions",
+      "question": "An n by n nonnegative integer table has every row and column sum equal to d ≥ 1. A calendar of d permutations must send i to j exactly Aᵢⱼ times for every table entry Aᵢⱼ. Set n = 3. Minimize the maximum of |count through day t − tAᵢⱼ/d| over pairs and prefixes. If the calendar may use at most five distinct daily permutations, can this minimum increase by at most 1/3?",
+      "first_attempt": "Can one always omit a permutation from an optimal calendar?",
+      "refinement": "Unordered counts can always omit one, yet a prefix constraint may need all six. Measure the extra error charged for eliminating a pattern.",
+      "bounds": "For rows (7,5,4), (6,3,7), (3,8,5), the minima are 9/16 and 14/16. Lean checks both candidate calendars' errors and variety. Exact search gives their optimality.",
+      "targets": [
+        "fivePatterns"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2610.25837"
+      ]
+    },
+    {
+      "number": 484,
+      "module": "Changes",
+      "page": "calendar-changes",
+      "area": "Transportation polytopes",
+      "question": "An n by n nonnegative integer table has every row and column sum equal to d ≥ 1. A calendar of d permutations must send i to j exactly Aᵢⱼ times for every table entry Aᵢⱼ. Charge one each time an index i changes its image from one day to the next, with no charge for the first day and no wraparound. For every n ≥ 2 is some calendar's total charge at most 2(n−1)²?",
+      "first_attempt": "Can the table be realized with little rewiring?",
+      "refinement": "Remove prefix constraints and optimize the path through permutations instead. Changing patterns costs at least two, so the dimension of the polytope suggests a sharp target.",
+      "bounds": "For rows (1,3,3), (3,2,2), (3,2,2) the optimum is eight. Lean checks a calendar with this cost. The experiment minimizes it by dynamic programming.",
+      "targets": [
+        "cheapOrder"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2011.02752"
+      ]
+    }
+  ]
+}

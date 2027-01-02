@@ -153,11 +153,14 @@ configs:
           - data/bundles.jsonl
           - data/orbits.jsonl
           - data/projections.jsonl
+          - data/mergers.jsonl
+          - data/calendars.jsonl
+          - data/contours.jsonl
 ---
 
 # Erdős Elsewhere
 
-476 AI-assisted mathematical research questions in 119 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+488 AI-assisted mathematical research questions in 122 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -288,6 +291,9 @@ The [EE-400 note](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/on
 | [117. Bundles](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-117) | Mathematical economics | [EE-465](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bundle-three.md) · [EE-466](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bundle-shape.md) · [EE-467](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bundle-excess.md) · [EE-468](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/bundle-twins.md) |
 | [118. Orbits](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-118) | Outer billiards | [EE-469](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/orbit-side.md) · [EE-470](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/orbit-ray.md) · [EE-471](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/orbit-escape.md) · [EE-472](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/orbit-fourth.md) |
 | [119. Projections](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-119) | Banach space geometry | [EE-473](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/projection-parity.md) · [EE-474](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/projection-mixtures.md) · [EE-475](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/projection-support.md) · [EE-476](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/projection-sparse.md) |
+| [120. Mergers](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-120) | Random partitions | [EE-477](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/merger-crossing.md) · [EE-478](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/merger-excess.md) · [EE-479](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/merger-quartets.md) · [EE-480](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/merger-threshold.md) |
+| [121. Calendars](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-121) | Combinatorial optimization | [EE-481](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/calendar-three.md) · [EE-482](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/calendar-four.md) · [EE-483](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/calendar-variety.md) · [EE-484](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/calendar-changes.md) |
+| [122. Contours](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-122) | Combinatorial patchworking | [EE-485](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/contour-strips.md) · [EE-486](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/contour-combs.md) · [EE-487](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/contour-bound.md) · [EE-488](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/contour-torus.md) |
 
 ## Load a question
 
@@ -299,7 +305,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 476 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 488 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -313,6 +319,6 @@ The single public split contains 476 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 476 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2100 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 488 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 2156 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).
