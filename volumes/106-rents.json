@@ -1,0 +1,74 @@
+{
+  "volume": 106,
+  "library": "Rents",
+  "name": "Rents",
+  "slug": "rents",
+  "area": "Mathematical economics",
+  "blurb": "Everyone gets their favorite room. How many ways can the roommates split the rent without envy?",
+  "entries": [
+    {
+      "number": 421,
+      "module": "Common",
+      "page": "rent-common",
+      "area": "Mathematical economics",
+      "question": "Roommate i gets room i. Their other rooms are ranked 1 to n−1 without ties. Nonnegative integer rents p, normalized by min p = 0, are fair if pᵢ−pⱼ ≤ the rank of j for i whenever j ≠ i. Is the maximum number of fair vectors over all rankings n!·(1+1/2+⋯+1/n), attained precisely by deleting each person's own room from one common list, for every n ≥ 2?",
+      "first_attempt": "When do roommates have the most flexibility in setting rents?",
+      "refinement": "Price each drop in rank at one unit of utility and count only integer prices. Include a description of equality.",
+      "bounds": "The maxima through n = 5 are 3, 11, 50 and 274. All maximizing profiles there come from a common ordering. Lean checks a three-room count and the proposed recurrence at small sizes.",
+      "targets": [
+        "commonMaximum"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1807.04163"
+      ]
+    },
+    {
+      "number": 422,
+      "module": "Cycle",
+      "page": "rent-cycle",
+      "area": "Extremal combinatorics",
+      "question": "Roommate i gets room i. Their other rooms are ranked 1 to n−1 without ties. Nonnegative integer rents p, normalized by min p = 0, are fair if pᵢ−pⱼ ≤ the rank of j for i whenever j ≠ i. Is the minimum number of fair vectors over all rankings the coefficient of xⁿ in (1+x+x²+x³)ⁿ for every n ≥ 3?",
+      "first_attempt": "Can the forced binary price vectors be almost all the options?",
+      "refinement": "Take a circular arrangement with short comparisons in both directions. It suggests counting bridges with four possible increments.",
+      "bounds": "Enumeration gives minima 10, 31 and 101 for three, four and five roommates. Lean checks the coefficient recursion and a circular profile.",
+      "targets": [
+        "cycleMinimum"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1807.04163"
+      ]
+    },
+    {
+      "number": 423,
+      "module": "Balance",
+      "page": "rent-balance",
+      "area": "Fair division",
+      "question": "Roommate i gets room i. Their other rooms are ranked 1 to n−1 without ties. Nonnegative integer rents p, normalized by min p = 0, are fair if pᵢ−pⱼ ≤ the rank of j for i whenever j ≠ i. Call a ranking profile balanced when the fair vectors are equally numerous in every class of total rent modulo n. For n ≥ 4 is the largest fair-vector count among balanced profiles n!·(1+1/2+⋯+1/(n−1))?",
+      "first_attempt": "Can changing the landlord's bill by one unit leave the number of fair rent divisions unchanged?",
+      "refinement": "Let a common price shift handle multiples of n and require an exact tie between the remaining classes. Optimize subject to the tie.",
+      "bounds": "Four and five rooms give balanced maxima 44 and 250. A six-room construction gives 274 vectors per residue. Lean checks the four-room construction's ranks and several price tests.",
+      "targets": [
+        "balancedMaximum"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1807.04163"
+      ]
+    },
+    {
+      "number": 424,
+      "module": "Typical",
+      "page": "rent-typical",
+      "area": "Probabilistic combinatorics",
+      "question": "Roommate i gets room i. Their other rooms are ranked 1 to n−1 without ties. Nonnegative integer rents p, normalized by min p = 0, are fair if pᵢ−pⱼ ≤ the rank of j for i whenever j ≠ i. Let Eₙ be the expected number of fair vectors under independent uniform rankings. Does Eₙ₊₁/Eₙ converge to a number strictly between 3.55 and 3.60?",
+      "first_attempt": "What does one more person add to the number of fair price vectors?",
+      "refinement": "Average the count itself and ask for the consecutive ratio. Histograms trade off having many possible prices against the likelihood of no envy.",
+      "bounds": "The first means at n = 2, 3, 4 are 3, 43/4 and 40. The ratio from ten to eleven is about 3.70. Lean verifies the two-room mean. Larger means use exact integer enumeration by rent histogram.",
+      "targets": [
+        "growthRatio"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1807.04163"
+      ]
+    }
+  ]
+}

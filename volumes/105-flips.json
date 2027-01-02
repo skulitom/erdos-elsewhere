@@ -1,0 +1,78 @@
+{
+  "volume": 105,
+  "library": "Flips",
+  "name": "Flips",
+  "slug": "flips",
+  "area": "Discrete geometry",
+  "blurb": "Charge each diagonal for the shorter arc between its ends. How much must a triangulation spend to change shape?",
+  "entries": [
+    {
+      "number": 417,
+      "module": "Strict",
+      "page": "flip-strict",
+      "area": "Discrete geometry",
+      "question": "Give a diagonal of a convex n-gon cost equal to the number of sides in the shorter boundary arc between its endpoints. Sum over the diagonals of a triangulation. For n ≥ 4 is there a triangulation whose cost strictly increases under every single diagonal flip exactly when n = 3·2ᵏ for some integer k ≥ 1?",
+      "first_attempt": "When can a triangulation have no inexpensive move?",
+      "refinement": "Exclude even moves of equal cost. This makes a local condition sensitive to exact powers of two.",
+      "bounds": "Complete enumeration through 13 vertices finds strict minima only at 6 and 12. Lean checks all three exchanges out of a minimum in a hexagon.",
+      "targets": [
+        "strictSizes"
+      ],
+      "references": [
+        "https://www.csun.edu/~ctoth/Handbook/chap29.pdf",
+        "https://arxiv.org/abs/0903.2184"
+      ]
+    },
+    {
+      "number": 418,
+      "module": "Optima",
+      "page": "flip-optima",
+      "area": "Enumerative geometry",
+      "question": "In a labeled convex n-gon charge every diagonal the shorter boundary distance in sides. Count the triangulations of minimum total charge as M(n). Write n = 3h+s with h a power of two and 0 ≤ s < 3h. For n ≥ 4, is M(n) = n·binom(3h,s)/3, with n/2 subtracted just when n = 4h?",
+      "first_attempt": "How many different global minima can there be?",
+      "refinement": "Use a labeled boundary so rotations count separately. Ask about the correction where the central diagonal splits the boundary in half.",
+      "bounds": "At n = 8 the raw count gives 40 but only 36 are optimal triangulations. The interval recurrence tests both the charge and count through n = 128. Lean checks the formula at sample inputs.",
+      "targets": [
+        "minimumCount"
+      ],
+      "references": [
+        "https://www.csun.edu/~ctoth/Handbook/chap29.pdf",
+        "https://arxiv.org/abs/0903.2184"
+      ]
+    },
+    {
+      "number": 419,
+      "module": "Barrier",
+      "page": "flip-barrier",
+      "area": "Reconfiguration",
+      "question": "For n = 3·2ᵏ, k ≥ 1, on a labeled convex n-gon let T be the least total diagonal cost, each diagonal charged its shorter boundary span in sides. Is 2^(k−1) the smallest integer d such that every pair of minimum triangulations can be connected by single flips never costing more than T+d in total at any state?",
+      "first_attempt": "How high must the cost rise when changing between optima?",
+      "refinement": "Use the regular family with strict minima and look at the worst pair. Charge peak excess rather than the number of flips.",
+      "bounds": "The exact required excess is 1, 2 and 4 at 6, 12 and 24 vertices. Lean verifies a route of four flips at peak seven in the hexagon.",
+      "targets": [
+        "threshold"
+      ],
+      "references": [
+        "https://www.csun.edu/~ctoth/Handbook/chap29.pdf",
+        "https://arxiv.org/abs/0903.2184"
+      ]
+    },
+    {
+      "number": 420,
+      "module": "Trap",
+      "page": "flip-trap",
+      "area": "Combinatorial optimization",
+      "question": "In a convex n-gon the cost of each diagonal is the shorter boundary distance in sides. Costs add. Call a triangulation trapped if a cheaper one exists but no sequence of flips of nonincreasing total cost reaches a cheaper one. Does a trap exist for every n ≥ 11?",
+      "first_attempt": "Can a local search always slide across ties to a downhill flip?",
+      "refinement": "Let the search traverse an arbitrarily large plateau. A trap must survive every such exploration, including ones that go far from the starting triangle.",
+      "bounds": "Through n = 10 every triangulation can descend to a minimum. At 11 vertices a component of 176 triangulations is stuck at cost 22. Lean checks a representative, an equal move, a costly move and a cheaper comparison.",
+      "targets": [
+        "alwaysTrapped"
+      ],
+      "references": [
+        "https://www.csun.edu/~ctoth/Handbook/chap29.pdf",
+        "https://arxiv.org/abs/0903.2184"
+      ]
+    }
+  ]
+}

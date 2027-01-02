@@ -1372,3 +1372,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-414 | [A corner at every rational?](notes/dust-corners.md) | Real analysis | 4 |
 | EE-415 | [Paying to stay on the dust](notes/dust-centers.md) | Constrained approximation | 5 |
 | EE-416 | [A quarter turn in the residues](notes/dust-unequal.md) | Self-similar measures | 5 |
+
+## Volume 105
+
+**Flips** · Charge each diagonal for the shorter arc between its ends. How much must a triangulation spend to change shape?
+
+[Lean](Flips) · [Experiments](experiments/flips.py) · [Records](data/flips.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-417 | [The shapes that cannot budge](notes/flip-strict.md) | Discrete geometry | 4 |
+| EE-418 | [How many cheapest triangulations?](notes/flip-optima.md) | Enumerative geometry | 4 |
+| EE-419 | [How high is the pass?](notes/flip-barrier.md) | Reconfiguration | 4 |
+| EE-420 | [An entire plateau is stuck](notes/flip-trap.md) | Combinatorial optimization | 4 |
+
+## Volume 106
+
+**Rents** · Everyone gets their favorite room. How many ways can the roommates split the rent without envy?
+
+[Lean](Rents) · [Experiments](experiments/rents.py) · [Records](data/rents.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-421 | [Everyone has the same backup list](notes/rent-common.md) | Mathematical economics | 4 |
+| EE-422 | [The smallest space of rents](notes/rent-cycle.md) | Extremal combinatorics | 4 |
+| EE-423 | [A rent for every remainder](notes/rent-balance.md) | Fair division | 5 |
+| EE-424 | [The price of one more roommate](notes/rent-typical.md) | Probabilistic combinatorics | 5 |
+
+## Volume 107
+
+**Contents** · Give each square in a Young diagram its column minus its row. Study missing sums, asymmetric zeroes and paths that keep a positive balance.
+
+[Lean](Contents) · [Experiments](experiments/contents.py) · [Records](data/contents.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-425 | [Missing sums in the spectrum](notes/content-gaps.md) | Algebraic combinatorics | 5 |
+| EE-426 | [Almost disjoint from the transpose](notes/content-overlap.md) | Asymptotic representation theory | 5 |
+| EE-427 | [The mass at exactly zero](notes/content-center.md) | Local limit theory | 5 |
+| EE-428 | [Touching the boundary](notes/content-paths.md) | Persistence probabilities | 4 |

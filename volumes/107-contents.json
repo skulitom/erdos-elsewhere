@@ -1,0 +1,78 @@
+{
+  "volume": 107,
+  "library": "Contents",
+  "name": "Contents",
+  "slug": "contents",
+  "area": "Representation theory",
+  "blurb": "Give each square in a Young diagram its column minus its row. Study missing sums, asymmetric zeroes and paths that keep a positive balance.",
+  "entries": [
+    {
+      "number": 425,
+      "module": "Gaps",
+      "page": "content-gaps",
+      "area": "Algebraic combinatorics",
+      "question": "In a Young diagram of n squares (left-justified rows of nonincreasing lengths) add column minus row over the squares. Let Mₙ count the integers from −n(n−1)/2 to n(n−1)/2 absent from these totals. Does Mₙ/n^(3/2) tend to 4/3?",
+      "first_attempt": "How much of the transposition spectrum can the partitions miss?",
+      "refinement": "Count missing values everywhere rather than measuring a single gap. Partition by the length of the first row to predict a leading term.",
+      "bounds": "A bit-set calculation gives 2,090 missing integers at n = 100 and 39,608 at n = 800. The scaled counts still exceed the proposed limit substantially. Lean checks the range count for small diagrams and an interval identity.",
+      "targets": [
+        "edgeLoss"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2204.03153",
+        "https://arxiv.org/abs/2506.14419"
+      ]
+    },
+    {
+      "number": 426,
+      "module": "Overlap",
+      "page": "content-overlap",
+      "area": "Asymptotic representation theory",
+      "question": "Take Young diagrams with total content zero, meaning that the sum of column minus row over their n squares vanishes. Write I for the number of squares also present after reflection in the main diagonal. As the diagrams grow without bound, is the liminf of I/n^(2/3) equal to 3?",
+      "first_attempt": "How far from symmetric can a zero of the content sum be?",
+      "refinement": "Compare the shape with its own transpose and seek the leading constant on the smallest possible overlap, allowing a subsequence of sizes.",
+      "bounds": "The shape (6,3,2,2,2) has content zero and overlap 12. A constructed example of size 1,032,668,176 has ratio about 2.9963. Lean checks the small transpose pair.",
+      "targets": [
+        "leastOverlap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2204.03153",
+        "https://arxiv.org/abs/2506.14419"
+      ]
+    },
+    {
+      "number": 427,
+      "module": "Center",
+      "page": "content-center",
+      "area": "Local limit theory",
+      "question": "Choose uniformly an ordered pair of chains of Young diagrams, both starting empty, adding one square at each step and ending at the same shape of size n. Each diagram has left-justified nonincreasing row lengths. Its content is the sum of column minus row over its squares. If Pₙ is the probability the final content is zero, does nPₙ tend to 1/√π?",
+      "first_attempt": "Does a normal approximation predict even a single atom?",
+      "refinement": "Avoid interval averaging. The specified law weights each terminal shape by the square of its number of growth paths.",
+      "bounds": "For sizes 39, 40, 41 the values of nPₙ are about 0.493, 1.224 and 0.483. Lean counts pairs at small sizes. The local limit remains a question even when the macroscopic distribution is known.",
+      "targets": [
+        "centralAtom"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0305423",
+        "https://dornsife.usc.edu/jason-fulman/wp-content/uploads/sites/224/2023/06/SymMart18.pdf"
+      ]
+    },
+    {
+      "number": 428,
+      "module": "Paths",
+      "page": "content-paths",
+      "area": "Persistence probabilities",
+      "question": "Choose uniformly an ordered pair of chains of Young diagrams, both starting empty, adding one square at each step and ending at the same shape of size n. Each diagram has left-justified nonincreasing row lengths. Its content is the sum of column minus row over its squares. Let Wₙ and Sₙ count pairs in which the first chain's contents from step two onward are respectively nonnegative and strictly positive. Does Wₙ/Sₙ converge to a number strictly between 5/2 and 3?",
+      "first_attempt": "How much does it help a growing tableau to touch zero?",
+      "refinement": "Keep a second, unrestricted chain to preserve Plancherel weights. The first step has sum zero automatically, so begin both tests at the second.",
+      "bounds": "The ratios at 10, 20, 40 and 50 are approximately 3.171, 2.993, 2.993 and 2.974. Lean checks the two counts through size four.",
+      "targets": [
+        "touchRatio"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0305423",
+        "https://dornsife.usc.edu/jason-fulman/wp-content/uploads/sites/224/2023/06/SymMart18.pdf"
+      ]
+    }
+  ]
+}
