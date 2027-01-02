@@ -1821,3 +1821,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-550 | [How many gaps still fall short?](notes/interval-mean.md) | Random permutations | 4 |
 | EE-551 | [A Poisson law from two fixed images](notes/interval-thirds.md) | Probabilistic dynamics | 5 |
 | EE-552 | [Who needs a fifth step?](notes/interval-tail.md) | Tail probabilities | 5 |
+
+## Volume 139
+
+**Fekete** · Maximize the product of the distances on a grid. Ties behave differently when four points are kept and when four are left out.
+
+[Lean](Fekete) · [Experiments](experiments/fekete.py) · [Records](data/fekete.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-553 | [Can five designs tie?](notes/fekete-ties.md) | Discrete potential theory | 5 |
+| EE-554 | [One more sample point](notes/fekete-weave.md) | Polynomial interpolation | 5 |
+| EE-555 | [Four sites and a square test](notes/fekete-four.md) | Diophantine approximation | 5 |
+| EE-556 | [Four holes instead of four sites](notes/fekete-holes.md) | Discrete orthogonal weights | 4 |
+
+## Volume 140
+
+**Copying** · Voters copy a neighbor. Which patterns agree fastest, and what can the history of a single count reveal?
+
+[Lean](Copying) · [Experiments](experiments/copying.py) · [Records](data/copying.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-557 | [A deadline that reverses the ranking](notes/copy-excess.md) | Stochastic orders | 5 |
+| EE-558 | [A more predictable agreement time](notes/copy-variance.md) | Interacting particle systems | 5 |
+| EE-559 | [Can an observer see the direction?](notes/copy-borders.md) | Controlled Markov chains | 5 |
+| EE-560 | [Reading the ring through a single counter](notes/copy-reading.md) | Inverse problems for Markov chains | 4 |
+
+## Volume 141
+
+**Geoboards** · Four pegs on a rectangular grid may form a convex quadrilateral. What difference can one extra column make?
+
+[Lean](Geoboards) · [Experiments](experiments/geoboards.py) · [Records](data/geoboards.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-561 | [One more column of pegs](notes/geoboard-column.md) | Geometric probability | 5 |
+| EE-562 | [Redraw every collinear sample](notes/geoboard-redraw.md) | Conditional probability | 4 |
+| EE-563 | [When the square loses](notes/geoboard-divisors.md) | Lattice geometry and asymptotics | 6 |
+| EE-564 | [Half credit for a straight line](notes/geoboard-half.md) | Geometric probability | 4 |

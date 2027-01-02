@@ -1,0 +1,74 @@
+{
+  "volume": 139,
+  "library": "Fekete",
+  "name": "Fekete",
+  "slug": "fekete",
+  "area": "Discrete interpolation",
+  "blurb": "Maximize the product of the distances on a grid. Ties behave differently when four points are kept and when four are left out.",
+  "entries": [
+    {
+      "number": 553,
+      "module": "Ties",
+      "page": "fekete-ties",
+      "area": "Discrete potential theory",
+      "question": "Choose k distinct sites from the integers 0 through n, where 2 ≤ k ≤ n+1. Maximize the product of the distances over all unordered pairs of chosen sites. Are there always at most four maximizing subsets, counting reflected subsets separately when distinct?",
+      "first_attempt": "Could the maximum be attained by at most three subsets?",
+      "refinement": "At n = 239 and k = 233 there are four maximizers. They are easier to recognize by the seven omitted sites.",
+      "bounds": "The search tests k up to 12 for n through 120 and up to 12 omissions for n through 270. A separate direct product check compares all 255 neighboring shifts of a seven-hole maximizer. Lean checks a smoothing inequality and small examples.",
+      "targets": [
+        "fourCap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0902.0215"
+      ]
+    },
+    {
+      "number": 554,
+      "module": "Weave",
+      "page": "fekete-weave",
+      "area": "Polynomial interpolation",
+      "question": "Among k distinct integers in 0,…,n let x₁ < ⋯ < xₖ maximize the product of all pairwise distances. Independently choose any maximizing set y₁ < ⋯ < yₖ₊₁ for k+1 points on the same grid. For 2 ≤ k ≤ n must yᵢ ≤ xᵢ ≤ yᵢ₊₁ hold at every rank i?",
+      "first_attempt": "Can the optimal designs be ordered by strict interlacing away from the endpoints?",
+      "refinement": "At n = 10 even the interior can have shared sites. Allow equalities and require the comparison for every way of breaking ties.",
+      "bounds": "All available neighboring sizes in the search for EE-553 pass, using every pair of maximizing sets. Lean checks the smallest contact case and deduces a gap formulation.",
+      "targets": [
+        "interlace"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0902.0215"
+      ]
+    },
+    {
+      "number": 555,
+      "module": "Four",
+      "page": "fekete-four",
+      "area": "Diophantine approximation",
+      "question": "Choose four distinct integers from 0 through n, n ≥ 3, to maximize the product of their six pairwise distances. Are there exactly three maximizing subsets if and only if 5n²−4 is a perfect square?",
+      "first_attempt": "Do three-way ties eventually disappear as the grid gets finer?",
+      "refinement": "The observed endpoints 5, 13, 34, 89 keep returning in a second-order recurrence. A one-site exchange gives a square discriminant to test.",
+      "bounds": "The equivalence holds for every n from 3 through 100,000 in the exact search. Lean checks the exchange identity, discriminant, a recurrence identity and the first triple tie.",
+      "targets": [
+        "tripleAtFour"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0902.0215"
+      ]
+    },
+    {
+      "number": 556,
+      "module": "Holes",
+      "page": "fekete-holes",
+      "area": "Discrete orthogonal weights",
+      "question": "Delete exactly four sites from the integers 0 through n, n ≥ 5. Maximize the product of all pairwise distances among the remaining sites. Are 17, 38 and 67 the only endpoints n with at least three maximizing deletion sets?",
+      "first_attempt": "Do the first three ties continue along the quadratic 4r²+r−1 for r ≥ 2?",
+      "refinement": "The next predicted endpoint 104 has only two maximizing deletions. Ask if the first three are all of them.",
+      "bounds": "Exact binomial-weight optimization through n = 1,300 gives these three cases. Direct enumeration on small grids checks the complementary formulation. Lean checks three equal weighted scores at 17 and the failed forecast.",
+      "targets": [
+        "fewExceptions"
+      ],
+      "references": [
+        "https://arxiv.org/abs/0902.0215"
+      ]
+    }
+  ]
+}

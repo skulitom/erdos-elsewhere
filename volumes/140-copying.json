@@ -1,0 +1,74 @@
+{
+  "volume": 140,
+  "library": "Copying",
+  "name": "Copying",
+  "slug": "copying",
+  "area": "Interacting particle systems",
+  "blurb": "Voters copy a neighbor. Which patterns agree fastest, and what can the history of a single count reveal?",
+  "entries": [
+    {
+      "number": 557,
+      "module": "Residual",
+      "page": "copy-excess",
+      "area": "Stochastic orders",
+      "question": "On an n-site ring of zeros and ones, n ≥ 3, a uniform site copies a uniform neighbor at each step, with fresh choices. Let T be the first time of agreement. For every integer t ≥ 0, among starts with k ones, is E[max(T−t,0)] minimized by the word with bit i equal to floor((i+1)k/n)−floor(ik/n) for i = 0,…,n−1?",
+      "first_attempt": "Does evenly spacing the ones maximize the probability of agreement by every deadline?",
+      "refinement": "Two ten-site patterns switch order between steps fifteen and sixteen. Compare the expected number of steps beyond the deadline, counting zero when agreement has already occurred.",
+      "bounds": "Exact moment equations and transition counts verify the excess comparison through n = 16 and t = 250. Lean checks the starting value, a terminal case and two spacing examples.",
+      "targets": [
+        "leastExcess"
+      ],
+      "references": [
+        "https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S3.html"
+      ]
+    },
+    {
+      "number": 558,
+      "module": "Variance",
+      "page": "copy-variance",
+      "area": "Interacting particle systems",
+      "question": "Start a ring of 4m sites with 2m zeros and 2m ones, m ≥ 1. At each step choose a uniform site and let it copy a uniform neighbor, independently of previous choices. Is the variance of the number of steps to agreement minimized by four alternating constant runs, each of length m?",
+      "first_attempt": "Is the alternating word also best for predictability?",
+      "refinement": "At eight sites the four equal runs have smaller variance. Compare them with every balanced start.",
+      "bounds": "Exact first and second moment systems verify the minimum at 4, 8, 12 and 16 sites. Lean checks the proposed length and population, a border count and the second moment expansion.",
+      "targets": [
+        "steady"
+      ],
+      "references": [
+        "https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S3.html"
+      ]
+    },
+    {
+      "number": 559,
+      "module": "Walls",
+      "page": "copy-borders",
+      "area": "Controlled Markov chains",
+      "question": "A binary ring has n ≥ 3 sites. At each step a controller who sees the past and current word chooses left or right. Then a fresh uniform site copies its neighbor in that direction. For any fixed start, does every deterministic controller give the same probability to each finite sequence of counts of disagreeing edges observed after successive steps?",
+      "first_attempt": "Does a change of copying direction go undetected even if the observer also sees the number of ones?",
+      "refinement": "Two joint observations can reveal a direction. Keep only the number of disagreeing edges but allow a fully informed controller.",
+      "bounds": "Exact recursion tests every initial word through 12 sites and every border history of length at most six. Lean specifies both optimal controllers by backward induction and checks an alternating start.",
+      "targets": [
+        "blind"
+      ],
+      "references": [
+        "https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S3.html"
+      ]
+    },
+    {
+      "number": 560,
+      "module": "Reading",
+      "page": "copy-reading",
+      "area": "Inverse problems for Markov chains",
+      "question": "On an n-site binary ring, each step picks a fresh uniform site to copy its left neighbor. Given the initial number of ones and the exact joint distribution of the numbers of ones after steps 1 through t, is the least t sufficient to identify every initial word up to rotation equal to floor(2n/3)−1 for every n ≥ 6?",
+      "first_attempt": "How much does the population history remember if the sites updated are hidden?",
+      "refinement": "A pair of mirror images at six sites survives two observations but separates at the third. Count reflections as distinct unless they are rotations and ask for the sharp horizon.",
+      "bounds": "All sizes 6 through 19 pass both directions. Distinct integer evaluations certify separation. Exact recursion verifies equality for a witness pair one step earlier. Lean checks a six-site separation and the proposed period-three increment.",
+      "targets": [
+        "horizon"
+      ],
+      "references": [
+        "https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S3.html"
+      ]
+    }
+  ]
+}

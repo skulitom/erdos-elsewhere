@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**552 questions in 138 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**564 questions in 141 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Intervals
+## Latest volume · Geoboards
 
-Follow a gap under the piecewise linear map of a cycle. How long until every starting gap covers the whole interval?
+Four pegs on a rectangular grid may form a convex quadrilateral. What difference can one extra column make?
 
-### [EE-549 · The slowest cycle at every rank](notes/interval-delay.md)
+### [EE-561 · One more column of pegs](notes/geoboard-column.md)
 
-For a single-cycle permutation p of 0,…,n−1 join the points (i,p(i)) by straight lines. Time each unit interval until its iterated image first fills [0,n−1], retaining permutations where all times are finite. For n ≥ 5 is the coordinatewise greatest sorted list of times n−2 through 2n−4 for odd n, and for even n one n−3, three copies of n−2, then n−1 through 2n−7, all in ascending order?
+Choose four distinct points uniformly without replacement from an m by n rectangular array of equally spaced lattice points. Success means that all four are vertices of their convex hull. For every m ≥ 4 and n ≥ 2, does the probability of success strictly increase if a column is added, giving m by n+1 points?
 
-### [EE-550 · How many gaps still fall short?](notes/interval-mean.md)
+### [EE-562 · Redraw every collinear sample](notes/geoboard-redraw.md)
 
-Choose uniformly among the single-cycle permutations p of 0,…,n−1 and join consecutive points (i,p(i)) by straight lines to obtain f. Let U count the integer unit intervals whose image under three iterations of f is smaller than [0,n−1]. Does E[U] − 8 log n approach a finite constant as n tends to infinity, with natural logarithms?
+Draw four distinct points uniformly from an m by n rectangular lattice array, conditional on no three being collinear. For all m ≥ 3 and n ≥ 2, does the probability that the four are vertices of a convex quadrilateral strictly decrease when the width grows from n to n+1?
 
-### [EE-551 · A Poisson law from two fixed images](notes/interval-thirds.md)
+### [EE-563 · When the square loses](notes/geoboard-divisors.md)
 
-For m ≥ 2 choose a uniform single-cycle permutation p of 0,…,3m−1 conditional on p(m) = 0 and p(2m) = 3m−1. Interpolate linearly between consecutive sites. Does the number of integer unit intervals whose third image is still a proper subinterval converge in law to a Poisson variable of mean five?
+Let P(m,n) be the probability that four distinct uniform points without replacement from an m by n lattice array are all vertices of their convex hull. Write S(n) = ∑ φ(d)/d over positive divisors d of n, with φ Euler’s totient. Does n⁴[P(n−1,n+1)−P(n,n)] + 12S(n) − (36/π²) log n converge to a finite constant, using natural logarithms?
 
-### [EE-552 · Who needs a fifth step?](notes/interval-tail.md)
+### [EE-564 · Half credit for a straight line](notes/geoboard-half.md)
 
-For a uniform single-cycle permutation p of 0,…,n−1 let f be its linear interpolation. Let q(n) be the probability that some integer unit interval has yet to fill [0,n−1] after four applications of f, including cycles where it never fills. Does n q(n) / log n tend to 16 as n tends to infinity, with natural logarithms?
+Choose four distinct points uniformly from an m by n lattice array. Score one if all four are vertices of their convex hull, half if any three are collinear, and zero otherwise. Write H(m,n) for the mean score. Is n⁴[H(n−1,n+1)−H(n,n)] strictly between zero and one for every n ≥ 3, and does it tend to one?
 
 ### Revisiting an earlier question
 
@@ -172,6 +172,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [136. Torsion](catalog.md#volume-136) | Discrete potential theory | [EE-541 to EE-544](data/torsion.jsonl) |
 | [137. Parses](catalog.md#volume-137) | Formal language theory | [EE-545 to EE-548](data/parses.jsonl) |
 | [138. Intervals](catalog.md#volume-138) | One-dimensional dynamics | [EE-549 to EE-552](data/intervals.jsonl) |
+| [139. Fekete](catalog.md#volume-139) | Discrete interpolation | [EE-553 to EE-556](data/fekete.jsonl) |
+| [140. Copying](catalog.md#volume-140) | Interacting particle systems | [EE-557 to EE-560](data/copying.jsonl) |
+| [141. Geoboards](catalog.md#volume-141) | Geometric probability | [EE-561 to EE-564](data/geoboards.jsonl) |
 
 ## Original interactive volumes
 
@@ -417,7 +420,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2465 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2522 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -435,7 +438,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 138 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 141 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
