@@ -1,0 +1,74 @@
+{
+  "volume": 116,
+  "library": "Pegs",
+  "name": "Pegs",
+  "slug": "pegs",
+  "area": "Deterministic diffusion",
+  "blurb": "Balls fall through a triangular board of alternating pegs. How much can memory change the bell curve?",
+  "entries": [
+    {
+      "number": 461,
+      "module": "Train",
+      "page": "peg-train",
+      "area": "Deterministic transport",
+      "question": "From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, always starting with j+1. Let T(t) be the first depth where the rightmost t bins contain one ball each. Does (2t − T(t))/√t tend to 1 as t grows?",
+      "first_attempt": "How long does it take until no peg sees two balls?",
+      "refinement": "A single ball always moves right. Use that moving frame to identify the final state and ask about the correction to a linear travel time.",
+      "bounds": "The times for 100, 500 and 2000 balls are 189, 977 and 3955. Lean follows four balls until the final row and checks a preceding obstruction.",
+      "targets": [
+        "squareRootDelay"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0602300"
+      ]
+    },
+    {
+      "number": 462,
+      "module": "Deficit",
+      "page": "peg-deficit",
+      "area": "Discrete heat flow",
+      "question": "From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, first sending to j+1. Over 0 ≤ t < 2ⁿ and all initial segments of the final bins, maximize the expected count for independent fair turns minus the actual count. Call the maximum D(n). Is n/2 − D(n) of order √(n log n)?",
+      "first_attempt": "How far below its expectation can an initial segment fall?",
+      "refinement": "Rounding costs at most half a ball per row. Look at the difference from this crude bound and let the number dropped vary.",
+      "bounds": "D(8) = 331/128, attained at 114 balls and the first five bins. Lean checks small signed deficits and a complement of starting directions.",
+      "targets": [
+        "halfGap"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0602300"
+      ]
+    },
+    {
+      "number": 463,
+      "module": "Program",
+      "page": "peg-program",
+      "area": "Discrepancy theory",
+      "question": "From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions. Choose the first direction separately at every peg before learning t. Is there an absolute C such that for every n ≥ 2 some setting keeps the count in every initial segment of the bottom row within C log n of its independent fair-turn expectation for every t ≥ 0?",
+      "first_attempt": "Can a designer suppress the bias?",
+      "refinement": "The same setting must handle all stopping times in the stream. Test the smallest possible worst error over a full period.",
+      "bounds": "The optimal worst errors for depths 1 through 5 are 1/2, 1/2, 1/2, 5/8 and 19/32. Lean checks a setting at depth three.",
+      "targets": [
+        "logarithmicBoard"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0602300"
+      ]
+    },
+    {
+      "number": 464,
+      "module": "Noise",
+      "page": "peg-noise",
+      "area": "Probability on networks",
+      "question": "From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, with independent fair first directions. Take t independently uniform on 0,…,2ⁿ−1. Subtract the fair-turn expectation conditional on t from the number landing in bins 0 through ⌊(n−1)/2⌋. Does the mean square of this error divided by √n tend to a finite positive limit?",
+      "first_attempt": "How much noise do random settings produce?",
+      "refinement": "Randomize both the board and the stopping time. Test one central cut so that a single local error can be tracked through the remaining rows.",
+      "bounds": "The unnormalized mean squares through depth five are 1/8, 5/32, 3/16, 121/512 and 65/256. Lean sums all cases through depth two.",
+      "targets": [
+        "varianceLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0602300"
+      ]
+    }
+  ]
+}

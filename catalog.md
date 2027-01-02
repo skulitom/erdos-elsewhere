@@ -1489,3 +1489,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-450 | [An odd exception ends at twenty-two](notes/spin-middle.md) | Finite spin systems | 4 |
 | EE-451 | [The first missing angle](notes/spin-zero.md) | Lee–Yang zeros | 4 |
 | EE-452 | [One change of leader](notes/spin-field.md) | Magnetic response | 4 |
+
+## Volume 114
+
+**Cavities** · Hollow out isolated cells inside a solid shell. Can the remaining material stay connected, even after further damage?
+
+[Lean](Cavities) · [Experiments](experiments/cavities.py) · [Records](data/cavities.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-453 | [One color of cavities](notes/cavity-color.md) | Cubical geometry | 4 |
+| EE-454 | [What is the shell worth?](notes/cavity-surface.md) | Asymptotic geometry | 4 |
+| EE-455 | [One more cube breaks away](notes/cavity-damage.md) | Robust connectivity | 4 |
+| EE-456 | [Stitching layers together](notes/cavity-wrap.md) | Periodic topology | 4 |
+
+## Volume 115
+
+**Traces** · Delete letters without leaving blanks. How many different erasures can produce the same output?
+
+[Lean](Traces) · [Experiments](experiments/traces.py) · [Records](data/traces.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-457 | [Breaking up the alternation](notes/trace-double.md) | Deletion channels | 4 |
+| EE-458 | [A square-root number of breaks](notes/trace-fixed.md) | Asymptotic combinatorics | 5 |
+| EE-459 | [More collisions than counting predicts?](notes/trace-all.md) | Information theory | 4 |
+| EE-460 | [Six equally likely triples](notes/trace-fair.md) | Balanced subsequences | 5 |
+
+## Volume 116
+
+**Pegs** · Balls fall through a triangular board of alternating pegs. How much can memory change the bell curve?
+
+[Lean](Pegs) · [Experiments](experiments/pegs.py) · [Records](data/pegs.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-461 | [One ball per bin](notes/peg-train.md) | Deterministic transport | 4 |
+| EE-462 | [The missing half of a row](notes/peg-deficit.md) | Discrete heat flow | 4 |
+| EE-463 | [One setting for every crowd](notes/peg-program.md) | Discrepancy theory | 4 |
+| EE-464 | [Noise at the central cut](notes/peg-noise.md) | Probability on networks | 4 |

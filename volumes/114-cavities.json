@@ -1,0 +1,74 @@
+{
+  "volume": 114,
+  "library": "Cavities",
+  "name": "Cavities",
+  "slug": "cavities",
+  "area": "Cubical geometry",
+  "blurb": "Hollow out isolated cells inside a solid shell. Can the remaining material stay connected, even after further damage?",
+  "entries": [
+    {
+      "number": 453,
+      "module": "Color",
+      "page": "cavity-color",
+      "area": "Cubical geometry",
+      "question": "Inside an intact outer shell is an n by n by n array of cubes. Remove cells with no two sharing a face. Every remaining cell must reach the shell by face steps through remaining material. For every positive n, can a maximum number of removals be achieved with all removed cells having the same parity of x+y+z?",
+      "first_attempt": "Should one checkerboard class always suffice?",
+      "refinement": "Keep the container fixed. The shell is compulsory material just outside the n³ sites, so even a removed boundary site is enclosed.",
+      "bounds": "The exact maxima at side lengths 2, 3, 4 and 5 are 4, 13, 30 and 59. Lean checks small parity and escape facts. The script rules out one more cavity by a matching bound and branching.",
+      "targets": [
+        "oneColor"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2104.04558"
+      ]
+    },
+    {
+      "number": 454,
+      "module": "Surface",
+      "page": "cavity-surface",
+      "area": "Asymptotic geometry",
+      "question": "Inside an intact outer shell is an n by n by n array of cubes. Remove cells with no two sharing a face. Every remaining cell must reach the shell by face steps through remaining material. If Hₙ is the maximum number removed, does (5Hₙ−2n³)/n² converge to a strictly positive constant?",
+      "first_attempt": "How much of the volume can become isolated holes?",
+      "refinement": "The leading cubic term follows from a counting bound and a periodic family. Ask for one correction shared by all sizes, with no parity restriction.",
+      "bounds": "Counting contacts gives 5Hₙ ≤ 2n³+3n². A five-column pattern reaches the leading term and allows selected end connectors to be removed. Lean verifies the contact arithmetic and five residue directions.",
+      "targets": [
+        "surfaceTerm"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2104.04558"
+      ]
+    },
+    {
+      "number": 455,
+      "module": "Damage",
+      "page": "cavity-damage",
+      "area": "Robust connectivity",
+      "question": "Inside an intact outer shell is an n by n by n array of cubes. Remove cells with no two sharing a face. Every remaining cell must reach the shell by face steps through remaining material. Require this last property to survive deletion of any one further remaining cell, with the outer shell intact. Does the maximum initial number removed divided by n³ tend to 11/32?",
+      "first_attempt": "How much space must be left for a second path to the outside?",
+      "refinement": "Only the original cavities must be isolated. After the extra loss it is the connectivity of the material that matters.",
+      "bounds": "A four-periodic trial gives 22 cavities per 64 cells. The script checks all extra losses in several finite windows. Lean verifies the density arithmetic and a local two-route argument.",
+      "targets": [
+        "damageLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2104.04558"
+      ]
+    },
+    {
+      "number": 456,
+      "module": "Torus",
+      "page": "cavity-wrap",
+      "area": "Periodic topology",
+      "question": "On a cubic grid of side 3m, m ≥ 2, with opposite faces identified, remove cells no two of which share a face. Require the other cells to remain face-connected after any zero, one or two further losses. Is the maximum initial number removed 9m³−2m+1?",
+      "first_attempt": "Does a dense periodic pattern remain connected without the protection of a shell?",
+      "refinement": "Ask for two-loss connectivity on the torus. Counting face incidences gives a leading term, while a ring of layers suggests a linear correction.",
+      "bounds": "The construction gives 69 cavities at side 6 and 238 at side 9. The script checks all pairs of losses in those trials. Lean verifies the incidence bound and the proposed cost of joining layers.",
+      "targets": [
+        "seamCost"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2104.04558"
+      ]
+    }
+  ]
+}

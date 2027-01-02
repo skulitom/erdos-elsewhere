@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**452 questions in 113 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**464 questions in 116 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Spins
+## Latest volume · Pegs
 
-Arrange two strengths of interaction around a magnetic ring. Can the same order control the fluctuations and the first complex zero?
+Balls fall through a triangular board of alternating pegs. How much can memory change the bell curve?
 
-### [EE-449 · Which edge order spreads the magnetization?](notes/spin-spread.md)
+### [EE-461 · One ball per bin](notes/peg-train.md)
 
-Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. For 2 ≤ k ≤ n−2 and every integer 0 ≤ t ≤ n, is ∑ W max(t−J,0) minimized by spacing strong edges at the jumps of floor(ik/n), i = 0,…,n, and maximized by putting them in one block?
+From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, always starting with j+1. Let T(t) be the first depth where the rightmost t bins contain one ball each. Does (2t − T(t))/√t tend to 1 as t grows?
 
-### [EE-450 · An odd exception ends at twenty-two](notes/spin-middle.md)
+### [EE-462 · The missing half of a row](notes/peg-deficit.md)
 
-Take 4r+2 binary spins around a ring with equally many strong and weak edges. Multiply 4 for equal neighbors on a strong edge, 2 for equal neighbors on a weak edge and 1 otherwise. Among edge words, is the total weight of assignments with exactly 2r+1 ones maximized by 11(01)^r00(10)^(r−1) for 1 ≤ r ≤ 5 and by alternation for every r ≥ 6, where 1 denotes strong?
+From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, first sending to j+1. Over 0 ≤ t < 2ⁿ and all initial segments of the final bins, maximize the expected count for independent fair turns minus the actual count. Call the maximum D(n). Is n/2 − D(n) of order √(n log n)?
 
-### [EE-451 · The first missing angle](notes/spin-zero.md)
+### [EE-463 · One setting for every crowd](notes/peg-program.md)
 
-Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. For 2 ≤ k ≤ n−2 let θ be the least positive zero of ∑ W cos((J−n/2)θ). Is θ smallest for one strong block and largest for the layout whose strong edges occur at the jumps of floor(ik/n), i = 0,…,n?
+From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions. Choose the first direction separately at every peg before learning t. Is there an absolute C such that for every n ≥ 2 some setting keeps the count in every initial segment of the bottom row within C log n of its independent fair-turn expectation for every t ≥ 0?
 
-### [EE-452 · One change of leader](notes/spin-field.md)
+### [EE-464 · Noise at the central cut](notes/peg-noise.md)
 
-Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. At bias z > 1 compare the means of J with weights Wz^J for the single strong block and for strong edges at jumps of floor(ik/n), i = 0,…,n. When 2 ≤ k ≤ n−2, does the block lead up to a unique tie, after which the evenly spaced layout always leads?
+From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, with independent fair first directions. Take t independently uniform on 0,…,2ⁿ−1. Subtract the fair-turn expectation conditional on t from the number landing in bins 0 through ⌊(n−1)/2⌋. Does the mean square of this error divided by √n tend to a finite positive limit?
 
 ### Revisiting an earlier question
 
@@ -147,6 +147,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [111. Switches](catalog.md#volume-111) | Experimental design | [EE-441 to EE-444](data/switches.jsonl) |
 | [112. Rooks](catalog.md#volume-112) | Geometric discrepancy | [EE-445 to EE-448](data/rooks.jsonl) |
 | [113. Spins](catalog.md#volume-113) | Statistical mechanics | [EE-449 to EE-452](data/spins.jsonl) |
+| [114. Cavities](catalog.md#volume-114) | Cubical geometry | [EE-453 to EE-456](data/cavities.jsonl) |
+| [115. Traces](catalog.md#volume-115) | Information theory | [EE-457 to EE-460](data/traces.jsonl) |
+| [116. Pegs](catalog.md#volume-116) | Deterministic diffusion | [EE-461 to EE-464](data/pegs.jsonl) |
 
 ## Original interactive volumes
 
@@ -392,7 +395,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1993 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2043 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -410,7 +413,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 113 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 116 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
