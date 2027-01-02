@@ -1704,3 +1704,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-514 | [Where to put the red leaves](notes/quartet-top.md) | Extremal tree shapes | 4 |
 | EE-515 | [Packing teams of four](notes/quartet-teams.md) | Packing in binary trees | 5 |
 | EE-516 | [Do the team counts have only real zeros?](notes/quartet-roots.md) | Matching polynomials | 5 |
+
+## Volume 130
+
+**Seams** · Sew a ring of squares along the top and bottom. Which seams make a single tour, and how many handles must appear while straightening them?
+
+[Lean](Seams) · [Experiments](experiments/seams.py) · [Records](data/seams.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-517 | [How far apart should two swaps be?](notes/seam-two.md) | Square-tiled surfaces | 5 |
+| EE-518 | [The cost of more changes](notes/seam-many.md) | Permutation tours | 4 |
+| EE-519 | [One square watches the others go by](notes/seam-uniform.md) | Permutation rigidity | 4 |
+| EE-520 | [One spare handle](notes/seam-spare.md) | Topology of square-tiled surfaces | 4 |
+
+## Volume 131
+
+**Tosses** · Turn a biased coin into a fair die. Which outcomes can be promised by a deadline, and does doubling the number of faces cost one more toss?
+
+[Lean](Tosses) · [Experiments](experiments/tosses.py) · [Records](data/tosses.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-521 | [Paying every face the same](notes/toss-deadline.md) | Exact simulation | 5 |
+| EE-522 | [Does an optimal rule eventually repeat?](notes/toss-restart.md) | Decision trees | 5 |
+| EE-523 | [Does a more even coin always help?](notes/toss-bias.md) | Bernstein polynomials | 4 |
+| EE-524 | [How much does doubling the die cost?](notes/toss-double.md) | Random generation | 4 |
+
+## Volume 132
+
+**Splines** · A smooth curve must pass through noisy readings. Where does it amplify the errors most, and how should the readings be spaced?
+
+[Lean](Splines) · [Experiments](experiments/splines.py) · [Records](data/splines.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-525 | [Where to leave the longest gap](notes/spline-gap.md) | Interpolation theory | 6 |
+| EE-526 | [The gap moves to the edge](notes/spline-noise.md) | Propagation of uncertainty | 5 |
+| EE-527 | [Put the shortest steps together](notes/spline-slope.md) | Spline inequalities | 4 |
+| EE-528 | [Making every midpoint equally risky](notes/spline-level.md) | Optimal mesh design | 5 |

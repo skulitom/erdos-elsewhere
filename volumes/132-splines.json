@@ -1,0 +1,74 @@
+{
+  "volume": 132,
+  "library": "Splines",
+  "name": "Splines",
+  "slug": "splines",
+  "area": "Cubic interpolation",
+  "blurb": "A smooth curve must pass through noisy readings. Where does it amplify the errors most, and how should the readings be spaced?",
+  "entries": [
+    {
+      "number": 525,
+      "module": "Gap",
+      "page": "spline-gap",
+      "area": "Interpolation theory",
+      "question": "A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Take n ≥ 4 successive gaps with lengths in [1,R], R ≥ 1, and knot values in [−1,1]. Is the largest possible absolute spline value at any gap midpoint attained at the midpoint of a central gap of length R with all other gaps one?",
+      "first_attempt": "Can several long gaps reinforce one another?",
+      "refinement": "With three gaps and R = 4, putting the long gap at an edge beats the middle. Starting with four gaps, compare every admissible mesh with a single central stretch.",
+      "bounds": "Exact interpolation weights verify the comparison for 4 through 8 gaps of lengths 1,2,4,8 with R at the largest length. Lean checks the full spline equations for a five-gap example attaining 67/31.",
+      "targets": [
+        "centerWorst"
+      ],
+      "references": [
+        "https://fncbook.com/matlab/splines/"
+      ]
+    },
+    {
+      "number": 526,
+      "module": "Noise",
+      "page": "spline-noise",
+      "area": "Propagation of uncertainty",
+      "question": "A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Give its knots independent centered readings of variance one. Among n ≥ 5 unit gaps, stretch one to a length R ≥ 1. Consider the variance halfway along the stretched gap. Is there a threshold 2 < t < 5 depending on n such that a central placement maximizes it for R ≤ t and an end placement for R ≥ t, with their variances equal only at t?",
+      "first_attempt": "Does independent noise favor the same gap placement as worst-case bounded errors?",
+      "refinement": "In five gaps the middle wins at length two, yet an end wins at three. Ask for a single changeover and rule out every intermediate position.",
+      "bounds": "Exact polynomial sign tests verify the proposed transition for each n from 5 through 50 over all R ≥ 1. Lean checks squared coefficient sums and the two five-gap comparisons.",
+      "targets": [
+        "transition"
+      ],
+      "references": [
+        "https://fncbook.com/matlab/splines/"
+      ]
+    },
+    {
+      "number": 527,
+      "module": "Slope",
+      "page": "spline-slope",
+      "area": "Spline inequalities",
+      "question": "A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Given a multiset of n ≥ 2 positive real gaps, permute them and prescribe knot values in [−1,1]. Is the largest possible absolute derivative at any knot attained at the left endpoint with the gaps in nondecreasing order?",
+      "first_attempt": "Which order makes a curve most sensitive to errors in estimating a slope?",
+      "refinement": "A short gap can produce a large secant. The spline also uses readings beyond the nearest two. Ask for an extremal order of all the gaps, allowing the test knot to move.",
+      "bounds": "The endpoint rule passes exact checks for every word of lengths 1,2,4,8 through eight gaps. Lean proves the endpoint formula and derivative matching at every interior knot.",
+      "targets": [
+        "largestSlope"
+      ],
+      "references": [
+        "https://fncbook.com/matlab/splines/"
+      ]
+    },
+    {
+      "number": 528,
+      "module": "Level",
+      "page": "spline-level",
+      "area": "Optimal mesh design",
+      "question": "A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. For each gap take the largest absolute midpoint value over knot readings in [−1,1], optimizing the readings separately at each midpoint. Among positive meshes of n ≥ 2 gaps with first gap one, is there a unique minimizer of the largest of these n values, and are all n values equal there?",
+      "first_attempt": "Which mesh protects every midpoint as well as possible?",
+      "refinement": "Equal spacing gives different risks even with four gaps. Enlarge the edge gaps relative to the interior and ask whether equalizing all the risks solves the minimax problem.",
+      "bounds": "The mesh 14,13,13,14 improves on uniform spacing. Floating-point equalization and perturbation tests through 20 gaps are exploratory. Lean proves the lower bound one and checks the four-gap numerical comparisons.",
+      "targets": [
+        "equalPeaks"
+      ],
+      "references": [
+        "https://fncbook.com/matlab/splines/"
+      ]
+    }
+  ]
+}

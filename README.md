@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**516 questions in 129 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**528 questions in 132 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Quartets
+## Latest volume · Splines
 
-Sample four leaves and look for a two against two split. Which trees spread those samples evenly or pack many of them side by side?
+A smooth curve must pass through noisy readings. Where does it amplify the errors most, and how should the readings be spaced?
 
-### [EE-513 · Protecting the least frequent leaves](notes/quartet-bottom.md)
+### [EE-525 · Where to leave the longest gap](notes/spline-gap.md)
 
-In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Give each leaf a score equal to the number of teams containing it. For every n ≥ 1 and 0 ≤ k ≤ n, is the sum of the k smallest scores maximized by the n-leaf tree that splits as evenly as possible at every fork?
+A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Take n ≥ 4 successive gaps with lengths in [1,R], R ≥ 1, and knot values in [−1,1]. Is the largest possible absolute spline value at any gap midpoint attained at the midpoint of a central gap of length R with all other gaps one?
 
-### [EE-514 · Where to put the red leaves](notes/quartet-top.md)
+### [EE-526 · The gap moves to the edge](notes/spline-noise.md)
 
-In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Color k of n leaves red, 0 ≤ k ≤ n, and count all incidences between red leaves and teams. Maximizing over both tree and coloring, can one always win by arranging the smaller child first at every fork, breaking ties freely, and painting the first k leaves in this order?
+A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Give its knots independent centered readings of variance one. Among n ≥ 5 unit gaps, stretch one to a length R ≥ 1. Consider the variance halfway along the stretched gap. Is there a threshold 2 < t < 5 depending on n such that a central placement maximizes it for R ≤ t and an end placement for R ≥ t, with their variances equal only at t?
 
-### [EE-515 · Packing teams of four](notes/quartet-teams.md)
+### [EE-527 · Put the shortest steps together](notes/spline-slope.md)
 
-In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Among n-leaf trees, is the number of unordered collections of k pairwise leaf-disjoint teams maximized by splitting as evenly as possible at every fork, for every n ≥ 1 and 0 ≤ 4k ≤ n?
+A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. Given a multiset of n ≥ 2 positive real gaps, permute them and prescribe knot values in [−1,1]. Is the largest possible absolute derivative at any knot attained at the left endpoint with the gaps in nondecreasing order?
 
-### [EE-516 · Do the team counts have only real zeros?](notes/quartet-roots.md)
+### [EE-528 · Making every midpoint equally risky](notes/spline-level.md)
 
-In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Let cₖ be the number of unordered collections of k pairwise leaf-disjoint teams, with c₀ = 1. Does the polynomial ∑ cₖxᵏ always factor into real linear factors 1+wx with w > 0, allowing an empty product?
+A natural cubic spline is a twice continuously differentiable piecewise cubic interpolant with zero second derivative at both endpoints. For each gap take the largest absolute midpoint value over knot readings in [−1,1], optimizing the readings separately at each midpoint. Among positive meshes of n ≥ 2 gaps with first gap one, is there a unique minimizer of the largest of these n values, and are all n values equal there?
 
 ### Revisiting an earlier question
 
@@ -163,6 +163,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [127. Pulses](catalog.md#volume-127) | Switched linear systems | [EE-505 to EE-508](data/pulses.jsonl) |
 | [128. Houses](catalog.md#volume-128) | Apportionment | [EE-509 to EE-512](data/houses.jsonl) |
 | [129. Quartets](catalog.md#volume-129) | Tree shape statistics | [EE-513 to EE-516](data/quartets.jsonl) |
+| [130. Seams](catalog.md#volume-130) | Square-tiled surfaces | [EE-517 to EE-520](data/seams.jsonl) |
+| [131. Tosses](catalog.md#volume-131) | Exact simulation | [EE-521 to EE-524](data/tosses.jsonl) |
+| [132. Splines](catalog.md#volume-132) | Cubic interpolation | [EE-525 to EE-528](data/splines.jsonl) |
 
 ## Original interactive volumes
 
@@ -408,7 +411,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2298 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2353 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -426,7 +429,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 129 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 132 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
