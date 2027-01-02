@@ -1,0 +1,74 @@
+{
+  "volume": 118,
+  "library": "Orbits",
+  "name": "Orbits",
+  "slug": "orbits",
+  "area": "Outer billiards",
+  "blurb": "Clip a corner from a square. A quarter-step change of viewpoint reveals long returns and large excursions.",
+  "entries": [
+    {
+      "number": 469,
+      "module": "Side",
+      "page": "orbit-side",
+      "area": "Polygonal dynamics",
+      "question": "Cut [0,m]² by x+y ≤ 2m−k. From an exterior point reflect through the vertex for which the directed line from the point to the vertex puts every other vertex strictly on the left. Repeat. Take integers m ≥ 2, k = 1 and start at (m+1/4, j+1/2) for an integer 0 ≤ j < m. Is the least positive return time 8m−2 if m and j have the same parity, 16m−14 if m is even and j odd, and 16m²−12m−6 otherwise?",
+      "first_attempt": "Do nearby points return on comparable time scales?",
+      "refinement": "Move the start along the right side in unit steps. Look for parity classes with different growth rates.",
+      "bounds": "At side seven the predicted periods alternate between 694 and 54. Lean checks the first turn and the closing and intermediate points for side two.",
+      "targets": [
+        "sideReturns"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1006.2782"
+      ]
+    },
+    {
+      "number": 470,
+      "module": "Ray",
+      "page": "orbit-ray",
+      "area": "Arithmetic dynamics",
+      "question": "Cut [0,m]² by x+y ≤ 2m−k. From an exterior point reflect through the vertex for which the directed line from the point to the vertex puts every other vertex strictly on the left. Repeat. Fix integers 1 ≤ k < m and start at (m+1/4+r, 1/2) for integers r ≥ 0. Is the first positive return time T(r) eventually affine on residue classes? That is, do there exist d ≥ 1 and N with T(r+2d)+T(r) = 2T(r+d) for every r ≥ N, all these times being finite?",
+      "first_attempt": "What happens if the observer backs away from the table?",
+      "refinement": "Fix the table while varying only the start. Allow different slopes on different progressions and a finite initial irregular stretch.",
+      "bounds": "For m = 2, k = 1 the first 120 starts fit d = 12, with increments 28 and 84. Lean checks closures on the initial part of the ray.",
+      "targets": [
+        "eventualRays"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1006.2782"
+      ]
+    },
+    {
+      "number": 471,
+      "module": "Escape",
+      "page": "orbit-escape",
+      "area": "Discrete geometry",
+      "question": "Cut [0,m]² by x+y ≤ 2m−k. From an exterior point reflect through the vertex for which the directed line from the point to the vertex puts every other vertex strictly on the left. Repeat. For integers 1 ≤ k < m start at (m+1/4, 1/2). Is the maximum of max(|x|,|y|) along the entire orbit at most 4m(m−1)−1/2, with equality exactly when k = 2 and m ≡ 1 mod 4?",
+      "first_attempt": "Can an orbit starting close to a polygon travel very far?",
+      "refinement": "Let both the edge length and the size of the clipped corner vary, but keep the initial offset fixed. Ask for the envelope and the equality cases.",
+      "bounds": "At m = 5, k = 2 the orbit reaches (19/4, 159/2) at time 1539. Lean checks a smaller excursion and verifies the arithmetic of several heights.",
+      "targets": [
+        "excursion"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1006.2782"
+      ]
+    },
+    {
+      "number": 472,
+      "module": "Fourth",
+      "page": "orbit-fourth",
+      "area": "Arithmetic dynamics",
+      "question": "Cut [0,m]² by x+y ≤ 2m−k. From an exterior point reflect through the vertex for which the directed line from the point to the vertex puts every other vertex strictly on the left. Repeat. Put k = 2 and m = 9+4r for an integer r ≥ 0. Starting at (m+1/4, 1/2), is the least positive return time exactly 22916 + 61384r + 75680 C(r,2) + 44608 C(r,3) + 10240 C(r,4), where C denotes a binomial coefficient?",
+      "first_attempt": "How much time can a two-unit cut buy?",
+      "refinement": "Keep the corner cut fixed, move through one congruence class of side lengths and predict a whole polynomial from finite differences.",
+      "bounds": "Sides 9, 13 and 17 give 22916, 84300 and 221364 steps. Lean checks evaluations of the polynomial and a fourth-difference identity, without unrolling the long orbits.",
+      "targets": [
+        "quarticReturn"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1006.2782"
+      ]
+    }
+  ]
+}

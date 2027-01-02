@@ -1,0 +1,75 @@
+{
+  "volume": 117,
+  "library": "Bundles",
+  "name": "Bundles",
+  "slug": "bundles",
+  "area": "Mathematical economics",
+  "blurb": "What can quantity discounts earn over the better of a unit price and a single price for everything?",
+  "entries": [
+    {
+      "number": 465,
+      "module": "Three",
+      "page": "bundle-three",
+      "area": "Extremal pricing",
+      "question": "For 1 ≤ i ≤ 3 take prices pᵢ with p₁ = 1, pᵢ nondecreasing and pᵢ/i nonincreasing. Choose masses wᵢ ≥ 0 with pᵢ Σ_{j≥i} wⱼ ≤ 1 and (pᵢ/i) Σ_{j≤i} j wⱼ ≤ 1 for each i. Must Σ pᵢ wᵢ ≤ 7/5?",
+      "first_attempt": "How large is the gain from a quantity discount with three goods?",
+      "refinement": "Tie each buyer's value per useful good to the price at their desired size. Normalize both simple alternatives to earn at most one.",
+      "bounds": "Prices (1, 5/3, 5/3) and masses (2/5, 2/5, 1/5) give 7/5. Lean checks all six benchmark inequalities and the revenue for this example.",
+      "targets": [
+        "threeLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1204.1846"
+      ]
+    },
+    {
+      "number": 466,
+      "module": "Shape",
+      "page": "bundle-shape",
+      "area": "Nonlinear optimization",
+      "question": "For 1 ≤ i ≤ n take prices pᵢ with p₁ = 1, pᵢ nondecreasing and pᵢ/i nonincreasing. Choose masses wᵢ ≥ 0 with pᵢ Σ_{j≥i} wⱼ ≤ 1 and (pᵢ/i) Σ_{j≤i} j wⱼ ≤ 1 for each i. For every n ≥ 2, is the maximum of Σ pᵢ wᵢ attained with nonincreasing increments pᵢ − pᵢ₋₁, where p₀ = 0?",
+      "first_attempt": "Must an optimal menu offer quantity discounts?",
+      "refinement": "Falling average price is already part of this model. Ask whether one can also insist on falling marginal price while optimizing over both prices and masses.",
+      "bounds": "On the integer grid p₁ = 6 before rescaling, the three-size optimum can be attained at prices (6, 10, 10). Lean compares average and marginal discounts on explicit triples.",
+      "targets": [
+        "concaveChoice"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1204.1846"
+      ]
+    },
+    {
+      "number": 467,
+      "module": "Excess",
+      "page": "bundle-excess",
+      "area": "Asymptotic extremal theory",
+      "question": "For 1 ≤ i ≤ n take prices pᵢ with p₁ = 1, pᵢ nondecreasing and pᵢ/i nonincreasing. Choose masses wᵢ ≥ 0 with pᵢ Σ_{j≥i} wⱼ ≤ 1 and (pᵢ/i) Σ_{j≤i} j wⱼ ≤ 1 for each i. Write R(n) for the largest Σ pᵢ wᵢ. Does R(n) − Σ_{i=1}^n (1 − √(i/(i+1))) converge as n tends to infinity?",
+      "first_attempt": "How large can the advantage of offering every size get?",
+      "refinement": "Two summation by parts bounds and a square-root price list pin down growth to within one. Ask what remains inside that window.",
+      "bounds": "The elementary lower and upper bounds differ by √(n/(n+1)). Lean verifies the algebraic inequality for one neighboring pair and the telescoping step.",
+      "targets": [
+        "limitExcess"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1204.1846"
+      ]
+    },
+    {
+      "number": 468,
+      "module": "Twins",
+      "page": "bundle-twins",
+      "area": "Mechanism design",
+      "question": "A buyer values two items additively, with independent draws from the same nonempty finite list of nonnegative integers, sampled uniformly with repetition. Sell either item at p and both for p+q, where p ≥ q ≥ 0 are integers. The buyer maximizes surplus, breaking ties toward the larger payment. Is expected revenue always at most 2 − 3/(3 + ln 2) times the better of an optimal common unit price and an optimal bundle-only price?",
+      "first_attempt": "How big can the advantage of a two-price menu be for independent copies?",
+      "refinement": "Focus on symmetric quantity discounts and ask for a specific universal comparison suggested by a truncated equal-revenue distribution.",
+      "bounds": "The list (0,2,2,3,4,4,4) at p = 4, q = 2 gives ratio 8/7. Lean checks payment cases and totals. The note derives the proposed factor as a lower bound on the worst case.",
+      "targets": [
+        "twinBound"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1804.06867",
+        "https://arxiv.org/abs/1204.1846"
+      ]
+    }
+  ]
+}

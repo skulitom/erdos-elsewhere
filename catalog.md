@@ -1528,3 +1528,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-462 | [The missing half of a row](notes/peg-deficit.md) | Discrete heat flow | 4 |
 | EE-463 | [One setting for every crowd](notes/peg-program.md) | Discrepancy theory | 4 |
 | EE-464 | [Noise at the central cut](notes/peg-noise.md) | Probability on networks | 4 |
+
+## Volume 117
+
+**Bundles** · What can quantity discounts earn over the better of a unit price and a single price for everything?
+
+[Lean](Bundles) · [Experiments](experiments/bundles.py) · [Records](data/bundles.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-465 | [A three-size shop](notes/bundle-three.md) | Extremal pricing | 4 |
+| EE-466 | [Does the best discount bend down?](notes/bundle-shape.md) | Nonlinear optimization | 4 |
+| EE-467 | [A gap of one coin](notes/bundle-excess.md) | Asymptotic extremal theory | 4 |
+| EE-468 | [Two copies of the same lottery](notes/bundle-twins.md) | Mechanism design | 6 |
+
+## Volume 118
+
+**Orbits** · Clip a corner from a square. A quarter-step change of viewpoint reveals long returns and large excursions.
+
+[Lean](Orbits) · [Experiments](experiments/orbits.py) · [Records](data/orbits.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-469 | [An extra row changes the period](notes/orbit-side.md) | Polygonal dynamics | 5 |
+| EE-470 | [The twelve-step horizon](notes/orbit-ray.md) | Arithmetic dynamics | 5 |
+| EE-471 | [How far from a small table?](notes/orbit-escape.md) | Discrete geometry | 5 |
+| EE-472 | [The fourth difference](notes/orbit-fourth.md) | Arithmetic dynamics | 5 |
+
+## Volume 119
+
+**Projections** · Fit a quadratic without amplifying errors too much. Exact matrix certificates reveal a persistent odd–even oscillation.
+
+[Lean](Projections) · [Experiments](experiments/projections.py) · [Records](data/projections.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-473 | [A grid with two middle points](notes/projection-parity.md) | Projection constants | 5 |
+| EE-474 | [Draw three points, then average](notes/projection-mixtures.md) | Linear approximation | 5 |
+| EE-475 | [How many readings are indispensable?](notes/projection-support.md) | Finite dimensional analysis | 4 |
+| EE-476 | [Four readings for an arbitrary grid](notes/projection-sparse.md) | Approximation on finite sets | 5 |

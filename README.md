@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**464 questions in 116 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**476 questions in 119 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Pegs
+## Latest volume · Projections
 
-Balls fall through a triangular board of alternating pegs. How much can memory change the bell curve?
+Fit a quadratic without amplifying errors too much. Exact matrix certificates reveal a persistent odd–even oscillation.
 
-### [EE-461 · One ball per bin](notes/peg-train.md)
+### [EE-473 · A grid with two middle points](notes/projection-parity.md)
 
-From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, always starting with j+1. Let T(t) be the first depth where the rightmost t bins contain one ball each. Does (2t − T(t))/√t tend to 1 as t grows?
+On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). Is L(n) strictly larger than both L(n−1) and L(n+1) for every odd n ≥ 3?
 
-### [EE-462 · The missing half of a row](notes/peg-deficit.md)
+### [EE-474 · Draw three points, then average](notes/projection-mixtures.md)
 
-From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, first sending to j+1. Over 0 ≤ t < 2ⁿ and all initial segments of the final bins, maximize the expected count for independent fair turns minus the actual count. Call the maximum D(n). Is n/2 − D(n) of order √(n log n)?
+On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). For each n ≥ 2, can L(n) be attained by a convex combination of the matrices that interpolate the data at just three distinct nodes and evaluate the resulting quadratic on the whole grid?
 
-### [EE-463 · One setting for every crowd](notes/peg-program.md)
+### [EE-475 · How many readings are indispensable?](notes/projection-support.md)
 
-From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions. Choose the first direction separately at every peg before learning t. Is there an absolute C such that for every n ≥ 2 some setting keeps the count in every initial segment of the bottom row within C log n of its independent fair-turn expectation for every t ≥ 0?
+On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). Is there a constant c > 0 such that for every n ≥ 2 every optimal matrix has at least cn nonzero columns?
 
-### [EE-464 · Noise at the central cut](notes/peg-noise.md)
+### [EE-476 · Four readings for an arbitrary grid](notes/projection-sparse.md)
 
-From one top bin drop t balls through n rows of pegs. A ball at bin j goes to j or j+1 on the next row. Each peg alternates between those directions, with independent fair first directions. Take t independently uniform on 0,…,2ⁿ−1. Subtract the fair-turn expectation conditional on t from the number landing in bins 0 through ⌊(n−1)/2⌋. Does the mean square of this error divided by √n tend to a finite positive limit?
+On any finite set of at least three distinct real nodes, is there a real matrix that sends every data vector to samples of a polynomial of degree at most two, fixes all such sample vectors, has at most four nonzero columns and has every row sum of absolute entries at most 3/2?
 
 ### Revisiting an earlier question
 
@@ -150,6 +150,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [114. Cavities](catalog.md#volume-114) | Cubical geometry | [EE-453 to EE-456](data/cavities.jsonl) |
 | [115. Traces](catalog.md#volume-115) | Information theory | [EE-457 to EE-460](data/traces.jsonl) |
 | [116. Pegs](catalog.md#volume-116) | Deterministic diffusion | [EE-461 to EE-464](data/pegs.jsonl) |
+| [117. Bundles](catalog.md#volume-117) | Mathematical economics | [EE-465 to EE-468](data/bundles.jsonl) |
+| [118. Orbits](catalog.md#volume-118) | Outer billiards | [EE-469 to EE-472](data/orbits.jsonl) |
+| [119. Projections](catalog.md#volume-119) | Banach space geometry | [EE-473 to EE-476](data/projections.jsonl) |
 
 ## Original interactive volumes
 
@@ -395,7 +398,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2043 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2100 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -413,7 +416,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 116 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 119 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

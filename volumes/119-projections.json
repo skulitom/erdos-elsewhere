@@ -1,0 +1,74 @@
+{
+  "volume": 119,
+  "library": "Projections",
+  "name": "Projections",
+  "slug": "projections",
+  "area": "Banach space geometry",
+  "blurb": "Fit a quadratic without amplifying errors too much. Exact matrix certificates reveal a persistent odd–even oscillation.",
+  "entries": [
+    {
+      "number": 473,
+      "module": "Parity",
+      "page": "projection-parity",
+      "area": "Projection constants",
+      "question": "On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). Is L(n) strictly larger than both L(n−1) and L(n+1) for every odd n ≥ 3?",
+      "first_attempt": "Does adding a sample always improve the best fit?",
+      "refinement": "The new node supplies data but also adds a row to control. Test an alternating pattern tied to whether the midpoint is sampled.",
+      "bounds": "The experiment gives exact two-sided certificates for n = 3 through 17. Lean checks the amplification and moment equations of a representative row and the neighboring comparison at n = 5.",
+      "targets": [
+        "alternating"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1801.04205"
+      ]
+    },
+    {
+      "number": 474,
+      "module": "Mixtures",
+      "page": "projection-mixtures",
+      "area": "Linear approximation",
+      "question": "On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). For each n ≥ 2, can L(n) be attained by a convex combination of the matrices that interpolate the data at just three distinct nodes and evaluate the resulting quadratic on the whole grid?",
+      "first_attempt": "Can an optimal fit be assembled from elementary ones?",
+      "refinement": "Use a fixed distribution on triples, independent of the data. Measure the norm of the averaged matrix after cancellations.",
+      "bounds": "At n = 3 use weights (1,9,9,1)/20 on the four triples in lexicographic order. Lean checks the endpoint extrapolation and the average weight identities. Exact mixtures for n = 3, 4, 5 are in the experiment.",
+      "targets": [
+        "mixtures"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1801.04205"
+      ]
+    },
+    {
+      "number": 475,
+      "module": "Support",
+      "page": "projection-support",
+      "area": "Finite dimensional analysis",
+      "question": "On nodes 0,…,n a real matrix must send every data vector to samples of a polynomial of degree at most two and fix every such sample vector. Write L(n) for the smallest possible maximum absolute row sum (sum of absolute entries). Is there a constant c > 0 such that for every n ≥ 2 every optimal matrix has at least cn nonzero columns?",
+      "first_attempt": "Can an optimal rule ignore almost all its inputs?",
+      "refinement": "Count columns that affect at least one output, allowing the discarded readings to depend on the grid. Ask for a lower bound uniform over all optimizers.",
+      "bounds": "The supplied minimizers at n = 9, 11 and 14 use 8, 8 and 9 inputs. These are upper bounds on the fewest needed. Lean checks polynomial obstructions for rules using only two readings.",
+      "targets": [
+        "positiveFraction"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1801.04205"
+      ]
+    },
+    {
+      "number": 476,
+      "module": "Sparse",
+      "page": "projection-sparse",
+      "area": "Approximation on finite sets",
+      "question": "On any finite set of at least three distinct real nodes, is there a real matrix that sends every data vector to samples of a polynomial of degree at most two, fixes all such sample vectors, has at most four nonzero columns and has every row sum of absolute entries at most 3/2?",
+      "first_attempt": "How good a fit is possible from just a handful of readings?",
+      "refinement": "Give up exact optimality, allow arbitrary spacing, and choose only four sites before seeing the input. Four clustered nodes force the proposed constant in the limit.",
+      "bounds": "On the grid (−1,−r,r,1), 0 < r < 1, the optimum is 1 + r/(1+r²). Lean verifies three annihilations and the scalar inequality. The note derives the four-node optimum on paper.",
+      "targets": [
+        "fourReadings"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1801.04205"
+      ]
+    }
+  ]
+}
