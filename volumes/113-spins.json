@@ -1,0 +1,78 @@
+{
+  "volume": 113,
+  "library": "Spins",
+  "name": "Spins",
+  "slug": "spins",
+  "area": "Statistical mechanics",
+  "blurb": "Arrange two strengths of interaction around a magnetic ring. Can the same order control the fluctuations and the first complex zero?",
+  "entries": [
+    {
+      "number": 449,
+      "module": "Spread",
+      "page": "spin-spread",
+      "area": "Statistical mechanics",
+      "question": "Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. For 2 ≤ k ≤ n−2 and every integer 0 ≤ t ≤ n, is ∑ W max(t−J,0) minimized by spacing strong edges at the jumps of floor(ik/n), i = 0,…,n, and maximized by putting them in one block?",
+      "first_attempt": "Does clustering the stronger interactions make the magnetization more variable?",
+      "refinement": "Pointwise tail inequalities can fail. Compare integrated tails, which encode convex order since the total mass and mean agree.",
+      "bounds": "The program checks every threshold and every arrangement through 16 sites, using rotation and reflection. Lean checks the four-spin comparison.",
+      "targets": [
+        "convexOrder"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cond-mat/9604116",
+        "https://arxiv.org/abs/cond-mat/9902052"
+      ]
+    },
+    {
+      "number": 450,
+      "module": "Middle",
+      "page": "spin-middle",
+      "area": "Finite spin systems",
+      "question": "Take 4r+2 binary spins around a ring with equally many strong and weak edges. Multiply 4 for equal neighbors on a strong edge, 2 for equal neighbors on a weak edge and 1 otherwise. Among edge words, is the total weight of assignments with exactly 2r+1 ones maximized by 11(01)^r00(10)^(r−1) for 1 ≤ r ≤ 5 and by alternation for every r ≥ 6, where 1 denotes strong?",
+      "first_attempt": "Which order makes an exactly balanced spin count most likely?",
+      "refinement": "Focus on the parity where the alternating candidate initially loses. Compare it with a pair of defects placed almost opposite each other.",
+      "bounds": "At six sites the two-defect and alternating scores are 554 and 506. The two-defect word leads at 22 but trails at 26. The full search and the two-candidate comparison are reported separately.",
+      "targets": [
+        "centralPeak"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cond-mat/9604116",
+        "https://arxiv.org/abs/cond-mat/9902052"
+      ]
+    },
+    {
+      "number": 451,
+      "module": "Zeros",
+      "page": "spin-zero",
+      "area": "Lee–Yang zeros",
+      "question": "Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. For 2 ≤ k ≤ n−2 let θ be the least positive zero of ∑ W cos((J−n/2)θ). Is θ smallest for one strong block and largest for the layout whose strong edges occur at the jumps of floor(ik/n), i = 0,…,n?",
+      "first_attempt": "Can the order of the bonds move the first zero of the field polynomial?",
+      "refinement": "Rotate the field to the unit circle and use spin reversal to get a real equation. Compare only the first zero in (0,π].",
+      "bounds": "For three strong and three weak edges the first angles for the block and alternating words are approximately 0.89412 and 0.92581 radians. The numerical scan is evidence only.",
+      "targets": [
+        "angleOrder"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cond-mat/9604116",
+        "https://arxiv.org/abs/cond-mat/9902052"
+      ]
+    },
+    {
+      "number": 452,
+      "module": "Field",
+      "page": "spin-field",
+      "area": "Magnetic response",
+      "question": "Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. At bias z > 1 compare the means of J with weights Wz^J for the single strong block and for strong edges at jumps of floor(ik/n), i = 0,…,n. When 2 ≤ k ≤ n−2, does the block lead up to a unique tie, after which the evenly spaced layout always leads?",
+      "first_attempt": "Does a larger low-field response persist at high fields?",
+      "refinement": "Compare normalized means. A change in sign is suggested by the first nonconstant coefficient near saturation.",
+      "bounds": "Through 33 sites the difference numerator expanded in z−1 has a single coefficient sign change after zeros are removed. Lean checks the signs for biases 2 and 4 at four sites.",
+      "targets": [
+        "uniqueCrossing"
+      ],
+      "references": [
+        "https://arxiv.org/abs/cond-mat/9604116",
+        "https://arxiv.org/abs/cond-mat/9902052"
+      ]
+    }
+  ]
+}

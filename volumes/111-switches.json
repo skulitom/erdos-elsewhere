@@ -1,0 +1,78 @@
+{
+  "volume": 111,
+  "library": "Switches",
+  "name": "Switches",
+  "slug": "switches",
+  "area": "Experimental design",
+  "blurb": "Compare two settings while the instrument drifts. Correlated noise gives every switch a price.",
+  "entries": [
+    {
+      "number": 441,
+      "module": "Linear",
+      "page": "switch-linear",
+      "area": "Experimental design",
+      "question": "Use signs xᵢ = ±1 at times i = 0,…,n−1. Put V(q) = ∑ᵢⱼ xᵢxⱼ q^|i−j|. For n = 4m, m ≥ 1, require ∑ xᵢ = ∑ i xᵢ = 0. For every 0 < q < 1 is the unique minimizer up to global sign the alternating pairs +− repeated m times followed by −+ repeated m times?",
+      "first_attempt": "How often should a comparison switch settings when the instrument drifts at a constant rate?",
+      "refinement": "Make the contrast exactly insensitive to a constant and a slope. Ask whether the same schedule minimizes variance for an entire family of correlations.",
+      "bounds": "Enumeration at sampled rational correlations through 24 readings finds only the proposed pair of minimizers. Lean checks the moment cancellation and sample lag costs.",
+      "targets": [
+        "singleReverse"
+      ],
+      "references": [
+        "https://iopscience.iop.org/article/10.1088/0957-0233/21/11/115104",
+        "https://www.sciencedirect.com/science/article/pii/S0378375802002112"
+      ]
+    },
+    {
+      "number": 442,
+      "module": "Square",
+      "page": "switch-square",
+      "area": "Time series design",
+      "question": "Use signs xᵢ = ±1 at times i = 0,…,n−1. Put V(q) = ∑ᵢⱼ xᵢxⱼ q^|i−j|. For n = 8m, m ≥ 1, require ∑ iʲxᵢ = 0 for j = 0,1,2. At every 0 < q < 1 does a minimum occur at m copies of +−, then 2m copies of −+, then m copies of +−?",
+      "first_attempt": "What changes if the drift curves?",
+      "refinement": "Demand exact quadratic cancellation and allow every binary design. The proposed proportions no longer have a single turning point.",
+      "bounds": "At 8, 16, 24 and 32 readings the candidate wins at each sampled correlation. The search at 32 compares 17,444 designs after fixing the initial sign. Lean checks a quadratic example.",
+      "targets": [
+        "quadraticBlock"
+      ],
+      "references": [
+        "https://iopscience.iop.org/article/10.1088/0957-0233/21/11/115104",
+        "https://www.sciencedirect.com/science/article/pii/S0378375802002112"
+      ]
+    },
+    {
+      "number": 443,
+      "module": "Repeats",
+      "page": "switch-repeats",
+      "area": "Combinatorial design",
+      "question": "Take a nonempty sign word x₀,…,xₙ₋₁ with ∑ iʲxᵢ = 0 for j = 0,1,2,3. Must at least five of the n−1 neighboring pairs be equal?",
+      "first_attempt": "How much alternation must be sacrificed to remove cubic drift?",
+      "refinement": "Count repeats at adjacent times. The target is independent of the duration and has a witness with sixteen readings.",
+      "bounds": "The length-16 word in the note has five repeats. The program checks the obstruction to four or fewer using a sparse polynomial. Lean checks the four moments and repeat count of the witness.",
+      "targets": [
+        "fiveRepeats"
+      ],
+      "references": [
+        "https://iopscience.iop.org/article/10.1088/0957-0233/21/11/115104",
+        "https://www.sciencedirect.com/science/article/pii/S0378375802002112"
+      ]
+    },
+    {
+      "number": 444,
+      "module": "Crossings",
+      "page": "switch-crossings",
+      "area": "Parametric optimization",
+      "question": "Use signs xᵢ = ±1 at times i = 0,…,n−1. Put V(q) = ∑ᵢⱼ xᵢxⱼ q^|i−j|. Restrict to ∑ iʲxᵢ = 0 for j = 0,1,2,3. Call a distinct polynomial V a winner if it is strictly below every other distinct feasible polynomial at some 0 < q < 1. Can a single length n have arbitrarily many winners as n varies?",
+      "first_attempt": "Does a single schedule minimize the noise at all correlations?",
+      "refinement": "Count distinct cost polynomials, identifying time reversals and any other coincidences. Ask about strict winners to exclude isolated ties.",
+      "bounds": "At n = 40 there are 2,207 feasible words after fixing the first sign. Three distinct curves win on the hundredth grid. Lean checks moments and lag differences of the three examples.",
+      "targets": [
+        "unboundedWinners"
+      ],
+      "references": [
+        "https://iopscience.iop.org/article/10.1088/0957-0233/21/11/115104",
+        "https://www.sciencedirect.com/science/article/pii/S0378375802002112"
+      ]
+    }
+  ]
+}

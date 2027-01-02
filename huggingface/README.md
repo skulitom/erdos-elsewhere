@@ -144,11 +144,14 @@ configs:
           - data/powers.jsonl
           - data/stops.jsonl
           - data/hats.jsonl
+          - data/switches.jsonl
+          - data/rooks.jsonl
+          - data/spins.jsonl
 ---
 
 # Erdős Elsewhere
 
-440 AI-assisted mathematical research questions in 110 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
+452 AI-assisted mathematical research questions in 113 volumes. Each entry includes an independently compilable Lean 4 statement, an account of the refinement, preliminary bounds, a worked note and related reading.
 
 **Candidate questions inspired by Paul Erdős.** No question is attributed to him. Novelty, difficulty and open status remain unverified.
 
@@ -270,6 +273,9 @@ The [EE-400 note](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/on
 | [108. Powers](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-108) | Metric geometry | [EE-429](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/power-tripod.md) · [EE-430](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/power-comb.md) · [EE-431](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/power-binary.md) · [EE-432](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/power-levels.md) |
 | [109. Stops](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-109) | Facility location | [EE-433](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stop-slack.md) · [EE-434](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stop-profile.md) · [EE-435](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stop-closure.md) · [EE-436](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/stop-grid.md) |
 | [110. Hats](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-110) | Local guessing games | [EE-437](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/hat-fraction.md) · [EE-438](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/hat-mirror.md) · [EE-439](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/hat-windows.md) · [EE-440](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/hat-period.md) |
+| [111. Switches](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-111) | Experimental design | [EE-441](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/switch-linear.md) · [EE-442](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/switch-square.md) · [EE-443](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/switch-repeats.md) · [EE-444](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/switch-crossings.md) |
+| [112. Rooks](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-112) | Geometric discrepancy | [EE-445](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rook-step.md) · [EE-446](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rook-one.md) · [EE-447](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rook-random.md) · [EE-448](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/rook-triple.md) |
+| [113. Spins](https://github.com/skulitom/erdos-elsewhere/blob/main/catalog.md#volume-113) | Statistical mechanics | [EE-449](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/spin-spread.md) · [EE-450](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/spin-middle.md) · [EE-451](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/spin-zero.md) · [EE-452](https://github.com/skulitom/erdos-elsewhere/blob/main/notes/spin-field.md) |
 
 ## Load a question
 
@@ -281,7 +287,7 @@ print(rows[0]["question"])
 print(rows[0]["lean_statement"])
 ```
 
-The single public split contains 440 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
+The single public split contains 452 records in ID order. Use the `id` field to select a particular question. There is no answer key, held-out set or difficulty label. The split name is a loading convention.
 
 ## What each row contains
 
@@ -295,6 +301,6 @@ The single public split contains 440 records in ID order. Use the `id` field to 
 
 The collection was developed with OpenAI Codex by brainstorming questions, checking special cases, seeking counterexamples, searching for related work and refining the statements. The examples and bounds in the notes are included to make the questions easier to investigate. The literature search was limited and the notes have not been independently refereed.
 
-All 440 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1943 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
+All 452 statement snippets were type-checked separately with Lean and mathlib v4.19.0. The 1993 listed supporting lemmas were checked without unfinished proofs. The main questions remain propositions to investigate. The formal checks cover selected steps in the notes and cannot establish that the natural-language questions are novel or that the translations capture every intended detail.
 
 For corrections or prior references, [open an issue with the question ID](https://github.com/skulitom/erdos-elsewhere/issues). Original material is available under the [MIT License](https://huggingface.co/datasets/Skulitom/erdos-elsewhere/blob/main/LICENSE).

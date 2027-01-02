@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**440 questions in 110 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**452 questions in 113 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Hats
+## Latest volume · Spins
 
-Identical players on a circle see nearby hats. Can a single rule protect a fraction of the players in every coloring?
+Arrange two strengths of interaction around a magnetic ring. Can the same order control the fluctuations and the first complex zero?
 
-### [EE-437 · How many can one rule save?](notes/hat-fraction.md)
+### [EE-449 · Which edge order spreads the magnetization?](notes/spin-spread.md)
 
-Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. For r ≥ 1 put s = floor(r/2). Is the greatest fraction guaranteed correct on every coloring and every allowed ring exactly s/(2s+2)?
+Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. For 2 ≤ k ≤ n−2 and every integer 0 ≤ t ≤ n, is ∑ W max(t−J,0) minimized by spacing strong edges at the jumps of floor(ik/n), i = 0,…,n, and maximized by putting them in one block?
 
-### [EE-438 · No agreement on clockwise](notes/hat-mirror.md)
+### [EE-450 · An odd exception ends at twenty-two](notes/spin-middle.md)
 
-Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. If a fraction a/b can be guaranteed with radius r ≥ 1, can the same fraction be guaranteed at radius r+1 by a rule unchanged when the whole view is reversed, for all ring sizes at least 2(r+1)+1?
+Take 4r+2 binary spins around a ring with equally many strong and weak edges. Multiply 4 for equal neighbors on a strong edge, 2 for equal neighbors on a weak edge and 1 otherwise. Among edge words, is the total weight of assignments with exactly 2r+1 ones maximized by 11(01)^r00(10)^(r−1) for 1 ≤ r ≤ 5 and by alternation for every r ≥ 6, where 1 denotes strong?
 
-### [EE-439 · Help in every short arc](notes/hat-windows.md)
+### [EE-451 · The first missing angle](notes/spin-zero.md)
 
-Binary hats form a ring of any size at least 2r+1. Each player sees r neighbors on each side in order and uses the same deterministic rule to guess their own hat simultaneously. For every k ≥ 1 is there a radius r ≥ k and a rule guaranteeing at least k correct guesses in every arc of 2k+1 consecutive players, on every coloring?
+Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. For 2 ≤ k ≤ n−2 let θ be the least positive zero of ∑ W cos((J−n/2)θ). Is θ smallest for one strong block and largest for the layout whose strong edges occur at the jumps of floor(ik/n), i = 0,…,n?
 
-### [EE-440 · How long can failure hide?](notes/hat-period.md)
+### [EE-452 · One change of leader](notes/spin-field.md)
 
-Repeat a nonempty binary word periodically. At every position the same deterministic rule guesses the bit from its r neighbors on each side in order. Among rules for which some periodic word makes every guess wrong, is the largest possible shortest such word length 3·4^(r−1)+1 for every r ≥ 2?
+Arrange k strong and n−k weak edges around n binary spins on a ring. Give a spin assignment weight W by multiplying 4 for equal neighbors on strong edges, 2 for equal neighbors on weak edges and 1 otherwise. Let J count ones. At bias z > 1 compare the means of J with weights Wz^J for the single strong block and for strong edges at jumps of floor(ik/n), i = 0,…,n. When 2 ≤ k ≤ n−2, does the block lead up to a unique tie, after which the evenly spaced layout always leads?
 
 ### Revisiting an earlier question
 
@@ -144,6 +144,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [108. Powers](catalog.md#volume-108) | Metric geometry | [EE-429 to EE-432](data/powers.jsonl) |
 | [109. Stops](catalog.md#volume-109) | Facility location | [EE-433 to EE-436](data/stops.jsonl) |
 | [110. Hats](catalog.md#volume-110) | Local guessing games | [EE-437 to EE-440](data/hats.jsonl) |
+| [111. Switches](catalog.md#volume-111) | Experimental design | [EE-441 to EE-444](data/switches.jsonl) |
+| [112. Rooks](catalog.md#volume-112) | Geometric discrepancy | [EE-445 to EE-448](data/rooks.jsonl) |
+| [113. Spins](catalog.md#volume-113) | Statistical mechanics | [EE-449 to EE-452](data/spins.jsonl) |
 
 ## Original interactive volumes
 
@@ -389,7 +392,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1943 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 1993 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -407,7 +410,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 110 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 113 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

@@ -1,0 +1,74 @@
+{
+  "volume": 112,
+  "library": "Rooks",
+  "name": "Rooks",
+  "slug": "rooks",
+  "area": "Geometric discrepancy",
+  "blurb": "Put one mark in every row and column of a wrapping grid. How big a clear rectangle can hide between them?",
+  "entries": [
+    {
+      "number": 445,
+      "module": "Step",
+      "page": "rook-step",
+      "area": "Geometric discrepancy",
+      "question": "On an n by n grid with cyclic rows and columns, place one mark in each row and each column. Rectangles use consecutive rows and consecutive columns, with area counted in cells. Put F(0) = 0, F(1) = 1 and F(j+2) = F(j+1)+F(j). For n = F(m) with m ≥ 5, set a = floor((m+3)/2) and b = ceil((m+3)/2). Is the minimum possible largest empty area (F(a)−1)(F(b)−1), attained only by constant column steps ±F(m−2) modulo n from row to row?",
+      "first_attempt": "Can Fibonacci layouts optimize empty area on a discrete board?",
+      "refinement": "Measure cells with their boundaries included. Ask for all equality cases as well as the integer area.",
+      "bounds": "Exact searches at sizes 5, 8, 13, 21 and 34 give areas 4, 8, 16, 28 and 49. Each has two optimal layouts after fixing the first mark at column zero. Lean checks an eight-row witness.",
+      "targets": [
+        "sharpAndRigid"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1905.03856"
+      ]
+    },
+    {
+      "number": 446,
+      "module": "One",
+      "page": "rook-one",
+      "area": "Fault-tolerant dispersion",
+      "question": "On an n by n grid with cyclic rows and columns, place one mark in each row and each column. Rectangles use consecutive rows and consecutive columns, with area counted in cells. For Fibonacci size n = F(m), with F(0) = 0, F(1) = 1 and m ≥ 6, minimize the largest rectangle containing at most one mark. Is the answer (F(a)−1)(F(b)−1) for a = floor((m+4)/2), b = ceil((m+4)/2)?",
+      "first_attempt": "How much does a single missing mark cost?",
+      "refinement": "Maximize after the adversary chooses the missing mark. This gives a shift of one index in the candidate empty-area formula.",
+      "bounds": "At sizes 8, 13 and 21 the exact minima are 16, 28 and 49. Lean checks two partly occupied rectangles and the proposed values.",
+      "targets": [
+        "oneMark"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1905.03856"
+      ]
+    },
+    {
+      "number": 447,
+      "module": "Gumbel",
+      "page": "rook-random",
+      "area": "Extreme value theory",
+      "question": "On an n by n grid with cyclic rows and columns, place one mark in each row and each column. Rectangles use consecutive rows and consecutive columns, with area counted in cells. Choose the permutation uniformly and let Hₙ be the largest empty area. Is there a constant c > 0 such that for every real x, Pr(Hₙ/n − log n − 3 log log n ≤ x) tends to exp(−c exp(−x)), with natural logarithms?",
+      "first_attempt": "How large is a typical accidental hole?",
+      "refinement": "Use both the row and column constraints. Ask for the full distribution with a specific centering instead of just an order of magnitude.",
+      "bounds": "The experiment samples uniformly shuffled permutations and computes the exact maximum on each. At 256 the mean of Hₙ/n in 60 trials was about 8.74. Lean checks cyclic intervals and two tiny sample-space sizes.",
+      "targets": [
+        "gumbelLaw"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1905.03856"
+      ]
+    },
+    {
+      "number": 448,
+      "module": "Triple",
+      "page": "rook-triple",
+      "area": "Multidimensional discrepancy",
+      "question": "Place n marks in a cyclic n by n by n array so each value of each coordinate is used once. In each coordinate plane measure the largest empty rectangle of consecutive rows and columns by its number of cells, allowing wraparound. Are there infinitely many n for which all three projections simultaneously attain the best possible value for a planar permutation of size n?",
+      "first_attempt": "Can every two-dimensional view look optimal?",
+      "refinement": "The third projection is fixed once the first two are known. Ask for exact agreement with the planar minimum, even on a sparse set of sizes.",
+      "bounds": "A simultaneous optimum exists at 7 and 9 but fails at 5, 6 and 8. Lean checks the three linked permutations at 7.",
+      "targets": [
+        "threeBest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1905.03856"
+      ]
+    }
+  ]
+}

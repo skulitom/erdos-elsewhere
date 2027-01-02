@@ -1450,3 +1450,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-438 | [No agreement on clockwise](notes/hat-mirror.md) | Distributed games | 4 |
 | EE-439 | [Help in every short arc](notes/hat-windows.md) | Symbolic dynamics | 4 |
 | EE-440 | [How long can failure hide?](notes/hat-period.md) | Extremal symbolic dynamics | 4 |
+
+## Volume 111
+
+**Switches** · Compare two settings while the instrument drifts. Correlated noise gives every switch a price.
+
+[Lean](Switches) · [Experiments](experiments/switches.py) · [Records](data/switches.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-441 | [One reversal at the midpoint](notes/switch-linear.md) | Experimental design | 5 |
+| EE-442 | [A quarter, a half, a quarter](notes/switch-square.md) | Time series design | 5 |
+| EE-443 | [The price in missed switches](notes/switch-repeats.md) | Combinatorial design | 4 |
+| EE-444 | [How many noise regimes?](notes/switch-crossings.md) | Parametric optimization | 4 |
+
+## Volume 112
+
+**Rooks** · Put one mark in every row and column of a wrapping grid. How big a clear rectangle can hide between them?
+
+[Lean](Rooks) · [Experiments](experiments/rooks.py) · [Records](data/rooks.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-445 | [Fibonacci steps on a grid](notes/rook-step.md) | Geometric discrepancy | 4 |
+| EE-446 | [One mark may disappear](notes/rook-one.md) | Fault-tolerant dispersion | 4 |
+| EE-447 | [A random clear patch](notes/rook-random.md) | Extreme value theory | 4 |
+| EE-448 | [Three shadows of one placement](notes/rook-triple.md) | Multidimensional discrepancy | 4 |
+
+## Volume 113
+
+**Spins** · Arrange two strengths of interaction around a magnetic ring. Can the same order control the fluctuations and the first complex zero?
+
+[Lean](Spins) · [Experiments](experiments/spins.py) · [Records](data/spins.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-449 | [Which edge order spreads the magnetization?](notes/spin-spread.md) | Statistical mechanics | 4 |
+| EE-450 | [An odd exception ends at twenty-two](notes/spin-middle.md) | Finite spin systems | 4 |
+| EE-451 | [The first missing angle](notes/spin-zero.md) | Lee–Yang zeros | 4 |
+| EE-452 | [One change of leader](notes/spin-field.md) | Magnetic response | 4 |
