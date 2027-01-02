@@ -1,0 +1,74 @@
+{
+  "volume": 143,
+  "library": "Prices",
+  "name": "Prices",
+  "slug": "prices",
+  "area": "Information design",
+  "blurb": "A seller posts one price per group. How much can buyers gain by choosing the groups?",
+  "entries": [
+    {
+      "number": 569,
+      "module": "Two",
+      "page": "prices-two",
+      "area": "Information design",
+      "question": "One buyer has each value 1 through n and buys one unit if the price is at most their value, gaining the difference. In each group a seller posts the lowest positive integer price maximizing price times sales. For n ≥ 3, is the largest possible total buyer gain over partitions into at most two groups within n/2 of 41n²/200?",
+      "first_attempt": "Can the same bound hold with error n/3?",
+      "refinement": "At n = 60 the optimum is 715 and the proposed leading term is 738. Allow a larger linear error in both directions.",
+      "bounds": "A demand calculation covers n = 3 through 150 and selected larger sizes through 500. Exhaustive splits agree through 17. Lean checks the nine-buyer example, a quadratic identity and the obstruction arithmetic.",
+      "targets": [
+        "withinHalf"
+      ],
+      "references": [
+        "https://pubs.aeaweb.org/doi/10.1257/aer.20130848"
+      ]
+    },
+    {
+      "number": 570,
+      "module": "Loss",
+      "page": "prices-loss",
+      "area": "Market segmentation",
+      "question": "One buyer has each value 1 through n and buys one unit if the price is at most their value, gaining the difference. In each group a seller posts the lowest positive integer price maximizing price times sales. Allow any partition. Is there a constant C such that for every n some partition gives total buyer gain at least ⌊n²/4⌋ − Cn?",
+      "first_attempt": "Does the loss from the surplus ceiling always increase with market size?",
+      "refinement": "The loss falls from six to five at eleven buyers. Ask for an upper envelope on the scale forced by small values.",
+      "bounds": "Exhaustive optimization through n = 17 gives a loss of nine at 17. Lean checks example partitions numerically at 9, 10 and 11 and proves the inequality used to limit group size.",
+      "targets": [
+        "linearGap"
+      ],
+      "references": [
+        "https://pubs.aeaweb.org/doi/10.1257/aer.20130848"
+      ]
+    },
+    {
+      "number": 571,
+      "module": "Even",
+      "page": "prices-even",
+      "area": "Discrete information design",
+      "question": "Take r whole buyers of each integer value 1 through n. Partition them freely, allowing copies to go to different groups. In each group the seller picks the lowest positive integer price maximizing price times the number with value at least that price. Each such buyer gains value minus price and the rest gain zero. For n = 2m and m ≥ 1, is m(m+1)/2 the smallest positive r that permits total buyer gain rm²?",
+      "first_attempt": "Could a number of copies proportional to n always suffice?",
+      "refinement": "The uniform prices m and m+1 both have to maximize revenue in every group. Track the resulting divisibility in the group serving value one.",
+      "bounds": "The experiment constructs assignments meeting the proposed minimum for m through 14. Lean checks the tie identity, the group size bound and a four-value example.",
+      "targets": [
+        "exactEven"
+      ],
+      "references": [
+        "https://pubs.aeaweb.org/doi/10.1257/aer.20130848"
+      ]
+    },
+    {
+      "number": 572,
+      "module": "Odd",
+      "page": "prices-odd",
+      "area": "Discrete information design",
+      "question": "Take r whole buyers of each integer value 1 through n. Partition them freely, allowing copies to go to different groups. In each group the seller picks the lowest positive integer price maximizing price times the number with value at least that price. Each such buyer gains value minus price and the rest gain zero. For n = 2m − 1, is there a constant C such that every m ≥ 2 admits some positive r ≤ Cm(1 + ⌊log₂ m⌋) giving total buyer gain rm(m−1)?",
+      "first_attempt": "With a unique best uniform price, could r always be at most a constant times m?",
+      "refinement": "The slack at the next higher price limits how many low-price groups can coexist. Ask whether the logarithmic cost of having many such groups is sufficient.",
+      "bounds": "The experiment verifies assignments at r = m(1 + ⌊log₂ m⌋) for m through 14 and searches for minima through 10. Lean proves the adjacent-price identity and two bounds used in the counting argument.",
+      "targets": [
+        "logarithmic"
+      ],
+      "references": [
+        "https://pubs.aeaweb.org/doi/10.1257/aer.20130848"
+      ]
+    }
+  ]
+}

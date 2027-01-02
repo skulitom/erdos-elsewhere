@@ -1,0 +1,75 @@
+{
+  "volume": 144,
+  "library": "Bernstein",
+  "name": "Bernstein",
+  "slug": "bernstein",
+  "area": "Polynomial approximation",
+  "blurb": "The polynomial is nonnegative. How fast do its negative Bernstein coefficients disappear, and where do the worst ones move?",
+  "entries": [
+    {
+      "number": 573,
+      "module": "Quartic",
+      "page": "bernstein-quartic",
+      "area": "Approximation theory",
+      "question": "For n ≥ 4, let Bₙ be minus the smallest coefficient of (1−2x)⁴ in the degree n basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ. Set Tₙ = (6n + 18 − n³Bₙ)/12. For N ≥ 4 let H(z) count n from 4 through N with Tₙ ≤ z². Is |H(z) − (N−3)z| ≤ H(0) for every real 0 ≤ z ≤ 1?",
+      "first_attempt": "Does the scaled remainder Tₙ always lie between zero and one?",
+      "refinement": "At n = 4 it is negative. Count the exceptional left tail and ask whether it controls every threshold at once.",
+      "bounds": "Exact comparison at both sides of each jump tests all real thresholds for each N through 1500. Lean proves the quartic identity and checks several extremal coefficients.",
+      "targets": [
+        "edgeDiscrepancy"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/BernsteinPolynomial.html"
+      ]
+    },
+    {
+      "number": 574,
+      "module": "Directions",
+      "page": "bernstein-directions",
+      "area": "Discrepancy theory",
+      "question": "Expand (1−2x)ᵏ in the basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ and let tₖ(n) = n−2i for the least index i with minimum coefficient. For n = 6 through N score +1 if t₄ and t₆ both increase or both decrease from n to n+1, and −1 otherwise. For every N ≥ 6 is the absolute total at most 3√N?",
+      "first_attempt": "Would a bound of (5/2)√N suffice?",
+      "refinement": "The score reaches 60 at N = 473. Retain the square-root scale but increase the constant.",
+      "bounds": "A comparison with the full coefficient rows runs through n = 250. Integer root bracketing tests the score through N = 1,000,000. Lean proves the scaled sextic identity and checks the opening moves and obstruction arithmetic.",
+      "targets": [
+        "synchrony"
+      ],
+      "references": [
+        "https://mathworld.wolfram.com/KrawtchoukPolynomial.html"
+      ]
+    },
+    {
+      "number": 575,
+      "module": "Flat",
+      "page": "bernstein-flat",
+      "area": "Polynomial positivity",
+      "question": "For even k ≥ 8 let B(k,n) be minus the minimum coefficient of (1−2x)ᵏ in the degree n basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ. Whenever n ≥ 3k, is B(k,n+1) strictly smaller than B(k,n)?",
+      "first_attempt": "Can strict improvement start at n = 3k−1?",
+      "refinement": "At k = 8 the lift stays at 3/253 from degree 23 to 24. Move the proposed universal cutoff by one.",
+      "bounds": "Full rows test every even k from 8 to 42 and all n from 3k through 1600. Lean checks the two tied minima at degree 23, the plateau, the following improvement and a convex combination inequality.",
+      "targets": [
+        "strictImprovement"
+      ],
+      "references": [
+        "https://bura.brunel.ac.uk/handle/2438/7495",
+        "https://mathworld.wolfram.com/BernsteinPolynomial.html"
+      ]
+    },
+    {
+      "number": 576,
+      "module": "Steps",
+      "page": "bernstein-steps",
+      "area": "Asymptotics of orthogonal polynomials",
+      "question": "In the degree 6d basis binom(6d,i)xⁱ(1−x)⁶ᵈ⁻ⁱ, let j(d) be the least index with minimum coefficient in (1−2x)²ᵈ. For every d ≥ 34, do we have j(d) ≤ j(d+1) and j(d+5) ≤ j(d)+1 ≤ j(d+6)?",
+      "first_attempt": "Does this spacing rule hold as early as d = 33?",
+      "refinement": "The index goes from 10 at d = 33 to 12 at 38. Start just after this obstruction.",
+      "bounds": "Integer rows through d = 2500 check the entire rule for 34 ≤ d ≤ 2494. Lean checks early sites, a tie and the inequality for the predicted slope.",
+      "targets": [
+        "spacing"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0501042"
+      ]
+    }
+  ]
+}

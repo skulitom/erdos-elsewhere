@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**564 questions in 141 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**576 questions in 144 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Geoboards
+## Latest volume · Bernstein
 
-Four pegs on a rectangular grid may form a convex quadrilateral. What difference can one extra column make?
+The polynomial is nonnegative. How fast do its negative Bernstein coefficients disappear, and where do the worst ones move?
 
-### [EE-561 · One more column of pegs](notes/geoboard-column.md)
+### [EE-573 · Is the largest discrepancy always at zero?](notes/bernstein-quartic.md)
 
-Choose four distinct points uniformly without replacement from an m by n rectangular array of equally spaced lattice points. Success means that all four are vertices of their convex hull. For every m ≥ 4 and n ≥ 2, does the probability of success strictly increase if a column is added, giving m by n+1 points?
+For n ≥ 4, let Bₙ be minus the smallest coefficient of (1−2x)⁴ in the degree n basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ. Set Tₙ = (6n + 18 − n³Bₙ)/12. For N ≥ 4 let H(z) count n from 4 through N with Tₙ ≤ z². Is |H(z) − (N−3)z| ≤ H(0) for every real 0 ≤ z ≤ 1?
 
-### [EE-562 · Redraw every collinear sample](notes/geoboard-redraw.md)
+### [EE-574 · Do the two worst coefficients move together?](notes/bernstein-directions.md)
 
-Draw four distinct points uniformly from an m by n rectangular lattice array, conditional on no three being collinear. For all m ≥ 3 and n ≥ 2, does the probability that the four are vertices of a convex quadrilateral strictly decrease when the width grows from n to n+1?
+Expand (1−2x)ᵏ in the basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ and let tₖ(n) = n−2i for the least index i with minimum coefficient. For n = 6 through N score +1 if t₄ and t₆ both increase or both decrease from n to n+1, and −1 otherwise. For every N ≥ 6 is the absolute total at most 3√N?
 
-### [EE-563 · When the square loses](notes/geoboard-divisors.md)
+### [EE-575 · When does every degree elevation help?](notes/bernstein-flat.md)
 
-Let P(m,n) be the probability that four distinct uniform points without replacement from an m by n lattice array are all vertices of their convex hull. Write S(n) = ∑ φ(d)/d over positive divisors d of n, with φ Euler’s totient. Does n⁴[P(n−1,n+1)−P(n,n)] + 12S(n) − (36/π²) log n converge to a finite constant, using natural logarithms?
+For even k ≥ 8 let B(k,n) be minus the minimum coefficient of (1−2x)ᵏ in the degree n basis binom(n,i)xⁱ(1−x)ⁿ⁻ⁱ. Whenever n ≥ 3k, is B(k,n+1) strictly smaller than B(k,n)?
 
-### [EE-564 · Half credit for a straight line](notes/geoboard-half.md)
+### [EE-576 · Five steps or six between jumps?](notes/bernstein-steps.md)
 
-Choose four distinct points uniformly from an m by n lattice array. Score one if all four are vertices of their convex hull, half if any three are collinear, and zero otherwise. Write H(m,n) for the mean score. Is n⁴[H(n−1,n+1)−H(n,n)] strictly between zero and one for every n ≥ 3, and does it tend to one?
+In the degree 6d basis binom(6d,i)xⁱ(1−x)⁶ᵈ⁻ⁱ, let j(d) be the least index with minimum coefficient in (1−2x)²ᵈ. For every d ≥ 34, do we have j(d) ≤ j(d+1) and j(d+5) ≤ j(d)+1 ≤ j(d+6)?
 
 ### Revisiting an earlier question
 
@@ -175,6 +175,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [139. Fekete](catalog.md#volume-139) | Discrete interpolation | [EE-553 to EE-556](data/fekete.jsonl) |
 | [140. Copying](catalog.md#volume-140) | Interacting particle systems | [EE-557 to EE-560](data/copying.jsonl) |
 | [141. Geoboards](catalog.md#volume-141) | Geometric probability | [EE-561 to EE-564](data/geoboards.jsonl) |
+| [142. Kruskal](catalog.md#volume-142) | Random spanning trees | [EE-565 to EE-568](data/kruskal.jsonl) |
+| [143. Prices](catalog.md#volume-143) | Information design | [EE-569 to EE-572](data/prices.jsonl) |
+| [144. Bernstein](catalog.md#volume-144) | Polynomial approximation | [EE-573 to EE-576](data/bernstein.jsonl) |
 
 ## Original interactive volumes
 
@@ -420,7 +423,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2522 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2588 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -438,7 +441,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 141 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 144 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json

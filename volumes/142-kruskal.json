@@ -1,0 +1,75 @@
+{
+  "volume": 142,
+  "library": "Kruskal",
+  "name": "Kruskal",
+  "slug": "kruskal",
+  "area": "Random spanning trees",
+  "blurb": "Shuffle the edges of a complete bipartite graph and skip cycles. Which vertices become junctions?",
+  "entries": [
+    {
+      "number": 565,
+      "module": "Types",
+      "page": "kruskal-junction",
+      "area": "Extremal spanning trees",
+      "question": "On the complete bipartite graph with three left vertices and n right vertices, shuffle all edges uniformly and accept each edge unless it closes a cycle. For n ≥ 4, does every individual labeled spanning tree with a right vertex of degree three have strictly greater probability than every individual tree without one?",
+      "first_attempt": "Can the number of right-side connectors alone separate the two families at every size?",
+      "refinement": "At n = 3 the least likely three-way tree ties the most likely two-link tree. Compare individual trees strictly from n = 4 onward.",
+      "bounds": "Exact integrations cover all types through n = 21, cross-checked by a subset recurrence through n = 8. Lean checks cycle rejection, both shapes and the first strict comparison arithmetic.",
+      "targets": [
+        "dominates"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2407.20226"
+      ]
+    },
+    {
+      "number": 566,
+      "module": "Correction",
+      "page": "kruskal-correction",
+      "area": "Asymptotic combinatorics",
+      "question": "On the complete bipartite graph with three left and n right vertices, shuffle all edges uniformly and accept edges that do not close cycles. Let A(n) be the probability some right vertex finishes with degree three. With L = (3√π/2)(1/√2 − 1/√3), is n A(n) − L√n strictly decreasing for n ≥ 1 with limit 7/24?",
+      "first_attempt": "Does the total probability of a three-way junction behave like the inverse of the number of right vertices?",
+      "refinement": "A junction needs three small priorities. The relevant time scale appears to be 1/√n. Subtract the proposed square-root term and ask about the whole remainder sequence.",
+      "bounds": "Exact integrals through n = 160 and rational bounds on square-root increments support monotonicity. Lean checks the first probability, two polynomial factors and the coefficient arithmetic.",
+      "targets": [
+        "decreases"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2407.20226"
+      ]
+    },
+    {
+      "number": 567,
+      "module": "Star",
+      "page": "kruskal-star",
+      "area": "Random graph algorithms",
+      "question": "Shuffle the edges of the complete bipartite graph with four left vertices and n ≥ 3 right vertices. Keep edges in order unless they close a cycle. Condition on every right degree being at most two. Delete the right leaves and replace each right degree-two vertex by an edge between its neighbors. Is the probability of a star on the four left vertices strictly decreasing in n with limit 4/15?",
+      "first_attempt": "Does conditioning on distinct two-way links give exactly the usual greedy tree on the four left vertices?",
+      "refinement": "At n = 3 the conditional star probability is 423/1459. Ask whether it falls steadily to the complete-graph value.",
+      "bounds": "Exact component recursions through n = 17 pass the comparisons. Lean checks a star and a path after contraction, the benchmark and two early inequalities.",
+      "targets": [
+        "starLimit"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2407.20226"
+      ]
+    },
+    {
+      "number": 568,
+      "module": "Triples",
+      "page": "kruskal-poisson",
+      "area": "Random graphs",
+      "question": "Shuffle all edges of the complete bipartite graph with m vertices on the left and m³ on the right. Read them in order, accepting an edge unless it creates a cycle. Does the number of right vertices of final degree at least three converge in distribution as m grows to a Poisson law of finite strictly positive mean?",
+      "first_attempt": "How wide can the right side grow before three-way junctions disappear?",
+      "refinement": "At the time scale m⁻², pairs can form a large component while triples still occur on a constant scale. Test the full distribution at cubic width.",
+      "bounds": "Seeded simulations reach m = 192. A separate integral heuristic suggests mean about 0.3784. Lean checks elementary hub counts, a bound and two scaling identities. No distributional limit is assumed.",
+      "targets": [
+        "rare"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2407.20226",
+        "https://www.cambridge.org/core/books/abs/probability-on-graphs/random-graphs/DD4034AA8121B3467216F61DACC96D82"
+      ]
+    }
+  ]
+}

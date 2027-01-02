@@ -1860,3 +1860,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-562 | [Redraw every collinear sample](notes/geoboard-redraw.md) | Conditional probability | 4 |
 | EE-563 | [When the square loses](notes/geoboard-divisors.md) | Lattice geometry and asymptotics | 6 |
 | EE-564 | [Half credit for a straight line](notes/geoboard-half.md) | Geometric probability | 4 |
+
+## Volume 142
+
+**Kruskal** · Shuffle the edges of a complete bipartite graph and skip cycles. Which vertices become junctions?
+
+[Lean](Kruskal) · [Experiments](experiments/kruskal.py) · [Records](data/kruskal.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-565 | [Can one junction beat every chain?](notes/kruskal-junction.md) | Extremal spanning trees | 5 |
+| EE-566 | [The cost of a common junction](notes/kruskal-correction.md) | Asymptotic combinatorics | 5 |
+| EE-567 | [A star left after pruning](notes/kruskal-star.md) | Random graph algorithms | 5 |
+| EE-568 | [A cubic threshold for branching](notes/kruskal-poisson.md) | Random graphs | 5 |
+
+## Volume 143
+
+**Prices** · A seller posts one price per group. How much can buyers gain by choosing the groups?
+
+[Lean](Prices) · [Experiments](experiments/prices.py) · [Records](data/prices.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-569 | [What are two prices worth?](notes/prices-two.md) | Information design | 6 |
+| EE-570 | [What is lost when buyers are indivisible?](notes/prices-loss.md) | Market segmentation | 6 |
+| EE-571 | [When do two tied prices force the exact number of copies?](notes/prices-even.md) | Discrete information design | 6 |
+| EE-572 | [Is a logarithmic factor enough in odd markets?](notes/prices-odd.md) | Discrete information design | 5 |
+
+## Volume 144
+
+**Bernstein** · The polynomial is nonnegative. How fast do its negative Bernstein coefficients disappear, and where do the worst ones move?
+
+[Lean](Bernstein) · [Experiments](experiments/bernstein.py) · [Records](data/bernstein.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-573 | [Is the largest discrepancy always at zero?](notes/bernstein-quartic.md) | Approximation theory | 5 |
+| EE-574 | [Do the two worst coefficients move together?](notes/bernstein-directions.md) | Discrepancy theory | 6 |
+| EE-575 | [When does every degree elevation help?](notes/bernstein-flat.md) | Polynomial positivity | 6 |
+| EE-576 | [Five steps or six between jumps?](notes/bernstein-steps.md) | Asymptotics of orthogonal polynomials | 6 |
