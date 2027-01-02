@@ -1665,3 +1665,42 @@ Open a title for the worked note. The last column counts the supporting results 
 | EE-502 | [Three equal runs](notes/loop-area.md) | Geometric inequalities | 6 |
 | EE-503 | [One grid with an extra escape](notes/loop-dodge.md) | Extremal set theory | 5 |
 | EE-504 | [Four missing marks](notes/loop-lost.md) | Inverse geometry | 5 |
+
+## Volume 127
+
+**Pulses** · Two shears act on the plane. In which order do they grow fastest, and how often do they bring every line back?
+
+[Lean](Pulses) · [Experiments](experiments/pulses.py) · [Records](data/pulses.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-505 | [How often should the shear switch?](notes/pulse-fast.md) | Switched linear systems | 7 |
+| EE-506 | [Keep the lengths close](notes/pulse-lengths.md) | Matrix rearrangements | 4 |
+| EE-507 | [Two breaks in alternation](notes/pulse-breaks.md) | Extremal matrix products | 5 |
+| EE-508 | [When does the peak sharpen?](notes/pulse-return.md) | Random matrix products | 5 |
+
+## Volume 128
+
+**Houses** · Grow an assembly one seat at a time. How often can a district go backwards, and how many histories stay within quota throughout?
+
+[Lean](Houses) · [Experiments](experiments/houses.py) · [Records](data/houses.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-509 | [A district loses a seat](notes/house-drops.md) | Hamilton apportionment | 4 |
+| EE-510 | [The fewest legal histories](notes/house-few.md) | Quota sequences | 4 |
+| EE-511 | [Which three populations allow the most orders?](notes/house-many.md) | Enumerative apportionment | 4 |
+| EE-512 | [The price of a legal detour](notes/house-exchange.md) | Reconfiguration of quota sequences | 5 |
+
+## Volume 129
+
+**Quartets** · Sample four leaves and look for a two against two split. Which trees spread those samples evenly or pack many of them side by side?
+
+[Lean](Quartets) · [Experiments](experiments/quartets.py) · [Records](data/quartets.jsonl)
+
+| ID | Question | Field | Lemmas |
+| --- | --- | --- | ---: |
+| EE-513 | [Protecting the least frequent leaves](notes/quartet-bottom.md) | Tree shape statistics | 5 |
+| EE-514 | [Where to put the red leaves](notes/quartet-top.md) | Extremal tree shapes | 4 |
+| EE-515 | [Packing teams of four](notes/quartet-teams.md) | Packing in binary trees | 5 |
+| EE-516 | [Do the team counts have only real zeros?](notes/quartet-roots.md) | Matching polynomials | 5 |

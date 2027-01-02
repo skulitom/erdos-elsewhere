@@ -1,0 +1,74 @@
+{
+  "volume": 128,
+  "library": "Houses",
+  "name": "Houses",
+  "slug": "houses",
+  "area": "Apportionment",
+  "blurb": "Grow an assembly one seat at a time. How often can a district go backwards, and how many histories stay within quota throughout?",
+  "entries": [
+    {
+      "number": 509,
+      "module": "Losses",
+      "page": "house-drops",
+      "area": "Hamilton apportionment",
+      "question": "Three districts have positive integer sizes a ≤ b ≤ c totaling m. At each assembly size t give each its quota rounded down, then award the remaining seats to the largest fractional remainders, breaking ties in list order. In the m steps from 0 to m seats, is the maximum number of times the first district loses a seat ⌊(m−1)/6⌋ minus 1 if m is 8 or 10 modulo 12 and unchanged otherwise? For m ≥ 5 does taking a = 1 for odd m and a = 2 for even m, with b = c, always attain it?",
+      "first_attempt": "How often can a single district lose representation as seats are added?",
+      "refinement": "Observe one complete period and fix a tie rule. The equal pair of large districts can take the two extra seats together, leaving the small district with one fewer than before.",
+      "bounds": "Checking all triples through m = 202 gives the stated maximum, including zero at 8 and 10. Lean checks the first drop and proves the proposed bound rises by two each time m increases by twelve.",
+      "targets": [
+        "reversalCount"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1104.2137"
+      ]
+    },
+    {
+      "number": 510,
+      "module": "Few",
+      "page": "house-few",
+      "area": "Quota sequences",
+      "question": "In d labeled districts with positive integer populations totaling m, a seat order names one recipient of each of m successive seats. At every prefix of length t a district of size a must have ⌊ta/m⌋ or ⌈ta/m⌉ seats. For every m ≥ d ≥ 3, is the number of valid orders minimized by some population vector with at least d−2 entries equal to one?",
+      "first_attempt": "Does concentrating all extra population in one district leave the fewest ways to add seats?",
+      "refinement": "For d = 4 and m = 8, the split 1,1,1,5 permits 180 histories. Giving one person to a second district drops the count to 128. Allow two districts to grow.",
+      "bounds": "An exact count checks every population partition through total 35. Lean checks terminal quotas and the six-person comparison where 1,2,3 beats 1,1,4 for the minimum.",
+      "targets": [
+        "minimum"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2202.11061"
+      ]
+    },
+    {
+      "number": 511,
+      "module": "Many",
+      "page": "house-many",
+      "area": "Enumerative apportionment",
+      "question": "In d labeled districts with positive integer populations totaling m, a seat order names one recipient of each of m successive seats. At every prefix of length t a district of size a must have ⌊ta/m⌋ or ⌈ta/m⌉ seats. With d = 3 can a maximum always be attained with two equal populations? More precisely, if 3 does not divide m and q = ⌊m/3⌋, do q,q,m−2q maximize the count except when m is 5 or 14 or is 8 modulo 12, when q,q+1,q+1 do?",
+      "first_attempt": "Do populations as equal as possible allow the most orders?",
+      "refinement": "For nine people, equality forces three separate permutations. The split 2,2,5 allows four additional orders. Look for a repeated population and a dependence on the total modulo twelve.",
+      "bounds": "Exhaustive counting verifies both predictions through total 146. Lean checks the proposed total and the four- and five-person counts.",
+      "targets": [
+        "most"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2405.08532"
+      ]
+    },
+    {
+      "number": 512,
+      "module": "Exchange",
+      "page": "house-exchange",
+      "area": "Reconfiguration of quota sequences",
+      "question": "In d labeled districts with positive integer populations totaling m, a seat order names one recipient of each of m successive seats. At every prefix of length t a district of size a must have ⌊ta/m⌋ or ⌈ta/m⌉ seats. For d ≥ 2, if two valid orders are k adjacent swaps apart without restrictions, can one always pass between them in at most 2k adjacent swaps while every intermediate order is valid?",
+      "first_attempt": "Can one always follow a shortest path of adjacent swaps?",
+      "refinement": "With populations 1,1,2,3 one pair needs seven swaps instead of five. A family with a growing fourth district suggests the cost can approach twice the direct distance.",
+      "bounds": "Breadth-first searches check all pairs through total 12, 10, 9 and 8 for respectively three, four, five and six districts. Lean checks the blocked first moves, a five-swap shortcut and a legal seven-swap path.",
+      "targets": [
+        "shortPath"
+      ],
+      "references": [
+        "https://arxiv.org/abs/2202.11061"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "volume": 129,
+  "library": "Quartets",
+  "name": "Quartets",
+  "slug": "quartets",
+  "area": "Tree shape statistics",
+  "blurb": "Sample four leaves and look for a two against two split. Which trees spread those samples evenly or pack many of them side by side?",
+  "entries": [
+    {
+      "number": 513,
+      "module": "Bottom",
+      "page": "quartet-bottom",
+      "area": "Tree shape statistics",
+      "question": "In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Give each leaf a score equal to the number of teams containing it. For every n ≥ 1 and 0 ≤ k ≤ n, is the sum of the k smallest scores maximized by the n-leaf tree that splits as evenly as possible at every fork?",
+      "first_attempt": "Which tree gets the least represented leaf into the most teams?",
+      "refinement": "Order the scores from smallest to largest. Ask for one tree that simultaneously maximizes every partial sum, all the way to four times the number of teams.",
+      "bounds": "A recursive upper bound matches the even tree for all k through n = 160. Lean proves the number of scores and size of the proposed tree, and checks the two eight-leaf examples.",
+      "targets": [
+        "poorest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1601.07149"
+      ]
+    },
+    {
+      "number": 514,
+      "module": "Top",
+      "page": "quartet-top",
+      "area": "Extremal tree shapes",
+      "question": "In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Color k of n leaves red, 0 ≤ k ≤ n, and count all incidences between red leaves and teams. Maximizing over both tree and coloring, can one always win by arranging the smaller child first at every fork, breaking ties freely, and painting the first k leaves in this order?",
+      "first_attempt": "Should all the red leaves be kept in one small branch?",
+      "refinement": "At ten leaves and five red marks, the best root split is 4 against 6. Fill the smaller branch, then put the spare mark on the larger side. Ask for the same rule recursively.",
+      "bounds": "The unrestricted and first-k searches agree for every k through n = 160. Lean verifies a 220-incidence example and compares its total score with the even tree.",
+      "targets": [
+        "greedyWinner"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1601.07149"
+      ]
+    },
+    {
+      "number": 515,
+      "module": "Teams",
+      "page": "quartet-teams",
+      "area": "Packing in binary trees",
+      "question": "In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Among n-leaf trees, is the number of unordered collections of k pairwise leaf-disjoint teams maximized by splitting as evenly as possible at every fork, for every n ≥ 1 and 0 ≤ 4k ≤ n?",
+      "first_attempt": "Does the tree with the most teams also have the most ways to pick two that do not overlap?",
+      "refinement": "At eight leaves, splitting three against five permits more single teams than splitting two against six, but no two teams can cover the leaves. Optimize every packing size together.",
+      "bounds": "An upper bound computed independently for each coefficient matches the even tree for n through 116. Lean checks the empty packing, the cross-team count and the eight-leaf cases.",
+      "targets": [
+        "allTeams"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1601.07149"
+      ]
+    },
+    {
+      "number": 516,
+      "module": "Roots",
+      "page": "quartet-roots",
+      "area": "Matching polynomials",
+      "question": "In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Let cₖ be the number of unordered collections of k pairwise leaf-disjoint teams, with c₀ = 1. Does the polynomial ∑ cₖxᵏ always factor into real linear factors 1+wx with w > 0, allowing an empty product?",
+      "first_attempt": "How regular is the sequence of packing counts?",
+      "refinement": "Polynomial factorization would put much stronger restrictions on the coefficients than having a single peak. The teams are four-element sets with a special nesting structure inherited from the tree.",
+      "bounds": "An integer polynomial test passes for all profiles through 20 leaves and 12,160 additional sampled trees of sizes 5 to 84. Lean checks a quadratic example and a necessary discriminant inequality.",
+      "targets": [
+        "negativeZeros"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1905.02264",
+        "https://arxiv.org/abs/2311.02255"
+      ]
+    }
+  ]
+}

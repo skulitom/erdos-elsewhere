@@ -1,0 +1,76 @@
+{
+  "volume": 127,
+  "library": "Pulses",
+  "name": "Pulses",
+  "slug": "pulses",
+  "area": "Switched linear systems",
+  "blurb": "Two shears act on the plane. In which order do they grow fastest, and how often do they bring every line back?",
+  "entries": [
+    {
+      "number": 505,
+      "module": "Fast",
+      "page": "pulse-fast",
+      "area": "Switched linear systems",
+      "question": "Let A = ((1,1),(0,1)) and B = ((1,0),(−1,1)). Score a word by the absolute trace of its matrix product. For n ≥ 12 put t = 2⌊n/8⌋, adding 2 if the remainder on division by 8 is at least 2. Among all length-n words, does a maximum occur at alternating runs of A and B with lengths ⌊(i+1)n/t⌋ − ⌊in/t⌋ for i = 0,…,t−1?",
+      "first_attempt": "Do four pulses in each direction give the fastest growth?",
+      "refinement": "Optimize the trace at a fixed horizon. At length 25 keep six runs, at 26 jump to eight. At length 11 two runs still beat the proposed four.",
+      "bounds": "A search with nonnegative matrices confirms the formula from 12 through 256. Lean proves determinant preservation, the identities that remove short runs, cyclic invariance of trace and several scores.",
+      "targets": [
+        "fastest"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1501.03419",
+        "https://arxiv.org/abs/1710.02996"
+      ]
+    },
+    {
+      "number": 506,
+      "module": "Lengths",
+      "page": "pulse-lengths",
+      "area": "Matrix rearrangements",
+      "question": "Let A = ((1,1),(0,1)) and B = ((1,0),(−1,1)). Score a word by the absolute trace of its matrix product. Given r ≥ 1 and p,q ≥ 2r, consider products of r successive pairs AᵃBᵇ, each exponent at least two, with total A and B counts p and q. Can one always maximize the score with all A exponents differing by at most one and all B exponents differing by at most one?",
+      "first_attempt": "Should long runs of each letter be spaced as evenly as possible?",
+      "refinement": "For four pairs with budgets 9 and 10 the two long B runs prefer neighboring positions. Retain the prediction about run lengths and let their order vary.",
+      "bounds": "The adjacent arrangement scores 86 against 76 for each separated choice. A search checks r through 12 with p+q−4r at most 17. Lean checks the budgets and scores.",
+      "targets": [
+        "similarDurations"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1710.02996"
+      ]
+    },
+    {
+      "number": 507,
+      "module": "Breaks",
+      "page": "pulse-breaks",
+      "area": "Extremal matrix products",
+      "question": "Let A = ((1,1),(0,1)) and B = ((1,0),(−1,1)). Score a word by the absolute trace of its matrix product. For k ≥ 1 and h ≥ 2, alternate 2k runs of A with 2k runs of B, beginning with A. For each letter use k runs of length L = h+1 and k of length S = h. Is the maximum score attained by the run lengths LL(SL)ᵏ⁻¹SS(LS)ᵏ⁻¹?",
+      "first_attempt": "How nearly can the long and short runs alternate?",
+      "refinement": "Perfect alternation assigns every long run to one letter. Two interruptions fix the budgets. Does making any further interruptions ever help?",
+      "bounds": "The schedule wins for k through 12 and 2 ≤ h ≤ 9 in an exact product search. Lean proves its total number of runs and checks the small scores 13, 178 and 2477 when h = 2.",
+      "targets": [
+        "twoBreaks"
+      ],
+      "references": [
+        "https://arxiv.org/abs/1501.03419"
+      ]
+    },
+    {
+      "number": 508,
+      "module": "Return",
+      "page": "pulse-return",
+      "area": "Random matrix products",
+      "question": "Let A = ((1,1),(0,1)) and B = ((1,0),(−1,1)). Choose uniformly among length-6k words with exactly j copies of A. Write pⱼ for the probability that the product is I or −I. For every k ≥ 5, is pⱼ positive exactly on k+1 ≤ j ≤ 5k−1 and strictly log-concave there, meaning pⱼ² > pⱼ₋₁pⱼ₊₁ at every interior index?",
+      "first_attempt": "Is a return most likely with equal counts of both letters?",
+      "refinement": "At length six the central probability is a local minimum. The stronger log-concavity test still fails at length 24, then passes at 30 by a narrow margin.",
+      "bounds": "Exact counts check the proposed support and inequalities through k = 48, including failures of log-concavity at k = 1,2,3,4. Lean proves the word count and the matrix identities and counts all length-six returns by composition.",
+      "targets": [
+        "sharpPeak"
+      ],
+      "references": [
+        "https://arxiv.org/abs/math/0509211",
+        "https://arxiv.org/abs/1710.02996"
+      ]
+    }
+  ]
+}

@@ -1,30 +1,30 @@
 # Erdős Elsewhere
 
-**504 questions in 126 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
+**516 questions in 129 volumes.** Each starts with a concrete experiment and asks for a sharp bound, an extremal example or a way to beat one. These AI-assisted proposals draw inspiration from Paul Erdős’s style of posing problems. Novelty and open status remain unverified.
 
 [Download the offline reader](https://github.com/skulitom/erdos-elsewhere/raw/refs/heads/main/reader.html) · [Browse the questions](catalog.md) · [Hugging Face](https://huggingface.co/datasets/Skulitom/erdos-elsewhere) · [Reproduce the results](#reproduce-the-results)
 
 Open the HTML in a browser to search by topic or ID. Download all the records as one JSONL file, or filter first to save a subset. Each question includes a Lean file and Markdown note. The examples and seven original interactive volumes work offline. Try a [reading path](catalog.md#reading-paths) to follow an idea across volumes.
 
-## Latest volume · Loops
+## Latest volume · Quartets
 
-Cut a marked loop at three places. Compare the number of acute triangles, their total squared area and what the areas reveal about the missing marks.
+Sample four leaves and look for a two against two split. Which trees spread those samples evenly or pack many of them side by side?
 
-### [EE-501 · Five bunches of marks](notes/loop-five.md)
+### [EE-513 · Protecting the least frequent leaves](notes/quartet-bottom.md)
 
-Put n ≥ 3 distinct marks at integer sites on a loop of any integer circumference m ≥ n. A triple scores if cutting at its three marks gives lengths forming an acute triangle. Is the largest score over all such loops attained by five tight bunches at equal intervals, with sizes as equal as possible? More precisely, for n = 5q+r, 0 ≤ r < 5, is it 5q³ + 3rq² + uᵣq + vᵣ with u = (0,0,2,5,9) and v = (0,0,0,1,2)?
+In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Give each leaf a score equal to the number of teams containing it. For every n ≥ 1 and 0 ≤ k ≤ n, is the sum of the k smallest scores maximized by the n-leaf tree that splits as evenly as possible at every fork?
 
-### [EE-502 · Three equal runs](notes/loop-area.md)
+### [EE-514 · Where to put the red leaves](notes/quartet-top.md)
 
-A loop has 3L sites one unit apart. Put marks on 3k distinct sites, where 1 ≤ k ≤ L/2. For each triple cut the loop at the marks and give the three pieces of lengths a,b,c a score (b+c−a)(a+c−b)(a+b−c) if they form a triangle and zero otherwise. Is the maximum total k³L(L²+1−k²), achieved by runs of k consecutive marks starting at 0, L and 2L?
+In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Color k of n leaves red, 0 ≤ k ≤ n, and count all incidences between red leaves and teams. Maximizing over both tree and coloring, can one always win by arranging the smaller child first at every fork, breaking ties freely, and painting the first k leaves in this order?
 
-### [EE-503 · One grid with an extra escape](notes/loop-dodge.md)
+### [EE-515 · Packing teams of four](notes/quartet-teams.md)
 
-On the m equally spaced sites of a loop, call a set safe if no three of its marks cut the loop into the sides of an acute triangle. For every m ≥ 5 is its maximum size floor(m/2)+1, with exactly one exception at m = 12 where the maximum is eight?
+In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Among n-leaf trees, is the number of unordered collections of k pairwise leaf-disjoint teams maximized by splitting as evenly as possible at every fork, for every n ≥ 1 and 0 ≤ 4k ≤ n?
 
-### [EE-504 · Four missing marks](notes/loop-lost.md)
+### [EE-516 · Do the team counts have only real zeros?](notes/quartet-roots.md)
 
-Start with all m equally spaced sites marked on a loop, where m ≥ 9 is odd. Remove four marks. For each remaining triple, cut the loop there and record the squared area of the triangle made of the three lengths, using zero for a failed cut. Does the unordered list with multiplicities always determine the surviving marks up to rotation and reflection?
+In a rooted full binary tree, four leaves form a team if their lowest common ancestor splits them two on each side. Let cₖ be the number of unordered collections of k pairwise leaf-disjoint teams, with c₀ = 1. Does the polynomial ∑ cₖxᵏ always factor into real linear factors 1+wx with w > 0, allowing an empty product?
 
 ### Revisiting an earlier question
 
@@ -160,6 +160,9 @@ The [EE-400 note](notes/one-cut-on-the-circle.md#a-consequence-for-the-earlier-p
 | [124. Snapshots](catalog.md#volume-124) | Dynamic tomography | [EE-493 to EE-496](data/snapshots.jsonl) |
 | [125. Intersections](catalog.md#volume-125) | Problems across fields | [EE-497 to EE-500](data/intersections.jsonl) |
 | [126. Loops](catalog.md#volume-126) | Geometric probability | [EE-501 to EE-504](data/loops.jsonl) |
+| [127. Pulses](catalog.md#volume-127) | Switched linear systems | [EE-505 to EE-508](data/pulses.jsonl) |
+| [128. Houses](catalog.md#volume-128) | Apportionment | [EE-509 to EE-512](data/houses.jsonl) |
+| [129. Quartets](catalog.md#volume-129) | Tree shape statistics | [EE-513 to EE-516](data/quartets.jsonl) |
 
 ## Original interactive volumes
 
@@ -405,7 +408,7 @@ python words_checks.py
 
 `experiments/shadows.py` runs Volume 8. Use the [catalog](catalog.md) to find each later volume’s experiment. Where an experiment offers `--large`, pass it to replay the longest searches in that volume. `collection.py --check` verifies the offline reader and both indexes. Pass `--jobs 2` to `verify.py` to check two standalone Lean files at once.
 
-The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2241 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
+The first command downloads precompiled mathlib files. `verify.py` checks the dataset against its sources, compiles each row as a separate Lean file, checks its target names and prints the axiom dependencies of the 2298 listed lemmas. Those dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`.
 
 `words_checks.py` searches tile layouts, checks the two-reader calculation on up to 50,792 states, enumerates balanced words through 12 copies of each letter and verifies the palindrome construction.
 
@@ -423,7 +426,7 @@ The first command downloads precompiled mathlib files. `verify.py` checks the da
 
 ## Use the dataset
 
-The 126 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
+The 129 UTF-8 files in [data](data) use the same schema, with one record per line. To work on a problem without seeing the preliminary arguments, start with `question` or `lean_statement` alone. From the repository root, extract the walkers question with the following code.
 
 ```python
 import json
